@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi-Latn-IN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com; connect-src 'self' https://api.rss2json.com https://api.allorigins.win https://corsproxy.io https://api.microlink.io https://hn.algolia.com https://images.weserv.nl; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src https://www.instagram.com; connect-src 'self' https://api.rss2json.com https://api.allorigins.win https://corsproxy.io https://api.microlink.io https://hn.algolia.com https://images.weserv.nl; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RozKhabarAI — India ki khabar, AI ke saath</title>
 <meta name="theme-color" content="#ffffff">
@@ -597,6 +597,8 @@ pre,table{display:block;max-width:100%;overflow-x:auto}
 /* rk-v59: News tab mein AI & Tech category nahi — AI khabar sirf AI News & Tools tab mein; Top feed se AI duplicate hata diya */
 body:not(.view-home) #catnav{display:none!important}
 #aisubnav button{flex:1;text-align:center}
+/* rk-v60: Videos Instagram-only, verified AI reels, ad highlight + skip */
+.igonly{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:8px;background:rgba(0,0,0,.78);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;font-weight:900;font-size:13px;white-space:nowrap}body.reels-mode .igonly{display:flex}.igonly small{font-weight:700;opacity:.78}.igcard{position:relative}.igad{position:absolute;top:58px;left:14px;z-index:5;background:#ffd60a;color:#111;border:2px solid #111;border-radius:999px;padding:7px 11px;font-weight:1000;box-shadow:0 4px 18px rgba(0,0,0,.35)}.igskip{position:absolute;right:14px;bottom:104px;z-index:6;background:#ffd60a;color:#111;border:2px solid #111;border-radius:999px;padding:11px 16px;font-weight:1000;cursor:pointer}.igskip:active{transform:scale(.96)}.igverified{color:#7CFC9A;font-weight:900}.igcount{opacity:.75;font-size:12px;font-weight:800}
 /* rk-v55 AI News & Tools sub-sections */
 #aisubnav{position:static;transform:none;width:auto;max-width:none;background:transparent;border-top:0;z-index:auto;display:flex;gap:2px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:12px}
 #aisubnav::-webkit-scrollbar{display:none}
@@ -646,7 +648,7 @@ body:not(.view-home) #catnav{display:none!important}
 <main>
  <section class="view on" id="view-home"><div id="home"></div></section>
  <section class="view" id="view-tools"><nav id="aisubnav" aria-label="AI News and Tools sections"><button type="button" id="aisub-tools" class="on" onclick="setAISub('tools')" aria-pressed="true">🏆 AI Tools Ranking</button><button type="button" id="aisub-news" onclick="setAISub('news')" aria-pressed="false">🌍 AI Global News</button></nav><div id="ai-news-pane" hidden><div id="ai-news-list"></div></div><div id="ai-tools-pane"><div class="toolshero"><h2>🏆 Most famous &amp; most used AI tools of India</h2><p>India mein log jin AI tools ko sabse zyada use karte hain — ranking ke saath. Kisi tool par tap karo: kis cheez ke liye sabse zyada use hota hai aur best FREE alternative milega.</p><p class="honest">Ranking humne apne man se nahi banayi: India ke asal app-users, global traffic, Google par aane wali top-AI lists aur Reddit par asal logon ki recommendations — sab mila kar order rakha hai. Ye koi official survey nahi hai; popularity score humara editorial score hai. Har tool par tap karo — <b>“Is rank par kyon?”</b> mein wajah aur source links milenge. Last updated: <span id="tools-updated"></span>. Logos pehchan ke liye hain.</p><p class="honest">🟠 Reddit par NotebookLM aur Gamma bhi logon ke favourite hain (documents/presentation ke liye) — agli ranking review mein unpar khaas dhyaan denge.</p></div><input type="text" id="tool-q" placeholder="Tool search karo…" oninput="toolSearch(this.value)" aria-label="Search AI tools"><div id="tools-list"></div></div></section>
- <section class="view" id="view-videos"><div class="vtoggle" role="tablist" aria-label="Video source"><button id="vt-yt" class="on" onclick="setVideoMode('yt')">▶ YouTube</button><button id="vt-ig" onclick="setVideoMode('ig')">◎ Instagram</button></div><div class="reelwrap" id="videos"></div><div class="reelwrap" id="igvideos" style="display:none"></div></section>
+ <section class="view" id="view-videos"><div class="igonly" aria-label="Instagram videos"><span>◎ Instagram AI Reels</span><small>Official embed · Ad dikhe to Skip dabao</small></div><div class="reelwrap" id="igvideos"></div></section>
  <section class="view" id="view-saved"><div id="saved"></div></section>
  <section class="view" id="view-profile"><div id="profile"></div></section>
 </main>
@@ -1088,7 +1090,7 @@ async function loadAll(manual){
  }else{loadState='error';const c=store.get('aip_cache',null);
   if(c&&c.items&&c.items.length&&!liveOk){items=c.items;items.forEach(i=>{ensureSummary(i);if(!i.sections)i.sections=sectionsOf(i)});$('status').textContent=t('statusOffline',{date:new Date(c.t).toLocaleDateString(langObj().html)})}
   else $('status').textContent=t('statusFail',{date:SEED_DATE})}
- scheduleFeedRender(true);loadReddit();loadVideos();loadSocial();if(anyLive)scheduleEnrich();
+ scheduleFeedRender(true);loadReddit();loadSocial();if(anyLive)scheduleEnrich();
  if(manual)toast(anyLive?t('newsUpdated'):t('liveFailToast'));
 }
 
@@ -1611,23 +1613,46 @@ function setupVideoObserver(){if(videoObserver)videoObserver.disconnect();const 
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAllVideos();if(typeof IG_REELS!=='undefined')IG_REELS.forEach((_,j)=>stopIg(j))}});
 window.addEventListener('pagehide',()=>stopAllVideos());
 
-/* Instagram official embed TEST — public reels, official embed only, no copy/download */
+/* rk-v60 Instagram-only videos: public AI reels verified on Instagram
+   search 20 Dec 2026; official embed only, no copy/download.
+   Brand/promotional reels are marked ad:true and highlighted with Skip. */
 const IG_REELS=[
- {code:'DXcOp8-iFyZ',creator:'Ankit Arora',handle:'@ai_ankitarora',title:'AI image model ke kamaal use-cases'},
- {code:'DS4nynUjxfb',creator:'SWITCH',handle:'@zeeswitch',title:'Top 10 Trending AI Tools in India'},
- {code:'DJcBP0Wpy9D',creator:'Harper Carroll',handle:'@harpercarrollai',title:'AI Explained — Stanford professor ke saath'}];
-let videoMode='yt',igObserver=null,igActive=-1;
-function renderIgVideos(){const w=$('igvideos');if(!w||w.dataset.done)return;w.dataset.done='1';
- w.innerHTML=IG_REELS.map((r,i)=>`<article class="igcard" id="igcard${i}"><div class="igmeta" style="margin:0 0 10px"><b>◎ Instagram · Official embed (test)</b><div style="opacity:.8;font-size:13px">Ad-free test — video Instagram se hi chalti hai, copy nahi</div></div><div id="ighost${i}" style="width:min(100%,420px);height:min(62dvh,680px);display:grid;place-items:center;background:linear-gradient(160deg,#833ab4,#fd1d1d,#fcb045);border-radius:16px;text-align:center;padding:20px;box-sizing:border-box"><div><div style="font-size:44px">◎</div><b>${esc(r.creator)}</b><div>${esc(r.handle)}</div><br><button class="iglink" style="border:0;cursor:pointer" onclick="playIg(${i})">▶ Reel chalao</button></div></div><div class="igmeta"><h3>${esc(r.title)}</h3><div style="opacity:.85">${esc(r.handle)} · Official Instagram embed</div><a class="iglink" href="https://www.instagram.com/reel/${r.code}/" target="_blank" rel="noopener noreferrer">Instagram par kholo ↗</a></div></article>`).join('');
+ {code:'DXcOp8-iFyZ',creator:'Ankit Arora',handle:'@ai_ankitarora',title:'AI image model ke kamaal use-cases',cat:'AI Tools'},
+ {code:'DhCMNpUg8_v',creator:'Nandini Shukla',handle:'@techwithnandini.ai',title:'ChatGPT Skydive — voice se computer control demo',cat:'ChatGPT'},
+ {code:'Dg0oqHiT4JQ',creator:'Vaibhav Sisinty',handle:'@vaibhavsisinty',title:'GPT-6.3 Astra ke 6 use-cases',cat:'ChatGPT'},
+ {code:'DS4nynUjxfb',creator:'SWITCH',handle:'@zeeswitch',title:'Top 10 Trending AI Tools in India',cat:'AI Tools'},
+ {code:'DJcBP0Wpy9D',creator:'Harper Carroll',handle:'@harpercarrollai',title:'AI Explained — Stanford professor ke saath',cat:'AI Explained'},
+ {code:'DWq1EoYgFJg',creator:'Beebom',handle:'@beebomco',title:'Seedance 2.0 AI video India rollout',cat:'AI Video'},
+ {code:'DUayeEsDKby',creator:'Tejas Patil',handle:'@elementec',title:'Gemini vs ChatGPT — live comparison',cat:'Comparison'},
+ {code:'DbA9ustz3MM',creator:'Pari Jain',handle:'@officialparijain',title:'Creators ke liye free AI tools',cat:'AI Tools'},
+ {code:'DNaCu1JRc51',creator:'Creagenix Academy',handle:'@creagenixacademy',title:'Content creation AI tools series',cat:'AI Tools'},
+ {code:'DMXt2IHy-I0',creator:'Vaibhav Sisinty',handle:'@vaibhavsisinty',title:'Is hafte ke AI updates',cat:'AI News'},
+ {code:'DLmke5HyUOR',creator:'Vaibhav Sisinty',handle:'@vaibhavsisinty',title:'7 naye AI tools jo is hafte launch hue',cat:'AI Tools'},
+ {code:'DLO2d6-S7Uw',creator:'The Better India',handle:'@thebetterindia',title:'Student ka AI Sign Language Translation tool',cat:'India AI'},
+ {code:'Df7MhLbgXW7',creator:'Nishant Chahar',handle:'@nishantchahar.ai',title:'Claude se AI video editing workflow',cat:'Claude'},
+ {code:'DbLPQ2IAO6N',creator:'Vaibhav Sisinty',handle:'@vaibhavsisinty',title:'ChatGPT Voice desktop app mein',cat:'ChatGPT'},
+ {code:'DalTyjspblX',creator:'Roberto P. Nickson',handle:'@rpn',title:'ChatGPT + Codex desktop update',cat:'Coding AI'},
+ {code:'DMQHrhxvasR',creator:'AevyTV',handle:'@aevytvdaily',title:'ChatGPT Agent samjhaya gaya',cat:'AI Agents'},
+ {code:'DMtpswavaDg',creator:'Aishwarya Srinivasan',handle:'@aiwithaishofficial',title:'ChatGPT Study Mode launch',cat:'ChatGPT'},
+ {code:'Dclhu7Usd8X',creator:'Isabella',handle:'@isabellagerli',title:'Gemini Notebook tutorial 101',cat:'Gemini'},
+ {code:'DVgbO11D5TQ',creator:'AevyTV',handle:'@aevytvdaily',title:'NotebookLM update — notes se video',cat:'Gemini'},
+ {code:'DIhUkOlv_mP',creator:'Roberto P. Nickson',handle:'@rpn',title:'Google ke 5 AI launches',cat:'Google AI'},
+ {code:'DhGP5uSpI67',creator:'OpenAI',handle:'@openai',title:'Live Video now in ChatGPT',cat:'ChatGPT',ad:true},
+ {code:'Dc1ldDJyZDj',creator:'ChatGPT',handle:'@chatgpt',title:'GPT-6 Astra introduction',cat:'ChatGPT',ad:true},
+ {code:'DLohwAUJ5ho',creator:'Google India',handle:'@googleindia',title:'Gemini India promotional reel',cat:'Gemini',ad:true},
+ {code:'DgXiYZaOxSJ',creator:'Invideo',handle:'@invideo.io',title:'Rajkumar Hirani — AI filmmaking par baat',cat:'AI Video',ad:true}];
+let videoMode='ig',igObserver=null,igActive=-1;
+function igHostHtml(r,i){return `<div><div style="font-size:44px">◎</div><b>${esc(r.creator)}</b><div>${esc(r.handle)}</div><div class="igverified">✓ Verified public reel</div><br><button class="iglink" style="border:0;cursor:pointer" onclick="playIg(${i})">▶ Reel chalao</button></div>`}
+function renderIgVideos(){const w=$('igvideos');if(!w)return;if(w.dataset.done)return;w.dataset.done='1';
+ w.innerHTML=IG_REELS.map((r,i)=>`<article class="igcard" id="igcard${i}">${r.ad?'<div class="igad">⚠️ AD / Sponsored</div>':''}<button class="igskip" onclick="skipIg(${i})" aria-label="Skip this reel">${r.ad?'Skip Ad ⏭':'Skip ⏭'}</button><div id="ighost${i}" style="width:min(100%,420px);height:min(62dvh,680px);display:grid;place-items:center;background:#181818;border:1px solid rgba(255,255,255,.18);border-radius:16px;text-align:center;padding:20px;box-sizing:border-box">${igHostHtml(r,i)}</div><div class="igmeta"><div class="igcount">${i+1} / ${IG_REELS.length} · ${esc(r.cat)} · <span class="igverified">✓ Verified</span>${r.ad?' · <b style="color:#ffd60a">AD</b>':''}</div><h3>${esc(r.title)}</h3><div style="opacity:.85">${esc(r.handle)} · Official Instagram embed</div><a class="iglink" href="https://www.instagram.com/reel/${r.code}/" target="_blank" rel="noopener noreferrer">Instagram par kholo ↗</a></div></article>`).join('');
  if('IntersectionObserver' in window){igObserver=new IntersectionObserver(es=>{es.forEach(e=>{const i=+e.target.id.replace('igcard','');if(e.intersectionRatio<0.35&&i===igActive)stopIg(i)})},{root:w,threshold:[0,0.35,0.7]});w.querySelectorAll('.igcard').forEach(c=>igObserver.observe(c))}}
+function skipIg(i){stopIg(i);const w=$('igvideos'),next=$('igcard'+Math.min(i+1,IG_REELS.length-1));if(next)next.scrollIntoView({behavior:'smooth',block:'start'});else if(w)w.scrollTop=0;toast(IG_REELS[i]&&IG_REELS[i].ad?'Ad skip kar diya ⏭':'Reel skip kar diya ⏭')}
 function playIg(i){IG_REELS.forEach((_,j)=>{if(j!==i)stopIg(j)});stopAllVideos();igActive=i;const r=IG_REELS[i],h=$('ighost'+i);if(!h)return;
  h.outerHTML=`<iframe class="igframe" id="ighost${i}" src="https://www.instagram.com/reel/${r.code}/embed/" title="Instagram reel by ${esc(r.creator)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
 function stopIg(i){const h=$('ighost'+i);if(!h||h.tagName!=='IFRAME')return;if(igActive===i)igActive=-1;const r=IG_REELS[i];
- const d=document.createElement('div');d.id='ighost'+i;d.style.cssText='width:min(100%,420px);height:min(62dvh,680px);display:grid;place-items:center;background:linear-gradient(160deg,#833ab4,#fd1d1d,#fcb045);border-radius:16px;text-align:center;padding:20px;box-sizing:border-box';
- d.innerHTML=`<div><div style="font-size:44px">◎</div><b>${esc(r.creator)}</b><div>${esc(r.handle)}</div><br><button class="iglink" style="border:0;cursor:pointer" onclick="playIg(${i})">▶ Reel chalao</button></div>`;h.replaceWith(d)}
-function setVideoMode(m){videoMode=m;$('vt-yt').classList.toggle('on',m==='yt');$('vt-ig').classList.toggle('on',m==='ig');
- $('videos').style.display=m==='yt'?'':'none';$('igvideos').style.display=m==='ig'?'':'none';
- if(m==='ig'){stopAllVideos();renderIgVideos();$('igvideos').scrollTop=0}else{IG_REELS.forEach((_,j)=>stopIg(j));renderVideos()}}
+ const d=document.createElement('div');d.id='ighost'+i;d.style.cssText='width:min(100%,420px);height:min(62dvh,680px);display:grid;place-items:center;background:#181818;border:1px solid rgba(255,255,255,.18);border-radius:16px;text-align:center;padding:20px;box-sizing:border-box';
+ d.innerHTML=igHostHtml(r,i);h.replaceWith(d)}
+function setVideoMode(m){videoMode='ig';stopAllVideos();renderIgVideos();const w=$('igvideos');if(w)w.scrollTop=0}
 
 function likeVideo(i){const v=rankedVideos[i];if(!v)return;const id=v.vid||v.id;const sig=videoSignals.byId[id]=videoSignals.byId[id]||{};
  if(sig.like){sig.like=0;bumpSignal(v,'like',-1)}else{bumpSignal(v,'like',1)}
@@ -1706,7 +1731,7 @@ function renderProfile(){const granted=('Notification'in window)&&Notification.p
 function renderVisible(){const cur=document.querySelector('.view.on');
  const v=cur?cur.id.replace('view-',''):'home';
  if(v==='tools'){renderTools();if(aiSub==='news')renderAINews()}else if(v==='saved')renderSaved();
- else if(v==='profile')renderProfile();else if(v==='videos')renderVideos();
+ else if(v==='profile')renderProfile();else if(v==='videos')renderIgVideos();
  else renderHome()}
 
 /* ===== Legal / compliance pages =====
@@ -1727,7 +1752,7 @@ privacy:{title:'Privacy Policy',body:`
 <li><b>Account data: abhi nahi.</b> Google/Apple sign-in abhi setup pending hai; guest mode mein koi account nahi banta.</li>
 <li><b>Sirf aapke device par (local storage):</b> bookmarks/saved items, aapka display name (agar Profile mein likha ho), language choice, colour theme, notification on/off choice, guest state, install-banner dismissed state, demo-tour seen state, offline news cache aur image-URL cache.</li>
 <li><b>Tracking/analytics/ads: abhi nahi.</b> Is version mein koi analytics SDK, ad SDK ya cross-app tracking nahi hai.</li>
-<li><b>News/video requests:</b> headlines laane ke liye app publisher RSS feeds, kuch public feed-proxy services aur YouTube embeds se connect hoti hai. Un services ko aapka IP address aur request details unki apni privacy policies ke hisaab se mil sakte hain.</li>
+<li><b>News/video requests:</b> headlines laane ke liye app publisher RSS feeds, kuch public feed-proxy services aur Instagram official embeds se connect hoti hai. Un services ko aapka IP address aur request details unki apni privacy policies ke hisaab se mil sakte hain.</li>
 <li><b>Notifications:</b> agar aap permission dein, to browser/device notification permission use hoti hai. Abhi background push server nahi hai.</li>
 </ul>
 <h3>Data kyun use hota hai</h3>
@@ -1758,7 +1783,7 @@ terms:{title:'Terms of Use',body:`
 <ul>
 <li>Headlines, article text, images, logos aur videos unke original publishers/creators ki property hain.</li>
 <li>Summaries short excerpts ya publisher description ke shortened versions hain. Poori khabar ke liye “Read original” link se publisher ki site par jayein.</li>
-<li>Videos official YouTube embeds se chalte hain; hum videos download ya re-upload nahi karte. Instagram content scrape/copy nahi hota.</li>
+<li>Videos official Instagram embeds se chalte hain; hum videos download ya re-upload nahi karte. Ad/sponsored reels par AD label aur Skip button milta hai.</li>
 <li>Agar aap rights-holder hain aur koi content hatwana chahte hain, to copyright contact par URL aur proof ke saath request bhejein (About & Contact page).</li>
 </ul>
 <h3>Accuracy</h3>
@@ -1782,7 +1807,7 @@ about:{title:'About & Contact',body:`
 <p>RozKhabarAI, <b>Arcturia Studio</b> ki parent company ke under aata hai. Arcturia Studio is app ki parent company hai.</p>
 <h3>RozKhabarAI ke baare mein</h3>
 <p>RozKhabarAI AI ki har type ki khabar — models, tools, business, research, policy, India, health, education, entertainment, jobs — ek hi jagah live dikhata hai. Sources: official blogs (OpenAI, Google AI, DeepMind, Hugging Face) aur reputable outlets (MIT Tech Review, The Verge, Ars Technica, Analytics India, Inc42, YourStory). Har card par source aur date dikhta hai.</p>
-<p>Headlines, images aur content original publishers ke hain. Summaries short excerpts hain — poori khabar “Read original” se publisher ki site par padho. Videos official YouTube embeds hain, creator credit ke saath.</p>
+<p>Headlines, images aur content original publishers ke hain. Summaries short excerpts hain — poori khabar “Read original” se publisher ki site par padho. Videos official Instagram embeds hain, creator credit ke saath; ad/sponsored par label aur Skip hai.</p>
 <div class="warn"><b>Contact details launch se pehle bharne hain.</b> Neeche ke placeholder Prince + Dhiraj ko final karke publish karne hain — bina inke public launch / Play Store submission mat karo.</div>
 <h3>Contact</h3>
 <p>Owner / legal entity: ${LEGAL_CONTACT.entity}<br>
@@ -1875,7 +1900,6 @@ function openItem(id,keep){const it=find(id);if(!it)return;openId=id;if(!it.img&
  <div class="sum"><b>${esc(t('quickSummary'))}${it.summaryAuto?esc(t('summaryAuto')):''}</b>${esc(it.summary)}<small style="display:block;margin-top:7px;color:var(--mut)">${it.summaryAuto?'Headline/source se banaya gaya short summary.':'Publisher description se extractive summary (AI-generated nahi) — asli detail ke liye original padho.'}</small></div>
  <div class="keypoints"><b>${esc(t('keyPoints'))}</b><ul>${keyPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
  <div class="whyline"><b>${esc(t('whyImportant'))}</b><br>${esc(whyCat(it.cat))}</div>
- ${(it.vid||ytId(it.link))?`<div class="sheetplay" id="sheetplayer"><button onclick="playSheetVideo('${esc(it.vid||ytId(it.link))}')">${esc(t('videoHere'))}</button></div><div class="acts" style="margin-top:0"><a class="btn" style="background:#ff0033" href="https://www.youtube.com/watch?v=${esc(it.vid||ytId(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('watchYouTubeShort'))}</a></div>`:''}
  <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('readOriginal'))}</a>
  <button class="btn ghost" onclick="toggleBm('${esc(it.id)}');closeSheet()">${bookmarks.some(b=>b.id===it.id)?esc(t('savedBtn')):esc(t('save'))}</button>
  <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">${esc(t('share'))}</button></div>
@@ -1979,7 +2003,7 @@ function switchView(v){
  document.body.className=document.body.className.replace(/\bview-\w+\b/g,'').trim()+' view-'+v;document.body.dataset.view=v;
  document.querySelectorAll('#maintabs button').forEach(b=>{const on=b.dataset.main===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- if(v===curView&&document.querySelector('#view-'+v+'.on')){if(v==='videos'){const w=$('videos');if(w)w.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{if(curView==='videos'&&rankedVideos.length)playVideo(0,rankedVideos[0].vid||'',true)},350)}else window.scrollTo(0,0);_scrollPos[v]=0;return} /* same tab tap: top par jao */
+ if(v===curView&&document.querySelector('#view-'+v+'.on')){if(v==='videos'){const w=$('igvideos');if(w)w.scrollTo({top:0,behavior:'smooth'})}else window.scrollTo(0,0);_scrollPos[v]=0;return} /* same tab tap: top par jao */
  _scrollPos[curView]=window.scrollY||0;
  curView=v;document.body.classList.toggle('reels-mode',v==='videos');
  /* koi overlay khula reh gaya ho to nav switch use band kar de —
@@ -1992,7 +2016,7 @@ function switchView(v){
   if(v==='home')renderHome();
   if(v==='tools')renderTools();
   if(v==='saved')renderSaved();if(v==='profile')renderProfile();
-  if(v==='videos'){if(!document.querySelector('#videos iframe'))renderVideos()}
+  if(v==='videos'){renderIgVideos()}
  }catch(e){markDirty(v==='tools'?'tools':'home')}
  if(v!=='videos'){stopAllVideos();if(typeof IG_REELS!=='undefined')IG_REELS.forEach((_,j)=>stopIg(j))}
  window.scrollTo(0,_scrollPos[v]||0)}
