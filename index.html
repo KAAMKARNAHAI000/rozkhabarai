@@ -2676,7 +2676,7 @@ const RK_ADMIN_EMAIL_HASHES=[
  'PLACEHOLDER_DHIRAJ_EMAIL_SHA256', /* TODO: Dhiraj ka admin email hash */
  'PLACEHOLDER_CLAUDE_EMAIL_SHA256'  /* TODO: Muse ka admin email hash */
 ];
-const RK_APP_VERSION='rk-v89';
+const RK_APP_VERSION='rk-v90';
 let _rkAdminUser=null,_rkAdminChecked=false;
 function adminSectionHtml(){return `<div id="rk-admin-slot"></div>
  <div class="prof"><h3>🔄 App update</h3><p>Abhi wala version: <b>${RK_APP_VERSION}</b>. Naya update aate hi app khud banner dikhayegi — phone, Windows, har jagah. Chaaaho to abhi check kar lo.</p>
@@ -2745,37 +2745,71 @@ async function rkResolveReport(id,status){try{
    1) live sw.js ka VERSION, 2) Supabase app_releases table (admin SQL ke baad).
    Naya version mile to banner: "Update karo" tap = refresh, naya version turant.
    Phone PWA, Windows PWA, browser — sab jagah same. */
-let _rkUpdateShownFor='',_rkSwReg=null;
+let _rkUpdateShownFor='',_rkSwReg=null,_rkLastUpdateCheck=0;
+/* rk-v90 update banner anti-nag (Prince: baar-baar update maangta hai):
+   - Ek version ka banner sirf EK baar (seen persist — reload/reopen par nahi).
+   - "Baad mein" = 7 din tak koi banner nahi, beech mein naye version aaye tab bhi nahi.
+   - "Update karo" ke baad usi version ke liye phir kabhi nahi (purana cached
+     index reload ho jaye tab bhi loop nahi banega).
+   - Snooze/seen localStorage + cookie dono mein — ek clear ho to dusra yaad rakhe.
+   - Profile se manual "Update check karo" hamesha dikhayega (user ne khud manga).
+   - Purana version bina update ke chalta rahega (Prince rule) — banner sirf jaankari hai. */
+const RK_UPDATE_SNOOZE_MS=7*24*3600*1000;
 function rkVerNum(v){const m=/rk-v(\d+)/.exec(v||'');return m?parseInt(m[1],10):0}
-function rkShowUpdateBanner(newVer,notes){if(!newVer||rkVerNum(newVer)<=rkVerNum(RK_APP_VERSION))return;
- if(_rkUpdateShownFor===newVer)return;
- try{const snooze=JSON.parse(localStorage.getItem('rk_update_snooze')||'{}');
-  if(snooze.v===newVer&&Date.now()<(snooze.until||0))return}catch(e){}
+function rkUpdRead(){let o=null;
+ try{o=JSON.parse(localStorage.getItem('rk_update_state')||'null')}catch(e){}
+ if(!o||typeof o!=='object'){try{const m=/(?:^|;\s*)rk_update_state=([^;]+)/.exec(document.cookie||'');
+  if(m)o=JSON.parse(decodeURIComponent(m[1]))}catch(e){}}
+ /* purana 6-ghante wala snooze bhi izzat se migrate karo */
+ if(!o||typeof o!=='object'){try{const old=JSON.parse(localStorage.getItem('rk_update_snooze')||'null');
+  if(old&&old.v)o={seenV:rkVerNum(old.v),snoozeUntil:Math.max(old.until||0,Date.now()+RK_UPDATE_SNOOZE_MS)}}catch(e){}}
+ return (o&&typeof o==='object')?o:{}}
+function rkUpdWrite(o){try{localStorage.setItem('rk_update_state',JSON.stringify(o))}catch(e){}
+ try{document.cookie='rk_update_state='+encodeURIComponent(JSON.stringify(o))+';max-age='+(180*24*3600)+';path=/;SameSite=Lax'}catch(e){}}
+function rkShowUpdateBanner(newVer,notes,manual){if(!newVer||rkVerNum(newVer)<=rkVerNum(RK_APP_VERSION))return false;
+ const n=rkVerNum(newVer),st=rkUpdRead();
+ if(!manual){
+  if(_rkUpdateShownFor===newVer)return false;
+  if((st.appliedV||0)>=n)return false;               /* update kar chuka hai */
+  if((st.seenV||0)>=n)return false;                   /* ye version ek baar dikh chuka */
+  if(Date.now()<(st.snoozeUntil||0))return false;     /* Baad mein = 7 din chup, naya version bhi nahi */
+ }
  _rkUpdateShownFor=newVer;
+ st.seenV=Math.max(st.seenV||0,n);st.seenAt=Date.now();rkUpdWrite(st);
  let b=$('rk-update-banner');
  if(!b){b=document.createElement('div');b.id='rk-update-banner';b.setAttribute('role','alertdialog');
   b.setAttribute('aria-label','App update available');document.body.appendChild(b)}
  b.innerHTML=`<b>🆕 App update available hai (${esc(newVer)})</b>
- <p>${esc(notes||'Naya version taiyaar hai. Update karte hi sabse naya RozKhabarAI milega — data safe rahega.')}</p>
- <div class="ubrow"><button class="btn" onclick="rkApplyUpdate()">⬇️ Update karo</button>
+ <p>${esc(notes||'Naya version taiyaar hai. Update karna hai to karo — na karo to purana version bhi chalta rahega, data safe rahega.')}</p>
+ <div class="ubrow"><button class="btn" onclick="rkApplyUpdate('${jsq(newVer)}')">⬇️ Update karo</button>
  <button class="btn ghost" onclick="rkSnoozeUpdate('${jsq(newVer)}')">Baad mein</button></div>`;
- b.classList.add('on')}
-function rkSnoozeUpdate(v){try{localStorage.setItem('rk_update_snooze',JSON.stringify({v,until:Date.now()+6*3600*1000}))}catch(e){}
- const b=$('rk-update-banner');if(b)b.classList.remove('on');_rkUpdateShownFor=''}
-function rkApplyUpdate(){try{localStorage.removeItem('rk_update_snooze')}catch(e){}
+ b.classList.add('on');return true}
+function rkSnoozeUpdate(v){const st=rkUpdRead();
+ st.seenV=Math.max(st.seenV||0,rkVerNum(v));st.snoozeUntil=Date.now()+RK_UPDATE_SNOOZE_MS;rkUpdWrite(st);
+ const b=$('rk-update-banner');if(b)b.classList.remove('on');
+ /* _rkUpdateShownFor reset NAHI — wahi purani galti thi, banner turant wapas aata tha */}
+function rkApplyUpdate(v){const st=rkUpdRead();
+ st.appliedV=Math.max(st.appliedV||0,rkVerNum(v));st.seenV=Math.max(st.seenV||0,rkVerNum(v));
+ st.snoozeUntil=0;rkUpdWrite(st);
+ const b=$('rk-update-banner');if(b)b.classList.remove('on');
  const waiting=_rkSwReg&&(_rkSwReg.waiting||_rkSwReg.installing);
  if(waiting&&navigator.serviceWorker){let done=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!done){done=true;location.reload()}});
   waiting.postMessage({type:'SKIP_WAITING'});setTimeout(()=>{if(!done)location.reload()},1500)}
  else location.reload()}
-async function rkCheckForUpdate(manual){let found='';
+async function rkCheckForUpdate(manual){
+ if(!manual&&Date.now()-_rkLastUpdateCheck<5*60*1000)return; /* focus/visibility par baar-baar check nahi */
+ _rkLastUpdateCheck=Date.now();
+ let found='';
  try{const r=await fetch('sw.js?rkcb='+Date.now(),{cache:'no-store'});
   if(r.ok){const m=/VERSION\s*=\s*'(rk-v\d+)'/.exec(await r.text());if(m)found=m[1]}}catch(e){}
  try{const rel=await sbFetch('/rest/v1/app_releases?select=version,notes&order=created_at.desc&limit=1');
   if(Array.isArray(rel)&&rel[0]&&rkVerNum(rel[0].version)>rkVerNum(found||RK_APP_VERSION)){
-   rkShowUpdateBanner(rel[0].version,rel[0].notes);if(manual)toast('Naya update mila hai ⬇️');return}}catch(e){}
- if(found&&rkVerNum(found)>rkVerNum(RK_APP_VERSION)){rkShowUpdateBanner(found);
-  if(manual)toast('Naya update mila hai ⬇️');return}
+   if(rkShowUpdateBanner(rel[0].version,rel[0].notes,manual)&&manual)toast('Naya update mila hai ⬇️');
+   else if(manual&&!$('rk-update-banner')?.classList.contains('on'))toast('Naya update hai — banner upar dikh raha hai ⬇️');
+   return}}catch(e){}
+ if(found&&rkVerNum(found)>rkVerNum(RK_APP_VERSION)){
+  if(rkShowUpdateBanner(found,null,manual)&&manual)toast('Naya update mila hai ⬇️');return}
  if(_rkSwReg)_rkSwReg.update().catch(()=>{});
  if(manual)toast('App up to date hai ✓ ('+RK_APP_VERSION+')')}
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios');
@@ -3115,14 +3149,14 @@ $('installx').addEventListener('click',()=>{
 if(isIOS&&!isStandalone)setTimeout(()=>showInstallBar(true),2500);
 
 const TOOLS_UPDATED=new Date('2026-12-20T00:00:00+05:30');const _tu=document.getElementById('tools-updated');if(_tu)_tu.textContent=TOOLS_UPDATED.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-/* rk-v84: SW register + har minute real-time update check */
+/* rk-v90: SW register + update check (15 min, banner sirf ek baar per version) */
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{_rkSwReg=reg;
   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;
    w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)rkCheckForUpdate(false)})});
   if(reg.waiting&&navigator.serviceWorker.controller)rkCheckForUpdate(false);
  }).catch(()=>{});
- setInterval(()=>rkCheckForUpdate(false),60000);
+ setInterval(()=>rkCheckForUpdate(false),15*60*1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)rkCheckForUpdate(false)});
  window.addEventListener('focus',()=>rkCheckForUpdate(false));
  window.addEventListener('online',()=>rkCheckForUpdate(false));
