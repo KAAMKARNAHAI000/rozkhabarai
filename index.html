@@ -80,6 +80,8 @@ main{padding:8px 16px 96px}
 .reel .player{position:absolute;inset:0}.reel .vload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;background:rgba(0,0,0,.55);padding:24px;z-index:3}.reel .vload .spin{width:44px;height:44px;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sh 0.9s linear infinite;margin:0 auto 12px}.reel .vcount{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;z-index:2}.reel .ytlink{display:inline-block;margin-top:9px;background:#ff0033;color:#fff;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:999px}
 .reel img.thumb{width:100%;height:100%;object-fit:cover;opacity:.92}
 .reel iframe{width:100%;height:100%;border:0}
+.reel .vstop{position:absolute;top:12px;left:12px;z-index:6;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.reel.playing .rt{pointer-events:none}.reel.playing .ytlink{display:none}
 .reel .shade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.88));pointer-events:none}
 .reel .rt{position:absolute;left:0;right:64px;bottom:0;padding:16px}
 .reel h3{font-size:16px;line-height:1.35}
@@ -1204,7 +1206,24 @@ function showMoreHome(){const from=homeLimit;homeLimit+=20;
  const b=$('showmore');if(b){if(items.length>homeLimit)b.textContent=t('showMore')+' ('+(items.length-homeLimit)+')';else b.remove()}}
 const STOP=new Set('the a an and or of to in for on with is are be as at by from this that it its new ai says say will can how what why you your we our has have had not but more than into over after before about their they them he she his her'.split(' '));
 let videosState='loading';
-function renderVideos(){beginImgPass();if(!videos.length){$('videos').innerHTML=videosState==='error'?'<div class="empty">😕 '+esc(t('videosFail'))+'<br><br><button class="btn" onclick="loadVideos()">'+esc(t('retry'))+'</button></div>':'<div class="empty">'+esc(t('videosLoading'))+'</div>';return}
+/* ONE video at a time: purana iframe destroy hota hai, sirf pause nahi —
+   warna scroll ke baad background mein awaaz chalti rehti thi (3-4 log ek saath). */
+let activeVideo=-1,videoObserver=null,sheetVid='';
+function stopVideo(i){clearTimeout(videoTimers[i]);const host=$('player'+i);if(activeVideo===i)activeVideo=-1;
+ const reel=$('reel'+i);if(reel)reel.classList.remove('playing');
+ if(!host||!host.querySelector('iframe'))return;
+ const v=videos[i];host.innerHTML=(v?imgTag(v,'thumb','thumb',false):'')+'<div class="shade"></div><button class="play" aria-label="Play video">▶</button><span class="playlabel">'+esc(t('playVideo'))+'</span>';
+ host.onclick=()=>playVideo(i,v?(v.vid||''):'' )}
+function stopSheetVideo(){const h=$('sheetplayer');if(h&&h.querySelector('iframe'))h.innerHTML='<button onclick="playSheetVideo(\''+esc(sheetVid)+'\')">'+esc(t('videoHere'))+'</button>'}
+function stopAllVideos(except){document.querySelectorAll('#videos .reel').forEach((r,idx)=>{if(idx!==except)stopVideo(idx)});if(except!==-2)stopSheetVideo()}
+function setupVideoObserver(){if(videoObserver)videoObserver.disconnect();const wrap=$('videos');
+ if(!wrap||!('IntersectionObserver' in window))return;
+ videoObserver=new IntersectionObserver(es=>{es.forEach(e=>{const i=parseInt(e.target.id.replace('reel',''),10);
+  if(i===activeVideo&&(!e.isIntersecting||e.intersectionRatio<0.35))stopVideo(i)})},{root:wrap,threshold:[0,0.35,0.6]});
+ wrap.querySelectorAll('.reel').forEach(r=>videoObserver.observe(r))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAllVideos()});
+window.addEventListener('pagehide',()=>stopAllVideos());
+function renderVideos(){if(videoObserver)videoObserver.disconnect();activeVideo=-1;beginImgPass();if(!videos.length){$('videos').innerHTML=videosState==='error'?'<div class="empty">😕 '+esc(t('videosFail'))+'<br><br><button class="btn" onclick="loadVideos()">'+esc(t('retry'))+'</button></div>':'<div class="empty">'+esc(t('videosLoading'))+'</div>';return}
  $('videos').innerHTML=videos.slice(0,15).map((v,i)=>{const s=bookmarks.some(b=>b.id===v.id);return `<div class="reel" id="reel${i}" data-vid="${esc(v.vid||'')}">
  <div class="player" id="player${i}" onclick="playVideo(${i},'${esc(v.vid||'')}')">${imgTag(v,'thumb','thumb',i<2)}<div class="shade"></div>
  <button class="play" aria-label="Play video">▶</button><span class="playlabel">${esc(t('playVideo'))}</span></div>
@@ -1213,15 +1232,17 @@ function renderVideos(){beginImgPass();if(!videos.length){$('videos').innerHTML=
  <button onclick="shareItem('${esc(v.id)}')">↗</button></div>
  <div class="rt"><span class="badge" style="background:var(--acc)">${esc(t('aiVideo'))}</span><h3>${esc(v.title)}</h3>
  <div class="meta"><span class="src">${esc(v.source)} · YouTube</span>·<span>${fmtDate(v.time)}</span>·<span>${ago(v.time)}</span></div>
- <a class="ytlink" href="https://www.youtube.com/watch?v=${esc(v.vid||'')}" target="_blank" rel="noopener">${esc(t('watchYouTube'))}</a></div></div>`}).join('')}
+ <a class="ytlink" href="https://www.youtube.com/watch?v=${esc(v.vid||'')}" target="_blank" rel="noopener">${esc(t('watchYouTube'))}</a></div></div>`}).join('');setupVideoObserver()}
 let videoTimers={};
 function embedBlockedEnv(){try{return location.protocol==='file:'||window.self!==window.top}catch(e){return true}}
 function playVideo(i,vid){
- const host=$('player'+i);if(!host)return;host.onclick=null;
- if(!vid||!/^[\w-]{6,}$/.test(vid)){host.innerHTML='<div class="vload"><div>😕 '+esc(t('videoIdMissing'))+'<br><br><a class="ytlink" href="https://www.youtube.com/results?search_query=AI+news" target="_blank" rel="noopener">'+esc(t('watchOnYouTube'))+'</a></div></div>';return}
+ const host=$('player'+i);if(!host)return;stopAllVideos(i);host.onclick=null;activeVideo=i;
+ const reel=$('reel'+i);if(reel)reel.classList.add('playing');
+ if(!vid||!/^[\w-]{6,}$/.test(vid)){activeVideo=-1;if(reel)reel.classList.remove('playing');host.innerHTML='<div class="vload"><div>😕 '+esc(t('videoIdMissing'))+'<br><br><a class="ytlink" href="https://www.youtube.com/results?search_query=AI+news" target="_blank" rel="noopener">'+esc(t('watchOnYouTube'))+'</a></div></div>';return}
  const origin=(location.protocol==='http:'||location.protocol==='https:')?'&origin='+encodeURIComponent(location.origin):'';
  const src='https://www.youtube.com/embed/'+vid+'?autoplay=1&playsinline=1&rel=0&modestbranding=1'+origin;
  host.innerHTML='<iframe src="'+src+'" title="YouTube video player" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" onload="videoLoaded('+i+')"></iframe>'
+  +'<button class="vstop" aria-label="Stop video" onclick="event.stopPropagation();stopVideo('+i+')">⏹ Band karo</button>'
   +'<div class="vfail" id="vfail'+i+'">'+esc(t('videoLoading'))+'<br><a class="ytlink" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">'+esc(t('watchOnYouTube'))+'</a></div>';
  clearTimeout(videoTimers[i]);
  const wait=embedBlockedEnv()?2500:6000;
@@ -1229,7 +1250,7 @@ function playVideo(i,vid){
 function videoLoaded(i){/* iframe load hua; phir bhi fallback banner kuch der dikhao kyunki error page bhi load hota hai */
  clearTimeout(videoTimers[i]);
  videoTimers[i]=setTimeout(()=>{const l=$('vfail'+i);if(l)l.remove()},embedBlockedEnv()?9000:3500)}
-function playSheetVideo(vid){const h=$('sheetplayer');if(!h||!/^[\w-]{6,}$/.test(vid||''))return;
+function playSheetVideo(vid){const h=$('sheetplayer');if(!h||!/^[\w-]{6,}$/.test(vid||''))return;stopAllVideos(-2);sheetVid=vid;
  const origin=(location.protocol==='http:'||location.protocol==='https:')?'&origin='+encodeURIComponent(location.origin):'';
  h.innerHTML='<iframe src="https://www.youtube.com/embed/'+vid+'?autoplay=1&playsinline=1&rel=0'+origin+'" title="YouTube video player" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
 function renderSaved(){beginImgPass();$('saved').innerHTML=`<div class="sec">★ ${esc(t('saved'))} <small>${esc(t('savedItems',{n:bookmarks.length,s:bookmarks.length===1?'':'s'}))}</small></div>`
@@ -1430,7 +1451,7 @@ function openItem(id,keep){const it=find(id);if(!it)return;openId=id;
  <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">${esc(t('share'))}</button></div>
  ${communitySection(it)}<p class="note">${esc(t('headlineNote'))}<br>Source: ${esc(it.source)} · ${fmtDate(it.time)}. ${hasRealImg(it)?esc(t('sourceNoteReal')):esc(t('sourceNoteStock',{by:stockFor(it).by,lic:stockFor(it).lic}))} ${esc(t('sourceNoteTail'))}</p>`;
  $('overlay').classList.add('on');$('sheet').classList.add('on');enrichDesc(it)}
-function closeSheet(){openId=null;$('overlay').classList.remove('on');$('sheet').classList.remove('on')}
+function closeSheet(){try{stopSheetVideo()}catch(e){}openId=null;$('overlay').classList.remove('on');$('sheet').classList.remove('on')}
 /* ===== share: native sheet (Instagram etc.) + direct app links =====
    APP_SHARE_URL: public PWA link aane par yahan bharna hai; tab tak
    share text mein app ka naam + original article link jata hai. */
@@ -1516,7 +1537,7 @@ function switchView(v){
   if(v==='saved')renderSaved();if(v==='profile')renderProfile();
   if(v==='videos'){if(!document.querySelector('#videos iframe'))renderVideos()}
  }catch(e){markDirty(v==='tools'?'tools':'home')}
- if(v!=='videos')document.querySelectorAll('#videos iframe').forEach(f=>f.remove());
+ if(v!=='videos')stopAllVideos();
  window.scrollTo(0,_scrollPos[v]||0)}
 /* Event delegation: ek hi listener, buttons dobara render hon tab bhi
    nav kabhi dead nahi hoga. Inline onclick maintabs par bhi hai —
