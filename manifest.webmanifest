@@ -4,7 +4,7 @@
         "news",
         "technology"
     ],
-    "description": "India, Politics, AI & Tech, Business, World, Science, Entertainment, Sports \u2014 live news, AI tools aur videos ek hi jagah.",
+    "description": "RozKhabarAI — sirf AI news aur information, AI tools ranking aur AI videos. Owned and managed by Arcturia Studio.",
     "display": "standalone",
     "display_override": [
         "standalone",
@@ -44,7 +44,7 @@
     ],
     "id": "./",
     "lang": "en-IN",
-    "name": "RozKhabarAI \u2014 Roz ki AI Khabar",
+    "name": "RozKhabarAI — Roz ki AI Khabar",
     "orientation": "any",
     "scope": "./",
     "short_name": "RozKhabarAI",
