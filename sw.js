@@ -1,4 +1,4 @@
-/* RozKhabarAI service worker rk-v83
+/* RozKhabarAI service worker rk-v84
    Fix: precache pehle cache.addAll() tha — publish-live mein img/* files
    nahi hain, ek 404 se poora SW install fail ho jata tha, isliye Windows/
    Edge/Chrome par PWA install nahi hota tha (sirf browser shortcut banta
@@ -6,7 +6,7 @@
    PNG icons binary hone se GitHub snapshot se push nahi hote, isliye SW
    icons/*.png request par brand PNG khud bana kar deta hai (network par
    asli PNG ho to wahi chalega). */
-const VERSION = 'rk-v83';
+const VERSION = 'rk-v84';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 const CORE_FILES = ['./', './index.html', './offline.html', './privacy.html',
@@ -47,6 +47,13 @@ async function precache() {
 
 self.addEventListener('install', e => {
   e.waitUntil(precache().then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
+});
+
+/* rk-v84: update banner ka "Update karo" — naya SW turant activate */
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (e.data && e.data.type === 'GET_VERSION' && e.ports && e.ports[0])
+    e.ports[0].postMessage({version: VERSION});
 });
 
 self.addEventListener('activate', e => {
