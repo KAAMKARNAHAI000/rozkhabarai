@@ -1,53 +1,53 @@
 {
-    "background_color": "#ffffff",
-    "categories": [
-        "news",
-        "technology"
-    ],
-    "description": "RozKhabarAI — sirf AI news aur information, AI tools ranking aur AI videos. Owned and managed by Arcturia Studio.",
-    "display": "standalone",
-    "display_override": [
-        "standalone",
-        "minimal-ui"
-    ],
-    "icons": [
-        {
-            "purpose": "any",
-            "sizes": "192x192",
-            "src": "icons/icon-192.png",
-            "type": "image/png"
-        },
-        {
-            "purpose": "any",
-            "sizes": "512x512",
-            "src": "icons/icon-512.png",
-            "type": "image/png"
-        },
-        {
-            "purpose": "maskable",
-            "sizes": "192x192",
-            "src": "icons/maskable-192.png",
-            "type": "image/png"
-        },
-        {
-            "purpose": "maskable",
-            "sizes": "512x512",
-            "src": "icons/maskable-512.png",
-            "type": "image/png"
-        },
-        {
-            "purpose": "any",
-            "sizes": "any",
-            "src": "icons/icon.svg",
-            "type": "image/svg+xml"
-        }
-    ],
-    "id": "./",
-    "lang": "en-IN",
-    "name": "RozKhabarAI — Roz ki AI Khabar",
-    "orientation": "any",
-    "scope": "./",
-    "short_name": "RozKhabarAI",
-    "start_url": "./",
-    "theme_color": "#a31621"
+  "background_color": "#ffffff",
+  "categories": [
+    "news",
+    "technology"
+  ],
+  "description": "Live news, AI tools ranking aur videos. Owned & managed by Arcturia Studio.",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "icons/maskable-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icons/icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./",
+  "lang": "en-IN",
+  "name": "RozKhabarAI \u2014 Roz ki Khabar, AI ki Duniya",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "RozKhabarAI",
+  "start_url": "./",
+  "theme_color": "#8b1431"
 }
