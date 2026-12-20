@@ -1672,12 +1672,29 @@ function trendingSection(){const v=viralItems().slice(0,6);if(!v.length)return '
    Device-only until backend: DP is resized+cropped on-device and stored
    as a small data URL in localStorage. Nothing is uploaded anywhere. */
 function myName(){return (prefs.name||'').trim()||'Guest'}
+const RESERVED_USERNAMES=['admin','rozkhabarai','arcturia','arcturiastudio','prince','dhiraj','support','official','news','google','apple','chatgpt','gemini','openai','meta','instagram','youtube','system','moderator','guest'];
+function normUsername(v){return String(v||'').trim().toLowerCase().replace(/^@+/,'').replace(/[^a-z0-9._]/g,'').slice(0,24)}
+function usernameStatus(v){const u=normUsername(v);
+ if(!u)return{ok:false,msg:'Username likho — jaise @prince.kumar'};
+ if(u.length<3)return{ok:false,msg:'Username kam se kam 3 letters ka ho'};
+ if(!/^[a-z]/.test(u))return{ok:false,msg:'Username letter se shuru ho'};
+ if(/\.\.|^\.|\.$/.test(u))return{ok:false,msg:'Dot shuru/end ya double dot nahi chalega'};
+ if(RESERVED_USERNAMES.includes(u)&&u!==normUsername(prefs.username))return{ok:false,msg:'@'+u+' reserved hai — dusra username choose karo'};
+ const taken=new Set();Object.values(comments||{}).flat().forEach(c=>{if(c.username)taken.add(normUsername(c.username));(c.replies||[]).forEach(r=>{if(r.username)taken.add(normUsername(r.username))})});
+ if(taken.has(u)&&u!==normUsername(prefs.username))return{ok:false,msg:'@'+u+' is device par pehle se liya gaya hai'};
+ return{ok:true,msg:'@'+u+' available hai ✓ (global pakka check backend ke baad)'}}
+let _profileSaveT=null;
+function autosaveProfile(){preserveProfileForm();const u=$('pusername');if(u)prefs.username=normUsername(u.value);
+ clearTimeout(_profileSaveT);_profileSaveT=setTimeout(()=>{try{store.set('aip_prefs',prefs)}catch(e){}
+  const h=$('prof-name-live');if(h)h.textContent=myName();
+  const uh=$('prof-user-live');if(uh)uh.textContent=prefs.username?'@'+prefs.username:'@username choose karo';
+  const st=$('username-status');if(st&&u){const r=usernameStatus(u.value);st.textContent=r.msg;st.style.color=r.ok?'#2ee6a8':'#ff9f43'}},250)}
 function initials(n){return String(n||'G').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'G'}
 function avatarHtml(name,dp,cls){const d=dp&&String(dp).startsWith('data:image/')?dp:'';
  return `<span class="avatar ${cls||'av-sm'}" aria-hidden="true">${d?`<img src="${d}" alt="">`:esc(initials(name))}</span>`}
 function myCommentCount(){return Object.values(comments||{}).reduce((n,cs)=>n+(cs||[]).reduce((m,c)=>m+1+((c.replies||[]).length),0),0)}
 let _crop=null; /* {img,scale,x,y} while DP cropper open */
-function saveProfile(){const n=$('pname'),b=$('pbio');
+function saveProfile(){const u=$('pusername');if(u&&u.value.trim()){const r=usernameStatus(u.value);if(!r.ok){toast(r.msg);return}}preserveProfileForm();const n=$('pname'),b=$('pbio');
  prefs.name=(n?n.value:'').trim().slice(0,40);prefs.bio=(b?b.value:'').trim().slice(0,120);
  try{store.set('aip_prefs',prefs)}catch(e){toast('Storage full hai — DP chhota karo');return}
  renderProfile();toast('Profile save ho gaya ✓')}
@@ -1705,7 +1722,7 @@ function cropDrag(e){if(!_crop)return;e.preventDefault();const sx=e.clientX,sy=e
  const mv=ev=>{_crop.x=ox+(ev.clientX-sx);_crop.y=oy+(ev.clientY-sy);clampCrop();drawCrop()};
  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
  addEventListener('pointermove',mv);addEventListener('pointerup',up)}
-function preserveProfileForm(){const n=$('pname'),b=$('pbio');if(n)prefs.name=n.value.trim().slice(0,40);if(b)prefs.bio=b.value.trim().slice(0,120)}
+function preserveProfileForm(){const n=$('pname'),b=$('pbio'),u=$('pusername');if(n)prefs.name=n.value.trim().slice(0,40);if(b)prefs.bio=b.value.trim().slice(0,120);if(u)prefs.username=normUsername(u.value)}
 function cropApply(){if(!_crop)return;preserveProfileForm();const c=document.createElement('canvas');c.width=c.height=160;
  const x=c.getContext('2d'),s=160/220;
  x.drawImage(_crop.img,_crop.x*s,_crop.y*s,_crop.img.naturalWidth*_crop.scale*s,_crop.img.naturalHeight*_crop.scale*s);
@@ -1716,7 +1733,7 @@ function cropCancel(){preserveProfileForm();if(_crop)URL.revokeObjectURL(_crop.u
 function dpRemove(){preserveProfileForm();prefs.dp='';store.set('aip_prefs',prefs);renderProfile();toast('DP hata diya')}
 function profileHeader(){const auth=authState()||{provider:'guest'};
  return `<div class="prof profhero">${avatarHtml(myName(),prefs.dp,'av-lg')}
- <h3>${esc(myName())}</h3><p class="bio">${esc(prefs.bio||'Apne baare mein kuch likho — bio yahan dikhega.')}</p>
+ <h3 id="prof-name-live">${esc(myName())}</h3><p id="prof-user-live" style="color:var(--acc2);font-weight:800">${prefs.username?'@'+esc(prefs.username):'@username choose karo'}</p><p class="bio">${esc(prefs.bio||'Apne baare mein kuch likho — bio yahan dikhega.')}</p>
  <div class="profchips"><span class="pill">${auth.provider==='guest'?'👤 Guest account':'✅ '+esc(auth.provider)+' account'}</span><span class="pill">★ ${bookmarks.length} saved</span><span class="pill">💬 ${myCommentCount()} comments</span><span class="pill">🔥 ${typeof streak==='function'?streak():1} day streak</span></div></div>
  <div class="prof"><h3>✏️ Profile edit karo</h3><p>Naam, DP photo aur bio — sab sirf is device par save hota hai, kahin upload nahi hota.</p>
  <div class="dpwrap">${avatarHtml(myName(),prefs.dp,'av-md')}
@@ -1728,9 +1745,12 @@ function profileHeader(){const auth=authState()||{provider:'guest'};
   <input type="range" id="crop-zoom" min="100" max="300" value="100" oninput="cropZoom(this.value)" aria-label="DP zoom">
   <div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="btn" onclick="cropApply()">✓ DP set karo</button><button class="btn ghost" onclick="cropCancel()">Cancel</button></div></div>
  <div class="field"><label for="pname">Tumhara naam</label>
- <input type="text" id="pname" maxlength="40" placeholder="${esc(t('namePlaceholder'))}" value="${esc(prefs.name||'')}"></div>
+ <input type="text" id="pname" maxlength="40" placeholder="${esc(t('namePlaceholder'))}" value="${esc(prefs.name||'')}" oninput="autosaveProfile()" onchange="autosaveProfile()"></div>
+ <div class="field"><label for="pusername">Username (unique, Instagram jaisa)</label>
+ <input type="text" id="pusername" maxlength="25" placeholder="@tumhara.username" value="${prefs.username?'@'+esc(prefs.username):''}" oninput="autosaveProfile()" onchange="autosaveProfile()" autocapitalize="none" autocomplete="off">
+ <div class="charcount" id="username-status" style="text-align:left">${prefs.username?esc(usernameStatus(prefs.username).msg):'Sirf chhote letters, number, dot aur _ chalega'}</div></div>
  <div class="field"><label for="pbio">Bio</label>
- <textarea id="pbio" maxlength="120" placeholder="Jaise: AI news lover · India 🇮🇳" oninput="document.getElementById('bio-count').textContent=this.value.length+'/120'">${esc(prefs.bio||'')}</textarea>
+ <textarea id="pbio" maxlength="120" placeholder="Jaise: AI news lover · India 🇮🇳" oninput="document.getElementById('bio-count').textContent=this.value.length+'/120';autosaveProfile()" onchange="autosaveProfile()">${esc(prefs.bio||'')}</textarea>
  <div class="charcount" id="bio-count">${(prefs.bio||'').length}/120</div></div>
  <button class="btn" style="width:100%;margin-top:10px;padding:14px" onclick="saveProfile()">Save profile ✓</button></div>
  <div class="prof"><h3>🔐 Account</h3><p>Abhi tum <b>Guest account</b> par ho — profile, DP, saved aur comments sirf is device par hain. Asli account (dusre phone par sync, sabke saath comments) ke liye backend chahiye, woh abhi setup pending hai — fake login nahi banaya hai.</p>
@@ -1741,7 +1761,7 @@ let _replyTo=null;
 function ensureCommentIds(cs){(cs||[]).forEach((c,i)=>{if(!c.id)c.id='c'+(c.at||Date.now())+'_'+i;if(!Array.isArray(c.replies))c.replies=[];c.replies.forEach((r,j)=>{if(!r.id)r.id=c.id+'r'+j})});return cs||[]}
 function commentHtml(itId,c,parentId){const liked=!!c.liked,likes=c.likes||0;
  return `<div class="comment">${avatarHtml(c.name,c.dp,'av-sm')}<div class="cbody">
- <div class="chead"><b>${esc(c.name||'Guest')}</b><small>${c.at?ago(c.at):''}</small></div>
+ <div class="chead"><b>${esc(c.name||'Guest')}</b>${c.username?`<small style="color:var(--acc2);font-weight:800">@${esc(c.username)}</small>`:''}<small>${c.at?ago(c.at):''}</small></div>
  ${c.bio?`<div class="cbio">${esc(c.bio)}</div>`:''}
  <div class="ctext">${esc(c.text)}</div>
  <div class="cacts"><button class="${liked?'on':''}" onclick="likeComment('${esc(itId)}','${esc(parentId||'')}','${esc(c.id)}')" aria-label="Like comment">${liked?'❤️':'🤍'} Like${likes?' · '+likes:''}</button>
@@ -1761,7 +1781,7 @@ function communitySection(it){const r=reactions[it.id]||'',cs=ensureCommentIds(c
  <p class="note"><b>${total} comment${total===1?'':'s'}</b>${total?'':' — pehla comment tum karo!'}</p>
  <div id="comments-list">${[...cs].reverse().map(c=>commentHtml(it.id,c,'')).join('')}</div>`}
 function reactItem(id,x){reactions[id]=reactions[id]===x?'':x;store.set('rk_react',reactions);track('reactions');openItem(id,true)}
-function newComment(text){return{id:'c'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:myName(),dp:prefs.dp||'',bio:prefs.bio||'',text,at:Date.now(),likes:0,liked:false,replies:[]}}
+function newComment(text){return{id:'c'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:myName(),username:prefs.username||'',dp:prefs.dp||'',bio:prefs.bio||'',text,at:Date.now(),likes:0,liked:false,replies:[]}}
 function addComment(id){const inp=$('comment-input'),text=(inp&&inp.value||'').trim();if(!text){toast('Pehle kuch likho');return}
  comments[id]=[...ensureCommentIds(comments[id]||[]),newComment(text)];store.set('rk_comments',comments);track('comments');openItem(id,true);toast('Comment post ho gaya ✓')}
 function toggleReply(cid){_replyTo=_replyTo===cid?null:cid;if(openId)openItem(openId,true);
