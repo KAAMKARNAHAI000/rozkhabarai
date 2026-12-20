@@ -636,6 +636,39 @@ img{-webkit-user-drag:none;user-select:none}
 .unknownbox{border-left:4px solid #d97706;background:var(--card);padding:12px;margin:12px 0}
 .analysisbox{border-left:4px solid var(--acc);background:var(--card);padding:12px;margin:12px 0}
 .factbox ul,.unknownbox ul{margin:8px 0 0 18px}
+
+/* rk-v68 premium article sheet + share menu */
+.sheet{padding:10px 20px calc(26px + env(safe-area-inset-bottom));scrollbar-width:thin}
+.sheet-hero{position:relative;margin:2px -4px 16px}
+.sheet-hero img.big{width:100%;aspect-ratio:16/9;max-height:360px;object-fit:cover;border-radius:18px;margin:0;display:block}
+.sheet-hero figcaption{position:absolute;left:12px;bottom:12px;background:rgba(10,10,18,.72);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.sheet .cat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--acc2);margin:0 0 8px}
+.sheet h2{font-size:clamp(23px,4.6vw,32px);line-height:1.18;letter-spacing:-.01em;margin:0 0 10px}
+.sheet .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--mut);font-size:12.5px;margin-bottom:16px}
+.sheet .meta span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.sum{border:0;border-left:4px solid var(--acc);border-radius:0 14px 14px 0;padding:14px 16px;font-size:15px;line-height:1.7;margin:0 0 14px}
+.keypoints{border-radius:16px;padding:16px 18px;margin:0 0 14px;font-size:14px}
+.keypoints li{margin:7px 0;line-height:1.55}
+.factunknown{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.factbox,.unknownbox{border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin:0;background:var(--card);font-size:13.5px;line-height:1.55}
+.factbox{border-top:4px solid #138808}.unknownbox{border-top:4px solid #d97706}
+.factbox b,.unknownbox b,.whybox b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.factbox ul,.unknownbox ul{margin:0;padding-left:17px}.factbox li,.unknownbox li{margin:6px 0}
+.whybox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin:0 0 16px;font-size:14px;line-height:1.65;color:var(--sumtxt)}
+.sheet .acts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin:0 0 6px}
+.sheet .acts .btn{padding:14px 10px;border-radius:14px;text-align:center}
+.comm{margin-top:22px;border-top:2px solid var(--line);padding-top:18px}
+.comm-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.comm-head h3{font-family:var(--serif);font-size:21px;margin:0}.comm-head small{color:var(--mut);font-size:11.5px;text-align:right}
+.comm-note{color:var(--mut);font-size:12.5px;line-height:1.5;margin:0 0 12px}
+.reactbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.composer{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.composer textarea{flex:1;min-height:44px;resize:vertical;border:0;background:transparent;color:var(--txt);font:inherit;font-size:14px;outline:none;padding:8px 2px}
+.comm-count{font-size:12.5px;color:var(--mut);margin:12px 2px 8px}
+.share-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.share-opt{min-height:86px;justify-content:center;text-decoration:none}
+.share-ico{width:46px;height:46px;font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+@media(max-width:560px){.sheet{padding-left:16px;padding-right:16px}.factunknown{grid-template-columns:1fr}.sheet .acts{grid-template-columns:1fr 1fr 1fr}.share-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.share-opt{font-size:10.5px;padding:10px 2px}}
 </style></head><body class="view-home">
 
 <div id="onboard" role="dialog" aria-label="Welcome to RozKhabarAI">
@@ -1970,21 +2003,22 @@ function unknownPoints(it){
  if(!(it.alsoSources&&it.alsoSources.length))out.push('Abhi ek hi source hai — dusra source confirm kare to bharosa badhega.');
  return out.slice(0,3)}
 function openItem(id,keep){const it=find(id);if(!it)return;openId=id;if(!it.img&&it.kind!=='video')scheduleEnrich();
- /* summary may be auto-composed in a previous language — recompose */
  if(it.summaryAuto)it.summary=fallbackSummary(it);ensureSummary(it);
- beginImgPass();$('sheet').innerHTML=`<button class="sheet-x" aria-label="Band karo" onclick="closeSheet()">✕</button><div class="grab"></div>${imgTag(it,'big','big',true)}
+ beginImgPass();const kp=keyPoints(it);
+ $('sheet').innerHTML=`<button class="sheet-x" aria-label="Band karo" onclick="closeSheet()">✕</button><div class="grab"></div>
+ <figure class="sheet-hero">${imgTag(it,'big','big',true)}<figcaption>${esc(it.source)} · ${esc(sectionBadge(it))}</figcaption></figure>
  <div class="cat">${esc(sectionBadge(it))} · ${esc(it.source)}${it.alsoSources&&it.alsoSources.length?' + '+esc(it.alsoSources.join(', ')):''}</div><h2>${esc(it.title)}</h2>
- <div class="meta">${it.subreddit?`<span class="auth">${esc(it.subreddit)}</span>·`:''}${it.author?`<span>u/${esc(it.author)}</span>·`:''}<span>${new Date(it.time).toLocaleString(langObj().html,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span>·<span>${ago(it.time)}</span></div>${it.kind==='reddit'?'<p class="note">Reddit discussion ka original post neeche “Read original” se khulega. Post delete/unavailable ho to Reddit wahi dikhayega — hum copy nahi rakhte.</p>':''}
- <div class="sum"><b>${esc(t('quickSummary'))}${it.summaryAuto?esc(t('summaryAuto')):''}</b>${esc(it.summary)}<small style="display:block;margin-top:7px;color:var(--mut)">${it.summaryAuto?'Headline/source se banaya gaya short summary.':'Publisher description se extractive summary (AI-generated nahi) — asli detail ke liye original padho.'}</small></div>
- <div class="keypoints"><b>${esc(t('keyPoints'))}</b><ul>${keyPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
-  <div class="factbox"><b>✅ Fact — source ne kya kaha</b><ul>${keyPoints(it).slice(0,3).map(k=>`<li>${esc(k)}</li>`).join('')}</ul><small>Source: ${esc(it.source)}${it.alsoSources&&it.alsoSources.length?' + '+esc(it.alsoSources.join(', ')):''} · Published: ${fmtDate(it.time)} · Proof ke liye neeche original link hai.</small></div>
-  <div class="unknownbox"><b>❓ Unknown — abhi confirm nahi</b><ul>${unknownPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
-  <div class="analysisbox"><b>🧭 Analysis — humari samajh, fact nahi</b><br>${esc(whyCat(it.cat))}</div>
- <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('readOriginal'))}</a>
+ <div class="meta">${it.subreddit?`<span>${esc(it.subreddit)}</span>`:''}${it.author?`<span>u/${esc(it.author)}</span>`:''}<span>${new Date(it.time).toLocaleString(langObj().html,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span><span>${ago(it.time)}</span><span>Source: ${esc(it.source)}</span></div>${it.kind==='reddit'?'<p class="note">Reddit discussion ka original post neeche “Read original” se khulega — hum copy nahi rakhte.</p>':''}
+ <div class="sum"><b>${esc(t('quickSummary'))}${it.summaryAuto?esc(t('summaryAuto')):''}</b>${esc(it.summary)}<small style="display:block;margin-top:8px;color:var(--mut);font-size:12px">${it.summaryAuto?'Headline/source se banaya gaya short summary.':'Publisher description se extractive summary (AI-generated nahi) — asli detail ke liye original padho.'}</small></div>
+ <div class="keypoints"><b>📌 ${esc(t('keyPoints'))}</b><ul>${kp.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+ <div class="factunknown"><div class="factbox"><b>✅ Fact — source ne kya kaha</b><ul><li>${esc(it.source)} ne ye khabar ${fmtDate(it.time)} ko publish ki.</li>${it.alsoSources&&it.alsoSources.length?`<li>Dusre sources: ${esc(it.alsoSources.join(', '))}.</li>`:'<li>Abhi ek main source hai.</li>'}<li>Proof ke liye neeche original link hai.</li></ul></div>
+ <div class="unknownbox"><b>❓ Unknown — abhi confirm nahi</b><ul>${unknownPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div></div>
+ <div class="whybox"><b>💡 Ye khabar kyon important hai?</b>${esc(whyCat(it.cat))}<div style="margin-top:6px;color:var(--mut);font-size:12px">Analysis — humari samajh, fact nahi.</div></div>
+ <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('readOriginal'))} ↗</a>
  <button class="btn ghost" onclick="toggleBm('${esc(it.id)}');closeSheet()">${bookmarks.some(b=>b.id===it.id)?esc(t('savedBtn')):esc(t('save'))}</button>
- <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">${esc(t('share'))}</button></div>
+ <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">↗ ${esc(t('share'))}</button></div>
  ${communitySection(it)}<p class="note">${esc(t('headlineNote'))}<br>Source: ${esc(it.source)} · ${fmtDate(it.time)}. ${hasRealImg(it)?esc(t('sourceNoteReal')):esc(t('sourceNoteStock',{by:stockFor(it).by,lic:stockFor(it).lic}))} ${esc(t('sourceNoteTail'))}</p>`;
- $('overlay').classList.add('on');$('sheet').classList.add('on');enrichDesc(it)}
+ $('overlay').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0;enrichDesc(it)}
 function closeSheet(){try{stopSheetVideo()}catch(e){}openId=null;$('overlay').classList.remove('on');$('sheet').classList.remove('on')}
 /* ===== share: native sheet (Instagram etc.) + direct app links =====
    APP_SHARE_URL: public PWA link aane par yahan bharna hai; tab tak
@@ -2003,6 +2037,8 @@ function shareUrls(it){
   telegram:'https://t.me/share/url?url='+enc(p.url)+'&text='+enc(short),
   x:'https://twitter.com/intent/tweet?text='+enc(short)+'&url='+enc(p.url),
   facebook:'https://www.facebook.com/sharer/sharer.php?u='+enc(p.url),
+  messenger:'fb-messenger://share/?link='+enc(p.url),
+  linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+enc(p.url),
   email:'mailto:?subject='+enc(p.title)+'&body='+enc(p.text)}}
 function shareItem(id){const it=find(id);if(!it)return;shareId=id;
  const u=shareUrls(it);
@@ -2010,11 +2046,13 @@ function shareItem(id){const it=find(id);if(!it)return;shareId=id;
  $('sharemenu').innerHTML=`<div class="grab"></div><h3>${esc(t('shareTitle'))}</h3><div class="share-sub">${esc(it.title)} · ${esc(it.source)}</div>
  <div class="share-grid">
   <button class="share-opt" onclick="nativeShare()"><span class="share-ico" style="background:var(--grad)">↗</span>${esc(t('shareMore'))}</button>
-  <button class="share-opt" onclick="shareInstagram()" aria-label="Instagram par share karo"><span class="share-ico" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)">◎</span>Instagram</button>
+  <button class="share-opt" onclick="shareInstagram()" aria-label="Instagram par share karo"><span class="share-ico" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)">◎</span>Instagram<br>Story / Reel</button>
   ${opt(u.whatsapp,'#25d366','✆','WhatsApp')}
+  <button class="share-opt" onclick="shareMessenger()" aria-label="Messenger par share karo"><span class="share-ico" style="background:linear-gradient(45deg,#00b2ff,#006aff,#a334fa)">💬</span>Messenger</button>
   ${opt(u.telegram,'#229ed9','➤','Telegram')}
   ${opt(u.x,'#000','𝕏','X')}
   ${opt(u.facebook,'#1877f2','f','Facebook')}
+  ${opt(u.linkedin,'#0a66c2','in','LinkedIn')}
   ${opt(u.email,'#5b6470','✉',t('shareEmail'),'')}
   <button class="share-opt" onclick="shareCardImage()"><span class="share-ico" style="background:#ff7a00">▣</span>Branded card image</button><button class="share-opt" onclick="copyShareLink()"><span class="share-ico" style="background:#3a3a55">⧉</span>${esc(t('shareCopy'))}</button>
  </div>
@@ -2022,6 +2060,14 @@ function shareItem(id){const it=find(id);if(!it)return;shareId=id;
  <button class="share-cancel" onclick="closeShare()">${esc(t('cancel'))}</button>`;
  $('sharewrap').classList.add('on')}
 function closeShare(){$('sharewrap').classList.remove('on');shareId=null}
+async function shareMessenger(){const it=find(shareId);if(!it)return;const p=sharePayload(it);track('shares');
+ /* Messenger ka web share bina Facebook app-id ke reliable nahi hota:
+    pehle phone ka native share sheet (wahan Messenger dikhega),
+    warna Messenger app deep-link, warna caption copy. */
+ if(navigator.share){try{await navigator.share({title:p.title,text:p.text,url:p.url});closeShare();return}catch(e){if(e&&e.name==='AbortError')return}}
+ const copied=await copyText(p.text).catch(()=>false);
+ location.href='fb-messenger://share/?link='+encodeURIComponent(p.url);
+ setTimeout(()=>toast(copied?'Caption copy ho gaya — Messenger mein paste karo ✓':'Messenger khul raha hai…'),600);closeShare()}
 async function nativeShare(){const it=find(shareId);if(!it)return;const p=sharePayload(it);
  if(navigator.share){try{await navigator.share({title:p.title,text:p.text,url:p.url});closeShare()}catch(e){if(e&&e.name!=='AbortError')toast(t('shareUnavailable'))}}
  else toast(t('shareUnavailable'))}
@@ -2416,15 +2462,16 @@ function exportMyData(){const data={exportedAt:new Date().toISOString(),prefs,bo
 function clearNewsCache(){['aip_cache','rk_ogimg','rk_ogdesc'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});toast('News cache saaf ho gaya ✓')}
 window.addEventListener('error',()=>{try{track('errors')}catch(e){}});
 function communitySection(it){const r=reactions[it.id]||'',cs=ensureCommentIds(comments[it.id]||[]);
- const total=cs.reduce((n,c)=>n+1+(c.replies||[]).length,0);
- return `<div class="sec" style="margin-top:18px">💬 Community <small>abhi is device par · backend ke baad sabke saath</small></div>
- <p class="note">Apni raay do, reply karo, like karo — log aapas mein engage honge. Abhi comments sirf tumhare device par save hote hain (koi fake engagement nahi); asli account/backend aate hi ye sab users ke saath live honge.</p>
+ const visible=[...cs].filter(c=>!isBlocked(c));
+ const total=visible.reduce((n,c)=>n+1+(c.replies||[]).length,0);
+ return `<section class="comm"><div class="comm-head"><h3>💬 Community</h3><small>abhi is device par<br>backend ke baad sabke saath</small></div>
+ <p class="comm-note">Apni raay do, reply aur like karo. Koi fake engagement nahi — abhi comments sirf tumhare device par save hote hain.</p>
  <div class="reactbar">${['🔥 Useful','🤯 Wow','🤔 Sochne wala'].map(x=>`<button class="reactbtn ${r===x?'on':''}" onclick="reactItem('${esc(it.id)}','${x}')">${x}${r===x?' ✓':''}</button>`).join('')}</div>
  <div class="composer">${avatarHtml(myName(),prefs.dp,'av-sm')}
  <textarea id="comment-input" maxlength="240" placeholder="${esc(myName())}, apni raay likho…" aria-label="Comment likho"></textarea>
  <button class="btn" onclick="addComment('${esc(it.id)}')">Post</button></div>
- <p class="note"><b>${total} comment${total===1?'':'s'}</b>${total?'':' — pehla comment tum karo!'}</p>
- <div id="comments-list">${[...cs].filter(c=>!isBlocked(c)).reverse().map(c=>commentHtml(it.id,c,'')).join('')||'<p class="note">Blocked users ke comments chhupe hain.</p>'}</div>`}
+ <p class="comm-count"><b>${total} comment${total===1?'':'s'}</b>${total?'':' — pehla comment tum karo!'}</p>
+ <div id="comments-list">${visible.reverse().map(c=>commentHtml(it.id,c,'')).join('')}</div></section>`}
 function reactItem(id,x){reactions[id]=reactions[id]===x?'':x;store.set('rk_react',reactions);track('reactions');openItem(id,true)}
 function newComment(text){return{id:'c'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:myName(),username:prefs.username||'',dp:prefs.dp||'',bio:prefs.bio||'',text,at:Date.now(),likes:0,liked:false,replies:[]}}
 function addComment(id){const inp=$('comment-input'),text=(inp&&inp.value||'').trim();if(!text){toast('Pehle kuch likho');return}
@@ -2566,4 +2613,4 @@ if(isIOS&&!isStandalone)setTimeout(()=>showInstallBar(true),2500);
 
 const TOOLS_UPDATED=new Date('2026-12-20T00:00:00+05:30');const _tu=document.getElementById('tools-updated');if(_tu)_tu.textContent=TOOLS_UPDATED.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='🔄 Naya update available — tap to refresh';b.setAttribute('aria-label','Update available, refresh app');b.style.cssText='position:fixed;left:16px;right:16px;bottom:92px;z-index:999;padding:14px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:800';b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{});
-</script></body></html>
+</script><!-- rk-v68 premium article sheet share Messenger Instagram --></body></html>
