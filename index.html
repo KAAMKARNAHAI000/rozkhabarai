@@ -665,6 +665,33 @@ img{-webkit-user-drag:none;user-select:none}
 .share-opt{min-height:86px;justify-content:center;text-decoration:none}
 .share-ico{width:46px;height:46px;font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 @media(max-width:560px){.sheet{padding-left:16px;padding-right:16px}.factunknown{grid-template-columns:1fr}.sheet .acts{grid-template-columns:1fr 1fr 1fr}.share-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.share-opt{font-size:10.5px;padding:10px 2px}}
+
+/* rk-v71 India highlight + Instagram in-app play + article More Detail */
+.indiabadge{display:inline-block;background:linear-gradient(180deg,#FF9933 0 34%,#ffffff 34% 67%,#138808 67% 100%);color:#102a6b;font-size:11px;font-weight:1000;letter-spacing:.9px;text-transform:uppercase;padding:6px 11px;border-radius:999px;margin-left:6px;border:1.5px solid #102a6b;box-shadow:0 2px 10px rgba(0,0,0,.4);vertical-align:middle;white-space:nowrap}
+.card.india-card{border-left:6px solid #FF9933;box-shadow:inset 0 4px 0 #FF9933,inset 0 -4px 0 #138808;background:linear-gradient(90deg,rgba(255,153,51,.13),rgba(255,255,255,0) 45%,rgba(19,136,8,.10))}
+.hero.india-hero{outline:4px solid #FF9933;outline-offset:-4px;box-shadow:inset 0 -6px 0 #138808}
+.sheet .indiabadge{margin-left:0}
+.sum .sum-kp{margin:12px 0 2px;padding:12px 14px;background:rgba(127,127,127,.10);border-radius:12px}
+.sum .sum-kp b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.sum .sum-kp ul{margin:0;padding-left:18px}
+.sum .sum-kp li{margin:5px 0;line-height:1.55;font-size:14px}
+.morebtn{width:100%;padding:16px;margin:0 0 14px;border-radius:16px;border:2px solid var(--acc);background:var(--acc);color:#fff;font:inherit;font-weight:1000;font-size:16px;cursor:pointer}
+.morebtn:active{transform:scale(.985)}
+.moredetail{display:none;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;background:var(--card);font-size:15px;line-height:1.75}
+.moredetail.on{display:block}
+.moredetail h3{font-family:var(--serif);font-size:20px;margin:18px 0 8px}
+.moredetail h3:first-child{margin-top:0}
+.moredetail p{margin:0 0 12px}
+.moredetail ul{margin:0 0 12px;padding-left:20px}
+.moredetail li{margin:6px 0;line-height:1.6}
+.detail-fig{margin:14px 0}
+.detail-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+.detail-fig figcaption{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.45}
+.detail-note{font-size:12px;color:var(--mut);line-height:1.55;border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+.igplaybtn{width:84px;height:84px;border-radius:50%;border:3px solid #fff;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5);margin:14px auto 6px;display:grid;place-items:center}
+.igplaybtn:active{transform:scale(.94)}
+.ignote{font-size:12px;opacity:.8;line-height:1.5;max-width:320px;margin:8px auto 0}
+.igframe{width:min(100%,420px);height:min(68dvh,720px)}
 </style></head><body class="view-home">
 
 <div id="onboard" role="dialog" aria-label="Welcome to RozKhabarAI">
@@ -1453,8 +1480,19 @@ function imgFail(el){
 setInterval(()=>{document.querySelectorAll('img[data-fb]').forEach(el=>{if(!el.complete&&el.dataset.born&&Date.now()-+el.dataset.born>7000&&el.dataset.fb){const r=el.getBoundingClientRect();if(r.bottom>-600&&r.top<innerHeight+1200)imgFail(el)}})},2500);
 function shareBtn(it,cls){return `<button class="${cls||'bm sharebtn'}" onclick="event.stopPropagation();shareItem('${esc(it.id)}')" aria-label="${esc(t('share'))}" title="${esc(t('share'))}">↗</button>`}
 function bmBtn(it){const s=bookmarks.some(b=>b.id===it.id);return `<button class="bm ${s?'saved':''}" data-bm="${esc(it.id)}" onclick="event.stopPropagation();toggleBm('${esc(it.id)}')" aria-label="Save">${s?'★':'☆'}</button>`}
-function indiaAIBadge(it){const sec=it.sections||sectionsOf(it);return sec.includes('india')?'<span class="indiabadge">🇮🇳 India</span>':''} /* rk-v70 India highlighted har jagah */
-function card(it){return `<article class="card" onclick="openItem('${esc(it.id)}')">
+/* rk-v71 India highlight: badge + tricolor card jab khabar India ki ho —
+   section, headline, ya Indian publisher ke text mein India signal. */
+const INDIA_NEWS_RE=/\b(india|indian|bharat|delhi|new delhi|mumbai|bengaluru|bangalore|chennai|kolkata|hyderabad|pune|ahmedabad|jaipur|lucknow|patna|kerala|gujarat|maharashtra|karnataka|tamil nadu|uttar pradesh|west bengal|punjab|rajasthan|bihar|assam|odisha|madhya pradesh|andhra pradesh|telangana|lok sabha|rajya sabha|modi|sensex|nifty|isro|ipl|bollywood)\b|₹/i;
+const INDIAN_SOURCES=new Set(['PIB (Govt of India)','The Hindu','Indian Express','Indian Express Politics','NDTV','Times of India','Hindustan Times','Scroll','BBC India','The Print','The Hindu Business','Mint','Economic Times','Inc42','YourStory','Bollywood Hungama','Pinkvilla','Sportstar','Analytics India']);
+function isIndiaNews(it){if(!it)return false;const sec=it.sections||sectionsOf(it);
+ if(sec.includes('india')||it.section==='india')return true;
+ if((it.cats||[]).includes('India')||it.cat==='India')return true;
+ if(INDIA_NEWS_RE.test(it.title||''))return true;
+ if(INDIAN_SOURCES.has(it.source)&&INDIA_NEWS_RE.test(it.desc||''))return true;
+ return false}
+function indiaAIBadge(it){return isIndiaNews(it)?'<span class="indiabadge" title="Ye India ki khabar hai">🇮🇳 INDIA NEWS</span>':''}
+function indiaCls(it,base){return base+(isIndiaNews(it)?' india-card':'')}
+function card(it){return `<article class="${indiaCls(it,'card')}" onclick="openItem('${esc(it.id)}')">
  <div class="cimg">${imgTag(it,'','',false)}<div class="cshade"></div>
  <div class="cbadges"><span><span class="catbadge">${esc(sectionBadge(it))}</span>${indiaAIBadge(it)}</span><span class="ctime">${ago(it.time)}</span></div>
  <div class="chead"><h3>${esc(it.title)}</h3></div></div>
@@ -1661,7 +1699,7 @@ function myToolsSection(){
  const rows=myTools.map(name=>{const n=toolNews(name);return `<div class="fyrow" onclick="switchView('tools')"><div class="fybody"><span class="pill">★ Following</span><b style="display:block">${esc(name)}</b><small>${n.length?esc(n[0].title):'Is tool ki nayi khabar abhi nahi aayi — aate hi yahan dikhegi'}</small></div><span>›</span></div>`}).join('');
  return `<div class="sec">★ My Tools <small>because you follow — device par save hai</small></div>`+rows}
 function heroCard(h){
- return `<div class="hero" onclick="openItem('${esc(h.id)}')">${shareBtn(h,'hero-share')}${imgTag(h,'','','eager')}<div class="shade"></div>
+ return `<div class="hero${isIndiaNews(h)?' india-hero':''}" onclick="openItem('${esc(h.id)}')">${shareBtn(h,'hero-share')}${imgTag(h,'','','eager')}<div class="shade"></div>
  <div class="ht"><span class="badge">${esc(t('latest'))}</span> <span class="catbadge">${esc(sectionBadge(h))}</span>${indiaAIBadge(h)}<h2>${esc(h.title)}</h2><div class="meta"><span class="src">${esc(h.source)}</span>·<span>${fmtDate(h.time)}</span>·<span>${ago(h.time)}</span></div></div></div>`;
 }
 function renderHome(){if(!_homeDirty&&$('home').children.length)return;_homeDirty=false;beginImgPass();renderCatNav();
@@ -1772,13 +1810,18 @@ const IG_REELS=[
  {code:'DLohwAUJ5ho',creator:'Google India',handle:'@googleindia',title:'Gemini India promotional reel',cat:'Gemini',ad:true},
  {code:'DgXiYZaOxSJ',creator:'Invideo',handle:'@invideo.io',title:'Rajkumar Hirani — AI filmmaking par baat',cat:'AI Video',ad:true}];
 let videoMode='ig',igObserver=null,igActive=-1;
-function igHostHtml(r,i){return `<div><div style="font-size:44px">◎</div><b>${esc(r.creator)}</b><div>${esc(r.handle)}</div><div class="igverified">✓ Verified public reel</div><br><button class="iglink" style="border:0;cursor:pointer" onclick="playIg(${i})">▶ Reel chalao</button></div>`}
+function igHostHtml(r,i){return `<div><div style="font-size:44px">◎</div><b>${esc(r.creator)}</b><div>${esc(r.handle)}</div><div class="igverified">✓ Verified public reel</div><button type="button" class="igplaybtn" aria-label="Reel yahi app mein chalao" onclick="playIg(${i})">▶</button><div><b>Reel yahi chalao</b></div><p class="ignote">Video app ke andar hi chalega — Instagram app nahi khulega. Official Instagram embed hai, creator ko credit ke saath.</p></div>`}
 function renderIgVideos(){const w=$('igvideos');if(!w)return;if(w.dataset.done)return;w.dataset.done='1';
- w.innerHTML=IG_REELS.map((r,i)=>`<article class="igcard" id="igcard${i}">${r.ad?'<div class="igad">⚠️ AD / Sponsored</div>':''}<button class="igskip" onclick="skipIg(${i})" aria-label="Skip this reel">${r.ad?'Skip Ad ⏭':'Skip ⏭'}</button><div id="ighost${i}" style="width:min(100%,420px);height:min(62dvh,680px);display:grid;place-items:center;background:#181818;border:1px solid rgba(255,255,255,.18);border-radius:16px;text-align:center;padding:20px;box-sizing:border-box">${igHostHtml(r,i)}</div><div class="igmeta"><div class="igcount">${i+1} / ${IG_REELS.length} · ${esc(r.cat)} · <span class="igverified">✓ Verified</span>${r.ad?' · <b style="color:#ffd60a">AD</b>':''}</div><h3>${esc(r.title)}</h3><div style="opacity:.85">${esc(r.handle)} · Official Instagram embed</div><a class="iglink" href="https://www.instagram.com/reel/${r.code}/" target="_blank" rel="noopener noreferrer">Instagram par kholo ↗</a></div></article>`).join('');
- if('IntersectionObserver' in window){igObserver=new IntersectionObserver(es=>{es.forEach(e=>{const i=+e.target.id.replace('igcard','');if(e.intersectionRatio<0.35&&i===igActive)stopIg(i)})},{root:w,threshold:[0,0.35,0.7]});w.querySelectorAll('.igcard').forEach(c=>igObserver.observe(c))}}
+ w.innerHTML=IG_REELS.map((r,i)=>`<article class="igcard" id="igcard${i}">${r.ad?'<div class="igad">⚠️ AD / Sponsored</div>':''}<button class="igskip" onclick="skipIg(${i})" aria-label="Skip this reel">${r.ad?'Skip Ad ⏭':'Skip ⏭'}</button><div id="ighost${i}" style="width:min(100%,420px);height:min(62dvh,680px);display:grid;place-items:center;background:#181818;border:1px solid rgba(255,255,255,.18);border-radius:16px;text-align:center;padding:20px;box-sizing:border-box">${igHostHtml(r,i)}</div><div class="igmeta"><div class="igcount">${i+1} / ${IG_REELS.length} · ${esc(r.cat)} · <span class="igverified">✓ Verified</span>${r.ad?' · <b style="color:#ffd60a">AD</b>':''}</div><h3>${esc(r.title)}</h3><div style="opacity:.85">${esc(r.handle)} · Official Instagram embed · app ke andar chalega</div></div></article>`).join('');
+ if('IntersectionObserver' in window){igObserver=new IntersectionObserver(es=>{es.forEach(e=>{const i=+e.target.id.replace('igcard','');
+   /* rk-v71: card saamne aate hi official embed app ke andar load karo,
+      taaki user ko bahar bhejne wala button hi na dabana pade. Scroll
+      away par band — ek time par sirf ek reel. */
+   if(e.intersectionRatio>=0.72&&curView==='videos'&&i!==igActive)playIg(i);
+   else if(e.intersectionRatio<0.35&&i===igActive)stopIg(i)})},{root:w,threshold:[0,0.35,0.72]});w.querySelectorAll('.igcard').forEach(c=>igObserver.observe(c))}}
 function skipIg(i){stopIg(i);const w=$('igvideos'),next=$('igcard'+Math.min(i+1,IG_REELS.length-1));if(next)next.scrollIntoView({behavior:'smooth',block:'start'});else if(w)w.scrollTop=0;toast(IG_REELS[i]&&IG_REELS[i].ad?'Ad skip kar diya ⏭':'Reel skip kar diya ⏭')}
 function playIg(i){IG_REELS.forEach((_,j)=>{if(j!==i)stopIg(j)});stopAllVideos();igActive=i;const r=IG_REELS[i],h=$('ighost'+i);if(!h)return;
- h.outerHTML=`<iframe class="igframe" id="ighost${i}" src="https://www.instagram.com/reel/${r.code}/embed/" title="Instagram reel by ${esc(r.creator)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+ h.outerHTML=`<iframe class="igframe" id="ighost${i}" src="https://www.instagram.com/reel/${r.code}/embed/captioned/?utm_source=ig_embed" title="Instagram reel by ${esc(r.creator)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
 function stopIg(i){const h=$('ighost'+i);if(!h||h.tagName!=='IFRAME')return;if(igActive===i)igActive=-1;const r=IG_REELS[i];
  const d=document.createElement('div');d.id='ighost'+i;d.style.cssText='width:min(100%,420px);height:min(62dvh,680px);display:grid;place-items:center;background:#181818;border:1px solid rgba(255,255,255,.18);border-radius:16px;text-align:center;padding:20px;box-sizing:border-box';
  d.innerHTML=igHostHtml(r,i);h.replaceWith(d)}
@@ -2040,19 +2083,63 @@ function unknownPoints(it){
  if(statusLabel(it))out.push(statusLabel(it)+' — dusre source se confirm hone tak pakka mat maano.');
  if(!(it.alsoSources&&it.alsoSources.length))out.push('Abhi ek hi source hai — dusra source confirm kare to bharosa badhega.');
  return out.slice(0,3)}
+
+/* rk-v71 article detail: Short Summary ke andar hi Key Points, phir
+   "More Detail" mein poori explanation — sirf publisher ke diye text,
+   source/date/category aur labelled analysis se. Koi invented fact nahi:
+   jo source ne nahi kaha woh Unknown mein rehta hai. Photos: exact
+   publisher photo pehle; na ho to topic-matched copyright-free
+   (Wikimedia CC0/CC BY) illustrative photo, credit ke saath labelled.
+   AI-generated photo runtime par nahi banti (paid/API lagega) — isliye
+   generated ka jhootha label bhi nahi lagta. */
+function detailParas(it){
+ const seen=new Set(),out=[];
+ const add=t=>{const x=cleanDesc(t||'');if(x.length<45)return;const k=x.toLowerCase().slice(0,70);if(seen.has(k))return;seen.add(k);out.push(x)};
+ add(it.desc);
+ if(it.why)add(it.why);
+ if(it.sig)add('Signal: '+it.sig);
+ return out}
+function detailImages(it){
+ const figs=[];const exact=hasRealImg(it);
+ const urls=imgCandidates(it).filter(u=>!/weserv/.test(u));
+ const stock=stockRanked(it);
+ const picks=[];
+ if(exact&&urls.length)picks.push({u:urls[0],cap:'Asli photo — '+it.source+' (publisher ki photo, original khabar se)'});
+ for(const x of stock){if(picks.length>=2)break;if(picks.some(p=>p.u===x.f))continue;
+  picks.push({u:x.f,cap:'Illustrative copyright-free photo — '+x.by+', '+x.lic+' (Wikimedia Commons). Ye is khabar ki asli photo nahi hai.'})}
+ return picks.map(p=>`<figure class="detail-fig"><img src="${esc(p.u.startsWith('img/')?localImg(p.u):safeImg(p.u))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="imgFail(this)" data-fb="img/fallback/default.jpg"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}
+function moreDetailHtml(it,kp){
+ const paras=detailParas(it);
+ const cats=[...new Set((it.sections||[]).filter(x=>x!=='top').map(x=>SEC_LABEL[x]||x))].join(', ')||catLabel(it.cat);
+ const india=isIndiaNews(it);
+ return `<div class="moredetail" id="moredetail" aria-label="More detail">
+  <h3>📖 Poori detail mein samjho</h3>
+  ${india?'<p>'+indiaAIBadge(it)+' <b>Ye India ki khabar hai</b> — isliye card aur yahan dono jagah highlight kiya gaya hai.</p>':''}
+  ${paras.length?paras.map(x=>'<p>'+esc(x)+'</p>').join(''):'<p>Publisher ne is khabar ka lamba description nahi diya. Jo pakki jaankari hai woh headline, source aur date mein hai — poori khabar ke liye neeche “Read original” se publisher ki site par padho. Hum apne man se detail nahi jodte.</p>'}
+  ${detailImages(it)}
+  <h3>📌 Is khabar ke main points</h3>
+  <ul>${kp.map(k=>'<li>'+esc(k)+'</li>').join('')}</ul>
+  <h3>💡 Iska matlab kya hai?</h3>
+  <p>${esc(whyCat(it.cat))}</p>
+  <p>Category: <b>${esc(cats)}</b> · Source: <b>${esc(it.source)}${it.alsoSources&&it.alsoSources.length?' + '+esc(it.alsoSources.join(', ')):''}</b> · Publish: <b>${fmtDate(it.time)} (${ago(it.time)})</b>.</p>
+  <h3>❓ Jo abhi confirm nahi hai</h3>
+  <ul>${unknownPoints(it).map(k=>'<li>'+esc(k)+'</li>').join('')}</ul>
+  <p class="detail-note">Ye detail publisher ke diye hue text aur source jaankari se bani hai — koi naya fact invent nahi kiya gaya. “Iska matlab” wala hissa humari analysis hai, fact nahi. Poori khabar aur asli photo ke liye original publisher ka link neeche hai.</p>
+ </div>`}
+function toggleMoreDetail(btn){const d=document.getElementById('moredetail');if(!d)return;const on=d.classList.toggle('on');btn.textContent=on?'▲ Kam detail dikhao':'📖 More Detail — poori khabar detail mein padho';btn.setAttribute('aria-expanded',on);if(on)d.scrollIntoView({behavior:'smooth',block:'start'})}
 function openItem(id,keep){const it=find(id);if(!it)return;openId=id;if(!it.img&&it.kind!=='video')scheduleEnrich();
  if(it.summaryAuto)it.summary=fallbackSummary(it);ensureSummary(it);
  beginImgPass();const kp=keyPoints(it);
  $('sheet').innerHTML=`<button class="sheet-x" aria-label="Band karo" onclick="closeSheet()">✕</button><div class="grab"></div>
- <figure class="sheet-hero">${imgTag(it,'big','big',true)}<figcaption>${esc(it.source)} · ${esc(sectionBadge(it))}</figcaption></figure>
- <div class="cat">${esc(sectionBadge(it))} · ${esc(it.source)}${it.alsoSources&&it.alsoSources.length?' + '+esc(it.alsoSources.join(', ')):''}</div><h2>${esc(it.title)}</h2>
+ <figure class="sheet-hero">${imgTag(it,'big','big',true)}<figcaption>${esc(it.source)} · ${esc(sectionBadge(it))}${isIndiaNews(it)?' · 🇮🇳 INDIA NEWS':''}</figcaption></figure>
+ <div class="cat">${indiaAIBadge(it)} ${esc(sectionBadge(it))} · ${esc(it.source)}${it.alsoSources&&it.alsoSources.length?' + '+esc(it.alsoSources.join(', ')):''}</div><h2>${esc(it.title)}</h2>
  <div class="meta">${it.subreddit?`<span>${esc(it.subreddit)}</span>`:''}${it.author?`<span>u/${esc(it.author)}</span>`:''}<span>${new Date(it.time).toLocaleString(langObj().html,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span><span>${ago(it.time)}</span><span>Source: ${esc(it.source)}</span></div>${it.kind==='reddit'?'<p class="note">Reddit discussion ka original post neeche “Read original” se khulega — hum copy nahi rakhte.</p>':''}
- <div class="sum"><b>${esc(t('quickSummary'))}${it.summaryAuto?esc(t('summaryAuto')):''}</b>${esc(it.summary)}<small style="display:block;margin-top:8px;color:var(--mut);font-size:12px">${it.summaryAuto?'Headline/source se banaya gaya short summary.':'Publisher description se extractive summary (AI-generated nahi) — asli detail ke liye original padho.'}</small></div>
- <div class="keypoints"><b>📌 ${esc(t('keyPoints'))}</b><ul>${kp.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+ <div class="sum"><b>${esc(t('quickSummary'))}${it.summaryAuto?esc(t('summaryAuto')):''}</b>${esc(it.summary)}<div class="sum-kp"><b>📌 ${esc(t('keyPoints'))}</b><ul>${kp.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div><small style="display:block;margin-top:8px;color:var(--mut);font-size:12px">${it.summaryAuto?'Headline/source se banaya gaya short summary.':'Publisher description se extractive summary (AI-generated nahi) — poori detail ke liye neeche More Detail dabao.'}</small></div>
  <div class="factunknown"><div class="factbox"><b>✅ Fact — source ne kya kaha</b><ul><li>${esc(it.source)} ne ye khabar ${fmtDate(it.time)} ko publish ki.</li>${it.alsoSources&&it.alsoSources.length?`<li>Dusre sources: ${esc(it.alsoSources.join(', '))}.</li>`:'<li>Abhi ek main source hai.</li>'}<li>Proof ke liye neeche original link hai.</li></ul></div>
  <div class="unknownbox"><b>❓ Unknown — abhi confirm nahi</b><ul>${unknownPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div></div>
  <div class="whybox"><b>💡 Ye khabar kyon important hai?</b>${esc(whyCat(it.cat))}<div style="margin-top:6px;color:var(--mut);font-size:12px">Analysis — humari samajh, fact nahi.</div></div>
- <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('readOriginal'))} ↗</a>
+ <button type="button" class="morebtn" aria-expanded="false" onclick="toggleMoreDetail(this)">📖 More Detail — poori khabar detail mein padho</button>${moreDetailHtml(it,kp)}
+  <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('readOriginal'))} ↗</a>
  <button class="btn ghost" onclick="toggleBm('${esc(it.id)}');closeSheet()">${bookmarks.some(b=>b.id===it.id)?esc(t('savedBtn')):esc(t('save'))}</button>
  <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">↗ ${esc(t('share'))}</button></div>
  ${communitySection(it)}<p class="note">${esc(t('headlineNote'))}<br>Source: ${esc(it.source)} · ${fmtDate(it.time)}. ${hasRealImg(it)?esc(t('sourceNoteReal')):esc(t('sourceNoteStock',{by:stockFor(it).by,lic:stockFor(it).lic}))} ${esc(t('sourceNoteTail'))}</p>`;
@@ -2658,4 +2745,4 @@ if(isIOS&&!isStandalone)setTimeout(()=>showInstallBar(true),2500);
 
 const TOOLS_UPDATED=new Date('2026-12-20T00:00:00+05:30');const _tu=document.getElementById('tools-updated');if(_tu)_tu.textContent=TOOLS_UPDATED.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='🔄 Naya update available — tap to refresh';b.setAttribute('aria-label','Update available, refresh app');b.style.cssText='position:fixed;left:16px;right:16px;bottom:92px;z-index:999;padding:14px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:800';b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{});
-</script><!-- rk-v70 Dhiraj revert: brief removed, News all-except-AI, AI only in AI Global News --></body></html>
+</script><!-- rk-v71 India highlight + IG in-app play + More Detail (rk-v70 News all-except-AI preserved) --></body></html>
