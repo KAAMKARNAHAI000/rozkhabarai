@@ -2574,20 +2574,22 @@ const AUTH_CONFIG={googleClientId:'',appleServiceId:'',backendUrl:''};
    Secret/service key kabhi app/repo/chat mein nahi. */
 const SUPABASE_CONFIG={url:'https://leoxvejoigcncoonhwhh.supabase.co',publishableKey:'sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19'};
 const RK_AUTH_LIVE=true;
-const RK_GOOGLE_AUTH_LIVE=false;
+const RK_GOOGLE_AUTH_LIVE=true;
 function rkAuthMsg(m){const el=$('rk-auth-msg');if(el)el.textContent=m;toast(m)}
 function rkAuthGate(){if(RK_AUTH_LIVE)return true;
  rkAuthMsg('Login abhi available nahi hai. Guest mode mein sab news bina account ke milegi.');return false}
 function authSectionHtml(){return `<div class="prof authbox"><h3>🔐 Login / Sign up</h3>
- <div class="authstatus"><b>Email login live hai:</b> email-password se account banao/login karo, ya email OTP se login karo. Google login setup pending hai.</div>
- <button class="btn ghost" style="width:100%;min-height:44px" aria-disabled="true" onclick="rkGoogleAuth()">Continue with Google — setup pending</button>
+ <div class="authstatus"><b>Email login live hai:</b> email-password se account banao/login karo, ya email OTP se login karo. Google login bhi live hai.</div>
+ <button class="btn" style="width:100%;min-height:44px" onclick="rkGoogleAuth()">Continue with Google</button>
  <div class="field"><label for="rk-auth-email">Email</label><input id="rk-auth-email" type="email" autocomplete="email" placeholder="tumhara@email.com"></div>
  <div class="field"><label for="rk-auth-pass">Password</label><input id="rk-auth-pass" type="password" autocomplete="current-password" placeholder="Kam se kam 8 characters"></div>
  <div class="authrow"><button class="btn" onclick="rkEmailAuth('login')">Login karo</button><button class="btn ghost" onclick="rkEmailAuth('signup')">Account banao</button></div>
  <div class="field"><label for="rk-auth-otp">Email OTP code</label><input id="rk-auth-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code"></div>
  <div class="authrow"><button class="btn ghost" onclick="rkOtpSend()">OTP bhejo</button><button class="btn ghost" onclick="rkOtpVerify()">OTP verify karo</button></div>
+ <div class="field"><label for="rk-claim-username">Username (unique) — login ke baad claim karo</label><input id="rk-claim-username" autocomplete="username" placeholder="@tumhara.naam" value="${prefs.username?'@'+esc(prefs.username):''}"></div>
+ <div class="authrow"><button class="btn ghost" onclick="rkCheckUsername()">Available hai?</button><button class="btn" onclick="rkClaimUsername()">Username claim karo</button></div>
  <p class="authmsg" id="rk-auth-msg" aria-live="polite"></p></div>`}
-async function sbFetch(path,opts){const r=await fetch(SUPABASE_CONFIG.url+path,Object.assign({headers:{'apikey':SUPABASE_CONFIG.publishableKey,'Content-Type':'application/json'}},opts||{}));
+async function sbFetch(path,opts){const r=await fetch(SUPABASE_CONFIG.url+path,Object.assign({headers:Object.assign({'apikey':SUPABASE_CONFIG.publishableKey,'Content-Type':'application/json'},(store.get('rk_sb_session',null)||{}).access_token?{'Authorization':'Bearer '+store.get('rk_sb_session',null).access_token}:{})},opts||{}));
  const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.msg||data.message||data.error_description||'Login mein dikkat aayi');return data}
 function rkAuthEmailPass(){const email=($('rk-auth-email')||{}).value||'',pass=($('rk-auth-pass')||{}).value||'';
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())){rkAuthMsg('Sahi email likho');return null}
@@ -2610,6 +2612,15 @@ function rkGoogleAuth(){if(!RK_GOOGLE_AUTH_LIVE){rkAuthMsg('Google login setup p
  location.href=SUPABASE_CONFIG.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 async function rkUsernameAvailableRemote(u){if(!RK_AUTH_LIVE)return null;
  return sbFetch('/rest/v1/rpc/username_available',{method:'POST',body:JSON.stringify({p_username:normUsername(u)})})}
+function rkCaptureOAuth(){try{const h=new URLSearchParams(location.hash.slice(1));const at=h.get('access_token');if(at){store.set('rk_sb_session',{access_token:at,refresh_token:h.get('refresh_token'),at:Date.now()});store.set('rk_auth',{provider:'google',at:Date.now()});history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>toast('Google login ho gaya ✓ — Profile mein username claim karo'),300)}}catch(e){}}
+async function rkCheckUsername(){const u=normUsername(($('rk-claim-username')||{}).value);if(u.length<3){rkAuthMsg('Username kam se kam 3 letters ka ho');return}
+ try{const ok=await rkUsernameAvailableRemote(u);rkAuthMsg(ok?'@'+u+' available hai ✓':'@'+u+' already used by someone else')}catch(e){rkAuthMsg(e.message)}}
+async function rkClaimUsername(){const u=normUsername(($('rk-claim-username')||{}).value);if(u.length<3){rkAuthMsg('Username kam se kam 3 letters ka ho');return}
+ if(!(store.get('rk_sb_session',null)||{}).access_token){rkAuthMsg('Pehle Google ya email se login karo, phir username claim hoga');return}
+ try{await sbFetch('/rest/v1/rpc/claim_username',{method:'POST',body:JSON.stringify({p_username:u})});
+  const old=prefs.username;prefs.username=u;store.set('aip_prefs',prefs);claimUsername(u,old);
+  rkAuthMsg('@'+u+' tumhara pakka username ho gaya ✓ — ab koi dusra nahi le sakta');renderProfile()}
+ catch(e){rkAuthMsg(/username_taken/.test(e.message)?'@'+u+' already used by someone else':/username_reserved/.test(e.message)?'@'+u+' reserved hai':e.message)}}
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios');
 function authState(){return store.get('rk_auth',null)}
 const OB_STEPS=[['📰 Roz ki poori khabar','India highlighted, Politics, Business, World, Science, Entertainment, Sports — aur AI khabar sirf AI News & Tools mein.'],
@@ -2627,7 +2638,7 @@ function showOnboarding(){const o=$('onboard');if(!o)return;obIx=0;renderObStep(
   $('ob-note').textContent='Guest mode mein bina account sab news, tools aur videos milenge. Login ka setup chal raha hai — taiyaar hote hi Profile se login milega. Abhi kaam na karne wale login button nahi dikhaye hain.'}}
 function hideOnboarding(){$('onboard').classList.remove('on')}
 function guestSignIn(){store.set('rk_auth',{provider:'guest',at:Date.now()});store.set('rk_setup_step','lang');hideOnboarding();if(!store.get('rk_lang',null)&&!store.get('rk_lang_chosen',null))showLanguagePicker();else if(!store.get('rk_theme_chosen',null))showThemePicker();else if(!profileComplete())showProfileSetup();else{toast(t('welcome'));maybeStartTour();startFeeds()}}
-function socialSignIn(provider){
+function socialSignIn(provider){if(provider==='google'&&RK_GOOGLE_AUTH_LIVE){rkGoogleAuth();return}
  const configured=provider==='google'?AUTH_CONFIG.googleClientId:AUTH_CONFIG.appleServiceId;
  if(!configured){toast(t('socialPending',{provider:provider==='google'?'Google':'Apple'}));return}
  /* TODO(auth): launch native OAuth here, exchange token at AUTH_CONFIG.backendUrl,
@@ -2891,7 +2902,7 @@ const bootCache=store.get('aip_cache',null);if(bootCache&&bootCache.items&&bootC
 applyLang();applyTheme(curTheme,false);
 /* existing users (already signed in before language setup existed) are not forced into the picker — Profile > Language is theirs */
 if(!videos.length){videos=seedVideos();videosState='seed'}
-if(!setupOverlayOn()){renderVisible();startFeeds()} /* setup open: home renders after Done, so palette/language taps repaint only the picker */
+rkCaptureOAuth();if(!setupOverlayOn()){renderVisible();startFeeds()} /* setup open: home renders after Done, so palette/language taps repaint only the picker */
 try{const qp=new URLSearchParams(location.search);
  const setupDone=!!(authState()&&profileComplete()&&store.get('rk_lang_chosen',null)&&store.get('rk_theme_chosen',null));
  if(!setupDone){/* fresh user: ?guest/?view=... se onboarding bypass nahi hoga */}
