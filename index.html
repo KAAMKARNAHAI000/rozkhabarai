@@ -387,7 +387,7 @@ form label+small{margin-top:-10px;text-align:left}
 .tourCard{position:absolute;top:calc(var(--head) + 16px);background:var(--paper);padding:25px;width:min(355px,calc(100% - 28px));box-shadow:0 15px 40px #0002;border-radius:18px}
 .tourCard h2{color:var(--ink);margin:13px 0}
 .tourCard p{margin-bottom:20px}
-/* Reels */
+/* Videos */
 .videoPage{display:flex;justify-content:center;align-items:center;gap:18px;height:calc(100dvh - var(--head) - 1px)}
 .reels{height:100%;max-width:495px;width:min(58dvh,80%);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;scroll-snap-type:y mandatory}
 .reel{height:100%;padding-block:14px;scroll-snap-align:start;scroll-snap-stop:always}
@@ -735,9 +735,6 @@ html:has(body[data-view]){scrollbar-width:thin}
 /* rk-v94 restart additions — design language unchanged */
 .liveDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c8102e;margin-right:6px;animation:rkPulse 1.6s infinite}
 @keyframes rkPulse{0%,100%{opacity:1}50%{opacity:.35}}
-.videoTabs{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;background:#101219b8;border-radius:999px;padding:5px}
-.videoTabs button{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:999px;cursor:pointer}
-.videoTabs button.sel{background:#fff;color:#141419}
 .reelRail{position:absolute;right:12px;bottom:110px;z-index:4;display:flex;flex-direction:column;gap:16px;align-items:center}
 .reelRail button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff55;background:#101219a8;color:#fff;display:grid;place-items:center;cursor:pointer}
 .reelRail button.marked{color:#ff3b5c}
@@ -745,14 +742,32 @@ html:has(body[data-view]){scrollbar-width:thin}
 .reelRail small{color:#fff;font-size:.68rem;font-weight:700;margin-top:-10px;text-shadow:0 1px 4px #000}
 .film iframe.yt{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
-.soundHint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:4;background:#101219b8;color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .likeBtn.marked{color:#c8102e}
 .likeBtn.marked svg{fill:currentColor}
 .videoCard{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line,#e6ded8)}
 .videoCard img{width:64px;height:96px;object-fit:cover;border-radius:10px;background:#15151b}
 .videoCard h3{margin:2px 0;font-size:1rem}
 .authCard .error{color:#c8102e;min-height:1.2em}
-@media(max-width:640px){.reelRail{bottom:96px;right:8px}.videoTabs{top:10px}}
+
+
+/* Clean full-screen videos: nothing but the video, name/title and side icons */
+body[data-view=videos] header{display:none}
+body[data-view=videos]{padding-bottom:0;background:#000}
+.videoPage{position:fixed;inset:0;bottom:var(--bottom);height:auto;background:#000;z-index:5}
+.reels{width:100%;max-width:520px;height:100%;margin:0 auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.reel{height:100%;padding:0;scroll-snap-align:start;scroll-snap-stop:always}
+.film{height:100%;border-radius:0;background:#000}
+.playSpace{position:absolute;inset:0}
+.film iframe.yt{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;pointer-events:none}
+.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tapLayer{position:absolute;inset:0;z-index:2;background:transparent;border:0;padding:0;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.reelText{position:absolute;left:0;right:76px;bottom:0;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.55));padding:44px 16px 18px;color:#fff;pointer-events:none}
+.reelText b{font-size:.95rem;text-shadow:0 1px 4px #000}
+.reelText p{margin:3px 0 0;font-size:.9rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 4px #000}
+.reelRail{right:10px;bottom:22px;z-index:3;gap:20px}
+.reelRail button{width:46px;height:46px;background:transparent;border:0;filter:drop-shadow(0 1px 4px #000)}
+.soundBtn{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:12px;z-index:4;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.38);color:#fff;display:grid;place-items:center;cursor:pointer}
+@media(min-width:700px){.videoPage{bottom:0}.reels{box-shadow:0 0 0 1px #222}}
 </style>
 </head>
 <body>
@@ -1255,7 +1270,7 @@ const toolList=[
 /* RozKhabarAI restart — live layer (rk-v94)
    - Live news: legal publisher RSS only, headline+summary+source link, exact publisher photo first.
    - Auto-refresh: on load (cache 20 min), every 30 min, on tab focus. Hourly cron also checks content.
-   - Videos: official YouTube Shorts embeds autoplay muted (browser policy: sound needs one tap),
+   - Videos: official video embeds autoplay muted (browser policy: sound needs one tap),
      official Instagram embeds auto-load on snap (Instagram controls its own autoplay/login).
      No creator media is copied or downloaded.
    - Auth: Supabase Google (PKCE) + email/password + email OTP. Publishable key is public client config. */
@@ -1428,11 +1443,11 @@ window.rkRefresh=()=>{rkLoadLive(true);if(typeof toast==='function')toast('Fresh
 setInterval(()=>rkLoadLive(false),30*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rkLoadLive(false)});
 
-/* ---------- videos: Shorts autoplay + Instagram reels ---------- */
+/* ---------- videos ---------- */
 window.RK_SHORTS=[
  {id:'dsZYoxcd_zQ',creator:'OpenAI',title:'Lay down your own greatest hits with ChatGPT Voice'},
  {id:'5QSvEFeWSXc',creator:'OpenAI',title:'Plan your next group trip with ChatGPT'},
- {id:'Ky6YeISP5KY',creator:'AI Shorts',title:'AI short'}
+ {id:'Ky6YeISP5KY',creator:'AI',title:'AI video'}
 ];
 window.RK_IG=[
  {code:'DXcOp8-iFyZ',creator:'Ankit Arora',handle:'@ai_ankitarora',title:'AI image model ke kamaal use-cases',cat:'AI Tools'},
@@ -1447,9 +1462,9 @@ window.RK_IG=[
  {code:'DMQHrhxvasR',creator:'AevyTV',handle:'@aevytvdaily',title:'AI Agent samjhaya gaya',cat:'AI Agents'},
  {code:'Dclhu7Usd8X',creator:'Isabella',handle:'@isabellagerli',title:'Gemini Notebook tutorial',cat:'Gemini'},
  {code:'DhGP5uSpI67',creator:'OpenAI',handle:'@openai',title:'Live Video in ChatGPT',cat:'ChatGPT',ad:true},
- {code:'DLohwAUJ5ho',creator:'Google India',handle:'@googleindia',title:'Gemini India reel',cat:'Gemini',ad:true}
+ {code:'DLohwAUJ5ho',creator:'Google India',handle:'@googleindia',title:'Gemini India',cat:'Gemini',ad:true}
 ];
-/* fresh Shorts from official AI channels via YouTube RSS (legal, embed only) */
+/* fresh videos from official channels (legal, embed only) */
 const RK_YT_CHANNELS=[
  ['OpenAI','UCXZCJLdBC09xxGZ6gcdrc6A'],['Google DeepMind','UCP7jMXSY2xbc3KCAE0MHQ-A'],
  ['Google','UCK8sQmJBp8GCxrOtXWBpyEA'],['Microsoft','UCFtEEv80fQVKkD4h1PF-Xqw']
@@ -1474,7 +1489,7 @@ async function rkLoadShorts(){
     found=found.filter((v,i,a)=>a.findIndex(x=>x.id===v.id)===i).slice(0,24);
     window.RK_SHORTS=found;
     try{localStorage.setItem('rk-shorts-v94',JSON.stringify({at:Date.now(),list:found}))}catch(e){}
-    if(typeof page!=='undefined'&&page==='videos'&&typeof render==='function')render(true);
+    /* fresh list applies next time Videos opens — never rebuild the playing video */
   }
 }
 
@@ -1751,7 +1766,7 @@ function shareStory(s){
  modal('Share story','<div class="shareStory">'+photo(s)+'<b>'+e(s.title)+'</b></div><div class="sharegrid">'+shares.map(([label,icon,href])=>{
  const content='<span>'+(icon==='mail'||icon==='link'?svg(icon,23):'<img src="'+asset('icons/'+icon+'.svg')+'" alt="">')+'</span>'+label
  return href?link(href,content):btn(icon==='instagram'?'sharecard':'copy',content)
- }).join('')+'</div><p class="small">Share the original publisher’s link. Instagram creates a branded Story or Reel cover you can download.</p>'+(navigator.share?btn('nativeShare','More sharing options','btn light full'):''),'smallDialog')
+ }).join('')+'</div><p class="small">Share the original publisher’s link. Create a branded cover card you can download.</p>'+(navigator.share?btn('nativeShare','More sharing options','btn light full'):''),'smallDialog')
 }
 async function cardDownload(){
  const s=activeShare,c=document.createElement('canvas'),ctx=c.getContext('2d')
@@ -1769,7 +1784,7 @@ async function cardDownload(){
  ctx.fillStyle='#29262b';ctx.font='43px DM';block(s.summary,dy+56,60)
  ctx.fillStyle='#8b1431';ctx.font='bold 36px DM';ctx.fillText('Source  ·  '+s.sources[0][0],72,1640)
  ctx.fillRect(0,1712,1080,208);ctx.fillStyle='white';ctx.font='bold 42px DM';ctx.fillText('RozKhabarAI    ©    Arcturia Studio',72,1830)
- modal('Story & Reel cover','<div class="poster"></div><a class="btn full" href="'+c.toDataURL()+'" download="RozKhabarAI-'+s.id+'.png">'+svg('download',19)+' Download 1080 × 1920 PNG</a><p class="small">Choose the saved card in Instagram to post it yourself.</p>','smallDialog')
+ modal('Story cover','<div class="poster"></div><a class="btn full" href="'+c.toDataURL()+'" download="RozKhabarAI-'+s.id+'.png">'+svg('download',19)+' Download 1080 × 1920 PNG</a><p class="small">Save the card and post it yourself.</p>','smallDialog')
  $('.poster').append(c)
 }
 function segmented(a,current){return '<div class="segments scroller">'+a.map(([id,l,ico])=>btn('go/'+id,(ico?svg(ico,18):'')+l,id===current?'sel':'','','aria-pressed="'+(id===current)+'"')).join('')+'</div>'}
@@ -1827,50 +1842,57 @@ function rememberQuery(){
  if(val){state.hist=[val,...state.hist.filter(v=>v!==val)].slice(0,5);persist()}
 }
 function videoList(){
- if(state.videoMode==='ig')return RK_IG.map(r=>({kind:'ig',key:'ig:'+r.code,code:r.code,creator:r.handle,title:r.title,cat:r.cat,ad:r.ad,url:'https://www.instagram.com/reel/'+r.code+'/'}))
- return RK_SHORTS.map(r=>({kind:'yt',key:'yt:'+r.id,id:r.id,creator:r.creator,title:r.title,cat:'Shorts',url:'https://www.youtube.com/shorts/'+r.id}))
+ return RK_SHORTS.map(r=>({kind:'yt',key:'yt:'+r.id,id:r.id,creator:r.creator,title:r.title,url:'https://www.youtube.com/watch?v='+r.id}))
 }
+let videoSound=false
 function videos(){
  const list=videoList()
- return wrap('<div class="videoTabs" role="group" aria-label="Video source">'+btn('vmode/shorts','▶ Shorts',state.videoMode!=='ig'?'sel':'')+btn('vmode/ig','◎ Instagram Reels',state.videoMode==='ig'?'sel':'')+'</div>'+
- '<div class="reels" tabindex="0" aria-label="Videos. Scroll to change video — it plays automatically.">'+list.map((r,i)=>{
+ return wrap('<div class="reels" aria-label="Videos">'+list.map((r,i)=>{
   const liked=state.likedVideos.includes(r.key),savedV=state.savedVideos.includes(r.key)
   return '<section class="reel" data-index="'+i+'"><div class="film" data-key="'+e(r.key)+'">'+
-  (r.kind==='yt'?'<img class="poster" src="https://i.ytimg.com/vi/'+e(r.id)+'/hqdefault.jpg" alt="">':'<img class="poster" src="'+asset('images/orbit.webp')+'" alt="">')+
-  '<div class="playSpace"></div>'+
-  '<div class="reelTop">'+(r.ad?'<span class="adLabel">⚠️ AD / Sponsored</span>'+btn('nextvideo','Skip Ad ⏭','skipAd'):'<span class="videoLabel">'+(r.kind==='yt'?'▶ YouTube Shorts':'◎ Instagram Reel')+' · '+(i+1)+'/'+list.length+'</span>')+'</div>'+
-  (r.kind==='yt'&&!state.sound?btn('sound','🔇 Sound ke liye tap karo','soundHint'):'')+
+  '<img class="poster" src="https://i.ytimg.com/vi/'+e(r.id)+'/hqdefault.jpg" alt="">'+
+  '<div class="playSpace"></div><button class="tapLayer" data-a="sound" aria-label="Sound on or off"></button>'+
   '<div class="reelRail">'+
-   btn('vlike/'+i,svg('heart',24),'railBtn '+(liked?'marked':''),liked?'Remove like':'Like video')+'<small>Like</small>'+
-   btn('vsave/'+i,svg('bookmark',24),'railBtn '+(savedV?'marked':''),savedV?'Remove from saved':'Save video')+'<small>Save</small>'+
-   btn('vshare/'+i,svg('share-2',24),'railBtn','Share video')+'<small>Share</small></div>'+
-  '<div class="reelText"><b>'+e(r.creator)+'</b><h3>'+e(r.title)+'</h3><span class="reelCaption">'+(r.kind==='yt'?'Official YouTube embed · auto-play chal raha hai':'Official Instagram embed · creator credit ke saath')+'</span></div></div></section>'}).join('')+'</div>'+
- '<div class="reelControls">'+ib('prevvideo','chevron-up','Previous video',23)+ib('nextvideo','chevron-down','Next video',23)+ib('embedhelp','info','About video playback')+'</div>','videoPage')
+   btn('vlike/'+i,svg('heart',25),'railBtn '+(liked?'marked':''),liked?'Remove like':'Like video')+
+   btn('vcomment/'+i,svg('message-circle',25),'railBtn','Comments')+
+   btn('vsave/'+i,svg('bookmark',25),'railBtn '+(savedV?'marked':''),savedV?'Remove from saved':'Save video')+'</div>'+
+  '<div class="reelText"><b>'+e(r.creator)+'</b><p>'+e(r.title)+'</p></div></div></section>'}).join('')+'</div>','videoPage')
+}
+function videoComments(r){
+ const mine=state.comments.filter(x=>x.story==='video:'+r.key&&!x.hidden)
+ return modal('Comments',
+  (state.logged?'<form id="videoCommentForm" data-id="'+e(r.key)+'"><textarea aria-label="Add a comment" maxlength="600" rows="2" placeholder="Comment likho…" required></textarea><button class="btn full" type="submit">Post</button></form>'
+   :'<div class="between note"><div><b>Join the discussion</b><p>Sign in to comment.</p></div>'+btn('auth','Sign in','btn')+'</div>')+
+  (mine.length?mine.map(c=>'<div class="comment flex">'+avatar()+'<div><b>'+e(state.user?.name)+'</b><small> · @'+e(state.user?.handle)+'</small><p>'+e(c.text)+'</p></div>'+ib('delcomment/'+c.id,'trash-2','Delete comment',17)+'</div>').join(''):'<p class="small">No comments yet. Pehla comment tum karo.</p>'))
 }
 let activeVideo=-1
+function ytCmd(cmd){
+ const f=$$('.film')[activeVideo]?.querySelector('iframe')
+ f?.contentWindow?.postMessage(JSON.stringify({event:'command',func:cmd,args:[]}),'https://www.youtube-nocookie.com')
+}
 function activateVideo(i){
  const list=videoList(),r=list[i];if(!r)return
  $$('.film').forEach((f,j)=>{if(j!==i){f.querySelector('iframe')?.remove();f.classList.remove('playing')}})
  const film=$$('.film')[i];if(!film)return
  activeVideo=i;videoIndex=i
- if(film.querySelector('iframe'))return
+ if(film.querySelector('iframe')){ytCmd('playVideo');return}
  film.classList.add('playing')
- const src=r.kind==='yt'
-  ?'https://www.youtube-nocookie.com/embed/'+r.id+'?autoplay=1&mute='+(state.sound?0:1)+'&playsinline=1&loop=1&playlist='+r.id+'&rel=0&modestbranding=1&controls=1'
-  :'https://www.instagram.com/reel/'+r.code+'/embed/'
- film.querySelector('.playSpace').innerHTML='<iframe class="yt" src="'+src+'" title="'+e(r.title)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+ /* Always start muted: browsers block unmuted autoplay and leave the video paused.
+    Sound is switched on afterwards, without reloading the player. */
+ const src='https://www.youtube-nocookie.com/embed/'+r.id+'?autoplay=1&mute=1&playsinline=1&loop=1&playlist='+r.id+'&rel=0&modestbranding=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin)
+ film.querySelector('.playSpace').innerHTML='<iframe class="yt" src="'+src+'" title="'+e(r.title)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+ const kick=()=>{if(activeVideo!==i)return;ytCmd('mute');ytCmd('playVideo');if(videoSound)setTimeout(()=>{if(activeVideo===i){ytCmd('unMute');ytCmd('playVideo')}},450)}
+ film.querySelector('iframe').addEventListener('load',()=>{kick();setTimeout(kick,700);setTimeout(kick,1600)})
 }
 function stopAllReels(){$$('.film iframe').forEach(f=>f.remove());$$('.film').forEach(f=>f.classList.remove('playing'));activeVideo=-1}
 function videosInit(){
  const feed=$('.reels');if(!feed)return
- const list=videoList()
- const update=()=>{const p=$('[data-a="prevvideo"]'),n=$('[data-a="nextvideo"]');if(p)p.disabled=videoIndex===0;if(n)n.disabled=videoIndex===list.length-1}
- videoIndex=0;update()
+ videoIndex=0
  requestAnimationFrame(()=>activateVideo(0))
  let ticking=false
  feed.onscroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
-  const next=Math.min(list.length-1,Math.max(0,Math.round(feed.scrollTop/feed.clientHeight)))
-  if(next!==videoIndex){videoIndex=next;activateVideo(next);update()}})}
+  const next=Math.min(videoList().length-1,Math.max(0,Math.round(feed.scrollTop/feed.clientHeight)))
+  if(next!==videoIndex)activateVideo(next)})}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='videos')stopAllReels();else if(!document.hidden&&page==='videos')activateVideo(videoIndex)})
 function themePanel(welcome=false){
@@ -1978,7 +2000,7 @@ function admin(){
  const pick=part||'dashboard'
  let body='',offline='<p class="note">Owner design preview · No connection to production. All changes below affect this browser only.</p>'
  if(pick==='dashboard')body='<div class="statGrid">'+[['Users','users-round'],['Comments','message-circle'],['Reports','flag'],['Saved items','bookmark'],['Devices','monitor-smartphone']].map(([l,ic])=>'<div class="box"><b>'+svg(ic,19)+l+'</b><strong>—</strong><small>Server offline</small></div>').join('')+'</div><h2>New users</h2><p class="note">Waiting for an authorised server connection.</p>'
- if(pick==='comments')body=state.comments.map(c=>'<div class="adminRow"><div><b>'+e(byId(c.story).title)+'</b><p>'+e(c.text)+'</p></div>'+btn('hideComment/'+c.id,c.hidden?'Restore':'Hide','btn soft')+'</div>').join('')||empty('message-circle','No preview comments','Comments from this browser appear here.')
+ if(pick==='comments')body=state.comments.map(c=>'<div class="adminRow"><div><b>'+e(byId(c.story)?.title||'Video')+'</b><p>'+e(c.text)+'</p></div>'+btn('hideComment/'+c.id,c.hidden?'Restore':'Hide','btn soft')+'</div>').join('')||empty('message-circle','No preview comments','Comments from this browser appear here.')
  if(pick==='reports')body=state.reports.map((r,i)=>'<div class="adminRow"><div><b>'+e(byId(r.id).title)+'</b><p>'+e(r.note)+'</p></div>'+(r.status?'<span class="chip">'+r.status+'</span>':'<div class="flex">'+btn('review/'+i+'/Reviewed','Reviewed','btn soft')+btn('review/'+i+'/Dismissed','Dismiss','textLink')+'</div>')+'</div>').join('')||empty('flag','No reports','Use the flag at the end of a story to preview a report.')
  if(pick==='content')body=stories.map(s=>'<div class="adminRow"><div><b>'+e(s.title)+'</b><p class="small">'+s.cat+' · '+dateOf(s,true)+'</p></div>'+btn('hideStory/'+s.id,state.hide.includes(s.id)?'Restore':'Hide','btn soft')+'</div>').join('')
  return wrap(titleBlock('Admin panel','Owner view · Design sample')+offline+segmented(['dashboard','comments','reports','content'].map(a=>['admin/'+a,a[0].toUpperCase()+a.slice(1)]),'admin/'+pick)+body)
@@ -1987,7 +2009,7 @@ function preview(){
  return wrap(titleBlock('Design previews','Explore the reader experience with a dated archive. Account and update actions are simulations in this browser.')+
  (window===window.top?'<a class="btn light" href="review.html#news">'+svg('monitor-smartphone')+'Compare 38 views</a>':'')+
  '<h2>First visit</h2>'+panels([['go/coming','newspaper','Coming soon'],['go/welcome/1','panels-top-left','Three welcome screens'],['go/welcome/4','languages','Language'],['go/welcome/5','palette','Colour palette'],['go/setup','circle-user-round','Profile setup'],['tour','compass','Guided tour']])+
- '<h2>Reader</h2>'+panels([['go/news','newspaper','News feed'],['go/news/India','flag','India edition'],['go/article/nisar','book-open','Story and fact check'],['go/article/nisar/detail','list','More detail'],['share/nisar','share-2','Share menu'],['go/article/nisar/comments','message-circle','Comments'],['go/search','search','Search'],['go/ai','trophy','Tool rankings'],['go/ai/rank/0','sparkles','Tool detail'],['go/ai/global','globe','AI global news'],['go/videos','square-play','Creator videos'],['go/videos/ad','clapperboard','Sponsored reel'],['go/saved','bookmark','Saved stories']])+
+ '<h2>Reader</h2>'+panels([['go/news','newspaper','News feed'],['go/news/India','flag','India edition'],['go/article/nisar','book-open','Story and fact check'],['go/article/nisar/detail','list','More detail'],['share/nisar','share-2','Share menu'],['go/article/nisar/comments','message-circle','Comments'],['go/search','search','Search'],['go/ai','trophy','Tool rankings'],['go/ai/rank/0','sparkles','Tool detail'],['go/ai/global','globe','AI global news'],['go/videos','square-play','Creator videos'],['go/videos','clapperboard','Videos'],['go/saved','bookmark','Saved stories']])+
  '<h2>Account and app</h2>'+panels([['go/profile','user-round','Profile'],['auth','key-round','Sign in and sign up'],['go/auth/email','mail','Email OTP'],['go/security','shield-check','2-step setup','Sign in to the sample profile to continue'],['update','refresh-cw','Update banner'],['toggleAds','panel-top-open',state.ad?'Hide sample ad slots':'Show sample ad slots','Feed and article only']]),'narrow preview')
 }
 function showTour(){
@@ -2080,15 +2102,15 @@ function act(action){
   return toast(state.liked.includes(v)?'Liked ❤️ Liked tab mein milega':'Like hataya')
  }
  if(a==='refresh'){rkRefresh();return}
- if(a==='vmode'){state.videoMode=v;persist();videoIndex=0;return render()}
- if(a==='sound'){state.sound=true;persist();$$('.soundHint').forEach(x=>x.remove());const i=activeVideo;stopAllReels();activateVideo(i<0?0:i);return toast('Sound on 🔊')}
+ if(a==='sound'){videoSound=!videoSound;ytCmd(videoSound?'unMute':'mute');ytCmd('playVideo');return toast(videoSound?'Sound on':'Sound off')}
+ if(a==='vcomment'){const r=videoList()[Number(v)];if(r)videoComments(r);return}
  if(a==='vlike'||a==='vsave'){
   const r=videoList()[Number(v)];if(!r)return
   const arr=a==='vlike'?state.likedVideos:state.savedVideos
   toggle(arr,r.key);state.videoMeta[r.key]={title:r.title,creator:r.creator,kind:r.kind,id:r.id,code:r.code};persist()
   rkSyncItem('video',r.key,r.title,r.url,arr.includes(r.key))
   const btnEl=document.querySelector('[data-a="'+a+'/'+v+'"]');if(btnEl)btnEl.classList.toggle('marked',arr.includes(r.key))
-  return toast(arr.includes(r.key)?(a==='vlike'?'Liked ❤️ Saved tab ke Videos mein milega':'Saved ✓ Saved tab ke Videos mein milega'):'Hataya gaya')
+  return toast(arr.includes(r.key)?(a==='vlike'?'Liked':'Saved'):'Removed')
  }
  if(a==='vshare'){
   const r=videoList()[Number(v)];if(!r)return
@@ -2121,18 +2143,16 @@ function act(action){
  if(a==='edition')return modal('30 July 2025 · Archive','<p>News mein saari khabar (India highlighted), AI ki khabar sirf AI News & Tools mein. Har story mein summary, Fact | Unknown aur original publisher ka link.</p><p>News auto-update hoti rehti hai — legal publisher sources se, headline + summary + link ke saath. Fake views ya copy kiya content kabhi nahi.</p><p class="small">RozKhabarAI · Owned and managed by Arcturia Studio</p>'+btn('go/preview','Explore design previews','btn full'))
  if(a==='alerts'){
   state.read=true;persist();$('.unread')?.classList.remove('unread')
-  return modal('Notifications',panels([['refresh','refresh-cw','Fresh news lao',rkLiveLabel()],['go/ai','sparkles','AI tools ranking','Most famous & most used in India'],['go/videos','square-play','Videos','Shorts auto-play chalte hain']]),'smallDialog')
+  return modal('Notifications',panels([['refresh','refresh-cw','Fresh news lao',rkLiveLabel()],['go/ai','sparkles','AI tools ranking','Most famous & most used in India'],['go/videos','square-play','Videos','Videos khud chalte hain']]),'smallDialog')
  }
  if(a==='clearHistory'){state.hist=[];persist();$('#results').innerHTML=results();return}
  if(a==='query'||a==='clearQ'){query=a==='query'?decodeURIComponent(v):'';$('#q').value=query;$('#results').innerHTML=results();$('#q').focus();return}
  if(a==='report')return modal('Report this story','<form id="reportForm" data-id="'+v+'"><label>What needs a review?<select id="issue"><option>Inaccurate information</option><option>Misleading headline</option><option>Broken link</option><option>Photo or credit issue</option></select></label><p class="small">Team is story ko review karegi.</p><button type="submit" class="btn full">Save report</button></form>')
- if(a==='delcomment'){state.comments=state.comments.filter(c=>c.id!==v);persist();render(true);return toast('Comment deleted')}
+ if(a==='delcomment'){state.comments=state.comments.filter(c=>c.id!==v);persist();if(page==='videos'){const r=videoList()[activeVideo];if(r)videoComments(r)}else render(true);return toast('Comment deleted')}
  if(a==='hideComment'){let c=state.comments.find(c=>c.id===v);c.hidden=!c.hidden;persist();return render(true)}
  if(a==='hideStory'){toggle(state.hide,v);leadNo=0;persist();return render(true)}
  if(a==='review'){state.reports[v].status=w;persist();return render(true)}
  if(a==='play')return activateVideo(Number(v))
- if(a==='nextvideo'||a==='prevvideo')return $('.reels').scrollBy({top:(a==='nextvideo'?1:-1)*$('.reels').clientHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- if(a==='embedhelp')return modal('Video playback','<p>Shorts scroll karte hi khud chalte hain (pehle mute — browser ka rule hai, ek tap par sound on). Instagram Reels official embed se auto-load hote hain; Instagram kabhi login maang sakta hai — ye Instagram ke control mein hai.</p><p>Like/Save kiya video Saved tab ke Videos mein milega.</p><p class="small">Koi creator video copy nahi hota — official embed hi chalta hai.</p>')
  if(a==='auth'||a==='logincomment'||a==='authForSecurity'){backAuth=a==='logincomment'?'article/'+v+'/comments':a==='authForSecurity'?'security':'';return go('auth')}
  if(a==='google')return rkGoogle()
  if(a==='resendOtp'){const em=sessionStorage.getItem('rk-otp-email');return em?rkOtpSend(em):go('auth/email')}
@@ -2190,6 +2210,11 @@ document.addEventListener('submit',ev=>{
   let text=f.querySelector('textarea').value.trim();if(!text||!state.logged)return
   state.comments.unshift({id:String(Date.now()),story:f.dataset.id,text});persist()
   $('#comments').outerHTML=comments(byId(f.dataset.id));return toast('Comment post ho gaya')
+ }
+ if(f.id==='videoCommentForm'){
+  let text=f.querySelector('textarea').value.trim();if(!text||!state.logged)return
+  state.comments.unshift({id:String(Date.now()),story:'video:'+f.dataset.id,text});persist()
+  const r=videoList().find(x=>x.key===f.dataset.id);if(r)videoComments(r);return toast('Comment post ho gaya')
  }
  if(f.id==='reportForm'){state.reports.unshift({id:f.dataset.id,note:$('#issue').value});persist();closeSheet();return toast('Report mil gaya. Dhanyavaad.')}
 })
