@@ -1,10 +1,5 @@
-/* RozKhabarAI maintenance service worker rk-v92-maintenance
-   Prince ke kehne par app kuch samay ke liye inactive hai (poora restart/
-   redesign). Ye SW purane app-shell caches saaf karke sirf coming-soon
-   page cache karta hai, taaki installed PWA users ko bhi purana app na
-   dikhe. User data (localStorage/IndexedDB/Supabase) bilkul touch nahi
-   hota — sirf Cache Storage ke purane shell caches delete hote hain. */
-const VERSION = 'rk-v92-maintenance';
+/* RozKhabarAI coming-soon service worker rk-v93-coming-soon. Clears old app-shell caches only; user data is untouched. */
+const VERSION = 'rk-v93-coming-soon';
 const SHELL = VERSION + '-shell';
 const CORE_FILES = ['./', './index.html', './offline.html', './privacy.html',
   './terms.html', './about.html', './manifest.webmanifest', './icons/icon.svg'];
