@@ -1,5 +1,5 @@
 /* RozKhabarAI service worker — app shell precache, offline fallback, thumbnail runtime cache */
-const VERSION = 'rk-v47';
+const VERSION = 'rk-v48';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 const SHELL_FILES = ['./', './index.html', './offline.html','./privacy.html','./terms.html','./about.html', './manifest.webmanifest',
