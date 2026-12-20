@@ -1,4 +1,4 @@
-/* RozKhabarAI service worker rk-v73
+/* RozKhabarAI service worker rk-v74
    Fix: precache pehle cache.addAll() tha — publish-live mein img/* files
    nahi hain, ek 404 se poora SW install fail ho jata tha, isliye Windows/
    Edge/Chrome par PWA install nahi hota tha (sirf browser shortcut banta
@@ -6,7 +6,7 @@
    PNG icons binary hone se GitHub snapshot se push nahi hote, isliye SW
    icons/*.png request par brand PNG khud bana kar deta hai (network par
    asli PNG ho to wahi chalega). */
-const VERSION = 'rk-v73';
+const VERSION = 'rk-v74';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 const CORE_FILES = ['./', './index.html', './offline.html', './privacy.html',

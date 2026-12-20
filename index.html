@@ -836,7 +836,7 @@ nav#nav button.on svg{stroke:var(--acc)}
  <h2>Apna profile banao</h2>
  <p class="ob-tag">Guest ID ban gaya hai. App kholne se pehle apna naam aur ek unique username choose karo — ek mobile par ek hi Guest ID rahega, dobara open karne par phir nahi poochhenge.</p>
  <div class="field"><label for="setup-name">Tumhara naam *</label><input id="setup-name" maxlength="40" placeholder="e.g. Dhiraj" autocomplete="name"></div>
- <div class="field"><label for="setup-username">Username (unique, Instagram jaisa) *</label><input id="setup-username" maxlength="25" placeholder="@tumhara.username" autocapitalize="none" autocomplete="off" oninput="setupUsernameCheck()"><div class="charcount" id="setup-username-status" style="text-align:left">Sirf chhote letters, number, dot aur _ chalega</div></div>
+ <div class="field"><label for="setup-username">Username (unique) *</label><input id="setup-username" maxlength="25" placeholder="@tumhara.username" autocapitalize="none" autocomplete="off" oninput="setupUsernameCheck()"><div class="charcount" id="setup-username-status" style="text-align:left">Sirf chhote letters, number, dot aur _ chalega</div></div>
  <div style="height:18px"></div>
  <button class="btn" style="width:100%;max-width:420px;padding:15px" onclick="finishProfileSetup()">Done — app kholo</button>
  <p class="ob-parent">RozKhabarAI · by <b>Arcturia Studio</b><br>© 2026 Arcturia Studio. All rights reserved.</p>
@@ -2677,7 +2677,7 @@ function profileHeader(){const auth=authState()||{provider:'guest'};
   <div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="btn" onclick="cropApply()">✓ DP set karo</button><button class="btn ghost" onclick="cropCancel()">Cancel</button></div></div>
  <div class="field"><label for="pname">Tumhara naam</label>
  <input type="text" id="pname" maxlength="40" placeholder="${esc(t('namePlaceholder'))}" value="${esc(prefs.name||'')}" oninput="autosaveProfile()" onchange="autosaveProfile()"></div>
- <div class="field"><label for="pusername">Username (unique, Instagram jaisa)</label>
+ <div class="field"><label for="pusername">Username (unique)</label>
  <input type="text" id="pusername" maxlength="25" placeholder="@tumhara.username" value="${prefs.username?'@'+esc(prefs.username):''}" oninput="autosaveProfile()" onchange="autosaveProfile()" autocapitalize="none" autocomplete="off">
  <div class="charcount" id="username-status" style="text-align:left">${prefs.username?esc(usernameStatus(prefs.username).msg):'Sirf chhote letters, number, dot aur _ chalega'}</div></div>
  <div class="field"><label for="pbio">Bio</label>
@@ -2866,4 +2866,4 @@ if(isIOS&&!isStandalone)setTimeout(()=>showInstallBar(true),2500);
 
 const TOOLS_UPDATED=new Date('2026-12-20T00:00:00+05:30');const _tu=document.getElementById('tools-updated');if(_tu)_tu.textContent=TOOLS_UPDATED.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='🔄 Naya update available — tap to refresh';b.setAttribute('aria-label','Update available, refresh app');b.style.cssText='position:fixed;left:16px;right:16px;bottom:92px;z-index:999;padding:14px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:800';b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{});
-</script><!-- rk-v73 Design Option 1 Premium Editorial Newspaper (Prince chosen); rk-v72 India highlight + IG in-app play + More Detail (rk-v70 News all-except-AI preserved) --></body></html>
+</script><!-- rk-v74 username wording cleanup; rk-v73 Design Option 1 Premium Editorial Newspaper (Prince chosen); rk-v72 India highlight + IG in-app play + More Detail (rk-v70 News all-except-AI preserved) --></body></html>
