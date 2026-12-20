@@ -593,14 +593,17 @@ pre,table{display:block;max-width:100%;overflow-x:auto}
   .rail{bottom:calc(76px + env(safe-area-inset-bottom));gap:8px}
 }
 
+/* rk-v58: News category bar sirf News tab par; AI tab mein sirf do sub-tab */
+body:not(.view-home) #catnav{display:none!important}
+#aisubnav button{flex:1;text-align:center}
 /* rk-v55 AI News & Tools sub-sections */
-#aisubnav{display:flex;gap:2px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:12px}
+#aisubnav{position:static;transform:none;width:auto;max-width:none;background:transparent;border-top:0;z-index:auto;display:flex;gap:2px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:12px}
 #aisubnav::-webkit-scrollbar{display:none}
 #aisubnav button{flex:0 0 auto;border:0;background:transparent;color:var(--mut);font:inherit;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:8px 10px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
 #aisubnav button.on{color:var(--acc);border-bottom-color:var(--acc)}
 .indiabadge{display:inline-block;background:#138808;color:#fff;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:5px 9px;border-radius:999px;margin-left:6px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .card .cimg{position:relative}
-</style></head><body>
+</style></head><body class="view-home">
 
 <div id="onboard" role="dialog" aria-label="Welcome to RozKhabarAI">
  <div class="ob-logo">R</div>
@@ -641,7 +644,7 @@ pre,table{display:block;max-width:100%;overflow-x:auto}
 </header>
 <main>
  <section class="view on" id="view-home"><div id="home"></div></section>
- <section class="view" id="view-tools"><nav id="aisubnav" aria-label="AI News and Tools sections"><button type="button" id="aisub-tools" class="on" onclick="setAISub('tools')" aria-pressed="true">🏆 Top AI Tools</button><button type="button" id="aisub-news" onclick="setAISub('news')" aria-pressed="false">📰 AI News</button></nav><div id="ai-news-pane" hidden><div id="ai-news-list"></div></div><div id="ai-tools-pane"><div class="toolshero"><h2>🏆 Most famous &amp; most used AI tools of India</h2><p>India mein log jin AI tools ko sabse zyada use karte hain — ranking ke saath. Kisi tool par tap karo: kis cheez ke liye sabse zyada use hota hai aur best FREE alternative milega.</p><p class="honest">Ranking humne apne man se nahi banayi: India ke asal app-users, global traffic, Google par aane wali top-AI lists aur Reddit par asal logon ki recommendations — sab mila kar order rakha hai. Ye koi official survey nahi hai; popularity score humara editorial score hai. Har tool par tap karo — <b>“Is rank par kyon?”</b> mein wajah aur source links milenge. Last updated: <span id="tools-updated"></span>. Logos pehchan ke liye hain.</p><p class="honest">🟠 Reddit par NotebookLM aur Gamma bhi logon ke favourite hain (documents/presentation ke liye) — agli ranking review mein unpar khaas dhyaan denge.</p></div><input type="text" id="tool-q" placeholder="Tool search karo…" oninput="toolSearch(this.value)" aria-label="Search AI tools"><div id="tools-list"></div></div></section>
+ <section class="view" id="view-tools"><nav id="aisubnav" aria-label="AI News and Tools sections"><button type="button" id="aisub-tools" class="on" onclick="setAISub('tools')" aria-pressed="true">🏆 AI Tools Ranking</button><button type="button" id="aisub-news" onclick="setAISub('news')" aria-pressed="false">🌍 AI Global News</button></nav><div id="ai-news-pane" hidden><div id="ai-news-list"></div></div><div id="ai-tools-pane"><div class="toolshero"><h2>🏆 Most famous &amp; most used AI tools of India</h2><p>India mein log jin AI tools ko sabse zyada use karte hain — ranking ke saath. Kisi tool par tap karo: kis cheez ke liye sabse zyada use hota hai aur best FREE alternative milega.</p><p class="honest">Ranking humne apne man se nahi banayi: India ke asal app-users, global traffic, Google par aane wali top-AI lists aur Reddit par asal logon ki recommendations — sab mila kar order rakha hai. Ye koi official survey nahi hai; popularity score humara editorial score hai. Har tool par tap karo — <b>“Is rank par kyon?”</b> mein wajah aur source links milenge. Last updated: <span id="tools-updated"></span>. Logos pehchan ke liye hain.</p><p class="honest">🟠 Reddit par NotebookLM aur Gamma bhi logon ke favourite hain (documents/presentation ke liye) — agli ranking review mein unpar khaas dhyaan denge.</p></div><input type="text" id="tool-q" placeholder="Tool search karo…" oninput="toolSearch(this.value)" aria-label="Search AI tools"><div id="tools-list"></div></div></section>
  <section class="view" id="view-videos"><div class="vtoggle" role="tablist" aria-label="Video source"><button id="vt-yt" class="on" onclick="setVideoMode('yt')">▶ YouTube</button><button id="vt-ig" onclick="setVideoMode('ig')">◎ Instagram</button></div><div class="reelwrap" id="videos"></div><div class="reelwrap" id="igvideos" style="display:none"></div></section>
  <section class="view" id="view-saved"><div id="saved"></div></section>
  <section class="view" id="view-profile"><div id="profile"></div></section>
@@ -1397,9 +1400,9 @@ let aiSub='tools';
 function setAISub(k){aiSub=k;const tp=$('ai-tools-pane'),np=$('ai-news-pane');if(tp)tp.hidden=k!=='tools';if(np)np.hidden=k!=='news';['tools','news'].forEach(x=>{const b=$('aisub-'+x);if(b){b.classList.toggle('on',x===k);b.setAttribute('aria-pressed',x===k)}});if(k==='news')renderAINews();window.scrollTo(0,0)}
 function renderAINews(){const host=$('ai-news-list');if(!host)return;beginImgPass();
  const list=items.filter(i=>(i.sections||sectionsOf(i)).includes('ai')).slice().sort((a,b)=>{const ai=(a.sections||[]).includes('india')?1:0,bi=(b.sections||[]).includes('india')?1:0;return bi-ai||b.time-a.time});
- if(!list.length){host.innerHTML='<div class="sec">AI News <small>global AI khabar · India wali upar, 🇮🇳 India badge ke saath</small></div><div class="empty">AI news abhi load ho rahi hai.<br><br><button class="btn" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>';return}
+ if(!list.length){host.innerHTML='<div class="sec">AI Global News <small>global AI khabar · India wali upar, 🇮🇳 India badge ke saath</small></div><div class="empty">AI news abhi load ho rahi hai.<br><br><button class="btn" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>';return}
  const indiaN=list.filter(i=>(i.sections||[]).includes('india')).length;
- host.innerHTML='<div class="sec">AI News <small>'+list.length+' stories · sirf AI · global + India ('+indiaN+' India, 🇮🇳 badge ke saath upar)</small></div>'+heroCard(list[0])+list.slice(1,30).map(card).join('')+legalFooter()}
+ host.innerHTML='<div class="sec">AI Global News <small>'+list.length+' stories · sirf AI · global + India ('+indiaN+' India, 🇮🇳 badge ke saath upar)</small></div>'+heroCard(list[0])+list.slice(1,30).map(card).join('')+legalFooter()}
 function renderTools(){const host=$('tools-list');if(!host)return;if(!_toolsDirty&&host.children.length)return;_toolsDirty=false;
  const q=toolQuery.trim().toLowerCase();
  const list=AI_TOOLS.map((x,i)=>({x,i})).filter(({x})=>!q||(x.name+' '+x.tag+' '+x.spec+' '+x.desc+' '+x.useCat+' '+x.mostUsed+' '+(x.version||'')+' '+(x.model||'')+' '+(x.headline||'')+' '+(x.one||'')+' '+(x.access||'')+' '+(x.category||'')+' '+(x.pricingType||'')).toLowerCase().includes(q));
@@ -1962,6 +1965,7 @@ function replayOnboarding(){try{localStorage.removeItem('rk_lang');localStorage.
  closeSheet();closeShare();closeSearch();closeLegal();$('themepick').classList.remove('on');$('langpick').classList.remove('on');showOnboarding()}
 function switchView(v){
  if(!document.getElementById('view-'+v))return;
+ document.body.className=document.body.className.replace(/\bview-\w+\b/g,'').trim()+' view-'+v;document.body.dataset.view=v;
  document.querySelectorAll('#maintabs button').forEach(b=>{const on=b.dataset.main===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  if(v===curView&&document.querySelector('#view-'+v+'.on')){if(v==='videos'){const w=$('videos');if(w)w.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{if(curView==='videos'&&rankedVideos.length)playVideo(0,rankedVideos[0].vid||'',true)},350)}else window.scrollTo(0,0);_scrollPos[v]=0;return} /* same tab tap: top par jao */
