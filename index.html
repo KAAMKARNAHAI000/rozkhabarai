@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="hi-Latn-IN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RozKhabarAI — Roz ki AI Khabar</title>
 <meta name="theme-color" content="#0a0a12">
 <meta name="description" content="RozKhabarAI — roz ki AI news aur famous AI tools with best free alternatives, live updated.">
@@ -515,11 +517,7 @@ const NEWS_FEEDS=[
    X (Twitter): no free read tier, pay-per-use API — fill bearerToken (via a
      backend proxy, never ship a real token in the client) to plug in.
    Instagram: no copy/scrape; official embed/API only, not enabled. */
-const SOCIAL_CONFIG={
- bluesky:{identifier:'',appPassword:''},
- reddit:{clientId:'',clientSecret:'',userAgent:'RozKhabarAI/1.0 by Arcturia Studio'},
- x:{bearerToken:'',proxyUrl:''},
-};
+const SOCIAL_CONFIG={/* SECURITY: no API keys/secrets/passwords in this public app, ever. Social APIs must go through a backend proxy. */};
 const REDDIT_FEEDS=[{name:'Reddit r/artificial',url:'https://www.reddit.com/r/artificial/.rss'},{name:'Reddit r/OpenAI',url:'https://www.reddit.com/r/OpenAI/.rss'}];
 const VIDEO_CHANNELS=[
  {name:'OpenAI',id:'UCXZCJLdBC09xxGZ6gcdrc6A'},
@@ -641,7 +639,9 @@ function closeLanguagePicker(){
  scheduleLangRender()}
 
 const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const strip=s=>{const d=document.createElement('div');d.innerHTML=s||'';return (d.textContent||'').replace(/\s+/g,' ').trim()};
+const safeUrl=u=>{try{const x=new URL(String(u||''),location.href);return['http:','https:'].includes(x.protocol)?x.href:'#'}catch(e){return '#'}};
+const safeImg=u=>{const v=String(u||'');return v.startsWith('data:image/')?v:safeUrl(v)};
+const strip=s=>{try{const d=new DOMParser().parseFromString(String(s||''),'text/html');return (d.body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return String(s||'').replace(/<[^>]*>/g,' ')}};
 function fmtDate(t){return new Date(t).toLocaleDateString(langObj().html,{day:'numeric',month:'short',year:'numeric'})}
 function ago(t){const s=(Date.now()-t)/1e3;if(s<3600)return t_ago('agoM',Math.max(1,Math.floor(s/60)));if(s<86400)return t_ago('agoH',Math.floor(s/3600));if(s<604800)return t_ago('agoD',Math.floor(s/86400));return new Date(t).toLocaleDateString(langObj().html,{day:'numeric',month:'short'})}
 function t_ago(k,n){return t(k,{n})}
@@ -796,17 +796,6 @@ async function loadSocial(){
     const it=norm({title:h.title,link,desc:'Hacker News discussion: '+(h.points||0)+' points, '+(h.num_comments||0)+' comments. Original story linked; discussion on Hacker News.',date:h.created_at,img:''},{name:'Hacker News',kind:'hn'});
     it.id='hn:'+h.objectID;it.points=h.points||0;it.comments=h.num_comments||0;
     it.discussUrl='https://news.ycombinator.com/item?id='+h.objectID;out.push(it)})}}catch(e){}
- if(SOCIAL_CONFIG.bluesky.identifier&&SOCIAL_CONFIG.bluesky.appPassword){
-  try{const sr=await fetch('https://bsky.social/xrpc/com.atproto.server.createSession',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifier:SOCIAL_CONFIG.bluesky.identifier,password:SOCIAL_CONFIG.bluesky.appPassword})});
-   if(sr.ok){const sess=await sr.json();
-    const r=await fetch('https://bsky.social/xrpc/app.bsky.feed.searchPosts?q='+encodeURIComponent('AI')+'&limit=25&sort=top',{headers:{Authorization:'Bearer '+sess.accessJwt}});
-    if(r.ok){const d=await r.json();
-     (d.posts||[]).filter(x=>x.record&&x.record.text&&AI_RE.test(x.record.text)).slice(0,10).forEach(x=>{
-      const handle=(x.author&&x.author.handle)||'bsky.app';
-      const rkey=(x.uri||'').split('/').pop();
-      const link='https://bsky.app/profile/'+handle+'/post/'+rkey;
-      const it=norm({title:x.record.text.replace(/\s+/g,' ').slice(0,140),link,desc:x.record.text.slice(0,500),date:x.record.createdAt,img:''},{name:'Bluesky @'+handle,kind:'bsky'});
-      it.id='bsky:'+x.uri;it.likes=x.likeCount||0;it.reposts=x.repostCount||0;out.push(it)})}}}catch(e){}}
  if(out.length){socialItems=out;scheduleFeedRender()}
 }
 async function loadReddit(){const res=await Promise.allSettled(REDDIT_FEEDS.map(f=>fetchFeed({...f,kind:'reddit'})));
@@ -911,7 +900,7 @@ function imgTag(it,cls,fbcls,eager){
  const urls=imgUrls(it);
  /* deterministic crop variation so even a reused scene never looks identical */
  const pos=['50% 50%','50% 28%','50% 72%','28% 50%','72% 50%'][hashStr(it.link||it.title||'')%5];
- return `<img class="${cls}" style="object-position:${pos}" src="${esc(urls[0])}" loading="${eager?'eager':'lazy'}"${eager?' fetchpriority="high"':''} decoding="async" referrerpolicy="no-referrer" alt="" data-fb="${esc((urls[0].startsWith('data:')?[]:urls.slice(1,3)).join('|'))}" onerror="imgFail(this)">`}
+ return `<img class="${cls}" style="object-position:${pos}" src="${esc(safeImg(urls[0]))}" loading="${eager?'eager':'lazy'}"${eager?' fetchpriority="high"':''} decoding="async" referrerpolicy="no-referrer" alt="" data-fb="${esc((urls[0].startsWith('data:')?[]:urls.slice(1,3)).join('|'))}" onerror="imgFail(this)">`}
 function imgFail(el){
  /* O(1): fallback chain from imgUrls() already reserves a unique local
     photo per card, so no DOM scan here (the old scan of every <img> per
@@ -1023,7 +1012,7 @@ function toggleTool(i){
   ${gal.length?`<div class="toolgallery">${gal.map(z=>`<figure><img src="${esc(z.f)}" alt="" loading="lazy" decoding="async"><figcaption>${esc(z.by)} · ${esc(z.lic)} · Wikimedia Commons</figcaption></figure>`).join('')}</div><p style="font-size:11px;color:var(--mut)">${esc(L.imgNote)}</p>`:''}
   <div class="versionbox"><b>${esc(x.version||'')}</b><br>${esc(x.access||'')}</div>
   <div class="toolmeta-grid"><span><small>${esc(L.cat)}</small><b>${esc(x.category||'')}</b></span><span><small>${esc(L.ptype)}</small><b>${esc(x.pricingType||'')}</b></span><span><small>${esc(L.pop)}</small><b>🔥 ${esc(String(x.popularity||''))}/100</b></span></div>
-  <p style="font-size:12px">${esc(L.offsite)}: <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--acc2);font-weight:700">${esc(x.domain)} ↗</a></p>
+  <p style="font-size:12px">${esc(L.offsite)}: <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer" style="color:var(--acc2);font-weight:700">${esc(x.domain)} ↗</a></p>
   <h4>${esc(L.version)}</h4><p>${esc(x.reality||toolPick(x,'price'))}</p>
   <div class="freealt"><span class="fbadge">★ ${esc(L.freeAlt)} · ${esc(x.altBadge)}</span><br><b>${esc(x.alt)}</b><p>${esc(toolPick(x,'altWhy'))}</p></div>
   <h4>${esc(L.mostUsed)}</h4><p>${esc(x.useCat)} — ${esc(toolPick(x,'mostUsed'))}</p>
@@ -1344,7 +1333,7 @@ function openItem(id,keep){const it=find(id);if(!it)return;openId=id;
  <div class="keypoints"><b>${esc(t('keyPoints'))}</b><ul>${keyPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
  <div class="whyline"><b>${esc(t('whyImportant'))}</b><br>${esc(whyCat(it.cat))}</div>
  ${(it.vid||ytId(it.link))?`<div class="sheetplay" id="sheetplayer"><button onclick="playSheetVideo('${esc(it.vid||ytId(it.link))}')">${esc(t('videoHere'))}</button></div><div class="acts" style="margin-top:0"><a class="btn" style="background:#ff0033" href="https://www.youtube.com/watch?v=${esc(it.vid||ytId(it.link))}" target="_blank" rel="noopener">${esc(t('watchYouTubeShort'))}</a></div>`:''}
- <div class="acts"><a class="btn" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(t('readOriginal'))}</a>
+ <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">${esc(t('readOriginal'))}</a>
  <button class="btn ghost" onclick="toggleBm('${esc(it.id)}');closeSheet()">${bookmarks.some(b=>b.id===it.id)?esc(t('savedBtn')):esc(t('save'))}</button>
  <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">${esc(t('share'))}</button></div>
  ${communitySection(it)}<p class="note">${esc(t('headlineNote'))}<br>Source: ${esc(it.source)} · ${fmtDate(it.time)}. ${hasRealImg(it)?esc(t('sourceNoteReal')):esc(t('sourceNoteStock',{by:stockFor(it).by,lic:stockFor(it).lic}))} ${esc(t('sourceNoteTail'))}</p>`;
@@ -1370,7 +1359,7 @@ function shareUrls(it){
   email:'mailto:?subject='+enc(p.title)+'&body='+enc(p.text)}}
 function shareItem(id){const it=find(id);if(!it)return;shareId=id;
  const u=shareUrls(it);
- const opt=(href,bg,ico,label,extra)=>`<a class="share-opt" href="${esc(href)}" ${extra||'target="_blank" rel="noopener"'} onclick="closeShare()"><span class="share-ico" style="background:${bg}">${ico}</span>${esc(label)}</a>`;
+ const opt=(href,bg,ico,label,extra)=>`<a class="share-opt" href="${esc(safeUrl(href))}" ${extra||'target="_blank" rel="noopener"'} onclick="closeShare()"><span class="share-ico" style="background:${bg}">${ico}</span>${esc(label)}</a>`;
  $('sharemenu').innerHTML=`<div class="grab"></div><h3>${esc(t('shareTitle'))}</h3><div class="share-sub">${esc(it.title)} · ${esc(it.source)}</div>
  <div class="share-grid">
   <button class="share-opt" onclick="nativeShare()"><span class="share-ico" style="background:var(--grad)">↗</span>${esc(t('shareMore'))}</button>
