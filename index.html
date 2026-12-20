@@ -512,6 +512,84 @@ header{border-bottom:3px double var(--txt);box-shadow:none}
 #nav button,#maintabs button{touch-action:manipulation;cursor:pointer}
 body:not(.reels-mode) .vtoggle{display:none!important}
 .sheet-x{position:sticky;top:0;float:right;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:18px;font-weight:900;cursor:pointer}
+/* ===== rk-v53 responsive fit: one shell width at every size =====
+   Phone small/large, tablet, laptop, desktop/Windows, landscape.
+   Fixes conflicting breakpoints (body 860 vs nav 1120 on desktop). */
+:root{--shell:560px;--gutter:16px}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{max-width:var(--shell);margin-inline:auto}
+header{padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(var(--gutter),env(safe-area-inset-right))}
+main{padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(var(--gutter),env(safe-area-inset-right));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+nav#nav,.sheet,.searchbox,#onboard,#langpick,#themepick,.legalbox{width:min(100%,var(--shell));max-width:var(--shell)}
+#catnav{max-width:100%}
+.logo-row{min-width:0}.logo-row>div{min-width:0}.logo-row h1{overflow-wrap:break-word}
+h1,h2,h3,p,button{overflow-wrap:break-word}
+.hero img{height:auto;aspect-ratio:16/10;max-height:460px}
+.card .cimg{height:auto;aspect-ratio:16/9}
+.sheet img.big{height:auto;aspect-ratio:16/9;max-height:340px}
+.vcard{flex-basis:min(82vw,340px)}
+.trendcard{flex-basis:min(72vw,230px)}
+.fythumb{flex-basis:clamp(84px,26vw,120px);width:clamp(84px,26vw,120px)}
+.share-menu{width:min(100%,560px)}
+.share-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.installbar{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 24px),560px);max-width:560px}
+.toast{width:max-content;max-width:calc(100% - 32px)}
+#onboard{overflow-y:auto;justify-content:safe center}
+.cropstage{width:min(220px,70vw);height:auto;aspect-ratio:1}
+.toolmeta-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.statgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reelwrap{height:100dvh;width:min(100%,520px);max-width:520px;margin-inline:auto}
+body.reels-mode nav#nav{width:min(100%,520px);max-width:520px}
+body.reels-mode main{padding:0}
+.igcard{padding-inline:16px}
+pre,table{display:block;max-width:100%;overflow-x:auto}
+@media (max-width:380px){
+  :root{--gutter:12px}
+  h1{font-size:19px}.logo{width:32px;height:32px}
+  .iconbtn{min-width:40px;min-height:40px;width:40px;height:40px}
+  .maintabs button{font-size:13.5px;padding-inline:4px}
+  .toolhead{padding:12px;gap:10px}.toolava{width:56px;height:56px}
+  .share-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toolmeta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero img{aspect-ratio:4/3}
+  .palgrid{grid-template-columns:1fr 1fr}
+  .langgrid{grid-template-columns:1fr 1fr}
+  .cropstage{width:min(200px,72vw)}
+}
+@media (min-width:600px){
+  :root{--shell:820px;--gutter:24px}
+  .sheet{width:min(100%,720px);max-width:720px}
+  .searchbox{width:min(100%,820px)}
+  #home,#saved,#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+  #home>*,#saved>*,#results>*{grid-column:1/-1;min-width:0}
+  #home>.card,#saved>.card,#results>.card{grid-column:span 1;width:auto;margin-right:0}
+  .hero img{aspect-ratio:21/10}
+  .palgrid{max-width:560px}
+  .langgrid{max-width:560px}
+}
+@media (min-width:900px){
+  :root{--shell:1080px;--gutter:32px}
+  nav#nav{border-radius:18px 18px 0 0}
+  nav#nav button{flex-direction:row;justify-content:center;gap:8px;font-size:13px}
+  .sheet{border-radius:16px;bottom:24px;max-height:calc(100dvh - 48px)}
+  #view-tools,#view-profile{max-width:880px;margin-inline:auto}
+  .palgrid{max-width:640px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .langgrid{max-width:760px;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1280px){
+  :root{--shell:1200px}
+  #home,#saved,#results{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1600px){:root{--shell:1280px}}
+@media (max-height:520px) and (orientation:landscape){
+  header{padding-top:8px;padding-bottom:6px}
+  .maintabs{margin-top:6px}.maintabs button{min-height:38px;padding-block:6px}
+  .hero img{aspect-ratio:21/9;max-height:62dvh}
+  #onboard{justify-content:flex-start;padding-top:18px}
+  .ob-logo{width:56px;height:56px;font-size:28px;margin-bottom:10px}
+  .reel .rt{bottom:calc(70px + env(safe-area-inset-bottom))}
+  .rail{bottom:calc(76px + env(safe-area-inset-bottom));gap:8px}
+}
 </style></head><body>
 
 <div id="onboard" role="dialog" aria-label="Welcome to RozKhabarAI">
