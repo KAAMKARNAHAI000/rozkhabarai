@@ -1679,12 +1679,12 @@ function usernameStatus(v){const u=normUsername(v);
  if(u.length<3)return{ok:false,msg:'Username kam se kam 3 letters ka ho'};
  if(!/^[a-z]/.test(u))return{ok:false,msg:'Username letter se shuru ho'};
  if(/\.\.|^\.|\.$/.test(u))return{ok:false,msg:'Dot shuru/end ya double dot nahi chalega'};
- if(RESERVED_USERNAMES.includes(u)&&u!==normUsername(prefs.username))return{ok:false,msg:'@'+u+' reserved hai — dusra username choose karo'};
+ if(RESERVED_USERNAMES.includes(u))return{ok:false,msg:'@'+u+' reserved hai — dusra username choose karo'};
  const taken=new Set();Object.values(comments||{}).flat().forEach(c=>{if(c.username)taken.add(normUsername(c.username));(c.replies||[]).forEach(r=>{if(r.username)taken.add(normUsername(r.username))})});
  if(taken.has(u)&&u!==normUsername(prefs.username))return{ok:false,msg:'@'+u+' is device par pehle se liya gaya hai'};
  return{ok:true,msg:'@'+u+' available hai ✓ (global pakka check backend ke baad)'}}
 let _profileSaveT=null;
-function autosaveProfile(){preserveProfileForm();const u=$('pusername');if(u)prefs.username=normUsername(u.value);
+function autosaveProfile(){const oldUser=prefs.username;preserveProfileForm();const u=$('pusername');if(u){const r=usernameStatus(u.value);prefs.username=(r.ok||!normUsername(u.value))?normUsername(u.value):oldUser}
  clearTimeout(_profileSaveT);_profileSaveT=setTimeout(()=>{try{store.set('aip_prefs',prefs)}catch(e){}
   const h=$('prof-name-live');if(h)h.textContent=myName();
   const uh=$('prof-user-live');if(uh)uh.textContent=prefs.username?'@'+prefs.username:'@username choose karo';
