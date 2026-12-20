@@ -594,6 +594,7 @@ pre,table{display:block;max-width:100%;overflow-x:auto}
 }
 
 /* rk-v58: News category bar sirf News tab par; AI tab mein sirf do sub-tab */
+/* rk-v59: News tab mein AI & Tech category nahi — AI khabar sirf AI News & Tools tab mein; Top feed se AI duplicate hata diya */
 body:not(.view-home) #catnav{display:none!important}
 #aisubnav button{flex:1;text-align:center}
 /* rk-v55 AI News & Tools sub-sections */
@@ -979,8 +980,9 @@ function titleSimilar(x,y){
  return common>=4&&common/Math.min(A.size,B.length)>0.8;
 }
 
-const SECTIONS=[['top','Top'],['india','India'],['politics','Politics'],['ai','AI & Tech'],['trending','Trending'],['business','Business'],['world','World'],['science','Science'],['entertainment','Entertainment'],['sports','Sports']];
-const SEC_LABEL=Object.fromEntries(SECTIONS);
+/* rk-v59: AI & Tech News category bar se hata diya — AI news sirf AI News & Tools > AI Global News mein milegi */
+const SECTIONS=[['top','Top'],['india','India'],['politics','Politics'],['trending','Trending'],['business','Business'],['world','World'],['science','Science'],['entertainment','Entertainment'],['sports','Sports']];
+const SEC_LABEL={...Object.fromEntries(SECTIONS),ai:'AI'};
 const SEC_RULES=[
  ['politics',/\b(modi|parliament|lok sabha|rajya sabha|election|bjp|congress|aap\b|rahul gandhi|amit shah|chief minister|prime minister|government|minister|cabinet|vidhan sabha|assembly polls?|voter|opposition|coalition)\b/i],
  ['ai',/\b(ai|artificial intelligence|chatgpt|gemini|claude|openai|anthropic|llm|machine learning|deepmind|generative ai|genai|nvidia|robot|chatbot)\b/i],
@@ -1010,11 +1012,18 @@ function setSection(k){
  if(curView!=='home')switchView('home');
  markDirty('home');renderHome();window.scrollTo(0,0);
 }
+function itemSections(it){return it.sections||sectionsOf(it)}
+function isAIItem(it){return it.section==='ai'||itemSections(it).includes('ai')}
+/* News tab = general khabar; AI-tagged story yahan duplicate nahi hogi,
+   woh sirf AI News & Tools > AI Global News mein dikhegi. */
+function newsItems(){return items.filter(i=>!isAIItem(i))}
 function sectionItems(k){
+ if(k==='ai')return items.filter(isAIItem); /* search intent 'AI' ke liye */
  if(k==='trending')return trendingIndiaItems(40);
- if(k==='top')return items;
- return items.filter(i=>(i.sections||sectionsOf(i)).includes(k));
+ if(k==='top')return newsItems();
+ return newsItems().filter(i=>itemSections(i).includes(k));
 }
+function sectionBadge(it){return itemSections(it).filter(x=>x!=='ai').map(x=>SEC_LABEL[x]||x).join(' · ')||catLabel(it.cat)}
 function storyClusters(list){
  const used=new Set(),clusters=[];
  for(const it of list){
@@ -1033,7 +1042,7 @@ function storyClusters(list){
 }
 function trendingIndiaItems(limit){
  const now=Date.now();
- const pool=items.filter(i=>now-i.time<72*36e5&&((i.sections||[]).some(x=>['india','politics','business','entertainment','sports'].includes(x))));
+ const pool=newsItems().filter(i=>now-i.time<72*36e5&&((i.sections||[]).some(x=>['india','politics','business','entertainment','sports'].includes(x))));
  const scored=storyClusters(pool).map(g=>{
   const it=g.slice().sort((a,b)=>((b.img?1:0)-(a.img?1:0))||b.time-a.time)[0];
   const sources=new Set(g.map(x=>x.source)).size;
@@ -1049,7 +1058,7 @@ function trendingIndiaItems(limit){
 function trendingIndiaSection(){
  const list=trendingIndiaItems(5);if(!list.length)return '';
  return `<div class="sec">Trending in India <small>recency + kitne sources ek saath chala rahe hain — koi fake views nahi</small></div>`
-  +list.map((it,i)=>`<div class="ti-row" onclick="openItem('${esc(it.id)}')"><div class="ti-rank">${i+1}</div><div style="flex:1;min-width:0"><h3>${esc(it.title)}</h3><div class="ti-why">${esc(it.source)} · ${ago(it.time)}${it._trendSources>1?' · '+it._trendSources+' sources ek saath':''} · ${(it.sections||[]).map(x=>SEC_LABEL[x]||x).join(', ')}</div></div></div>`).join('');
+  +list.map((it,i)=>`<div class="ti-row" onclick="openItem('${esc(it.id)}')"><div class="ti-rank">${i+1}</div><div style="flex:1;min-width:0"><h3>${esc(it.title)}</h3><div class="ti-why">${esc(it.source)} · ${ago(it.time)}${it._trendSources>1?' · '+it._trendSources+' sources ek saath':''} · ${(it.sections||[]).filter(x=>x!=='ai').map(x=>SEC_LABEL[x]||x).join(', ')}</div></div></div>`).join('');
 }
 function statusLabel(it){
  const txt=(it.title||'')+' '+(it.desc||'');
@@ -1321,7 +1330,7 @@ function bmBtn(it){const s=bookmarks.some(b=>b.id===it.id);return `<button class
 function indiaAIBadge(it){const sec=it.sections||sectionsOf(it);return sec.includes('ai')&&sec.includes('india')?'<span class="indiabadge">🇮🇳 India</span>':''}
 function card(it){return `<article class="card" onclick="openItem('${esc(it.id)}')">
  <div class="cimg">${imgTag(it,'','',false)}<div class="cshade"></div>
- <div class="cbadges"><span><span class="catbadge">${esc((it.sections||[]).map(x=>SEC_LABEL[x]||x).join(' · ')||catLabel(it.cat))}</span>${indiaAIBadge(it)}</span><span class="ctime">${ago(it.time)}</span></div>
+ <div class="cbadges"><span><span class="catbadge">${esc(sectionBadge(it))}</span>${indiaAIBadge(it)}</span><span class="ctime">${ago(it.time)}</span></div>
  <div class="chead"><h3>${esc(it.title)}</h3></div></div>
  <div class="cbody"><div style="flex:1;min-width:0">${it.summary?`<p>${esc(it.summary)}</p>`:''}
  <div class="meta"><span class="src">${esc(it.subreddit||it.source)}</span>${it.author?`·<span class="auth">u/${esc(it.author)}</span>`:''}·<span>${fmtDate(it.time)}</span>·<span>${ago(it.time)}</span>${it.alsoSources&&it.alsoSources.length?`·<span>+${it.alsoSources.length} aur source</span>`:''}${statusLabel(it)?` <span class="statuschip">${esc(statusLabel(it))}</span>`:''}</div></div>${shareBtn(it)}${bmBtn(it)}</div></article>`}
@@ -1514,7 +1523,7 @@ let homeLimit=14;let _homeDirty=true,_toolsDirty=true;
 function markDirty(v){if(v==='home')_homeDirty=true;if(v==='tools')_toolsDirty=true}
 function heroCard(h){
  return `<div class="hero" onclick="openItem('${esc(h.id)}')">${shareBtn(h,'hero-share')}${imgTag(h,'','','eager')}<div class="shade"></div>
- <div class="ht"><span class="badge">${esc(t('latest'))}</span> <span class="catbadge">${esc((h.sections||[]).map(x=>SEC_LABEL[x]||x).join(' · ')||catLabel(h.cat))}</span>${indiaAIBadge(h)}<h2>${esc(h.title)}</h2><div class="meta"><span class="src">${esc(h.source)}</span>·<span>${fmtDate(h.time)}</span>·<span>${ago(h.time)}</span></div></div></div>`;
+ <div class="ht"><span class="badge">${esc(t('latest'))}</span> <span class="catbadge">${esc(sectionBadge(h))}</span>${indiaAIBadge(h)}<h2>${esc(h.title)}</h2><div class="meta"><span class="src">${esc(h.source)}</span>·<span>${fmtDate(h.time)}</span>·<span>${ago(h.time)}</span></div></div></div>`;
 }
 function renderHome(){if(!_homeDirty&&$('home').children.length)return;_homeDirty=false;beginImgPass();renderCatNav();
  if(!items.length){$('home').innerHTML=loadState==='error'?'<div class="empty">😕 '+esc(t('newsLoadFail'))+'<br>'+esc(t('checkInternet'))+'<br><br><button class="btn" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>':'<div class="skel"></div>'.repeat(4);return}
@@ -1530,7 +1539,9 @@ function renderHome(){if(!_homeDirty&&$('home').children.length)return;_homeDirt
    +(list.length>homeLimit?`<button type="button" class="btn ghost showmore" onclick="showMoreHome()">${esc(t('showMore'))} (${list.length-homeLimit})</button>`:'')
    +legalFooter();return;
  }
- const list=items,h=list[0],rest=list.slice(1,homeLimit);
+ const list=sectionItems('top');
+ if(!list.length){$('home').innerHTML=banner+viralSection()+'<div class="empty">General khabar abhi load ho rahi hai.<br><br><button class="btn" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>'+legalFooter();return}
+ const h=list[0],rest=list.slice(1,homeLimit);
  $('home').innerHTML=banner+briefingCard()+forYouSection()+trendingIndiaSection()+trendingSection()+viralSection()+`<div class="sec">${esc(t('topStory'))} <small>${esc(t('autoUpdated'))}</small></div>`
  +heroCard(h)
  +`<div class="sec">${esc(t('latestNews'))}</div><div id="latest-list">`+rest.map(card).join('')+'</div>'
@@ -2121,7 +2132,7 @@ function closeThemePicker(){$('themepick').classList.remove('on');store.set('rk_
 const AUTH_CONFIG={googleClientId:'',appleServiceId:'',backendUrl:''};
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios');
 function authState(){return store.get('rk_auth',null)}
-const OB_STEPS=[['📰 Roz ki poori khabar','India, Politics, AI & Technology, Business, World, Science, Entertainment aur Sports — 37 bade sources se live, exact publisher photo ke saath.'],
+const OB_STEPS=[['📰 Roz ki poori khabar','India, Politics, Trending, Business, World, Science, Entertainment aur Sports — 37 bade sources se live, exact publisher photo ke saath. AI ki khabar alag AI News & Tools tab mein milegi.'],
 ['🧰 AI Tools ranking','India ke sabse famous AI tools ek-ek karke ranked, real logo ke saath — aur har paid tool ka free alternative bhi.'],
 ['🎬 Videos + Guest ID','AI creators ke Reels-style videos. Guest ID sirf ek baar banta hai — dobara open karne par phir nahi poochhenge. Profile se Logout karne par sab refresh ho jayega.']];
 let obIx=0;
@@ -2156,10 +2167,10 @@ function streak(){let n=0,d=new Date();while(analytics.days[d.toISOString().slic
 function interestChips(host){return INTERESTS.map(([id,label])=>`<button type="button" class="intchip ${interests.includes(id)?'on':''}" onclick="toggleInterest('${id}')">${label}</button>`).join('')}
 function toggleInterest(id){interests=interests.includes(id)?interests.filter(x=>x!==id):[...interests,id];store.set('rk_interests',interests);document.querySelectorAll('#ob-interests,#prof-interests,#home-interests').forEach(h=>h.innerHTML=interestChips());markDirty('home');if(document.querySelector('#view-home.on'))renderHome();if(document.querySelector('#view-profile.on'))renderProfile()}
 function scoreItem(it){let sc=Math.max(0,48-(Date.now()-it.time)/36e5);const txt=(it.title+' '+it.desc+' '+(it.cats||[]).join(' ')).toLowerCase();interests.forEach(i=>{if((it.cats||[]).includes(i)||txt.includes(i.toLowerCase().replace(' & apps','')))sc+=35});if(bookmarks.some(b=>b.source===it.source))sc+=8;return sc}
-function forYouSection(){const list=[...items].sort((a,b)=>scoreItem(b)-scoreItem(a)).slice(0,5);if(!list.length)return '';
+function forYouSection(){const list=newsItems().sort((a,b)=>scoreItem(b)-scoreItem(a)).slice(0,5);if(!list.length)return '';
  return `<div class="sec">✨ For You <small>${interests.length?esc(interests.join(' · ')):'interests choose karo, feed personal hogi'}</small></div><div class="introw" id="home-interests">${interestChips()}</div>`+list.map(it=>`<div class="fyrow" onclick="openItem('${esc(it.id)}')">${imgTag(it,'fythumb','',false)}<div class="fybody"><span class="pill">${esc(catLabel(it.cat))}</span><b style="display:block">${esc(it.title)}</b><small>${esc(it.source)} · ${fmtDate(it.time)} · ${ago(it.time)}</small></div><span>›</span></div>`).join('')}
-function briefingCard(){const top=[...items].sort((a,b)=>scoreItem(b)-scoreItem(a)).slice(0,3);const date=new Date().toLocaleDateString(langObj().html,{weekday:'long',day:'numeric',month:'long'});
- return `<section class="brief"><div class="row"><span class="pill">☀️ Daily AI Briefing</span><span class="pill">🔥 ${streak()} day streak</span></div><h3>${esc(date)}</h3><p><small>Last updated: ${new Date(+(localStorage.getItem('rk_last_update')||Date.now())).toLocaleString(langObj().html,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></p><p>${top.map((x,i)=>`${i+1}. ${esc(x.title)}`).join('<br>')||'Aaj ki top AI khabar load ho rahi hai…'}</p><div style="height:12px"></div><div class="row"><button class="btn" onclick="switchView('videos')">🎬 Aaj ke videos</button><button class="btn ghost" onclick="switchView('tools')">🏆 Top tools</button></div></section>`}
+function briefingCard(){const top=newsItems().sort((a,b)=>scoreItem(b)-scoreItem(a)).slice(0,3);const date=new Date().toLocaleDateString(langObj().html,{weekday:'long',day:'numeric',month:'long'});
+ return `<section class="brief"><div class="row"><span class="pill">☀️ Daily Briefing</span><span class="pill">🔥 ${streak()} day streak</span></div><h3>${esc(date)}</h3><p><small>Last updated: ${new Date(+(localStorage.getItem('rk_last_update')||Date.now())).toLocaleString(langObj().html,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></p><p>${top.map((x,i)=>`${i+1}. ${esc(x.title)}`).join('<br>')||'Aaj ki top khabar load ho rahi hai…'}</p><div style="height:12px"></div><div class="row"><button class="btn" onclick="switchView('videos')">🎬 Aaj ke videos</button><button class="btn ghost" onclick="switchView('tools')">🏆 Top tools</button></div></section>`}
 function trendingSection(){const v=viralItems().slice(0,6);if(!v.length)return '';
  return `<div class="sec">📈 Trending Discovery <small>Reddit · YouTube · Instagram signals, cross-verified</small></div><div class="trendrail">`+v.map(x=>`<div class="trendcard" onclick="openItem('${esc(x.it.id)}')">${imgTag(x.it,'trendthumb','',false)}<span class="pill">🔵 Viral</span><div style="height:8px"></div><b>${esc(x.it.title)}</b><small>${esc(x.it.source)} · ${fmtDate(x.it.time)}</small></div>`).join('')+`</div>`}
 /* ===== Profile DP / bio / account + community v2 (rk-v40) =====
