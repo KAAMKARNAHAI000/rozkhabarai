@@ -2201,26 +2201,36 @@ function trendingSection(){const v=viralItems().slice(0,6);if(!v.length)return '
    Device-only until backend: DP is resized+cropped on-device and stored
    as a small data URL in localStorage. Nothing is uploaded anywhere. */
 function myName(){return (prefs.name||'').trim()||'Guest'}
-const RESERVED_USERNAMES=['admin','rozkhabarai','arcturia','arcturiastudio','prince','dhiraj','support','official','news','google','apple','chatgpt','gemini','openai','meta','instagram','youtube','system','moderator','guest'];
+/* rk-v61 username fix: sirf official/brand naam reserved hain.
+   Pehle @prince/@dhiraj bhi reserved the, isliye sabse pehle user ko bhi
+   galat 'already used by someone else' milta tha — woh naam ab claim ho sakte hain. */
+const RESERVED_USERNAMES=['admin','rozkhabarai','arcturia','arcturiastudio','support','official','system','moderator','google','apple','chatgpt','gemini','openai','meta','instagram','youtube'];
 function normUsername(v){return String(v||'').trim().toLowerCase().replace(/^@+/,'').replace(/[^a-z0-9._]/g,'').slice(0,24)}
-function takenUsernames(){const taken=new Set(RESERVED_USERNAMES);
- try{(store.get('rk_usernames_taken',[])||[]).forEach(u=>taken.add(normUsername(u)))}catch(e){}
- Object.values(comments||{}).flat().forEach(c=>{if(c.username)taken.add(normUsername(c.username));(c.replies||[]).forEach(r=>{if(r.username)taken.add(normUsername(r.username))})});
+function ownUsernames(){const own=new Set();const a=authState();
+ [prefs.username,a&&a.username].forEach(u=>{u=normUsername(u);if(u)own.add(u)});return own}
+function takenUsernames(){const taken=new Set();const own=ownUsernames();
+ try{(store.get('rk_usernames_taken',[])||[]).forEach(u=>{u=normUsername(u);if(u&&!own.has(u))taken.add(u)})}catch(e){}
+ Object.values(comments||{}).flat().forEach(c=>{[c].concat(c.replies||[]).forEach(x=>{const u=normUsername(x.username);if(u&&!own.has(u))taken.add(u)})});
  return taken}
-function claimUsername(u){u=normUsername(u);if(!u)return;
- try{const list=new Set(store.get('rk_usernames_taken',[])||[]);list.add(u);store.set('rk_usernames_taken',[...list])}catch(e){}
+function claimUsername(u,prev){u=normUsername(u);if(!u)return;
+ try{const list=new Set((store.get('rk_usernames_taken',[])||[]).map(normUsername));
+  /* typing ke beech claim hue adhoore/purane naam registry mein atke na rahen */
+  const p=normUsername(prev);if(p&&p!==u)list.delete(p);
+  list.add(u);store.set('rk_usernames_taken',[...list])}catch(e){}
  /* username set = account pakka: dobara login/onboarding nahi mangega */
  if(!authState())store.set('rk_auth',{provider:'guest',username:u,at:Date.now()})}
 function usernameStatus(v,own){const u=normUsername(v);const mine=normUsername(own!==undefined?own:(prefs.username||''));
- if(!u)return{ok:false,msg:'Username likho — jaise @prince.kumar'};
+ if(!u)return{ok:false,msg:'Username likho — jaise @tumhara.naam'};
  if(u.length<3)return{ok:false,msg:'Username kam se kam 3 letters ka ho'};
  if(!/^[a-z]/.test(u))return{ok:false,msg:'Username letter se shuru ho'};
  if(/\.\.|^\.|\.$/.test(u))return{ok:false,msg:'Dot shuru/end ya double dot nahi chalega'};
- if(u!==mine&&takenUsernames().has(u))return{ok:false,msg:'@'+u+' already used by someone else — dusra username choose karo'};
- return{ok:true,msg:'@'+u+' available hai ✓ (is device + reserved list par check; poori duniya ka pakka check backend ke baad)'}}
+ if(u===mine)return{ok:true,msg:'@'+u+' tumhara username hai ✓'};
+ if(RESERVED_USERNAMES.includes(u))return{ok:false,msg:'@'+u+' official/brand ke liye reserved hai — apna naam wala username choose karo'};
+ if(takenUsernames().has(u))return{ok:false,msg:'@'+u+' already used by someone else — dusra username choose karo'};
+ return{ok:true,msg:'@'+u+' available hai ✓ (is device par check; poori duniya ka pakka check backend ke baad)'}}
 let _profileSaveT=null;
 function autosaveProfile(){const oldUser=prefs.username;const u=$('pusername');const r0=u?usernameStatus(u.value,oldUser):null;preserveProfileForm();if(u){prefs.username=(r0.ok||!normUsername(u.value))?normUsername(u.value):oldUser}
- clearTimeout(_profileSaveT);_profileSaveT=setTimeout(()=>{try{store.set('aip_prefs',prefs);if(prefs.username)claimUsername(prefs.username)}catch(e){}
+ clearTimeout(_profileSaveT);_profileSaveT=setTimeout(()=>{try{store.set('aip_prefs',prefs);if(prefs.username)claimUsername(prefs.username,oldUser)}catch(e){}
   const h=$('prof-name-live');if(h)h.textContent=myName();
   const uh=$('prof-user-live');if(uh)uh.textContent=prefs.username?'@'+prefs.username:'@username choose karo';
   const st=$('username-status');if(st&&u){const r=usernameStatus(u.value,oldUser);st.textContent=r.msg;st.style.color=r.ok?'#2ee6a8':'#ff9f43'}},250)}
@@ -2229,9 +2239,9 @@ function avatarHtml(name,dp,cls){const d=dp&&String(dp).startsWith('data:image/'
  return `<span class="avatar ${cls||'av-sm'}" aria-hidden="true">${d?`<img src="${d}" alt="">`:esc(initials(name))}</span>`}
 function myCommentCount(){return Object.values(comments||{}).reduce((n,cs)=>n+(cs||[]).reduce((m,c)=>m+1+((c.replies||[]).length),0),0)}
 let _crop=null; /* {img,scale,x,y} while DP cropper open */
-function saveProfile(){const u=$('pusername');if(u&&u.value.trim()){const r=usernameStatus(u.value);if(!r.ok){toast(r.msg);return}}preserveProfileForm();const n=$('pname'),b=$('pbio');
+function saveProfile(){const oldUser=prefs.username;const u=$('pusername');if(u&&u.value.trim()){const r=usernameStatus(u.value,oldUser);if(!r.ok){toast(r.msg);return}}preserveProfileForm();const n=$('pname'),b=$('pbio');
  prefs.name=(n?n.value:'').trim().slice(0,40);prefs.bio=(b?b.value:'').trim().slice(0,120);
- try{store.set('aip_prefs',prefs);if(prefs.username)claimUsername(prefs.username)}catch(e){toast('Storage full hai — DP chhota karo');return}
+ try{store.set('aip_prefs',prefs);if(prefs.username)claimUsername(prefs.username,oldUser)}catch(e){toast('Storage full hai — DP chhota karo');return}
  renderProfile();toast('Profile save ho gaya ✓')}
 function dpPick(input){const f=input.files&&input.files[0];input.value='';if(!f)return;
  if(!/^image\//.test(f.type)){toast('Photo file choose karo');return}
