@@ -7,12 +7,12 @@
 <meta name="copyright" content="© 2026 Arcturia Studio. All rights reserved.">
 <meta name="rights" content="RozKhabarAI name, logo, app design, original summaries, rankings and share cards © 2026 Arcturia Studio. Third-party news, logos and videos belong to their respective owners.">
 <!-- © 2026 Arcturia Studio. All rights reserved. RozKhabarAI name, logo, design, original editorial summaries, rankings and share cards may not be copied, rebranded or commercially reused without written permission. Third-party content belongs to its respective owners. -->
-<title>RozKhabarAI — India ki khabar, AI ke saath</title>
+<title>RozKhabarAI — Sirf AI News & Tools</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="RozKhabarAI — India, Politics, AI & Technology, Business, World, Science, Entertainment aur Sports ki live khabar, famous AI tools ke saath.">
+<meta name="description" content="RozKhabarAI — sirf AI news aur information: Today AI Brief, famous AI tools ranking, My Tools follow aur AI videos.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="RozKhabarAI"><meta property="og:title" content="RozKhabarAI — Roz ki AI Khabar"><meta property="og:description" content="India ki live khabar — Politics, AI & Technology, Business, World, Science, Entertainment, Sports — plus famous AI tools and videos."><meta property="og:url" content="https://kaamkarnahai000.github.io/rozkhabarai/"><meta property="og:image" content="https://kaamkarnahai000.github.io/rozkhabarai/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RozKhabarAI"><meta property="og:title" content="RozKhabarAI — Roz ki AI Khabar"><meta property="og:description" content="Sirf AI news — kya badla, kisko milega, proof kahan. Today AI Brief + AI Tools ranking."><meta property="og:url" content="https://kaamkarnahai000.github.io/rozkhabarai/"><meta property="og:image" content="https://kaamkarnahai000.github.io/rozkhabarai/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -622,6 +622,20 @@ img{-webkit-user-drag:none;user-select:none}
 #aisubnav button.on{color:var(--acc);border-bottom-color:var(--acc)}
 .indiabadge{display:inline-block;background:#138808;color:#fff;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:5px 9px;border-radius:999px;margin-left:6px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .card .cimg{position:relative}
+/* rk-v66 Prince PDF: only AI news/info — Today brief, My Tools, Fact/Unknown */
+.todaybrief{border:2px solid var(--txt);background:var(--card);padding:16px;margin:12px 0}
+.todaybrief h2{font-family:Georgia,serif;font-size:24px;margin:4px 0}
+.todaybrief .tbrow{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.todaybrief .tbnum{font-family:Georgia,serif;font-size:22px;font-weight:900;color:var(--acc)}
+.honestlabel{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;color:var(--mut)}
+.mytools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mytoolchip{border:1px solid var(--txt);border-radius:999px;padding:8px 12px;font-weight:900;background:var(--card);color:var(--txt);cursor:pointer}
+.followbtn{border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;margin-top:10px}
+.followbtn.on{background:var(--acc);color:#fff}
+.factbox{border-left:4px solid #138808;background:var(--card);padding:12px;margin:12px 0}
+.unknownbox{border-left:4px solid #d97706;background:var(--card);padding:12px;margin:12px 0}
+.analysisbox{border-left:4px solid var(--acc);background:var(--card);padding:12px;margin:12px 0}
+.factbox ul,.unknownbox ul{margin:8px 0 0 18px}
 </style></head><body class="view-home">
 
 <div id="onboard" role="dialog" aria-label="Welcome to RozKhabarAI">
@@ -668,8 +682,8 @@ img{-webkit-user-drag:none;user-select:none}
  <button class="iconbtn" id="search-btn" onclick="openSearch()" aria-label="Search">⌕</button>
  <button class="iconbtn" id="refresh-btn" onclick="refresh(true)" aria-label="Refresh">↻</button></div>
  <div class="live"><span class="dot"></span><span id="status">Loading latest AI news…</span></div>
- <div class="maintabs" id="maintabs" role="tablist" aria-label="News or AI News and Tools"><button type="button" role="tab" data-main="home" class="on" onclick="event.stopPropagation();switchView('home')">📰 <span data-i18n="navNews">News</span></button><button type="button" role="tab" data-main="tools" onclick="event.stopPropagation();switchView('tools')">🧰 <span data-i18n="navTools">AI News &amp; Tools</span></button></div>
-<nav id="catnav" aria-label="News sections"></nav>
+ <div class="maintabs" id="maintabs" role="tablist" aria-label="Today AI brief or AI News and Tools"><button type="button" role="tab" data-main="home" class="on" onclick="event.stopPropagation();switchView('home')">☀️ <span>Today AI</span></button><button type="button" role="tab" data-main="tools" onclick="event.stopPropagation();switchView('tools')">🧰 <span data-i18n="navTools">AI News &amp; Tools</span></button></div>
+<nav id="catnav" aria-label="AI sections"></nav>
 </header>
 <main>
  <section class="view on" id="view-home"><div id="home"></div></section>
@@ -679,7 +693,7 @@ img{-webkit-user-drag:none;user-select:none}
  <section class="view" id="view-profile"><div id="profile"></div></section>
 </main>
 <nav id="nav">
- <button data-v="home" onclick="event.stopPropagation();switchView('home')" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="navNews">News</span></button>
+ <button data-v="home" onclick="event.stopPropagation();switchView('home')" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg><span>Today AI</span></button>
  <button data-v="tools" onclick="event.stopPropagation();switchView('tools')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span data-i18n="navTools">AI News &amp; Tools</span></button>
  <button data-v="videos" onclick="event.stopPropagation();switchView('videos')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span data-i18n="navVideos">Videos</span></button>
  <button data-v="saved" onclick="event.stopPropagation();switchView('saved')"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-i18n="navSaved">Saved</span></button>
@@ -736,6 +750,8 @@ window.__TOOL_LOGO_DATA__={};Object.keys(__IMG_DATA__).forEach(k=>{const m=k.mat
 /* ===== Sources: free public RSS (official blogs + reputable AI news). No API keys. ===== */
 /* rk-v64 news quality major: exact photos, full summary/key points, accurate categories, dedupe, fresh-only */
 const NEWS_FEEDS=[
+ /* rk-v66 Prince PDF: ONLY AI news/info — general categories removed.
+    India sources sirf AI-filtered chalengi. */
  {name:'OpenAI',section:'ai',url:'https://openai.com/news/rss.xml'},
  {name:'Google AI',section:'ai',url:'https://blog.google/technology/ai/rss/'},
  {name:'Google DeepMind',section:'ai',url:'https://deepmind.google/blog/rss.xml'},
@@ -747,36 +763,9 @@ const NEWS_FEEDS=[
  {name:'Microsoft AI',section:'ai',url:'https://blogs.microsoft.com/feed/',filterAI:true},
  {name:'NVIDIA Blog',section:'ai',url:'https://blogs.nvidia.com/feed/',filterAI:true},
  {name:'Meta AI',section:'ai',url:'https://about.fb.com/news/feed/',filterAI:true},
- {name:'PIB (Govt of India)',section:'india',url:'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3'},
- {name:'The Hindu',section:'india',url:'https://www.thehindu.com/news/national/feeder/default.rss'},
- {name:'Indian Express',section:'india',url:'https://indianexpress.com/section/india/feed/'},
- {name:'NDTV',section:'india',url:'https://feeds.feedburner.com/ndtvnews-top-stories'},
- {name:'Times of India',section:'india',url:'https://timesofindia.indiatimes.com/rssfeedstopstories.cms'},
- {name:'Hindustan Times',section:'india',url:'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml'},
- {name:'India Today',section:'india',url:'https://www.indiatoday.in/rss/1206514'},
- {name:'Scroll.in',section:'india',url:'https://feeds.feedburner.com/ScrollinArticles.rss'},
- {name:'Mint',section:'business',url:'https://www.livemint.com/rss/news'},
- {name:'Economic Times',section:'business',url:'https://economictimes.indiatimes.com/rssfeedstopstories.cms'},
- {name:'The Hindu Business',section:'business',url:'https://www.thehindu.com/business/feeder/default.rss'},
- {name:'Inc42',section:'business',url:'https://inc42.com/feed/'},
- {name:'YourStory',section:'business',url:'https://yourstory.com/feed'},
- {name:'BBC Business',section:'business',url:'https://feeds.bbci.co.uk/news/business/rss.xml'},
- {name:'BBC World',section:'world',url:'https://feeds.bbci.co.uk/news/world/rss.xml'},
- {name:'Al Jazeera',section:'world',url:'https://www.aljazeera.com/xml/rss/all.xml'},
- {name:'The Guardian',section:'world',url:'https://www.theguardian.com/world/rss'},
- {name:'BBC Science',section:'science',url:'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'},
- {name:'NASA',section:'science',url:'https://www.nasa.gov/rss/dyn/breaking_news.rss'},
- {name:'ScienceDaily',section:'science',url:'https://www.sciencedaily.com/rss/top/science.xml'},
- {name:'Bollywood Hungama',section:'entertainment',url:'https://www.bollywoodhungama.com/rss/news.xml'},
- {name:'Pinkvilla',section:'entertainment',url:'https://www.pinkvilla.com/rss.xml'},
- {name:'Variety',section:'entertainment',url:'https://variety.com/feed/'},
- {name:'ESPNcricinfo',section:'sports',url:'https://www.espncricinfo.com/rss/content/story/feeds/0.xml'},
- {name:'Sportstar',section:'sports',url:'https://sportstar.thehindu.com/feeder/default.rss'},
- {name:'BBC Sport',section:'sports',url:'https://feeds.bbci.co.uk/sport/rss.xml'},
- /* rk-v64 news quality: dedicated politics + India feeds (audit-verified) */
- {name:'Indian Express Politics',section:'politics',url:'https://indianexpress.com/section/political-pulse/feed/'},
- {name:'The Print Politics',section:'politics',url:'https://theprint.in/category/politics/feed/'},
- {name:'BBC India',section:'india',url:'https://feeds.bbci.co.uk/news/world/asia/india/rss.xml'},
+ {name:'Inc42',section:'ai',url:'https://inc42.com/feed/',filterAI:true},
+ {name:'YourStory',section:'ai',url:'https://yourstory.com/feed',filterAI:true},
+ {name:'PIB (Govt of India)',section:'ai',url:'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3',filterAI:true},
 ];
 /* ===== Social signals config (legal, official APIs only — no scraping) =====
    Hacker News: free Algolia API, no key needed (live below).
@@ -1023,9 +1012,9 @@ function rankFresh(list){const now=Date.now();return list.slice().sort((a,b)=>{
  const sc=x=>{const ageH=Math.max(0,(now-x.time)/36e5);return 100*Math.exp(-ageH/20)+(x.img?9:0)+Math.min(8,(x.desc||'').length/90)+((x.alsoSources||[]).length*5)};
  return sc(b)-sc(a)||b.time-a.time})}
 
-/* rk-v59: AI & Tech News category bar se hata diya — AI news sirf AI News & Tools > AI Global News mein milegi */
-const SECTIONS=[['top','Top'],['india','India'],['politics','Politics'],['trending','Trending'],['business','Business'],['world','World'],['science','Science'],['entertainment','Entertainment'],['sports','Sports']];
-const SEC_LABEL={...Object.fromEntries(SECTIONS),ai:'AI'};
+/* rk-v66 Prince PDF: general categories removed — sirf AI sections */
+const SECTIONS=[['today','Today'],['allai','All AI News'],['models','Models'],['toolsapps','Tools & Apps'],['indiaai','India AI'],['research','Research'],['aibusiness','AI Business'],['policy','AI Policy'],['robotics','Robotics'],['coding','Coding']];
+const SEC_LABEL={...Object.fromEntries(SECTIONS),ai:'AI',india:'India AI',top:'Today'};
 const SEC_RULES=[
  ['politics',/\b(modi|parliament|lok sabha|rajya sabha|election|bjp|congress|aap\b|rahul gandhi|amit shah|chief minister|prime minister|government|minister|cabinet|vidhan sabha|assembly polls?|voter|opposition|coalition)\b/i],
  ['ai',/\b(ai|artificial intelligence|chatgpt|gemini|claude|openai|anthropic|llm|machine learning|deepmind|generative ai|genai|nvidia|robot|chatbot)\b/i],
@@ -1045,10 +1034,10 @@ function sectionsOf(it){
  for(const[k,re]of SEC_RULES)if(re.test(title))out.add(k);
  if(out.has('politics')&&/\b(india|indian|modi|parliament|lok sabha|rajya sabha|bjp|congress|aap|delhi|chief minister|vidhan sabha)\b/i.test(title))out.add('india');
  if(it.section==='politics')out.add('india');
- if(!out.size)out.add('india');
+ if(!out.size)out.add('ai');
  return[...out];
 }
-let curSection='top';
+let curSection='today';
 function renderCatNav(){
  const el=$('catnav');if(!el)return;
  el.innerHTML=SECTIONS.map(([k,label])=>`<button type="button" class="${curSection===k?'on':''}" onclick="setSection('${k}')" aria-pressed="${curSection===k}">${label}</button>`).join('');
@@ -1059,17 +1048,19 @@ function setSection(k){
  markDirty('home');renderHome();window.scrollTo(0,0);
 }
 function itemSections(it){return it.sections||sectionsOf(it)}
-function isAIItem(it){return it.section==='ai'} /* general khabar mein AI mention ho to News se gayab nahi hogi */
-/* News tab = general khabar; AI-tagged story yahan duplicate nahi hogi,
-   woh sirf AI News & Tools > AI Global News mein dikhegi. */
-function newsItems(){return items.filter(i=>!isAIItem(i))}
+function isAIItem(it){return it.section==='ai'||AI_RE.test((it.title||'')+' '+(it.desc||''))}
+/* rk-v66: app sirf AI hai — purani cache ki general khabar filter out */
+function aiItems(){return items.filter(isAIItem)}
+function newsItems(){return aiItems()}
+const SEC_CAT={models:'Models',toolsapps:'Tools & Apps',research:'Research',aibusiness:'Business',policy:'Policy',robotics:'Robotics',coding:'Coding'};
 function sectionItems(k){
- if(k==='ai')return rankFresh(items.filter(i=>isAIItem(i)||itemSections(i).includes('ai')));
- if(k==='trending')return trendingIndiaItems(40);
- if(k==='top')return rankFresh(newsItems());
- return rankFresh(newsItems().filter(i=>itemSections(i).includes(k)));
+ const pool=aiItems();
+ if(k==='today'||k==='top'||k==='allai'||k==='ai')return rankFresh(pool);
+ if(k==='indiaai')return rankFresh(pool.filter(i=>itemSections(i).includes('india')||(i.cats||[]).includes('India')));
+ const cat=SEC_CAT[k];if(cat)return rankFresh(pool.filter(i=>(i.cats||[]).includes(cat)||i.cat===cat));
+ return rankFresh(pool);
 }
-function sectionBadge(it){const ss=itemSections(it).filter(x=>x!=='ai');const ordered=[it.section,...ss].filter((x,i,a)=>x&&x!=='ai'&&a.indexOf(x)===i);return ordered.slice(0,2).map(x=>SEC_LABEL[x]||x).join(' · ')||catLabel(it.cat)}
+function sectionBadge(it){const india=itemSections(it).includes('india')?' · 🇮🇳 India AI':'';return catLabel(it.cat||'AI')+india}
 function storyClusters(list){
  const used=new Set(),clusters=[];
  for(const it of list){
@@ -1088,7 +1079,7 @@ function storyClusters(list){
 }
 function trendingIndiaItems(limit){
  const now=Date.now();
- const pool=newsItems().filter(i=>now-i.time<72*36e5&&((i.sections||[]).some(x=>['india','politics','business','entertainment','sports'].includes(x))));
+ const pool=aiItems().filter(i=>now-i.time<72*36e5);
  const scored=storyClusters(pool).map(g=>{
   const it=g.slice().sort((a,b)=>((b.img?1:0)-(a.img?1:0))||b.time-a.time)[0];
   const sources=new Set(g.map(x=>x.source)).size;
@@ -1103,7 +1094,7 @@ function trendingIndiaItems(limit){
 }
 function trendingIndiaSection(){
  const list=trendingIndiaItems(5);if(!list.length)return '';
- return `<div class="sec">Trending in India <small>recency + kitne sources ek saath chala rahe hain — koi fake views nahi</small></div>`
+ return `<div class="sec">Trending AI <small>recency + kitne sources ek saath chala rahe hain — koi fake views nahi</small></div>`
   +list.map((it,i)=>`<div class="ti-row" onclick="openItem('${esc(it.id)}')"><div class="ti-rank">${i+1}</div><div style="flex:1;min-width:0"><h3>${esc(it.title)}</h3><div class="ti-why">${esc(it.source)} · ${ago(it.time)}${it._trendSources>1?' · '+it._trendSources+' sources ek saath':''} · ${(it.sections||[]).filter(x=>x!=='ai').map(x=>SEC_LABEL[x]||x).join(', ')}</div></div></div>`).join('');
 }
 function statusLabel(it){
@@ -1130,9 +1121,9 @@ async function loadAll(manual){
  if(anyLive){loadState='live';const prev=store.get('aip_lastseen',0);
   const _cacheWrite=()=>{store.set('aip_cache',{t:Date.now(),items:items.slice(0,140)});store.set('aip_lastseen',items[0].time)};if(window.requestIdleCallback)requestIdleCallback(_cacheWrite,{timeout:3000});else setTimeout(_cacheWrite,800);
   $('status').textContent=t('statusLive',{n:items.length,s:ok,time:new Date().toLocaleTimeString(langObj().html,{hour:'numeric',minute:'2-digit'})});
-  window.__rkLastUpdate=Date.now();try{localStorage.setItem('rk_last_update',String(window.__rkLastUpdate))}catch(e){} if(prefs.notify&&prefs.breaking!==false&&prev&&items[0].time>prev&&(prefs.notifFreq||'breaking')!=='weekly')notify(t('breaking'),items[0].title);
+  window.__rkLastUpdate=Date.now();try{localStorage.setItem('rk_last_update',String(window.__rkLastUpdate));if(!localStorage.getItem('rk_last_visit'))localStorage.setItem('rk_last_visit',String(Date.now()))}catch(e){} if(prefs.notify&&prefs.breaking!==false&&prev&&items[0].time>prev&&(prefs.notifFreq||'breaking')!=='weekly')notify(t('breaking'),items[0].title);
  }else{loadState='error';const c=store.get('aip_cache',null);
-  if(c&&c.items&&c.items.length&&!liveOk){items=c.items;items.forEach(i=>{ensureSummary(i);if(!i.sections)i.sections=sectionsOf(i)});$('status').textContent=t('statusOffline',{date:new Date(c.t).toLocaleDateString(langObj().html)})}
+  if(c&&c.items&&c.items.length&&!liveOk){items=c.items.filter(isAIItem);items.forEach(i=>{ensureSummary(i);if(!i.sections)i.sections=sectionsOf(i)});$('status').textContent=t('statusOffline',{date:new Date(c.t).toLocaleDateString(langObj().html)})}
   else $('status').textContent=t('statusFail',{date:SEED_DATE})}
  scheduleFeedRender(true);loadReddit();loadSocial();if(anyLive)scheduleEnrich();
  if(manual)toast(anyLive?t('newsUpdated'):t('liveFailToast'));
@@ -1484,6 +1475,7 @@ function toggleTool(i){
  cardEl.querySelector('.tooldetail-host').innerHTML=`<div class="tooldetail">
   ${gal.length?`<div class="toolgallery">${gal.map(z=>`<figure><img src="${esc(localImg(z.f))}" alt="" loading="lazy" decoding="async"><figcaption>${esc(z.by)} · ${esc(z.lic)} · Wikimedia Commons</figcaption></figure>`).join('')}</div><p style="font-size:11px;color:var(--mut)">${esc(L.imgNote)}</p>`:''}
   ${x.whyRank?`<div class="rankwhy"><b>🏆 Is rank par kyon? #${i+1}</b><br>${esc(x.whyRank)}${x.rankSrc&&x.rankSrc.length?`<span class="ranksrc">Sources: ${x.rankSrc.map(z=>`<a href="${esc(safeUrl(z[1]))}" target="_blank" rel="noopener noreferrer">${esc(z[0])} ↗</a>`).join(' · ')}</span>`:''}</div>`:''}
+  <button type="button" class="followbtn ${isFollowingTool(x.name)?'on':''}" onclick="toggleMyTool('${esc(x.name)}')">${isFollowingTool(x.name)?'★ Following — My Tools mein hai':'+ Follow karo — My Tools'}</button>
   <div class="versionbox"><b>${esc(x.version||'')}</b><br>${esc(x.access||'')}</div>
   <div class="toolmeta-grid"><span><small>${esc(L.cat)}</small><b>${esc(x.category||'')}</b></span><span><small>${esc(L.ptype)}</small><b>${esc(x.pricingType||'')}</b></span><span><small>${esc(L.pop)}</small><b>🔥 ${esc(String(x.popularity||''))}/100</b></span></div>
   <p style="font-size:12px">${esc(L.offsite)}: <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer" style="color:var(--acc2);font-weight:700">${esc(x.domain)} ↗</a></p>
@@ -1572,6 +1564,25 @@ function viralSection(){const v=viralItems();if(!v.length)return '';
  +`</div></div><div class="note dailybar">${esc(t('dailyNote'))}</div><div class="note" style="margin-top:2px">${esc(t('viralNote'))}</div>`}
 let homeLimit=14;let _homeDirty=true,_toolsDirty=true;
 function markDirty(v){if(v==='home')_homeDirty=true;if(v==='tools')_toolsDirty=true}
+/* rk-v66 My Tools follow (device par; backend ke baad sync hoga) */
+let myTools=store.get('rk_my_tools',[]);
+function isFollowingTool(name){return myTools.includes(name)}
+function toggleMyTool(name){myTools=isFollowingTool(name)?myTools.filter(x=>x!==name):[...myTools,name].slice(0,12);store.set('rk_my_tools',myTools);markDirty('home');markDirty('tools');const cur=document.querySelector('.view.on');if(cur&&cur.id==='view-tools'){const was=openTool;renderTools();if(was>=0)toggleTool(was)}else if(cur&&cur.id==='view-home')renderHome();toast(isFollowingTool(name)?name+' follow ho gaya ★':name+' unfollow ho gaya')}
+function toolNews(name){const key=name.replace(/ AI$/,'').toLowerCase();return aiItems().filter(i=>(i.title+' '+i.desc).toLowerCase().includes(key)).slice(0,3)}
+function myToolsSection(){
+ if(!myTools.length)return `<div class="sec">★ My Tools <small>apne tools follow karo — unki khabar yahan sabse pehle milegi</small></div><div class="mytools">${AI_TOOLS.slice(0,6).map(x=>`<button type="button" class="mytoolchip" onclick="toggleMyTool('${esc(x.name)}')">+ ${esc(x.name)}</button>`).join('')}</div>`;
+ const rows=myTools.map(name=>{const n=toolNews(name);return `<div class="fyrow" onclick="switchView('tools')"><div class="fybody"><span class="pill">★ Following</span><b style="display:block">${esc(name)}</b><small>${n.length?esc(n[0].title):'Is tool ki nayi khabar abhi nahi aayi — aate hi yahan dikhegi'}</small></div><span>›</span></div>`}).join('');
+ return `<div class="sec">★ My Tools <small>because you follow — device par save hai</small></div>`+rows}
+function todayBriefSection(list){
+ const top=list.slice(0,5);const prev=+localStorage.getItem('rk_last_visit')||0;
+ const fresh=prev?list.filter(i=>i.time>prev).length:0;
+ const checked=+(localStorage.getItem('rk_last_update')||0);
+ const date=new Date().toLocaleDateString(langObj().html,{weekday:'long',day:'numeric',month:'long'});
+ return `<section class="todaybrief"><span class="honestlabel">☀️ TODAY AI BRIEF</span> <span class="honestlabel">${liveOk?'Live sources':'Saved headlines — live load ho raha hai'}</span>
+ <h2>${esc(date)} — kya badla, kisko milega, proof kahan</h2>
+ <p><small>Auto-shortlist hai, editor-reviewed nahi (backend/editor desk ke baad reviewed hoga). ${checked?'Last checked: '+new Date(checked).toLocaleString(langObj().html,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'.':''} ${prev?('Pichhli visit ke baad '+fresh+' nayi AI khabar.'):'Pehli visit — aaj ki 5 sabse important AI updates neeche hain.'}</small></p>
+ ${top.map((it,i)=>`<div class="tbrow" onclick="openItem('${esc(it.id)}')"><div class="tbnum">${i+1}</div><div style="flex:1;min-width:0"><b>${esc(it.title)}</b><br><small>${esc(it.source)} · ${fmtDate(it.time)} · ${ago(it.time)}${it.alsoSources&&it.alsoSources.length?' · +'+it.alsoSources.length+' aur source':''} · proof: original link story mein</small></div><span>›</span></div>`).join('')}
+ </section>`}
 function heroCard(h){
  return `<div class="hero" onclick="openItem('${esc(h.id)}')">${shareBtn(h,'hero-share')}${imgTag(h,'','','eager')}<div class="shade"></div>
  <div class="ht"><span class="badge">${esc(t('latest'))}</span> <span class="catbadge">${esc(sectionBadge(h))}</span>${indiaAIBadge(h)}<h2>${esc(h.title)}</h2><div class="meta"><span class="src">${esc(h.source)}</span>·<span>${fmtDate(h.time)}</span>·<span>${ago(h.time)}</span></div></div></div>`;
@@ -1580,22 +1591,22 @@ function renderHome(){if(!_homeDirty&&$('home').children.length)return;_homeDirt
  if(!items.length){$('home').innerHTML=loadState==='error'?'<div class="empty">😕 '+esc(t('newsLoadFail'))+'<br>'+esc(t('checkInternet'))+'<br><br><button class="btn" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>':'<div class="skel"></div>'.repeat(4);return}
  const seedOld=(Date.now()-new Date(SEED_DATE).getTime())>2*864e5;
  const banner=loadState==='error'?'<div class="note">'+esc(t('savedBanner',{date:SEED_DATE,old:seedOld?t('oldMaybe'):''}))+' <button class="btn" style="padding:6px 12px;margin-left:6px" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>':(!liveOk?'<div class="note">'+esc(t('loadingBanner',{date:SEED_DATE,old:seedOld?t('oldMaybe'):''}))+'</div>':'');
- if(curSection!=='top'){
+ if(curSection!=='today'){
   const list=sectionItems(curSection);
   const label=SEC_LABEL[curSection]||curSection;
-  if(!list.length){$('home').innerHTML=banner+`<div class="sec">${esc(label)}</div><div class="empty">Is section ki khabar abhi load ho rahi hai.<br><br><button class="btn" onclick="refresh(true)">${esc(t('retry'))}</button></div>`+legalFooter();return}
+  if(!list.length){$('home').innerHTML=banner+`<div class="sec">${esc(label)}</div><div class="empty">Is AI section ki khabar abhi load ho rahi hai.<br><br><button class="btn" onclick="refresh(true)">${esc(t('retry'))}</button></div>`+legalFooter();return}
   const h=list[0],rest=list.slice(1,homeLimit);
   $('home').innerHTML=banner+`<div class="sec">${esc(label)} <small>${list.length} stories · live sources se</small></div>`
    +heroCard(h)+rest.map(card).join('')
    +(list.length>homeLimit?`<button type="button" class="btn ghost showmore" onclick="showMoreHome()">${esc(t('showMore'))} (${list.length-homeLimit})</button>`:'')
    +legalFooter();return;
  }
- const list=sectionItems('top');
- if(!list.length){$('home').innerHTML=banner+viralSection()+'<div class="empty">General khabar abhi load ho rahi hai.<br><br><button class="btn" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>'+legalFooter();return}
+ const list=sectionItems('today');
+ if(!list.length){$('home').innerHTML=banner+viralSection()+'<div class="empty">AI khabar abhi load ho rahi hai.<br><br><button class="btn" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>'+legalFooter();return}
  const h=list[0],rest=list.slice(1,homeLimit);
- $('home').innerHTML=banner+briefingCard()+forYouSection()+trendingIndiaSection()+trendingSection()+viralSection()+`<div class="sec">${esc(t('topStory'))} <small>${esc(t('autoUpdated'))}</small></div>`
+ $('home').innerHTML=banner+todayBriefSection(list)+myToolsSection()+forYouSection()+viralSection()+`<div class="sec">☀️ Today ki sabse badi AI khabar <small>${esc(t('autoUpdated'))}</small></div>`
  +heroCard(h)
- +`<div class="sec">${esc(t('latestNews'))}</div><div id="latest-list">`+rest.map(card).join('')+'</div>'
+ +`<div class="sec">Latest AI News</div><div id="latest-list">`+rest.map(card).join('')+'</div>'
  +(list.length>homeLimit?`<button type="button" class="btn ghost showmore" id="showmore" onclick="showMoreHome()">${esc(t('showMore'))} (${list.length-homeLimit})</button>`:'')
  +legalFooter()}
 function showMoreHome(){const from=homeLimit;homeLimit+=20;
@@ -1946,6 +1957,13 @@ function find(id){return VIRAL_CURATED.find(i=>i.id===id)||items.find(i=>i.id===
 function toggleBm(id){const it=find(id);if(!it)return;const ix=bookmarks.findIndex(b=>b.id===id);
  if(ix>=0){bookmarks.splice(ix,1);toast(t('removedSaved'))}else{bookmarks.unshift(it);toast(t('savedToast'))}
  store.set('aip_bookmarks',bookmarks);const savedNow=bookmarks.some(b=>b.id===id);document.querySelectorAll('[data-bm]').forEach(b=>{if(b.dataset.bm===id){b.textContent=savedNow?'★':'☆';b.classList.toggle('saved',savedNow)}});if(curView==='saved')renderSaved()}
+function unknownPoints(it){
+ const txt=(it.title+' '+(it.desc||'')).toLowerCase();const out=[];
+ if(!/india|indian|₹|rupee/.test(txt))out.push('India mein kab / kis plan par milega — source ne confirm nahi kiya.');
+ if(!/free|paid|price|pricing|₹|\$/.test(txt))out.push('Free hai ya paid — is khabar mein saaf nahi hai, official page par check karo.');
+ if(statusLabel(it))out.push(statusLabel(it)+' — dusre source se confirm hone tak pakka mat maano.');
+ if(!(it.alsoSources&&it.alsoSources.length))out.push('Abhi ek hi source hai — dusra source confirm kare to bharosa badhega.');
+ return out.slice(0,3)}
 function openItem(id,keep){const it=find(id);if(!it)return;openId=id;if(!it.img&&it.kind!=='video')scheduleEnrich();
  /* summary may be auto-composed in a previous language — recompose */
  if(it.summaryAuto)it.summary=fallbackSummary(it);ensureSummary(it);
@@ -1954,7 +1972,9 @@ function openItem(id,keep){const it=find(id);if(!it)return;openId=id;if(!it.img&
  <div class="meta">${it.subreddit?`<span class="auth">${esc(it.subreddit)}</span>·`:''}${it.author?`<span>u/${esc(it.author)}</span>·`:''}<span>${new Date(it.time).toLocaleString(langObj().html,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span>·<span>${ago(it.time)}</span></div>${it.kind==='reddit'?'<p class="note">Reddit discussion ka original post neeche “Read original” se khulega. Post delete/unavailable ho to Reddit wahi dikhayega — hum copy nahi rakhte.</p>':''}
  <div class="sum"><b>${esc(t('quickSummary'))}${it.summaryAuto?esc(t('summaryAuto')):''}</b>${esc(it.summary)}<small style="display:block;margin-top:7px;color:var(--mut)">${it.summaryAuto?'Headline/source se banaya gaya short summary.':'Publisher description se extractive summary (AI-generated nahi) — asli detail ke liye original padho.'}</small></div>
  <div class="keypoints"><b>${esc(t('keyPoints'))}</b><ul>${keyPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
- <div class="whyline"><b>${esc(t('whyImportant'))}</b><br>${esc(whyCat(it.cat))}</div>
+  <div class="factbox"><b>✅ Fact — source ne kya kaha</b><ul>${keyPoints(it).slice(0,3).map(k=>`<li>${esc(k)}</li>`).join('')}</ul><small>Source: ${esc(it.source)}${it.alsoSources&&it.alsoSources.length?' + '+esc(it.alsoSources.join(', ')):''} · Published: ${fmtDate(it.time)} · Proof ke liye neeche original link hai.</small></div>
+  <div class="unknownbox"><b>❓ Unknown — abhi confirm nahi</b><ul>${unknownPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+  <div class="analysisbox"><b>🧭 Analysis — humari samajh, fact nahi</b><br>${esc(whyCat(it.cat))}</div>
  <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('readOriginal'))}</a>
  <button class="btn ghost" onclick="toggleBm('${esc(it.id)}');closeSheet()">${bookmarks.some(b=>b.id===it.id)?esc(t('savedBtn')):esc(t('save'))}</button>
  <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">${esc(t('share'))}</button></div>
@@ -2005,7 +2025,7 @@ async function copyShareLink(){const it=find(shareId);if(!it)return;const p=shar
  catch(e){const ta=document.createElement('textarea');ta.value=p.text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
   try{document.execCommand('copy');toast(t('linkCopied'));closeShare()}catch(_){toast(p.url)}ta.remove()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sharewrap').classList.contains('on'))closeShare()});
-function openSearch(){$('searchbox').classList.add('on');$('quickq').innerHTML=['ChatGPT','Gemini','Claude','AI agents','India AI','AI video','Funding','Jobs'].map(q=>`<button class="chip" onclick="searchFor('${q}')">${q}</button>`).join('');
+function openSearch(){$('searchbox').classList.add('on');$('quickq').innerHTML=['ChatGPT','Gemini','Claude','AI agents','India AI','AI video','AI tools','Robotics'].map(q=>`<button class="chip" onclick="searchFor('${q}')">${q}</button>`).join('');
  $('results').innerHTML='<div class="empty">'+esc(t('searchLoaded',{n:items.length}))+'</div>';setTimeout(()=>$('q').focus(),80)}
 function closeSearch(){$('searchbox').classList.remove('on')}
 function searchFor(q){openSearch();$('q').value=q;doSearch()}
@@ -2094,15 +2114,14 @@ function tourTarget(step){const els=[...document.querySelectorAll(step.sel)];
 function doSearch(){
  const raw=$('q').value.trim();const q=raw.toLowerCase();if(!q)return;
  const INTENT=[
-  [/^(ai|artificial intelligence|ai news|ai & tech|technology|tech)$/,'ai','AI & Technology'],
-  [/^(indian politics|india politics|politics|rajneeti)$/,'politics','Politics'],
-  [/^(trending india|india trending|trending)$/,'trending','Trending in India'],
-  [/^(india|indian news|bharat)$/,'india','India'],
-  [/^(business|market|share market|economy)$/,'business','Business'],
-  [/^(world|international|duniya)$/,'world','World'],
-  [/^(science|vigyan|space|isro)$/,'science','Science'],
-  [/^(entertainment|bollywood|film|movies?)$/,'entertainment','Entertainment'],
-  [/^(sports?|cricket|khel)$/,'sports','Sports'],
+  [/^(ai|artificial intelligence|ai news|ai & tech|technology|tech|today|today ai)$/,'today','Today AI'],
+  [/^(india ai|ai india|indian ai)$/,'indiaai','India AI'],
+  [/^(models?|llm|chatbot)$/,'models','AI Models'],
+  [/^(tools?|ai tools|apps?)$/,'toolsapps','AI Tools & Apps'],
+  [/^(research|paper|study)$/,'research','AI Research'],
+  [/^(robotics?|robots?)$/,'robotics','Robotics'],
+  [/^(coding|code|developer)$/,'coding','AI Coding'],
+  [/^(policy|regulation|law)$/,'policy','AI Policy'],
  ];
  let hits=[],intentLabel='';
  const intent=INTENT.find(([re])=>re.test(q));
@@ -2111,7 +2130,7 @@ function doSearch(){
   hits=sectionItems(intent[1]).slice(0,30);
  }else{
   const toks=q.split(/\s+/).filter(w=>w.length>1);
-  const pool=[...items,...videos];
+  const pool=[...aiItems(),...videos];
   hits=pool.map(i=>{
    const title=(i.title||'').toLowerCase(),desc=(i.desc||'').toLowerCase(),src=(i.source||'').toLowerCase();
    const hay=title+' '+desc+' '+src;
@@ -2126,7 +2145,7 @@ function doSearch(){
  }
  beginImgPass();
  $('results').innerHTML=hits.length?`<div class="sec">${esc(intentLabel)} <small>${hits.length} result${hits.length===1?'':'s'} · sirf isi topic ki khabar</small></div>`+hits.map(card).join('')
- :'<div class="empty">'+esc(t('noMatches'))+'<br>Try: “AI”, “Indian politics”, “Narendra Modi”, “Mumbai”, “Trending India”</div>';
+ :'<div class="empty">'+esc(t('noMatches'))+'<br>Sirf AI khabar hai. Try: “ChatGPT”, “Gemini”, “India AI”, “AI agents”, “Claude”</div>';
 }
 function startTour(replay,stepIx){
  if($('tour').classList.contains('on'))return;
@@ -2212,8 +2231,8 @@ function closeThemePicker(){$('themepick').classList.remove('on');store.set('rk_
 const AUTH_CONFIG={googleClientId:'',appleServiceId:'',backendUrl:''};
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios');
 function authState(){return store.get('rk_auth',null)}
-const OB_STEPS=[['📰 Roz ki poori khabar','India, Politics, Trending, Business, World, Science, Entertainment aur Sports — 37 bade sources se live, exact publisher photo ke saath. AI ki khabar alag AI News & Tools tab mein milegi.'],
-['🧰 AI Tools ranking','India ke sabse famous AI tools ek-ek karke ranked, real logo ke saath — aur har paid tool ka free alternative bhi.'],
+const OB_STEPS=[['☀️ Today AI Brief','Sirf AI news aur information — kya badla, kisko milega, proof kahan. General khabar nahi, sirf AI.'],
+['🧰 AI Tools + My Tools','India ke famous AI tools ranked, real logo ke saath. Apne tools follow karo, unki khabar sabse pehle milegi.'],
 ['🎬 Videos + Guest ID','AI creators ke Reels-style videos. Guest ID sirf ek baar banta hai — dobara open karne par phir nahi poochhenge. Profile se Logout karne par sab refresh ho jayega.']];
 let obIx=0;
 function renderObStep(){const t=$('ob-step-title');if(!t)return;t.textContent=OB_STEPS[obIx][0];$('ob-step-text').textContent=OB_STEPS[obIx][1];
