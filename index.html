@@ -850,7 +850,39 @@ const SEED_VIDEOS=[{"title": "What\u2019s new with GPT-6.3 Astra?", "link": "htt
 let loadState='loading',liveOk=false;
 
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* rk-v69 DATA-LOSS FIX: registered guest kabhi zero na ho.
+   Wajahen: (1) localStorage full hone par save chup-chaap fail hota tha
+   (news cache identity/comments ko kha jata tha); (2) browser / installed
+   app / in-app webview ka storage alag hota hai; (3) localStorage clear
+   ho jaye to koi backup nahi tha.
+   Fix: protected user keys ke liye cache evict karke retry + verify,
+   IndexedDB mirror backup + auto-restore, cookie identity recovery,
+   persistent-storage request. Logout/Delete teeno jagah saaf karte hain. */
+const RK_PROTECTED=['rk_auth','aip_prefs','rk_comments','rk_setup_step','rk_lang','rk_lang_chosen','rk_theme','rk_theme_chosen','rk_tour_seen','aip_bookmarks','rk_my_tools','rk_usernames_taken','rk_interests','rk_react','rk_saved_videos','rk_video_signals','rk_blocked','rk_reports'];
+const RK_DISPOSABLE=['aip_cache','rk_ogimg','rk_ogdesc','rk_ogmiss'];
+function rkEvictCache(){RK_DISPOSABLE.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
+let _rkMirrorT=null;
+function rkSnapshot(){const o={};RK_PROTECTED.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=v}catch(e){}});return o}
+function rkIdb(){return new Promise(res=>{try{const r=indexedDB.open('rozkhabarai-backup',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+async function rkMirrorNow(){const db=await rkIdb();if(!db)return;try{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(rkSnapshot(),'user');}catch(e){}}
+function rkMirror(){clearTimeout(_rkMirrorT);_rkMirrorT=setTimeout(rkMirrorNow,250)}
+async function rkRestoreFromIdb(){const db=await rkIdb();if(!db)return false;return new Promise(res=>{try{const rq=db.transaction('kv').objectStore('kv').get('user');rq.onsuccess=()=>{const o=rq.result;if(!o||!o.rk_auth){res(false);return}let n=0;Object.keys(o).forEach(k=>{try{if(localStorage.getItem(k)==null){localStorage.setItem(k,o[k]);n++}}catch(e){}});res(n>0)};rq.onerror=()=>res(false)}catch(e){res(false)}})}
+async function rkClearBackup(){try{document.cookie='rk_guest_v1=; Max-Age=0; Path=/; SameSite=Lax'}catch(e){}const db=await rkIdb();if(db){try{db.transaction('kv','readwrite').objectStore('kv').delete('user')}catch(e){}}}
+function rkCookieSave(){try{const a=JSON.parse(localStorage.getItem('rk_auth')||'null'),pr=JSON.parse(localStorage.getItem('aip_prefs')||'{}');if(!a||!pr.username)return;const v=encodeURIComponent(JSON.stringify({name:pr.name||'',username:pr.username,lang:localStorage.getItem('rk_lang')||'',theme:localStorage.getItem('rk_theme')||''}));document.cookie='rk_guest_v1='+v+'; Max-Age=31536000; Path=/; SameSite=Lax'}catch(e){}}
+function rkCookieRestore(){try{if(localStorage.getItem('rk_auth'))return;const m=document.cookie.match(/(?:^|;\s*)rk_guest_v1=([^;]+)/);if(!m)return;const o=JSON.parse(decodeURIComponent(m[1]));if(!o.username)return;
+ localStorage.setItem('rk_auth',JSON.stringify({provider:'guest',username:o.username,at:Date.now(),restored:'cookie'}));
+ if(!localStorage.getItem('aip_prefs'))localStorage.setItem('aip_prefs',JSON.stringify({name:o.name||'',username:o.username,notify:false}));
+ if(o.lang){try{localStorage.setItem('rk_lang',o.lang);localStorage.setItem('rk_lang_chosen',JSON.stringify('1'))}catch(e){}}
+ if(o.theme){try{localStorage.setItem('rk_theme',o.theme);localStorage.setItem('rk_theme_chosen',JSON.stringify('1'))}catch(e){}}
+ if(o.name&&o.username)localStorage.setItem('rk_setup_step',JSON.stringify('done'));}catch(e){}}
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},
+ set(k,v){const raw=JSON.stringify(v);try{localStorage.setItem(k,raw)}catch(e){
+   if(RK_PROTECTED.includes(k)){rkEvictCache();try{localStorage.setItem(k,raw)}catch(e2){return false}}
+   else return false}
+  if(RK_PROTECTED.includes(k)){rkMirror();if(k==='rk_auth'||k==='aip_prefs')rkCookieSave()}
+  return true}};
+rkCookieRestore();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let bookmarks=store.get('aip_bookmarks',[]),prefs=store.get('aip_prefs',{name:'',notify:false});
 /* ===== Language setup / i18n =====
    UI language only. News headlines/summaries stay in the original
@@ -1152,7 +1184,7 @@ async function loadAll(manual){
  }).catch(()=>{}));
  await Promise.allSettled(jobs);settled=true;clearTimeout(deadline);
  if(anyLive){loadState='live';const prev=store.get('aip_lastseen',0);
-  const _cacheWrite=()=>{store.set('aip_cache',{t:Date.now(),items:items.slice(0,140)});store.set('aip_lastseen',items[0].time)};if(window.requestIdleCallback)requestIdleCallback(_cacheWrite,{timeout:3000});else setTimeout(_cacheWrite,800);
+  const _cacheWrite=()=>{store.set('aip_cache',{t:Date.now(),items:items.slice(0,80)});store.set('aip_lastseen',items[0].time)};if(window.requestIdleCallback)requestIdleCallback(_cacheWrite,{timeout:3000});else setTimeout(_cacheWrite,800);
   $('status').textContent=t('statusLive',{n:items.length,s:ok,time:new Date().toLocaleTimeString(langObj().html,{hour:'numeric',minute:'2-digit'})});
   window.__rkLastUpdate=Date.now();try{localStorage.setItem('rk_last_update',String(window.__rkLastUpdate));if(!localStorage.getItem('rk_last_visit'))localStorage.setItem('rk_last_visit',String(Date.now()))}catch(e){} if(prefs.notify&&prefs.breaking!==false&&prev&&items[0].time>prev&&(prefs.notifFreq||'breaking')!=='weekly')notify(t('breaking'),items[0].title);
  }else{loadState='error';const c=store.get('aip_cache',null);
@@ -1969,6 +2001,7 @@ function deleteMyData(){if(!confirm(t('deleteConfirm')))return;
     Phir refresh — fresh guest onboarding se shuru, purana kuch nahi bachega. */
  try{Object.keys(localStorage).filter(k=>/^(rk_|aip_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
  try{sessionStorage.clear()}catch(e){}
+ rkClearBackup();
  const done=()=>{try{location.replace(location.pathname)}catch(e){location.reload()}};
  if(window.caches&&caches.keys){caches.keys().then(keys=>Promise.all(keys.filter(k=>k.includes('runtime')).map(k=>caches.delete(k)))).then(done).catch(done)}else done()}
 /* ===== article description enrichment: og:description via proxy ===== */
@@ -2122,7 +2155,7 @@ function startFeeds(){if(_feedsStarted||setupOverlayOn())return;
 /* rk-v52: delegated nav fallback — inline onclick stopPropagation karta hai,
    ye sirf tab chalega jab inline handler kisi wajah se na ho */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nav button[data-v],#maintabs button[data-main]');if(b)switchView(b.dataset.v||b.dataset.main)});
-function replayOnboarding(){try{localStorage.removeItem('rk_lang');localStorage.removeItem('rk_lang_chosen');localStorage.removeItem('rk_theme_chosen');localStorage.removeItem('rk_tour_seen');localStorage.removeItem('rk_setup_step')}catch(e){}
+function replayOnboarding(){try{localStorage.removeItem('rk_lang');localStorage.removeItem('rk_lang_chosen');localStorage.removeItem('rk_theme_chosen');localStorage.removeItem('rk_tour_seen');localStorage.removeItem('rk_setup_step');rkMirror()}catch(e){}
  closeSheet();closeShare();closeSearch();closeLegal();$('themepick').classList.remove('on');$('langpick').classList.remove('on');showOnboarding()}
 function switchView(v){
  if(!document.getElementById('view-'+v))return;
@@ -2306,6 +2339,7 @@ function socialSignIn(provider){
 function signOut(){if(!confirm('Logout kar dein? Guest ID temporary hai — logout ke baad app refresh hokar bilkul fresh guest se shuru hogi.'))return;
  try{Object.keys(localStorage).filter(k=>/^(rk_|aip_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
  try{sessionStorage.clear()}catch(e){}
+ rkClearBackup();
  const done=()=>{try{location.replace(location.pathname)}catch(e){location.reload()}};
  if(window.caches&&caches.keys){caches.keys().then(keys=>Promise.all(keys.filter(k=>k.includes('runtime')).map(k=>caches.delete(k)))).then(done).catch(done)}else done()}
 
@@ -2547,6 +2581,10 @@ const _ob=$('ob-interests');if(_ob)_ob.innerHTML=interestChips();document.queryS
 /* Guest ID ek hi baar: agar setup/profile pehle ho chuka hai par rk_auth
    kisi wajah se gayab hai, to chup-chaap guest restore karo — dobara mat poochho. */
 if(!authState()&&(store.get('rk_lang_chosen',null)||store.get('rk_theme_chosen',null)||store.get('rk_setup_step',null)))store.set('rk_auth',{provider:'guest',at:Date.now(),restored:true});
+/* rk-v69 migration: purane registered user ka data turant backup mirror mein;
+   localStorage gayab ho to IndexedDB se restore karke ek baar reload. */
+if(authState()){rkMirror();rkCookieSave()}
+rkRestoreFromIdb().then(ok=>{if(ok&&!sessionStorage.getItem('rk_idb_restored')){try{sessionStorage.setItem('rk_idb_restored','1')}catch(e){}location.reload()}})
 if(!authState())showOnboarding();
 else if(store.get('rk_setup_step',null)==='lang'||(!store.get('rk_lang',null)&&!store.get('rk_lang_chosen',null)))showLanguagePicker();
 else if(store.get('rk_setup_step',null)==='palette'||!store.get('rk_theme_chosen',null))showThemePicker();
@@ -2613,4 +2651,4 @@ if(isIOS&&!isStandalone)setTimeout(()=>showInstallBar(true),2500);
 
 const TOOLS_UPDATED=new Date('2026-12-20T00:00:00+05:30');const _tu=document.getElementById('tools-updated');if(_tu)_tu.textContent=TOOLS_UPDATED.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='🔄 Naya update available — tap to refresh';b.setAttribute('aria-label','Update available, refresh app');b.style.cssText='position:fixed;left:16px;right:16px;bottom:92px;z-index:999;padding:14px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:800';b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{});
-</script><!-- rk-v68 premium article sheet share Messenger Instagram --></body></html>
+</script><!-- rk-v69 guest persistence data-loss fix --></body></html>
