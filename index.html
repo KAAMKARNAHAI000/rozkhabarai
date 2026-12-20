@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="hi-Latn-IN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://api.rss2json.com https://api.allorigins.win https://corsproxy.io https://api.microlink.io https://hn.algolia.com https://images.weserv.nl; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RozKhabarAI — Roz ki AI Khabar</title>
 <meta name="theme-color" content="#0a0a12">
 <meta name="description" content="RozKhabarAI — roz ki AI news aur famous AI tools with best free alternatives, live updated.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RozKhabarAI"><meta property="og:title" content="RozKhabarAI — Roz ki AI Khabar"><meta property="og:description" content="Roz ki AI news, famous AI tools with free alternatives, and videos — live updated."><meta property="og:url" content="https://kaamkarnahai000.github.io/rozkhabarai/"><meta property="og:image" content="https://kaamkarnahai000.github.io/rozkhabarai/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c5cff%27/%3E%3Cstop offset=%271%27 stop-color=%27%2300d4ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230a0a12%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2764%27 font-family=%27Arial%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27url(%23g)%27%3EK%3C/text%3E%3C/svg%3E">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#0a0a12;--bg2:#12121e;--card:#171726;--line:#26263a;--txt:#f2f2f8;--mut:#9a9ab0;--acc:#7c5cff;--acc2:#00d4ff;--grad:linear-gradient(135deg,#7c5cff,#00d4ff);--rad:18px;--head:rgba(10,10,18,.88);--nav:rgba(13,13,22,.94);--skel:#20203a;--sumtxt:#d8d8e8;--glow:rgba(124,92,255,.35);--toolshero:linear-gradient(135deg,#2e5a4c,#66794a);--toolshero-txt:#f4f7ee;--toolshero-shadow:rgba(46,90,76,.28)}
+:root{--bg:#0a0a12;--bg2:#12121e;--card:#171726;--line:#26263a;--txt:#f2f2f8;--mut:#b8b8cc;--acc:#7c5cff;--acc2:#00d4ff;--grad:linear-gradient(135deg,#7c5cff,#00d4ff);--rad:18px;--head:rgba(10,10,18,.88);--nav:rgba(13,13,22,.94);--skel:#20203a;--sumtxt:#d8d8e8;--glow:rgba(124,92,255,.35);--toolshero:linear-gradient(135deg,#2e5a4c,#66794a);--toolshero-txt:#f4f7ee;--toolshero-shadow:rgba(46,90,76,.28)}
 :root[data-theme="ocean"]{--bg:#04101e;--bg2:#071a2e;--card:#0a2238;--line:#14344f;--txt:#eaf6ff;--mut:#8fb4cc;--acc:#0090ff;--acc2:#00e0c7;--grad:linear-gradient(135deg,#0090ff,#00e0c7);--head:rgba(4,16,30,.88);--nav:rgba(5,20,36,.94);--skel:#10304c;--sumtxt:#cfe9f7;--glow:rgba(0,144,255,.35);--toolshero:linear-gradient(135deg,#1f5f5b,#4a7d63);--toolshero-txt:#eef7f0;--toolshero-shadow:rgba(31,95,91,.30)}
 :root[data-theme="emerald"]{--bg:#04120c;--bg2:#071c12;--card:#0a2618;--line:#14402a;--txt:#eafff2;--mut:#8fc7a8;--acc:#00c853;--acc2:#b2ff59;--grad:linear-gradient(135deg,#00c853,#64dd17);--head:rgba(4,18,12,.88);--nav:rgba(5,24,15,.94);--skel:#103824;--sumtxt:#d2f2dd;--glow:rgba(0,200,83,.32);--toolshero:linear-gradient(135deg,#1e5c3f,#5b7f4e);--toolshero-txt:#f0f7ea;--toolshero-shadow:rgba(30,92,63,.30)}
 :root[data-theme="sunset"]{--bg:#160a08;--bg2:#22100c;--card:#2c1710;--line:#47271a;--txt:#fff3ea;--mut:#cfa08c;--acc:#ff6d00;--acc2:#ffc400;--grad:linear-gradient(135deg,#ff3d00,#ffb300);--head:rgba(22,10,8,.88);--nav:rgba(28,13,10,.94);--skel:#3d2015;--sumtxt:#f7ddcf;--glow:rgba(255,109,0,.35);--toolshero:linear-gradient(135deg,#7c4a21,#a67c3d);--toolshero-txt:#fff6e8;--toolshero-shadow:rgba(124,74,33,.30)}
@@ -478,7 +479,7 @@ h1{font-size:22px}.sec{font-size:17px;letter-spacing:-.02em}
 </header>
 <main>
  <section class="view on" id="view-home"><div id="home"></div></section>
- <section class="view" id="view-tools"><div class="toolshero"><h2>🏆 Most famous &amp; most used AI tools of India</h2><p>India mein log jin AI tools ko sabse zyada use karte hain — ranking ke saath. Kisi tool par tap karo: kis cheez ke liye sabse zyada use hota hai aur best FREE alternative milega.</p><p class="honest">Ranking general popularity par based hai — ye koi official survey nahi hai. Popularity score humara editorial score hai. Last updated: 20 Dec 2026. Har card par uska sabse famous model aur main use likha hai. Logos unki official websites se pehchan ke liye dikhaye gaye hain.</p></div><input type="text" id="tool-q" placeholder="Tool search karo…" oninput="toolSearch(this.value)" aria-label="Search AI tools"><div id="tools-list"></div></section>
+ <section class="view" id="view-tools"><div class="toolshero"><h2>🏆 Most famous &amp; most used AI tools of India</h2><p>India mein log jin AI tools ko sabse zyada use karte hain — ranking ke saath. Kisi tool par tap karo: kis cheez ke liye sabse zyada use hota hai aur best FREE alternative milega.</p><p class="honest">Ranking general popularity par based hai — ye koi official survey nahi hai. Popularity score humara editorial score hai. Last updated: <span id="tools-updated"></span>. Har card par uska sabse famous model aur main use likha hai. Logos unki official websites se pehchan ke liye dikhaye gaye hain.</p></div><input type="text" id="tool-q" placeholder="Tool search karo…" oninput="toolSearch(this.value)" aria-label="Search AI tools"><div id="tools-list"></div></section>
  <section class="view" id="view-videos"><div class="reelwrap" id="videos"></div></section>
  <section class="view" id="view-saved"><div id="saved"></div></section>
  <section class="view" id="view-profile"><div id="profile"></div></section>
@@ -498,7 +499,7 @@ h1{font-size:22px}.sec{font-size:17px;letter-spacing:-.02em}
  <div class="share-menu" id="sharemenu"></div>
 </div>
 <div class="searchbox" id="searchbox">
- <div class="top"><input type="text" id="q" placeholder="Search AI news, tools, companies…" oninput="debounceSearch()"><button class="btn ghost" onclick="closeSearch()"><span data-i18n="cancel">Cancel</span></button></div>
+ <div class="top"><input type="text" id="q" aria-label="Search AI news" placeholder="Search AI news, tools, companies…" oninput="debounceSearch()"><button class="btn ghost" onclick="closeSearch()"><span data-i18n="cancel">Cancel</span></button></div>
  <div class="chips" id="quickq" style="padding-top:0"></div>
  <div class="results" id="results"></div>
 </div>
@@ -996,7 +997,7 @@ function imgTag(it,cls,fbcls,eager){
  const urls=imgUrls(it);
  /* deterministic crop variation so even a reused scene never looks identical */
  const pos=['50% 50%','50% 28%','50% 72%','28% 50%','72% 50%'][hashStr(it.link||it.title||'')%5];
- return `<img class="${cls}" style="object-position:${pos}" src="${esc(safeImg(urls[0]))}" loading="${eager?'eager':'lazy'}"${eager?' fetchpriority="high"':''} decoding="async" referrerpolicy="no-referrer" alt="" data-fb="${esc((urls[0].startsWith('data:')?[]:urls.slice(1,4)).map(safeImg).join('|'))}" onerror="imgFail(this)">`}
+ return `<img class="${cls}" style="object-position:${pos}" src="${esc(safeImg(urls[0]))}" loading="${eager?'eager':'lazy'}"${eager?' fetchpriority="high"':''} decoding="async" referrerpolicy="no-referrer" alt="" aria-hidden="true" data-fb="${esc((urls[0].startsWith('data:')?[]:urls.slice(1,4)).map(safeImg).join('|'))}" onerror="imgFail(this)">`}
 function imgFail(el){
  /* O(1): fallback chain from imgUrls() already reserves a unique local
     photo per card, so no DOM scan here (the old scan of every <img> per
@@ -1232,21 +1233,21 @@ function renderVideos(){if(videoObserver)videoObserver.disconnect();activeVideo=
  <button onclick="shareItem('${esc(v.id)}')">↗</button></div>
  <div class="rt"><span class="badge" style="background:var(--acc)">${esc(t('aiVideo'))}</span><h3>${esc(v.title)}</h3>
  <div class="meta"><span class="src">${esc(v.source)} · YouTube</span>·<span>${fmtDate(v.time)}</span>·<span>${ago(v.time)}</span></div>
- <a class="ytlink" href="https://www.youtube.com/watch?v=${esc(v.vid||'')}" target="_blank" rel="noopener">${esc(t('watchYouTube'))}</a></div></div>`}).join('');setupVideoObserver()}
+ <a class="ytlink" href="https://www.youtube.com/watch?v=${esc(v.vid||'')}" target="_blank" rel="noopener noreferrer">${esc(t('watchYouTube'))}</a></div></div>`}).join('');setupVideoObserver()}
 let videoTimers={};
 function embedBlockedEnv(){try{return location.protocol==='file:'||window.self!==window.top}catch(e){return true}}
 function playVideo(i,vid){
  const host=$('player'+i);if(!host)return;stopAllVideos(i);host.onclick=null;activeVideo=i;
  const reel=$('reel'+i);if(reel)reel.classList.add('playing');
- if(!vid||!/^[\w-]{6,}$/.test(vid)){activeVideo=-1;if(reel)reel.classList.remove('playing');host.innerHTML='<div class="vload"><div>😕 '+esc(t('videoIdMissing'))+'<br><br><a class="ytlink" href="https://www.youtube.com/results?search_query=AI+news" target="_blank" rel="noopener">'+esc(t('watchOnYouTube'))+'</a></div></div>';return}
+ if(!vid||!/^[\w-]{6,}$/.test(vid)){activeVideo=-1;if(reel)reel.classList.remove('playing');host.innerHTML='<div class="vload"><div>😕 '+esc(t('videoIdMissing'))+'<br><br><a class="ytlink" href="https://www.youtube.com/results?search_query=AI+news" target="_blank" rel="noopener noreferrer">'+esc(t('watchOnYouTube'))+'</a></div></div>';return}
  const origin=(location.protocol==='http:'||location.protocol==='https:')?'&origin='+encodeURIComponent(location.origin):'';
  const src='https://www.youtube.com/embed/'+vid+'?autoplay=1&playsinline=1&rel=0&modestbranding=1'+origin;
  host.innerHTML='<iframe src="'+src+'" title="YouTube video player" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" onload="videoLoaded('+i+')"></iframe>'
   +'<button class="vstop" aria-label="Stop video" onclick="event.stopPropagation();stopVideo('+i+')">⏹ Band karo</button>'
-  +'<div class="vfail" id="vfail'+i+'">'+esc(t('videoLoading'))+'<br><a class="ytlink" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">'+esc(t('watchOnYouTube'))+'</a></div>';
+  +'<div class="vfail" id="vfail'+i+'">'+esc(t('videoLoading'))+'<br><a class="ytlink" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener noreferrer">'+esc(t('watchOnYouTube'))+'</a></div>';
  clearTimeout(videoTimers[i]);
  const wait=embedBlockedEnv()?2500:6000;
- videoTimers[i]=setTimeout(()=>{const l=$('vfail'+i);if(l)l.innerHTML=t('videoBlocked')+'<br><a class="ytlink" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">'+esc(t('watchOnYouTube'))+'</a> <button class="ytlink" style="background:var(--acc);border:0;cursor:pointer" onclick="playVideo('+i+',\''+vid+'\')">'+esc(t('tryAgain'))+'</button>'},wait)}
+ videoTimers[i]=setTimeout(()=>{const l=$('vfail'+i);if(l)l.innerHTML=t('videoBlocked')+'<br><a class="ytlink" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener noreferrer">'+esc(t('watchOnYouTube'))+'</a> <button class="ytlink" style="background:var(--acc);border:0;cursor:pointer" onclick="playVideo('+i+',\''+vid+'\')">'+esc(t('tryAgain'))+'</button>'},wait)}
 function videoLoaded(i){/* iframe load hua; phir bhi fallback banner kuch der dikhao kyunki error page bhi load hota hai */
  clearTimeout(videoTimers[i]);
  videoTimers[i]=setTimeout(()=>{const l=$('vfail'+i);if(l)l.remove()},embedBlockedEnv()?9000:3500)}
@@ -1445,8 +1446,8 @@ function openItem(id,keep){const it=find(id);if(!it)return;openId=id;
  <div class="sum"><b>${esc(t('quickSummary'))}${it.summaryAuto?esc(t('summaryAuto')):''}</b>${esc(it.summary)}</div>
  <div class="keypoints"><b>${esc(t('keyPoints'))}</b><ul>${keyPoints(it).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
  <div class="whyline"><b>${esc(t('whyImportant'))}</b><br>${esc(whyCat(it.cat))}</div>
- ${(it.vid||ytId(it.link))?`<div class="sheetplay" id="sheetplayer"><button onclick="playSheetVideo('${esc(it.vid||ytId(it.link))}')">${esc(t('videoHere'))}</button></div><div class="acts" style="margin-top:0"><a class="btn" style="background:#ff0033" href="https://www.youtube.com/watch?v=${esc(it.vid||ytId(it.link))}" target="_blank" rel="noopener">${esc(t('watchYouTubeShort'))}</a></div>`:''}
- <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">${esc(t('readOriginal'))}</a>
+ ${(it.vid||ytId(it.link))?`<div class="sheetplay" id="sheetplayer"><button onclick="playSheetVideo('${esc(it.vid||ytId(it.link))}')">${esc(t('videoHere'))}</button></div><div class="acts" style="margin-top:0"><a class="btn" style="background:#ff0033" href="https://www.youtube.com/watch?v=${esc(it.vid||ytId(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('watchYouTubeShort'))}</a></div>`:''}
+ <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('readOriginal'))}</a>
  <button class="btn ghost" onclick="toggleBm('${esc(it.id)}');closeSheet()">${bookmarks.some(b=>b.id===it.id)?esc(t('savedBtn')):esc(t('save'))}</button>
  <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">${esc(t('share'))}</button></div>
  ${communitySection(it)}<p class="note">${esc(t('headlineNote'))}<br>Source: ${esc(it.source)} · ${fmtDate(it.time)}. ${hasRealImg(it)?esc(t('sourceNoteReal')):esc(t('sourceNoteStock',{by:stockFor(it).by,lic:stockFor(it).lic}))} ${esc(t('sourceNoteTail'))}</p>`;
@@ -1472,7 +1473,7 @@ function shareUrls(it){
   email:'mailto:?subject='+enc(p.title)+'&body='+enc(p.text)}}
 function shareItem(id){const it=find(id);if(!it)return;shareId=id;
  const u=shareUrls(it);
- const opt=(href,bg,ico,label,extra)=>`<a class="share-opt" href="${esc(safeUrl(href))}" ${extra||'target="_blank" rel="noopener"'} onclick="closeShare()"><span class="share-ico" style="background:${bg}">${ico}</span>${esc(label)}</a>`;
+ const opt=(href,bg,ico,label,extra)=>`<a class="share-opt" href="${esc(safeUrl(href))}" ${extra||'target="_blank" rel="noopener noreferrer"'} onclick="closeShare()"><span class="share-ico" style="background:${bg}">${ico}</span>${esc(label)}</a>`;
  $('sharemenu').innerHTML=`<div class="grab"></div><h3>${esc(t('shareTitle'))}</h3><div class="share-sub">${esc(it.title)} · ${esc(it.source)}</div>
  <div class="share-grid">
   <button class="share-opt" onclick="nativeShare()"><span class="share-ico" style="background:var(--grad)">↗</span>${esc(t('shareMore'))}</button>
@@ -1908,5 +1909,6 @@ $('installx').addEventListener('click',()=>{
 });
 if(isIOS&&!isStandalone)setTimeout(()=>showInstallBar(true),2500);
 
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+const TOOLS_UPDATED=new Date('2026-12-20T00:00:00+05:30');const _tu=document.getElementById('tools-updated');if(_tu)_tu.textContent=TOOLS_UPDATED.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='🔄 Naya update available — tap to refresh';b.setAttribute('aria-label','Update available, refresh app');b.style.cssText='position:fixed;left:16px;right:16px;bottom:92px;z-index:999;padding:14px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:800';b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{});
 </script></body></html>

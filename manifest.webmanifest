@@ -1,7 +1,7 @@
 {
-  "name": "RozKhabarAI \u2014 Roz ki AI Khabar",
+  "name": "RozKhabarAI — Roz ki AI Khabar",
   "short_name": "RozKhabarAI",
-  "description": "Har type ki AI news, trending topics aur AI videos \u2014 ek hi jagah, live updated.",
+  "description": "Har type ki AI news, trending topics aur AI videos — ek hi jagah, live updated.",
   "lang": "en-IN",
   "start_url": "./index.html",
   "scope": "./",
@@ -20,5 +20,6 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "./"
 }
