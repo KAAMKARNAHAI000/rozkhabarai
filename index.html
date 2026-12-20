@@ -8,7 +8,7 @@
 <meta name="rights" content="RozKhabarAI is owned and managed by Arcturia Studio; all company details, operations and management are with Arcturia Studio. RozKhabarAI name, logo, app design, original summaries, rankings and share cards © 2026 Arcturia Studio. Third-party news, logos and videos belong to their respective owners.">
 <!-- © 2026 Arcturia Studio. All rights reserved. RozKhabarAI name, logo, design, original editorial summaries, rankings and share cards may not be copied, rebranded or commercially reused without written permission. Third-party content belongs to its respective owners. -->
 <title>RozKhabarAI — India News, Politics & AI Tools</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FFFBF1">
 <meta name="description" content="RozKhabarAI — India aur duniya ki khabar, Politics, Business, Sports; AI news sirf AI News & Tools mein, famous AI tools ranking ke saath.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Editorial palettes — solid ink/paper colours, no gradients, no glow */
-:root,:root[data-theme="redwhite"]{--bg:#ffffff;--bg2:#f6f1ee;--card:#ffffff;--line:#e7dbd5;--txt:#1a1517;--mut:#655a5e;--acc:#a31621;--acc2:#70101a;--grad:#a31621;--rad:8px;--head:rgba(255,255,255,.96);--nav:rgba(255,255,255,.98);--skel:#f0e7e2;--sumtxt:#383033;--glow:transparent;--toolshero:#8f121c;--toolshero-txt:#fff7f2;--toolshero-shadow:transparent}
+:root,:root[data-theme="redwhite"]{--bg:#FFFBF1;--bg2:#F6EEDD;--card:#FFFBF1;--line:#E2D7C3;--txt:#16130E;--mut:#6B6257;--acc:#C8102E;--acc2:#8F0B21;--grad:#C8102E;--rad:4px;--head:rgba(255,251,241,.97);--nav:rgba(255,251,241,.98);--skel:#EFE4D0;--sumtxt:#3A342A;--glow:transparent;--toolshero:#16130E;--toolshero-txt:#FFFBF1;--toolshero-shadow:transparent}
 :root[data-theme="navy"]{--bg:#f7f4ec;--bg2:#ede8da;--card:#fffdf7;--line:#ddd5c2;--txt:#16202e;--mut:#5d6570;--acc:#16365f;--acc2:#96702e;--grad:#16365f;--head:rgba(247,244,236,.96);--nav:rgba(255,253,247,.98);--skel:#e7e0cf;--sumtxt:#2f3947;--glow:transparent;--toolshero:#16365f;--toolshero-txt:#f5efe0;--toolshero-shadow:transparent}
 :root[data-theme="forest"]{--bg:#f6f4ec;--bg2:#eae7d8;--card:#fffef9;--line:#d9d6c4;--txt:#18211b;--mut:#5c665e;--acc:#174c36;--acc2:#8f6527;--grad:#174c36;--head:rgba(246,244,236,.96);--nav:rgba(255,254,249,.98);--skel:#e4e1d0;--sumtxt:#313b34;--glow:transparent;--toolshero:#174c36;--toolshero-txt:#f1efdf;--toolshero-shadow:transparent}
 :root[data-theme="charcoal"]{--bg:#131313;--bg2:#1c1c1c;--card:#1e1e1e;--line:#33302b;--txt:#f2ede3;--mut:#b3aa9c;--acc:#d99a3d;--acc2:#e6d9bd;--grad:#d99a3d;--head:rgba(19,19,19,.96);--nav:rgba(24,24,24,.98);--skel:#282622;--sumtxt:#ddd5c5;--glow:transparent;--toolshero:#26221c;--toolshero-txt:#f2e7cf;--toolshero-shadow:transparent}
@@ -708,6 +708,98 @@ body.reels-mode .igonly{max-width:calc(100vw - 24px);box-sizing:border-box}
 .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .badge,.reason{max-width:100%;white-space:normal}
 img{max-width:100%}
+
+/* ===== rk-v73 Design Option 1 — Premium Editorial Newspaper (Prince chosen) =====
+   Cream paper #FFFBF1, ink #16130E, editorial red #C8102E accent only.
+   Serif masthead/headlines, dateline, double rule, text tabs, lead story,
+   numbered flat list rows. No cards/shadows/gradients/glow. No overlap:
+   every element in normal flow except badges inside the photo frame. */
+header{border-bottom:1px solid var(--line);padding-top:10px}
+.dateline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding-bottom:6px}
+.dateline .parent-brand{font-size:9px;letter-spacing:.1em}
+.logo-row{display:flex;align-items:center;gap:8px;min-width:0}
+.masthead{flex:1;min-width:0}
+.logo-row h1{font-family:var(--serif);font-size:clamp(34px,9.5vw,52px);line-height:1.02;font-weight:900;letter-spacing:-.015em;white-space:nowrap}
+.logo-row h1 span{color:var(--acc);background:none;-webkit-background-clip:initial;background-clip:initial}
+.logo{display:none}
+.wt{margin-top:3px}
+.iconbtn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;font-size:19px;background:transparent}
+.masthead-rule{height:0;border-top:4px solid var(--txt);border-bottom:1.5px solid var(--acc);padding-bottom:2.5px;margin-top:8px}
+.live{margin-top:7px;font-size:11px;letter-spacing:.02em}
+.dot{background:var(--acc);box-shadow:none}
+.maintabs{display:flex;gap:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin-top:8px}
+.maintabs button{flex:1;background:transparent;border-radius:0;padding:10px 6px;min-height:44px;font-family:var(--serif);font-size:16px;font-weight:800;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
+.maintabs button.on{background:transparent;color:var(--txt);border-bottom-color:var(--acc);box-shadow:none}
+#catnav{padding:4px 0 0;gap:0;border-bottom:1px solid var(--line)}
+#catnav button{font-size:14.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--txt);padding:9px 11px;border-bottom:3px solid transparent;margin-bottom:-1px}
+#catnav button.on{color:var(--acc);border-bottom-color:var(--acc)}
+#aisubnav{border-bottom:1px solid var(--line)}
+#aisubnav button{font-family:var(--serif);font-size:15px;text-transform:none;letter-spacing:0;color:var(--mut);border-bottom:3px solid transparent}
+#aisubnav button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.sec{font-size:21px;border-top:2.5px solid var(--txt);padding-top:12px;margin:22px 0 6px;flex-wrap:wrap}
+.sec small{font-family:inherit;font-size:11.5px}
+/* Lead story */
+.hero{border:0;border-radius:0;overflow:visible;margin-top:8px;padding-bottom:18px;border-bottom:1px solid var(--line);cursor:pointer;background:transparent}
+.hero-kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hero .badge{margin:0;background:var(--acc);border-radius:999px;padding:5px 12px;font-size:10.5px;letter-spacing:.09em}
+.hero .catbadge{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.hero-updated{color:var(--mut);font-size:12.5px;margin-left:auto}
+.hero-photo{position:relative;border-radius:4px;overflow:hidden;background:var(--bg2)}
+.hero-photo img{width:100%;height:auto;aspect-ratio:16/10;max-height:460px;object-fit:cover;display:block}
+.leadtag{position:absolute;top:14px;left:14px;background:var(--acc);color:#fff;font-size:11px;font-weight:900;letter-spacing:.09em;padding:7px 12px;border-radius:3px}
+.hero-share{top:12px;right:12px}
+.hero h2{font-size:clamp(27px,7vw,40px);line-height:1.14;font-weight:900;margin-top:14px;color:var(--txt)}
+.hero-sum{color:var(--mut);font-size:15.5px;line-height:1.55;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero .meta{color:var(--mut);margin-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.hero .meta .src{color:var(--acc)}
+.hero.india-hero{outline:0;box-shadow:none}
+.indiabadge{background:var(--acc);color:#fff;border:0;border-radius:999px;box-shadow:none;font-size:10.5px;padding:5px 11px;margin-left:0}
+/* Numbered flat list rows */
+.card{display:grid;grid-template-columns:38px minmax(0,1fr) 104px;gap:12px;align-items:start;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;overflow:visible;margin:0;padding:16px 0;cursor:pointer}
+.card:active{transform:none}
+.card.india-card{border-left:0;box-shadow:none;background:transparent}
+.cnum{font-family:var(--serif);font-size:24px;font-weight:900;color:var(--acc);line-height:1.1;padding-top:2px}
+.card .cbody{padding:0;display:block;min-width:0}
+.ccat{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+.card .catbadge{background:transparent;color:var(--mut);border:0;padding:0;font-size:10.5px;letter-spacing:.12em}
+.card h3{font-size:19px;line-height:1.3;font-weight:800;color:var(--txt)}
+.csum{color:var(--mut);font-size:13px;line-height:1.5;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{margin-top:7px;font-size:12px}
+.card .meta .src{color:var(--mut);text-transform:none;letter-spacing:0}
+.cactions{display:flex;gap:6px;margin-top:8px}
+.cactions .bm{width:34px;height:34px;border-radius:50%;background:transparent;border:1px solid var(--line);margin:0;font-size:15px}
+.card .cimg{position:relative;width:104px;height:78px;border-radius:4px;overflow:hidden;background:var(--bg2)}
+.card .cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.card .ctime{position:absolute;right:5px;bottom:5px;background:rgba(22,19,14,.78);color:#fff;font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px}
+#latest-list{display:block}
+@media(min-width:600px){#home,#saved,#results{display:block}.card{grid-template-columns:46px minmax(0,1fr) 168px;gap:18px;padding:20px 0}.card .cimg{width:168px;height:118px}.card h3{font-size:22px}.cnum{font-size:30px}}
+@media(max-width:380px){.card{grid-template-columns:30px minmax(0,1fr) 84px;gap:9px}.card .cimg{width:84px;height:66px}.card h3{font-size:17px}.cnum{font-size:20px}.csum{display:none}}
+/* Flat editorial everywhere else */
+.brief,.prof,.note,.trendcard,.vcard,.topic,.fyrow,.toolshero,.sheet,.keypoints,.factbox,.unknownbox,.whybox,.moredetail,.composer{box-shadow:none}
+.brief,.prof,.topic{border-radius:4px;background:transparent}
+.fyrow{border-bottom:1px solid var(--line)}
+.pill,.chip{border-radius:999px}
+.btn{border-radius:4px}
+nav#nav{border-top:2px solid var(--txt);background:var(--nav);box-shadow:none}
+nav#nav button{border-radius:0;color:var(--mut)}
+nav#nav button.on{color:var(--acc);background:transparent}
+nav#nav button.on svg{stroke:var(--acc)}
+.sheet{background:var(--bg);border-radius:12px 12px 0 0}
+.sheet-hero img.big{border-radius:4px}
+.sum{border-radius:0 4px 4px 0}
+.keypoints,.factbox,.unknownbox,.whybox,.moredetail{border-radius:4px;background:transparent}
+.morebtn{border-radius:4px}
+#onboard h2,.ob-logo{font-family:var(--serif)}
+.ob-logo{border-radius:4px}
+.ob-feats span{border-radius:999px;background:transparent}
+
+#catnav button,.maintabs button,#aisubnav button{border-radius:0}
+.brief{border:0;border-top:2.5px solid var(--txt);border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px;margin:14px 0;background:transparent}
+.brief .row{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.brief h3{font-family:var(--serif);font-size:24px}
+.fyrow{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px}
+.fythumb{border-radius:4px}
+.introw .chip{background:transparent}
 </style></head><body class="view-home">
 
 <div id="onboard" role="dialog" aria-label="Welcome to RozKhabarAI">
@@ -750,11 +842,13 @@ img{max-width:100%}
  <p class="ob-parent">RozKhabarAI · by <b>Arcturia Studio</b><br>© 2026 Arcturia Studio. All rights reserved.</p>
 </div>
 <header>
- <div class="logo-row"><div class="logo">R</div><div><h1>RozKhabar<span>AI</span></h1><div class="wt" data-i18n="tagline">India · AI · Live</div><div class="parent-brand">owned &amp; managed by Arcturia Studio</div></div>
+ <div class="dateline"><span id="dateline">NEW DELHI</span><span class="parent-brand">owned &amp; managed by Arcturia Studio</span></div>
+ <div class="logo-row"><div class="masthead"><h1>RozKhabar<span>AI</span></h1><div class="wt" data-i18n="tagline">India · AI · Live</div></div>
  <button class="iconbtn" id="search-btn" onclick="openSearch()" aria-label="Search">⌕</button>
  <button class="iconbtn" id="refresh-btn" onclick="refresh(true)" aria-label="Refresh">↻</button></div>
+ <div class="masthead-rule" aria-hidden="true"></div>
  <div class="live"><span class="dot"></span><span id="status">Loading latest AI news…</span></div>
- <div class="maintabs" id="maintabs" role="tablist" aria-label="News or AI News and Tools"><button type="button" role="tab" data-main="home" class="on" onclick="event.stopPropagation();switchView('home')">📰 <span>News</span></button><button type="button" role="tab" data-main="tools" onclick="event.stopPropagation();switchView('tools')">🧰 <span data-i18n="navTools">AI News &amp; Tools</span></button></div>
+ <div class="maintabs" id="maintabs" role="tablist" aria-label="News or AI News and Tools"><button type="button" role="tab" data-main="home" class="on" onclick="event.stopPropagation();switchView('home')"><span>News</span></button><button type="button" role="tab" data-main="tools" onclick="event.stopPropagation();switchView('tools')"><span data-i18n="navTools">AI News &amp; Tools</span></button></div>
 <nav id="catnav" aria-label="AI sections"></nav>
 </header>
 <main>
@@ -1169,7 +1263,8 @@ function sectionsOf(it){
  return[...out];
 }
 let curSection='top';
-function renderCatNav(){
+function renderDateline(){const el=document.getElementById('dateline');if(!el)return;try{el.textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase()+' • NEW DELHI'}catch(e){el.textContent='NEW DELHI'}}
+function renderCatNav(){renderDateline();
  const el=$('catnav');if(!el)return;
  el.innerHTML=SECTIONS.map(([k,label])=>`<button type="button" class="${curSection===k?'on':''}" onclick="setSection('${k}')" aria-pressed="${curSection===k}">${label}</button>`).join('');
 }
@@ -1508,12 +1603,15 @@ function isIndiaNews(it){if(!it)return false;const sec=it.sections||sectionsOf(i
  return false}
 function indiaAIBadge(it){return isIndiaNews(it)?'<span class="indiabadge" title="Ye India ki khabar hai">🇮🇳 INDIA NEWS</span>':''}
 function indiaCls(it,base){return base+(isIndiaNews(it)?' india-card':'')}
-function card(it){return `<article class="${indiaCls(it,'card')}" onclick="openItem('${esc(it.id)}')">
- <div class="cimg">${imgTag(it,'','',false)}<div class="cshade"></div>
- <div class="cbadges"><span><span class="catbadge">${esc(sectionBadge(it))}</span>${indiaAIBadge(it)}</span><span class="ctime">${ago(it.time)}</span></div>
- <div class="chead"><h3>${esc(it.title)}</h3></div></div>
- <div class="cbody"><div style="flex:1;min-width:0">${it.summary?`<p>${esc(it.summary)}</p>`:''}
- <div class="meta"><span class="src">${esc(it.subreddit||it.source)}</span>${it.author?`·<span class="auth">u/${esc(it.author)}</span>`:''}·<span>${fmtDate(it.time)}</span>·<span>${ago(it.time)}</span>${it.alsoSources&&it.alsoSources.length?`·<span>+${it.alsoSources.length} aur source</span>`:''}${statusLabel(it)?` <span class="statuschip">${esc(statusLabel(it))}</span>`:''}</div></div>${shareBtn(it)}${bmBtn(it)}</div></article>`}
+function card(it,idx){const num=String((typeof idx==='number'?idx+1:1)).padStart(2,'0');
+ return `<article class="${indiaCls(it,'card')}" onclick="openItem('${esc(it.id)}')">
+  <div class="cnum" aria-hidden="true">${num}</div>
+  <div class="cbody"><div class="ccat"><span class="catbadge">${esc(sectionBadge(it))}</span>${indiaAIBadge(it)}</div>
+  <h3>${esc(it.title)}</h3>
+  ${it.summary?`<p class="csum">${esc(it.summary)}</p>`:''}
+  <div class="meta"><span class="src">${esc(it.subreddit||it.source)}</span>${it.author?`·<span class="auth">u/${esc(it.author)}</span>`:''}·<span>${fmtDate(it.time)}</span>·<span>${ago(it.time)}</span>${it.alsoSources&&it.alsoSources.length?`·<span>+${it.alsoSources.length} aur source</span>`:''}${statusLabel(it)?` <span class="statuschip">${esc(statusLabel(it))}</span>`:''}</div>
+  <div class="cactions">${shareBtn(it)}${bmBtn(it)}</div></div>
+  <div class="cimg">${imgTag(it,'','',false)}<span class="ctime">${ago(it.time)}</span></div></article>`}
 /* ===== Famous AI Tools: collapsed cards; description enters the DOM only
    on tap (toggleTool). Alternatives are FREE / very low price with a strong
    result — pricing wording is conservative (free tier / free credits,
@@ -1715,8 +1813,12 @@ function myToolsSection(){
  const rows=myTools.map(name=>{const n=toolNews(name);return `<div class="fyrow" onclick="switchView('tools')"><div class="fybody"><span class="pill">★ Following</span><b style="display:block">${esc(name)}</b><small>${n.length?esc(n[0].title):'Is tool ki nayi khabar abhi nahi aayi — aate hi yahan dikhegi'}</small></div><span>›</span></div>`}).join('');
  return `<div class="sec">★ My Tools <small>because you follow — device par save hai</small></div>`+rows}
 function heroCard(h){
- return `<div class="hero${isIndiaNews(h)?' india-hero':''}" onclick="openItem('${esc(h.id)}')">${shareBtn(h,'hero-share')}${imgTag(h,'','','eager')}<div class="shade"></div>
- <div class="ht"><span class="badge">${esc(t('latest'))}</span> <span class="catbadge">${esc(sectionBadge(h))}</span>${indiaAIBadge(h)}<h2>${esc(h.title)}</h2><div class="meta"><span class="src">${esc(h.source)}</span>·<span>${fmtDate(h.time)}</span>·<span>${ago(h.time)}</span></div></div></div>`;
+ return `<div class="hero${isIndiaNews(h)?' india-hero':''}" onclick="openItem('${esc(h.id)}')">
+  <div class="hero-kicker">${isIndiaNews(h)?indiaAIBadge(h):`<span class="badge">${esc(t('latest'))}</span><span class="catbadge">${esc(sectionBadge(h))}</span>`}<span class="hero-updated">Top story · ${ago(h.time)}</span></div>
+  <div class="hero-photo">${imgTag(h,'','','eager')}<span class="leadtag">LEAD STORY</span>${shareBtn(h,'hero-share')}</div>
+  <h2>${esc(h.title)}</h2>
+  <p class="hero-sum">${esc(ensureSummary(h))}</p>
+  <div class="meta"><span class="src">${esc(h.source)}</span>·<span>${fmtDate(h.time)}</span>·<span>${ago(h.time)}</span></div></div>`;
 }
 function renderHome(){if(!_homeDirty&&$('home').children.length)return;_homeDirty=false;beginImgPass();renderCatNav();
  if(!items.length){$('home').innerHTML=loadState==='error'?'<div class="empty">😕 '+esc(t('newsLoadFail'))+'<br>'+esc(t('checkInternet'))+'<br><br><button class="btn" onclick="refresh(true)">'+esc(t('retry'))+'</button></div>':'<div class="skel"></div>'.repeat(4);return}
@@ -1730,11 +1832,11 @@ function renderHome(){if(!_homeDirty&&$('home').children.length)return;_homeDirt
  const sub=curSection==='india'?'🇮🇳 India ki khabar highlighted':(curSection==='trending'?'recency + multi-source signal · koi fake views nahi':list.length+' stories · AI khabar AI News & Tools mein hai');
  $('home').innerHTML=banner+head+`<div class="sec">${esc(label)} <small>${esc(sub)}</small></div>`
   +heroCard(h)
-  +`<div class="sec">Latest ${esc(label)} News</div><div id="latest-list">`+rest.map(card).join('')+'</div>'
+  +`<div class="sec">Latest ${esc(label)} News</div><div id="latest-list">`+rest.map((it,i)=>card(it,i)).join('')+'</div>'
   +(list.length>homeLimit?`<button type="button" class="btn ghost showmore" id="showmore" onclick="showMoreHome()">${esc(t('showMore'))} (${list.length-homeLimit})</button>`:'')
   +legalFooter()}
 function showMoreHome(){const from=homeLimit;homeLimit+=20;
- const el=$('latest-list');if(el)el.insertAdjacentHTML('beforeend',sectionItems(curSection).slice(from,homeLimit).map(card).join(''));
+ const el=$('latest-list');if(el)el.insertAdjacentHTML('beforeend',sectionItems(curSection).slice(from,homeLimit).map((it,i)=>card(it,from-1+i)).join(''));
  const b=$('showmore');if(b){const _tot=sectionItems(curSection).length;if(_tot>homeLimit)b.textContent=t('showMore')+' ('+(_tot-homeLimit)+')';else b.remove()}}
 const STOP=new Set('the a an and or of to in for on with is are be as at by from this that it its new ai says say will can how what why you your we our has have had not but more than into over after before about their they them he she his her'.split(' '));
 let videosState='loading';
@@ -2764,4 +2866,4 @@ if(isIOS&&!isStandalone)setTimeout(()=>showInstallBar(true),2500);
 
 const TOOLS_UPDATED=new Date('2026-12-20T00:00:00+05:30');const _tu=document.getElementById('tools-updated');if(_tu)_tu.textContent=TOOLS_UPDATED.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='🔄 Naya update available — tap to refresh';b.setAttribute('aria-label','Update available, refresh app');b.style.cssText='position:fixed;left:16px;right:16px;bottom:92px;z-index:999;padding:14px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:800';b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{});
-</script><!-- rk-v72 India highlight + IG in-app play + More Detail (rk-v70 News all-except-AI preserved) --></body></html>
+</script><!-- rk-v73 Design Option 1 Premium Editorial Newspaper (Prince chosen); rk-v72 India highlight + IG in-app play + More Detail (rk-v70 News all-except-AI preserved) --></body></html>
