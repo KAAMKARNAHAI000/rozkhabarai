@@ -1,25 +1,53 @@
 {
-  "name": "RozKhabarAI — Roz ki AI Khabar",
-  "short_name": "RozKhabarAI",
-  "description": "Har type ki AI news, trending topics aur AI videos — ek hi jagah, live updated.",
-  "lang": "en-IN",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "theme_color": "#0a0a12",
-  "background_color": "#0a0a12",
-  "categories": [
-    "news",
-    "technology"
-  ],
-  "icons": [
-    {
-      "src": "icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ],
-  "id": "./"
+    "background_color": "#ffffff",
+    "categories": [
+        "news",
+        "technology"
+    ],
+    "description": "India, Politics, AI & Tech, Business, World, Science, Entertainment, Sports \u2014 live news, AI tools aur videos ek hi jagah.",
+    "display": "standalone",
+    "display_override": [
+        "standalone",
+        "minimal-ui"
+    ],
+    "icons": [
+        {
+            "purpose": "any",
+            "sizes": "192x192",
+            "src": "icons/icon-192.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "any",
+            "sizes": "512x512",
+            "src": "icons/icon-512.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "maskable",
+            "sizes": "192x192",
+            "src": "icons/maskable-192.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "maskable",
+            "sizes": "512x512",
+            "src": "icons/maskable-512.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "any",
+            "sizes": "any",
+            "src": "icons/icon.svg",
+            "type": "image/svg+xml"
+        }
+    ],
+    "id": "./",
+    "lang": "en-IN",
+    "name": "RozKhabarAI \u2014 Roz ki AI Khabar",
+    "orientation": "any",
+    "scope": "./",
+    "short_name": "RozKhabarAI",
+    "start_url": "./",
+    "theme_color": "#a31621"
 }
