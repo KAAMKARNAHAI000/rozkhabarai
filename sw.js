@@ -6,7 +6,7 @@
    PNG icons binary hone se GitHub snapshot se push nahi hote, isliye SW
    icons/*.png request par brand PNG khud bana kar deta hai (network par
    asli PNG ho to wahi chalega). */
-const VERSION = 'rk-v90';
+const VERSION = 'rk-v91';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 const CORE_FILES = ['./', './index.html', './offline.html', './privacy.html',
