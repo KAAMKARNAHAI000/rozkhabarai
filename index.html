@@ -582,12 +582,20 @@ const NEWS_FEEDS=[
 const SOCIAL_CONFIG={/* SECURITY: no API keys/secrets/passwords in this public app, ever.
  Social APIs must go through a backend proxy that holds credentials server-side. */};
 const REDDIT_FEEDS=[{name:'Reddit r/artificial',url:'https://www.reddit.com/r/artificial/.rss'},{name:'Reddit r/OpenAI',url:'https://www.reddit.com/r/OpenAI/.rss'},{name:'Reddit r/singularity',url:'https://www.reddit.com/r/singularity/.rss'},{name:'Reddit r/LocalLLaMA',url:'https://www.reddit.com/r/LocalLLaMA/.rss'},{name:'Reddit r/ChatGPT',url:'https://www.reddit.com/r/ChatGPT/.rss'}];
+/* AI creators pehle — sirf official YouTube RSS + official embed, creator
+   credit ke saath. Video download/copy kabhi nahi; embed band ho to
+   YouTube par kholo wala link dikhta hai. */
 const VIDEO_CHANNELS=[
+ {name:'Professor Of AI',id:'UCM8c-d9_dBw6nVJpqltKgEQ',handle:'professorofai.official',creator:true},
+ {name:'Mayank Shah',handle:'mayankshahai',creator:true},
+ {name:'Ankit Arora',handle:'aiankitarora',creator:true},
+ {name:'Bitinning',id:'UCMT5Ui9vr5tHYXuXrhU3K2w',handle:'Bitinning',creator:true,aiOnly:true},
  {name:'OpenAI',id:'UCXZCJLdBC09xxGZ6gcdrc6A'},
  {name:'Google DeepMind',id:'UCP7jMXSY2xbc3KCAE0MHQ-A'},
  {name:'Two Minute Papers',id:'UCbfYPyITQ-7l4upoX8nvctg'},
  {name:'IBM Technology',id:'UCKWaEZ-_VweaEx1j62do_vQ'},
 ];
+const CREATOR_SOURCES=new Set(VIDEO_CHANNELS.filter(c=>c.creator).map(c=>c.name));
 const CATS=[
  ['All',null],['Models',/\b(gpt|gemini|claude|llama|model|llm|chatbot|release|launch(es|ed)?|unveil)/i],
  ['Tools & Apps',/\b(app|tool|feature|assistant|copilot|agent|software|platform|update)/i],
@@ -892,9 +900,21 @@ async function loadReddit(){const res=await Promise.allSettled(REDDIT_FEEDS.map(
  got=dedupeList(got.filter(i=>i.title&&!/^\[(deleted|removed)\]$/i.test(i.title.trim())&&AI_RE.test(i.title+' '+i.desc)),i=>normTitle(i.title));
  redditNote=got.length?'':t('redditNote');
  if(got.length){mergeItems(got.slice(0,25));scheduleFeedRender()}}
-async function loadVideos(){videosState='loading';if(document.querySelector('#view-videos.on'))renderVideos();const feeds=VIDEO_CHANNELS.map(c=>({name:c.name,kind:'video',url:'https://www.youtube.com/feeds/videos.xml?channel_id='+c.id}));
+async function resolveChannelId(c){if(c.id)return c.id;const cache=store.get('rk_yt_channels',{});
+ if(cache[c.handle])return cache[c.handle];
+ const page='https://www.youtube.com/@'+c.handle;
+ for(const u of ['https://corsproxy.io/?url='+encodeURIComponent(page),'https://api.allorigins.win/raw?url='+encodeURIComponent(page)]){
+  try{const r=await timeoutFetch(u,8000);if(!r.ok)continue;const html=await r.text();
+   const m=html.match(/"channelId":"(UC[\w-]{20,})"/)||html.match(/channel\/(UC[\w-]{20,})/);
+   if(m){cache[c.handle]=m[1];store.set('rk_yt_channels',cache);return m[1]}}catch(e){}}
+ return ''}
+async function loadVideos(){videosState='loading';if(document.querySelector('#view-videos.on'))renderVideos();
+ const channels=await Promise.all(VIDEO_CHANNELS.map(async c=>({...c,id:await resolveChannelId(c)})));
+ const feeds=channels.filter(c=>c.id).map(c=>({name:c.name,kind:'video',creator:!!c.creator,aiOnly:!!c.aiOnly,url:'https://www.youtube.com/feeds/videos.xml?channel_id='+c.id}));
  const res=await Promise.allSettled(feeds.map(fetchFeed));let v=[];
- res.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value)r.value.slice(0,8).forEach(it=>{const vid=ytId(it.link);if(vid)v.push({...it,vid,img:'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg'})})});
+ res.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value)r.value.slice(0,10).forEach(it=>{const vid=ytId(it.link);
+  if(feeds[i].aiOnly&&!/\b(ai|artificial intelligence|chatgpt|openai|anthropic|claude|gemini|robot|quantum|chip|nvidia|tech|crypto|bitcoin)\b/i.test(it.title+' '+it.desc))return;
+  if(vid)v.push({...it,vid,creator:feeds[i].creator,img:'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg'})})});
  v=dedupeList(v.sort((a,b)=>b.time-a.time),x=>x.vid||x.link);
  /* round-robin by channel so scrolling never feels like the same creator/video repeated */
  const bySrc={};v.forEach(x=>{(bySrc[x.source]=bySrc[x.source]||[]).push(x)});const mixed=[];let more=true;
@@ -1252,8 +1272,8 @@ let videosState='loading';
    rule); sound button user gesture se unmute karta hai. Scroll/tab change
    par purana iframe destroy — background awaaz kabhi nahi. ===== */
 let activeVideo=-1,videoObserver=null,sheetVid='',rankedVideos=[],videoMuted=true,videoStartedAt=0,videoAutoplayTimer=null;
-let videoSignals=store.get('rk_video_signals',{byId:{},cats:{},sources:{}});
-function saveVideoSignals(){store.set('rk_video_signals',videoSignals)}
+let videoSignals=store.get('rk_video_signals','rk_yt_channels',{byId:{},cats:{},sources:{}});
+function saveVideoSignals(){store.set('rk_video_signals','rk_yt_channels',videoSignals)}
 function videoCats(v){return (v.cats&&v.cats.length?v.cats:[v.cat||'Video'])}
 function bumpSignal(v,kind,amt){if(!v)return;const id=v.vid||v.id;videoSignals.byId[id]=videoSignals.byId[id]||{};videoSignals.byId[id][kind]=(videoSignals.byId[id][kind]||0)+amt;
  videoCats(v).forEach(c=>videoSignals.cats[c]=(videoSignals.cats[c]||0)+amt);
@@ -1261,7 +1281,7 @@ function bumpSignal(v,kind,amt){if(!v)return;const id=v.vid||v.id;videoSignals.b
 function videoScore(v){
  const ageH=Math.max(0,(Date.now()-(v.time||Date.now()))/36e5);
  let sc=70*Math.exp(-ageH/72); /* naya video upar, 3 din mein dheere neeche */
- if(/\/shorts\//.test(v.link||''))sc+=18; /* Shorts/Reels format boost */
+ if(/\/shorts\//.test(v.link||''))sc+=18;if(v.creator||CREATOR_SOURCES.has(v.source))sc+=26; /* Shorts/Reels format boost */
  if(v.views)sc+=Math.min(30,Math.log10(v.views+1)*6); /* trending/views jab source de */
  const txt=((v.title||'')+' '+(v.desc||'')+' '+videoCats(v).join(' ')).toLowerCase();
  try{(typeof interests!=='undefined'?interests:[]).forEach(i=>{if(videoCats(v).includes(i)||txt.includes(i.toLowerCase().replace(' & apps','')))sc+=34})}catch(e){}
@@ -1276,7 +1296,7 @@ function videoScore(v){
 function videoReason(v){
  const txt=((v.title||'')+' '+videoCats(v).join(' ')).toLowerCase();
  try{if((typeof interests!=='undefined'?interests:[]).some(i=>videoCats(v).includes(i)||txt.includes(i.toLowerCase().replace(' & apps',''))))return '✨ Tumhari pasand'}catch(e){}
- if((Date.now()-(v.time||0))<36e5*12)return '🔥 Trending · Naya';
+ if(v.creator||CREATOR_SOURCES.has(v.source))return '🎬 AI Creator';if((Date.now()-(v.time||0))<36e5*12)return '🔥 Trending · Naya';
  if(/\/shorts\//.test(v.link||''))return '⚡ Shorts';
  return '📈 Popular'}
 function rankVideos(list){
@@ -1326,7 +1346,7 @@ function renderVideos(){if(videoObserver)videoObserver.disconnect();finishWatchS
  </div>
  ${i===0?'<div class="swipehint">↑ Swipe karo — agla video</div>':''}
  <div class="rt"><span class="badge" style="background:var(--acc)">${esc(t('aiVideo'))}</span><span class="reason">${esc(videoReason(v))}</span><h3>${esc(v.title)}</h3>
- <div class="meta"><span class="src">@${esc(v.source)} · YouTube</span>·<span>${fmtDate(v.time)}</span>·<span>${ago(v.time)}</span></div>
+ <div class="meta"><span class="src">@${esc(v.source)} · Official YouTube embed</span>·<span>${fmtDate(v.time)}</span>·<span>${ago(v.time)}</span></div>
  <a class="ytlink" href="https://www.youtube.com/watch?v=${esc(v.vid||'')}" target="_blank" rel="noopener noreferrer">${esc(t('watchYouTube'))}</a></div></article>`}).join('');
  setupVideoObserver();
  if(curView==='videos'&&rankedVideos.length){const wrap=$('videos');wrap.scrollTop=0;clearTimeout(videoAutoplayTimer);videoAutoplayTimer=setTimeout(()=>{if(curView==='videos')playVideo(0,rankedVideos[0].vid||'',true)},250)}}
@@ -1509,7 +1529,7 @@ Postal address: ${LEGAL_CONTACT.address}</p>
 function openLegal(k){const pg=LEGAL_PAGES[k];if(!pg)return;$('legaltitle').textContent=k==='privacy'?t('privacyPolicy'):k==='terms'?t('terms'):t('aboutContact');$('legalbody').innerHTML=(curLang==='hinglish'?'':'<div class="warn">'+esc(t('legalLangNote'))+'</div>')+pg.body;$('legalbody').scrollTop=0;$('legalbox').classList.add('on')}
 function closeLegal(){$('legalbox').classList.remove('on')}
 function deleteMyData(){if(!confirm(t('deleteConfirm')))return;
- ['aip_bookmarks','aip_prefs','aip_cache','rk_theme','rk_theme_chosen','rk_lang','rk_lang_chosen','rk_auth','rk_install_dismissed','rk_ogimg','rk_tour_seen','rk_ogdesc','rk_interests','rk_react','rk_comments','rk_analytics','rk_streak','aip_lastseen','rk_blocked','rk_reports','rk_last_comment','rk_last_update','rk_video_signals'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+ ['aip_bookmarks','aip_prefs','aip_cache','rk_theme','rk_theme_chosen','rk_lang','rk_lang_chosen','rk_auth','rk_install_dismissed','rk_ogimg','rk_tour_seen','rk_ogdesc','rk_interests','rk_react','rk_comments','rk_analytics','rk_streak','aip_lastseen','rk_blocked','rk_reports','rk_last_comment','rk_last_update','rk_video_signals','rk_yt_channels'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  bookmarks=[];prefs={name:'',notify:false};comments={};reactions={};_crop=null;_replyTo=null;curLang='hinglish';applyLang();applyTheme('midnight',false);markDirty('home');markDirty('tools');renderVisible();showOnboarding();toast(t('deletedToast'))}
 
 /* ===== article description enrichment: og:description via proxy ===== */
