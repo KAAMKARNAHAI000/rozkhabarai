@@ -6,7 +6,7 @@
    PNG icons binary hone se GitHub snapshot se push nahi hote, isliye SW
    icons/*.png request par brand PNG khud bana kar deta hai (network par
    asli PNG ho to wahi chalega). */
-const VERSION = 'rk-v84';
+const VERSION = 'rk-v85';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
 const CORE_FILES = ['./', './index.html', './offline.html', './privacy.html',
@@ -94,7 +94,7 @@ self.addEventListener('fetch', e => {
   // Page navigations: network first, fall back to cached shell, then offline page
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req)
-      .then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put('./index.html', cp)).catch(() => {}); return r; })
+      .then(r => { if(r&&r.ok&&new URL(req.url).pathname.endsWith('/')){const cp=r.clone();caches.open(SHELL).then(c=>c.put('./index.html',cp)).catch(()=>{})} return r; })
       .catch(() => caches.match('./index.html').then(m => m || caches.match('./offline.html'))));
     return;
   }

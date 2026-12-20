@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi-Latn-IN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src https://www.instagram.com; connect-src 'self' https://leoxvejoigcncoonhwhh.supabase.co https://api.rss2json.com https://api.allorigins.win https://corsproxy.io https://api.microlink.io https://hn.algolia.com https://images.weserv.nl; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://leoxvejoigcncoonhwhh.supabase.co https://api.rss2json.com https://api.allorigins.win https://corsproxy.io https://api.microlink.io https://hn.algolia.com https://images.weserv.nl; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="Arcturia Studio — owner and management of RozKhabarAI">
 <meta name="copyright" content="© 2026 Arcturia Studio. All rights reserved.">
@@ -1183,7 +1183,8 @@ function closeLanguagePicker(){
  scheduleLangRender()}
 
 const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>{try{const x=new URL(String(u||''),location.href);return['http:','https:'].includes(x.protocol)?x.href:'#'}catch(e){return '#'}};
+const jsq=v=>String(v??'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;').replace(/</g,'\\x3c').replace(/\n/g,'\\n').replace(/\r/g,'');
+const safeUrl=u=>{try{const x=new URL(String(u||''),location.href);return['http:','https:','mailto:','fb-messenger:'].includes(x.protocol)?x.href:'#'}catch(e){return '#'}};
 const safeImg=u=>{const v=String(u||'');return v.startsWith('data:image/')?v:safeUrl(v)};
 const strip=s=>{try{const d=new DOMParser().parseFromString(String(s||''),'text/html');return (d.body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return String(s||'').replace(/<[^>]*>/g,' ')}};
 function fmtDate(t){return new Date(t).toLocaleDateString(langObj().html,{day:'numeric',month:'short',year:'numeric'})}
@@ -1370,7 +1371,7 @@ function trendingIndiaItems(limit){
 function trendingIndiaSection(){
  const list=trendingIndiaItems(5);if(!list.length)return '';
  return `<div class="sec">Trending in India <small>recency + kitne sources ek saath chala rahe hain — koi fake views nahi</small></div>`
-  +list.map((it,i)=>`<div class="ti-row" onclick="openItem('${esc(it.id)}')"><div class="ti-rank">${i+1}</div><div style="flex:1;min-width:0"><h3>${esc(it.title)}</h3><div class="ti-why">${esc(it.source)} · ${ago(it.time)}${it._trendSources>1?' · '+it._trendSources+' sources ek saath':''} · ${(it.sections||[]).filter(x=>x!=='ai').map(x=>SEC_LABEL[x]||x).join(', ')}</div></div></div>`).join('');
+  +list.map((it,i)=>`<div class="ti-row" onclick="openItem('${jsq(it.id)}')"><div class="ti-rank">${i+1}</div><div style="flex:1;min-width:0"><h3>${esc(it.title)}</h3><div class="ti-why">${esc(it.source)} · ${ago(it.time)}${it._trendSources>1?' · '+it._trendSources+' sources ek saath':''} · ${(it.sections||[]).filter(x=>x!=='ai').map(x=>SEC_LABEL[x]||x).join(', ')}</div></div></div>`).join('');
 }
 function statusLabel(it){
  const txt=(it.title||'')+' '+(it.desc||'');
@@ -1639,8 +1640,8 @@ function imgFail(el){
 /* Publisher photo slow/hang ho to 7s baad reserved copyright-free photo —
    card kabhi khaali nahi dikhega. */
 setInterval(()=>{document.querySelectorAll('img[data-fb]').forEach(el=>{if(!el.complete&&el.dataset.born&&Date.now()-+el.dataset.born>7000&&el.dataset.fb){const r=el.getBoundingClientRect();if(r.bottom>-600&&r.top<innerHeight+1200)imgFail(el)}})},2500);
-function shareBtn(it,cls){return `<button class="${cls||'bm sharebtn'}" onclick="event.stopPropagation();shareItem('${esc(it.id)}')" aria-label="${esc(t('share'))}" title="${esc(t('share'))}">↗</button>`}
-function bmBtn(it){const s=bookmarks.some(b=>b.id===it.id);return `<button class="bm ${s?'saved':''}" data-bm="${esc(it.id)}" onclick="event.stopPropagation();toggleBm('${esc(it.id)}')" aria-label="Save">${s?'★':'☆'}</button>`}
+function shareBtn(it,cls){return `<button class="${cls||'bm sharebtn'}" onclick="event.stopPropagation();shareItem('${jsq(it.id)}')" aria-label="${esc(t('share'))}" title="${esc(t('share'))}">↗</button>`}
+function bmBtn(it){const s=bookmarks.some(b=>b.id===it.id);return `<button class="bm ${s?'saved':''}" data-bm="${esc(it.id)}" onclick="event.stopPropagation();toggleBm('${jsq(it.id)}')" aria-label="Save">${s?'★':'☆'}</button>`}
 /* rk-v72 India highlight: badge + tricolor card jab khabar India ki ho —
    section, headline, ya Indian publisher ke text mein India signal. */
 const INDIA_NEWS_RE=/\b(india|indian|bharat|delhi|new delhi|mumbai|bengaluru|bangalore|chennai|kolkata|hyderabad|pune|ahmedabad|jaipur|lucknow|patna|kerala|gujarat|maharashtra|karnataka|tamil nadu|uttar pradesh|west bengal|punjab|rajasthan|bihar|assam|odisha|madhya pradesh|andhra pradesh|telangana|lok sabha|rajya sabha|modi|sensex|nifty|isro|ipl|bollywood)\b|₹/i;
@@ -1654,7 +1655,7 @@ function isIndiaNews(it){if(!it)return false;const sec=it.sections||sectionsOf(i
 function indiaAIBadge(it){return isIndiaNews(it)?'<span class="indiabadge" title="Ye India ki khabar hai">🇮🇳 INDIA NEWS</span>':''}
 function indiaCls(it,base){return base+(isIndiaNews(it)?' india-card':'')}
 function card(it,idx){const num=String((typeof idx==='number'?idx+1:1)).padStart(2,'0');
- return `<article class="${indiaCls(it,'card')}" onclick="openItem('${esc(it.id)}')">
+ return `<article class="${indiaCls(it,'card')}" onclick="openItem('${jsq(it.id)}')">
   <div class="cnum" aria-hidden="true">${num}</div>
   <div class="cbody"><div class="ccat"><span class="catbadge">${esc(sectionBadge(it))}</span>${indiaAIBadge(it)}</div>
   <h3>${esc(it.title)}</h3>
@@ -1764,7 +1765,7 @@ function toggleTool(i){
  cardEl.querySelector('.tooldetail-host').innerHTML=`<div class="tooldetail">
   ${gal.length?`<div class="toolgallery">${gal.map(z=>`<figure><img src="${esc(localImg(z.f))}" alt="" loading="lazy" decoding="async"><figcaption>${esc(z.by)} · ${esc(z.lic)} · Wikimedia Commons</figcaption></figure>`).join('')}</div><p style="font-size:11px;color:var(--mut)">${esc(L.imgNote)}</p>`:''}
   ${x.whyRank?`<div class="rankwhy"><b>🏆 Is rank par kyon? #${i+1}</b><br>${esc(x.whyRank)}${x.rankSrc&&x.rankSrc.length?`<span class="ranksrc">Sources: ${x.rankSrc.map(z=>`<a href="${esc(safeUrl(z[1]))}" target="_blank" rel="noopener noreferrer">${esc(z[0])} ↗</a>`).join(' · ')}</span>`:''}</div>`:''}
-  <button type="button" class="followbtn ${isFollowingTool(x.name)?'on':''}" onclick="toggleMyTool('${esc(x.name)}')">${isFollowingTool(x.name)?'★ Following — My Tools mein hai':'+ Follow karo — My Tools'}</button>
+  <button type="button" class="followbtn ${isFollowingTool(x.name)?'on':''}" onclick="toggleMyTool('${jsq(x.name)}')">${isFollowingTool(x.name)?'★ Following — My Tools mein hai':'+ Follow karo — My Tools'}</button>
   <div class="versionbox"><b>${esc(x.version||'')}</b><br>${esc(x.access||'')}</div>
   <div class="toolmeta-grid"><span><small>${esc(L.cat)}</small><b>${esc(x.category||'')}</b></span><span><small>${esc(L.ptype)}</small><b>${esc(x.pricingType||'')}</b></span><span><small>${esc(L.pop)}</small><b>🔥 ${esc(String(x.popularity||''))}/100</b></span></div>
   <p style="font-size:12px">${esc(L.offsite)}: <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer" style="color:var(--acc2);font-weight:700">${esc(x.domain)} ↗</a></p>
@@ -1848,7 +1849,7 @@ function viralItems(){const _vk=items.length+'|'+socialItems.length+'|'+videos.l
  _viralCache=[...curated,...out.filter(x=>!cids.has(x.it.id))].slice(0,15);_viralKey=_vk;return _viralCache}
 function viralSection(){const v=viralItems();if(!v.length)return '';
  return `<div class="viral-sec" data-tour="viral"><div class="sec">🔵 Viral in Social Media <small>${esc(t('viralSub'))}</small></div>
- <div class="viralwrap">`+v.map((x,vi)=>{const it=x.it;return `<article class="vcard" onclick="openItem('${esc(it.id)}')">
+ <div class="viralwrap">`+v.map((x,vi)=>{const it=x.it;return `<article class="vcard" onclick="openItem('${jsq(it.id)}')">
   <div class="vimg">${imgTag(it,'','',vi===0)}<div class="vshade"></div>
   <span class="vbadge">🔵 VIRAL</span>${x.isVideo?'<span class="vplay">▶</span>':''}${shareBtn(it,'vshare')}
   <div class="vhead"><h3>${esc(it.title)}</h3>
@@ -1863,11 +1864,11 @@ function isFollowingTool(name){return myTools.includes(name)}
 function toggleMyTool(name){myTools=isFollowingTool(name)?myTools.filter(x=>x!==name):[...myTools,name].slice(0,12);store.set('rk_my_tools',myTools);markDirty('home');markDirty('tools');const cur=document.querySelector('.view.on');if(cur&&cur.id==='view-tools'){const was=openTool;renderTools();if(was>=0)toggleTool(was)}else if(cur&&cur.id==='view-home')renderHome();toast(isFollowingTool(name)?name+' follow ho gaya ★':name+' unfollow ho gaya')}
 function toolNews(name){const key=name.replace(/ AI$/,'').toLowerCase();return aiItems().filter(i=>(i.title+' '+i.desc).toLowerCase().includes(key)).slice(0,3)}
 function myToolsSection(){
- if(!myTools.length)return `<div class="sec">★ My Tools <small>apne tools follow karo — unki khabar yahan sabse pehle milegi</small></div><div class="mytools">${AI_TOOLS.slice(0,6).map(x=>`<button type="button" class="mytoolchip" onclick="toggleMyTool('${esc(x.name)}')">+ ${esc(x.name)}</button>`).join('')}</div>`;
+ if(!myTools.length)return `<div class="sec">★ My Tools <small>apne tools follow karo — unki khabar yahan sabse pehle milegi</small></div><div class="mytools">${AI_TOOLS.slice(0,6).map(x=>`<button type="button" class="mytoolchip" onclick="toggleMyTool('${jsq(x.name)}')">+ ${esc(x.name)}</button>`).join('')}</div>`;
  const rows=myTools.map(name=>{const n=toolNews(name);return `<div class="fyrow" onclick="switchView('tools')"><div class="fybody"><span class="pill">★ Following</span><b style="display:block">${esc(name)}</b><small>${n.length?esc(n[0].title):'Is tool ki nayi khabar abhi nahi aayi — aate hi yahan dikhegi'}</small></div><span>›</span></div>`}).join('');
  return `<div class="sec">★ My Tools <small>because you follow — device par save hai</small></div>`+rows}
 function heroCard(h){
- return `<div class="hero${isIndiaNews(h)?' india-hero':''}" onclick="openItem('${esc(h.id)}')">
+ return `<div class="hero${isIndiaNews(h)?' india-hero':''}" onclick="openItem('${jsq(h.id)}')">
   <div class="hero-kicker">${isIndiaNews(h)?indiaAIBadge(h):`<span class="badge">${esc(t('latest'))}</span><span class="catbadge">${esc(sectionBadge(h))}</span>`}<span class="hero-updated">Top story · ${ago(h.time)}</span></div>
   <div class="hero-photo">${imgTag(h,'','','eager')}<span class="leadtag">LEAD STORY</span>${shareBtn(h,'hero-share')}</div>
   <h2>${esc(h.title)}</h2>
@@ -2014,7 +2015,7 @@ function renderVideos(){if(videoObserver)videoObserver.disconnect();finishWatchS
  if(!videos.length){$('videos').innerHTML=videosState==='error'?'<div class="empty">😕 '+esc(t('videosFail'))+'<br><br><button class="btn" onclick="loadVideos()">'+esc(t('retry'))+'</button></div>':'<div class="empty">'+esc(t('videosLoading'))+'</div>';return}
  rankedVideos=rankVideos(videos);
  $('videos').innerHTML=rankedVideos.map((v,i)=>{const s=bookmarks.some(b=>b.id===v.id);const liked=!!((videoSignals.byId[v.vid||v.id]||{}).like);return `<article class="reel" id="reel${i}" data-vid="${esc(v.vid||'')}">
- <div class="player" id="player${i}" onclick="playVideo(${i},'${esc(v.vid||'')}',false)">${imgTag(v,'thumb','thumb',i<2)}<div class="shade"></div>
+ <div class="player" id="player${i}" onclick="playVideo(${i},'${jsq(v.vid||'')}',false)">${imgTag(v,'thumb','thumb',i<2)}<div class="shade"></div>
  <button class="play" aria-label="Play video">▶</button><span class="playlabel">${esc(t('playVideo'))}</span></div>
  <div class="vtop"><b>Videos</b><span class="foryou">For You</span><span class="vcount">${i+1} / ${rankedVideos.length}</span></div>
  <div class="rail">
@@ -2219,10 +2220,10 @@ Postal address (Arcturia Studio): ${LEGAL_CONTACT.address}</p>
 };
 function openLegal(k){const pg=LEGAL_PAGES[k];if(!pg)return;$('legaltitle').textContent=k==='privacy'?t('privacyPolicy'):k==='terms'?t('terms'):t('aboutContact');$('legalbody').innerHTML=(curLang==='hinglish'?'':'<div class="warn">'+esc(t('legalLangNote'))+'</div>')+pg.body;$('legalbody').scrollTop=0;$('legalbox').classList.add('on')}
 function closeLegal(){$('legalbox').classList.remove('on')}
-function deleteMyData(){if(!confirm(t('deleteConfirm')))return;
+function deleteMyData(){if(!confirm(t('deleteConfirm')+' Server account delete ke liye support se sampark karo — ye button is device ka data mitata hai aur login revoke karta hai.'))return;
  /* Account delete = bilkul zero: saari rk_/aip_ keys, session, runtime cache.
     Phir refresh — fresh guest onboarding se shuru, purana kuch nahi bachega. */
- try{Object.keys(localStorage).filter(k=>/^(rk_|aip_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{if(typeof rkServerLogout==='function')rkServerLogout()}catch(e){} try{Object.keys(localStorage).filter(k=>/^(rk_|aip_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
  try{sessionStorage.clear()}catch(e){}
  rkClearBackup();
  const done=()=>{try{location.replace(location.pathname)}catch(e){location.reload()}};
@@ -2315,8 +2316,8 @@ function openItem(id,keep){const it=find(id);if(!it)return;openId=id;if(!it.img&
  <div class="whybox"><b>💡 Ye khabar kyon important hai?</b>${esc(whyCat(it.cat))}<div style="margin-top:6px;color:var(--mut);font-size:12px">Analysis — humari samajh, fact nahi.</div></div>
  <button type="button" class="morebtn" aria-expanded="false" onclick="toggleMoreDetail(this)">📖 More Detail — poori khabar detail mein padho</button>${moreDetailHtml(it,kp)}
   <div class="acts"><a class="btn" href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(t('readOriginal'))} ↗</a>
- <button class="btn ghost" onclick="toggleBm('${esc(it.id)}');closeSheet()">${bookmarks.some(b=>b.id===it.id)?esc(t('savedBtn')):esc(t('save'))}</button>
- <button class="btn ghost" onclick="shareItem('${esc(it.id)}')">↗ ${esc(t('share'))}</button></div>
+ <button class="btn ghost" onclick="toggleBm('${jsq(it.id)}');closeSheet()">${bookmarks.some(b=>b.id===it.id)?esc(t('savedBtn')):esc(t('save'))}</button>
+ <button class="btn ghost" onclick="shareItem('${jsq(it.id)}')">↗ ${esc(t('share'))}</button></div>
  ${communitySection(it)}<p class="note">${esc(t('headlineNote'))}<br>Source: ${esc(it.source)} · ${fmtDate(it.time)}. ${hasRealImg(it)?esc(t('sourceNoteReal')):esc(t('sourceNoteStock',{by:stockFor(it).by,lic:stockFor(it).lic}))} ${esc(t('sourceNoteTail'))}</p>`;
  $('overlay').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0;enrichDesc(it)}
 function closeSheet(){try{stopSheetVideo()}catch(e){}openId=null;$('overlay').classList.remove('on');$('sheet').classList.remove('on')}
@@ -2590,8 +2591,11 @@ const AUTH_CONFIG={googleClientId:'',appleServiceId:'',backendUrl:''};
    Publishable key public build ke liye hi hai; asal protection RLS hai.
    Secret/service key kabhi app/repo/chat mein nahi. */
 const SUPABASE_CONFIG={url:'https://leoxvejoigcncoonhwhh.supabase.co',publishableKey:'sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19'};
+const RK_ADS={enabled:false,adsenseClient:'',adsenseSlotInfeed:'',admobAppId:'',admobBannerId:'',admobInterstitialId:''}; /* rk-v85 ads scaffold: IDs milne tak OFF, koi fake ad nahi. Web=AdSense (custom domain chahiye), App=AdMob. */
+function rkAdSlot(kind){if(!RK_ADS.enabled||!RK_ADS.adsenseClient)return '';return '<div class="rk-ad" data-ad="'+esc(kind||'infeed')+'" aria-label="Advertisement"></div>'}
 const RK_AUTH_LIVE=true;
 const RK_GOOGLE_AUTH_LIVE=true;
+let _rkAuthBusy=false,_rkOtpAt=0;
 function rkAuthMsg(m){const el=$('rk-auth-msg');if(el)el.textContent=m;toast(m)}
 function rkAuthGate(){if(RK_AUTH_LIVE)return true;
  rkAuthMsg('Login abhi available nahi hai. Guest mode mein sab news bina account ke milegi.');return false}
@@ -2602,6 +2606,7 @@ function authSectionHtml(){return `<div class="prof authbox"><h3>🔐 Login / Si
  <div class="field"><label for="rk-auth-pass">Password</label><input id="rk-auth-pass" type="password" autocomplete="current-password" placeholder="Kam se kam 8 characters"></div>
  <div class="authrow"><button class="btn" onclick="rkEmailAuth('login')">Login karo</button><button class="btn ghost" onclick="rkEmailAuth('signup')">Account banao</button></div>
  <div class="field"><label for="rk-auth-otp">Email OTP code</label><input id="rk-auth-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code"></div>
+ <div class="authrow"><button class="btn ghost" onclick="rkPasswordReset()">Password bhool gaye?</button><button class="btn ghost" onclick="rkMfaStatus()">🛡️ 2-Step status</button></div>
  <div class="authrow"><button class="btn ghost" onclick="rkOtpSend()">OTP bhejo</button><button class="btn ghost" onclick="rkOtpVerify()">OTP verify karo</button></div>
  <div class="field"><label for="rk-claim-username">Username (unique) — login ke baad claim karo</label><input id="rk-claim-username" autocomplete="username" placeholder="@tumhara.naam" value="${prefs.username?'@'+esc(prefs.username):''}"></div>
  <div class="authrow"><button class="btn ghost" onclick="rkCheckUsername()">Available hai?</button><button class="btn" onclick="rkClaimUsername()">Username claim karo</button></div>
@@ -2609,38 +2614,42 @@ function authSectionHtml(){return `<div class="prof authbox"><h3>🔐 Login / Si
 async function sbFetch(path,opts){opts=opts||{};const sess=store.get('rk_sb_session',null)||{};
  const headers=Object.assign({'apikey':SUPABASE_CONFIG.publishableKey,'Content-Type':'application/json'},
   {'Authorization':'Bearer '+(sess.access_token||SUPABASE_CONFIG.publishableKey)},opts.headers||{});
- const r=await fetch(SUPABASE_CONFIG.url+path,Object.assign({},opts,{headers}));
+ let r=await fetch(SUPABASE_CONFIG.url+path,Object.assign({},opts,{headers}));
+ if(r.status===401&&sess.refresh_token&&!opts._retried){try{const rr=await fetch(SUPABASE_CONFIG.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SUPABASE_CONFIG.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:sess.refresh_token})});const dd=await rr.json().catch(()=>({}));if(rr.ok&&dd.access_token){store.set('rk_sb_session',{access_token:dd.access_token,refresh_token:dd.refresh_token,expires_at:Date.now()+((dd.expires_in||3600)*1000),at:Date.now()});return sbFetch(path,Object.assign({},opts,{_retried:true}))}}catch(e){}}
  const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.msg||data.message||data.error_description||'Login mein dikkat aayi');return data}
 function rkAuthEmailPass(){const email=($('rk-auth-email')||{}).value||'',pass=($('rk-auth-pass')||{}).value||'';
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())){rkAuthMsg('Sahi email likho');return null}
  if(pass.length<8){rkAuthMsg('Password kam se kam 8 characters ka rakho');return null}
  return{email:email.trim(),password:pass}}
-async function rkEmailAuth(mode){const v=rkAuthEmailPass();if(!v)return;if(!rkAuthGate())return;
+async function rkEmailAuth(mode){if(_rkAuthBusy)return;const v=rkAuthEmailPass();if(!v)return;if(!rkAuthGate())return;_rkAuthBusy=true;
  try{const d=mode==='signup'?await sbFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify(v)})
   :await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify(v)});
-  if(d.access_token)store.set('rk_sb_session',{access_token:d.access_token,refresh_token:d.refresh_token,at:Date.now()});
-  rkAuthMsg(mode==='signup'?(d.access_token?'Account ban gaya — login ho gaya':'Account ban gaya — email par aaya confirmation link/code verify karo, phir login karo'):'Login ho gaya')}catch(e){rkAuthMsg(e.message)}}
-async function rkOtpSend(){const email=(($('rk-auth-email')||{}).value||'').trim();
+  if(d.access_token)store.set('rk_sb_session',{access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)*1000),at:Date.now()});
+  rkAuthMsg(mode==='signup'?(d.access_token?'Account ban gaya — login ho gaya':'Account ban gaya — email par aaya confirmation link/code verify karo, phir login karo'):'Login ho gaya')}catch(e){rkAuthMsg(e.message)}finally{_rkAuthBusy=false}}
+async function rkOtpSend(){if(Date.now()-_rkOtpAt<60000){rkAuthMsg('OTP abhi bheja hai — 60 second baad phir try karo');return}const email=(($('rk-auth-email')||{}).value||'').trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){rkAuthMsg('Pehle sahi email likho');return}if(!rkAuthGate())return;
- try{await sbFetch('/auth/v1/otp',{method:'POST',body:JSON.stringify({email,create_user:true})});rkAuthMsg('OTP email par bheja gaya')}catch(e){rkAuthMsg(e.message)}}
+ try{_rkOtpAt=Date.now();await sbFetch('/auth/v1/otp',{method:'POST',body:JSON.stringify({email,create_user:true})});rkAuthMsg('OTP email par bheja gaya')}catch(e){rkAuthMsg(e.message)}}
 async function rkOtpVerify(){const email=(($('rk-auth-email')||{}).value||'').trim(),code=(($('rk-auth-otp')||{}).value||'').trim();
  if(!/^\d{6}$/.test(code)){rkAuthMsg('6-digit OTP code likho');return}if(!rkAuthGate())return;
  try{const d=await sbFetch('/auth/v1/verify',{method:'POST',body:JSON.stringify({email,token:code,type:'email'})});
-  if(d.access_token)store.set('rk_sb_session',{access_token:d.access_token,refresh_token:d.refresh_token,at:Date.now()});
+  if(d.access_token)store.set('rk_sb_session',{access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)*1000),at:Date.now()});
   rkAuthMsg('OTP verify ho gaya — login ho gaya')}catch(e){rkAuthMsg(e.message)}}
+async function rkPasswordReset(){const email=(($('rk-auth-email')||{}).value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){rkAuthMsg('Pehle sahi email likho, phir reset dabao');return}try{await sbFetch('/auth/v1/recover',{method:'POST',body:JSON.stringify({email})});rkAuthMsg('Password reset link email par bheja gaya (agar account hai)')}catch(e){rkAuthMsg(e.message)}}
+async function rkMfaStatus(){if(!(store.get('rk_sb_session',null)||{}).access_token){rkAuthMsg('2-Step ke liye pehle login karo');return}try{const u=await sbFetch('/auth/v1/user');const f=(u.factors||[]).filter(x=>x.status==='verified');rkAuthMsg(f.length?'2-Step (TOTP) ON hai ✓':'2-Step abhi ON nahi hai — admin ke liye mandatory plan taiyaar hai, enroll jald aa raha hai')}catch(e){rkAuthMsg(e.message)}}
+async function rkServerLogout(){const sess=store.get('rk_sb_session',null)||{};if(!sess.access_token)return;try{await fetch(SUPABASE_CONFIG.url+'/auth/v1/logout',{method:'POST',headers:{apikey:SUPABASE_CONFIG.publishableKey,Authorization:'Bearer '+sess.access_token}})}catch(e){}}
 function rkGoogleAuth(){if(!RK_GOOGLE_AUTH_LIVE){rkAuthMsg('Google login setup pending hai — abhi email-password ya OTP se login karo');return}if(!rkAuthGate())return;
  location.href=SUPABASE_CONFIG.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 async function rkUsernameAvailableRemote(u){if(!RK_AUTH_LIVE)return null;
  return sbFetch('/rest/v1/rpc/username_available',{method:'POST',body:JSON.stringify({p_username:normUsername(u)})})}
-function rkCaptureOAuth(){try{const h=new URLSearchParams(location.hash.slice(1));const at=h.get('access_token');if(at){store.set('rk_sb_session',{access_token:at,refresh_token:h.get('refresh_token'),at:Date.now()});store.set('rk_auth',{provider:'google',at:Date.now()});history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>toast('Google login ho gaya ✓ — Profile mein username claim karo'),300)}}catch(e){}}
+function rkCaptureOAuth(){try{const h=new URLSearchParams(location.hash.slice(1));const at=h.get('access_token');if(at){store.set('rk_sb_session',{access_token:at,refresh_token:h.get('refresh_token'),expires_at:Date.now()+((+h.get('expires_in')||3600)*1000),at:Date.now()});store.set('rk_auth',{provider:'google',at:Date.now()});history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>toast('Google login ho gaya ✓ — Profile mein username claim karo'),300)}}catch(e){}}
 async function rkCheckUsername(){const u=normUsername(($('rk-claim-username')||{}).value);if(u.length<3){rkAuthMsg('Username kam se kam 3 letters ka ho');return}
  try{const ok=await rkUsernameAvailableRemote(u);rkAuthMsg(ok?'@'+u+' available hai ✓':'@'+u+' already used by someone else')}catch(e){rkAuthMsg(e.message)}}
-async function rkClaimUsername(){const u=normUsername(($('rk-claim-username')||{}).value);if(u.length<3){rkAuthMsg('Username kam se kam 3 letters ka ho');return}
+async function rkClaimUsername(){if(_rkAuthBusy)return;const raw=(($('rk-claim-username')||{}).value||'').trim().replace(/^@+/,'');if(!/^[A-Za-z0-9_.]{3,24}$/.test(raw)){rkAuthMsg('Username 3-24 chars: sirf letters, numbers, _ aur . chalega');return}const u=normUsername(raw);_rkAuthBusy=true;if(u.length<3){rkAuthMsg('Username kam se kam 3 letters ka ho');return}
  if(!(store.get('rk_sb_session',null)||{}).access_token){rkAuthMsg('Pehle Google ya email se login karo, phir username claim hoga');return}
  try{await sbFetch('/rest/v1/rpc/claim_username',{method:'POST',body:JSON.stringify({p_username:u})});
   const old=prefs.username;prefs.username=u;store.set('aip_prefs',prefs);claimUsername(u,old);
   rkAuthMsg('@'+u+' tumhara pakka username ho gaya ✓ — ab koi dusra nahi le sakta');renderProfile()}
- catch(e){rkAuthMsg(/username_taken/.test(e.message)?'@'+u+' already used by someone else':/username_reserved/.test(e.message)?'@'+u+' reserved hai':e.message)}}
+ catch(e){rkAuthMsg(/username_taken/.test(e.message)?'@'+u+' already used by someone else':/username_reserved/.test(e.message)?'@'+u+' reserved hai':e.message)}finally{_rkAuthBusy=false}}
 
 /* ===== rk-v84 Admin Panel (sirf Prince, Dhiraj aur Muse) =====
    Gate: login user ka email allowlist se match kare tabhi panel dikhta hai.
@@ -2656,7 +2665,7 @@ const RK_ADMIN_EMAIL_HASHES=[
  'PLACEHOLDER_DHIRAJ_EMAIL_SHA256', /* TODO: Dhiraj ka admin email hash */
  'PLACEHOLDER_CLAUDE_EMAIL_SHA256'  /* TODO: Muse ka admin email hash */
 ];
-const RK_APP_VERSION='rk-v84';
+const RK_APP_VERSION='rk-v85';
 let _rkAdminUser=null,_rkAdminChecked=false;
 function adminSectionHtml(){return `<div id="rk-admin-slot"></div>
  <div class="prof"><h3>🔄 App update</h3><p>Abhi wala version: <b>${RK_APP_VERSION}</b>. Naya update aate hi app khud banner dikhayegi — phone, Windows, har jagah. Chaaaho to abhi check kar lo.</p>
@@ -2702,12 +2711,12 @@ async function rkRenderAdmin(){const slot=$('rk-admin-slot');if(!slot||!_rkAdmin
  <h4>👥 Naye users</h4>${users.length?users.map(u=>`<div class="admrow"><b>${u.username?'@'+esc(u.username):'(username nahi liya)'}</b> ${esc(u.display_name||'')}<br><small>${u.created_at?esc(new Date(u.created_at).toLocaleString('en-IN')):''}</small></div>`).join(''):'<div class="admrow">Abhi koi profile nahi dikha.</div>'}
  <h4 style="margin-top:14px">💬 Naye comments</h4>${commentsList.length?commentsList.map(c=>`<div class="admrow">${esc(c.body||'')}<br><small>status: ${esc(c.status||'')} · ${c.created_at?esc(new Date(c.created_at).toLocaleString('en-IN')):''}</small>
  <div class="admacts">${c.status==='visible'
-   ?`<button class="btn ghost" onclick="rkModerateComment('${esc(c.id)}','hidden')">🙈 Hide karo</button>`
-   :`<button class="btn ghost" onclick="rkModerateComment('${esc(c.id)}','visible')">👁️ Wapas dikhao</button>`}</div></div>`).join(''):'<div class="admrow">Server par abhi koi comment nahi hai.</div>'}
+   ?`<button class="btn ghost" onclick="rkModerateComment('${jsq(c.id)}','hidden')">🙈 Hide karo</button>`
+   :`<button class="btn ghost" onclick="rkModerateComment('${jsq(c.id)}','visible')">👁️ Wapas dikhao</button>`}</div></div>`).join(''):'<div class="admrow">Server par abhi koi comment nahi hai.</div>'}
  <h4 style="margin-top:14px">🚩 Reports</h4>${reportsList===null
    ?`<div class="admrow">Reports table abhi server par bani nahi hai — 04_admin_panel.sql apply karte hi yahan asli reports dikhengi. Is device par local reports: <b>${localReports}</b></div>`
    :(reportsList.length?reportsList.map(r=>`<div class="admrow"><b>${esc(r.reason||'Report')}</b> · ${esc(r.status||'')}<br><small>${r.created_at?esc(new Date(r.created_at).toLocaleString('en-IN')):''}</small>
-     <div class="admacts"><button class="btn ghost" onclick="rkResolveReport('${esc(r.id)}','reviewed')">✓ Reviewed</button><button class="btn ghost" onclick="rkResolveReport('${esc(r.id)}','dismissed')">Dismiss</button></div></div>`).join('')
+     <div class="admacts"><button class="btn ghost" onclick="rkResolveReport('${jsq(r.id)}','reviewed')">✓ Reviewed</button><button class="btn ghost" onclick="rkResolveReport('${jsq(r.id)}','dismissed')">Dismiss</button></div></div>`).join('')
      :'<div class="admrow">Koi report nahi hai. 🎉</div>')}`}
 async function rkModerateComment(id,status){try{
  await sbFetch('/rest/v1/comments?id=eq.'+encodeURIComponent(id),{method:'PATCH',
@@ -2738,7 +2747,7 @@ function rkShowUpdateBanner(newVer,notes){if(!newVer||rkVerNum(newVer)<=rkVerNum
  b.innerHTML=`<b>🆕 App update available hai (${esc(newVer)})</b>
  <p>${esc(notes||'Naya version taiyaar hai. Update karte hi sabse naya RozKhabarAI milega — data safe rahega.')}</p>
  <div class="ubrow"><button class="btn" onclick="rkApplyUpdate()">⬇️ Update karo</button>
- <button class="btn ghost" onclick="rkSnoozeUpdate('${esc(newVer)}')">Baad mein</button></div>`;
+ <button class="btn ghost" onclick="rkSnoozeUpdate('${jsq(newVer)}')">Baad mein</button></div>`;
  b.classList.add('on')}
 function rkSnoozeUpdate(v){try{localStorage.setItem('rk_update_snooze',JSON.stringify({v,until:Date.now()+6*3600*1000}))}catch(e){}
  const b=$('rk-update-banner');if(b)b.classList.remove('on');_rkUpdateShownFor=''}
@@ -2782,7 +2791,7 @@ function socialSignIn(provider){if(provider==='google'&&RK_GOOGLE_AUTH_LIVE){rkG
     then store.set('rk_auth',{provider,userId,name,email,at:Date.now()});hideOnboarding(); */
  toast(t('signInSoon'))}
 function signOut(){if(!confirm('Logout kar dein? Guest ID temporary hai — logout ke baad app refresh hokar bilkul fresh guest se shuru hogi.'))return;
- try{Object.keys(localStorage).filter(k=>/^(rk_|aip_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{if(typeof rkServerLogout==='function')rkServerLogout()}catch(e){} try{Object.keys(localStorage).filter(k=>/^(rk_|aip_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
  try{sessionStorage.clear()}catch(e){}
  rkClearBackup();
  const done=()=>{try{location.replace(location.pathname)}catch(e){location.reload()}};
@@ -2797,11 +2806,11 @@ function interestChips(host){return INTERESTS.map(([id,label])=>`<button type="b
 function toggleInterest(id){interests=interests.includes(id)?interests.filter(x=>x!==id):[...interests,id];store.set('rk_interests',interests);document.querySelectorAll('#ob-interests,#prof-interests,#home-interests').forEach(h=>h.innerHTML=interestChips());markDirty('home');if(document.querySelector('#view-home.on'))renderHome();if(document.querySelector('#view-profile.on'))renderProfile()}
 function scoreItem(it){let sc=Math.max(0,48-(Date.now()-it.time)/36e5);const txt=(it.title+' '+it.desc+' '+(it.cats||[]).join(' ')).toLowerCase();interests.forEach(i=>{if((it.cats||[]).includes(i)||txt.includes(i.toLowerCase().replace(' & apps','')))sc+=35});if(bookmarks.some(b=>b.source===it.source))sc+=8;return sc}
 function forYouSection(){const list=newsItems().sort((a,b)=>scoreItem(b)-scoreItem(a)).slice(0,5);if(!list.length)return '';
- return `<div class="sec">✨ For You <small>${interests.length?esc(interests.join(' · ')):'interests choose karo, feed personal hogi'}</small></div><div class="introw" id="home-interests">${interestChips()}</div>`+list.map(it=>`<div class="fyrow" onclick="openItem('${esc(it.id)}')">${imgTag(it,'fythumb','',false)}<div class="fybody"><span class="pill">${esc(catLabel(it.cat))}</span><b style="display:block">${esc(it.title)}</b><small>${esc(it.source)} · ${fmtDate(it.time)} · ${ago(it.time)}</small></div><span>›</span></div>`).join('')}
+ return `<div class="sec">✨ For You <small>${interests.length?esc(interests.join(' · ')):'interests choose karo, feed personal hogi'}</small></div><div class="introw" id="home-interests">${interestChips()}</div>`+list.map(it=>`<div class="fyrow" onclick="openItem('${jsq(it.id)}')">${imgTag(it,'fythumb','',false)}<div class="fybody"><span class="pill">${esc(catLabel(it.cat))}</span><b style="display:block">${esc(it.title)}</b><small>${esc(it.source)} · ${fmtDate(it.time)} · ${ago(it.time)}</small></div><span>›</span></div>`).join('')}
 function briefingCard(){const top=newsItems().sort((a,b)=>scoreItem(b)-scoreItem(a)).slice(0,3);const date=new Date().toLocaleDateString(langObj().html,{weekday:'long',day:'numeric',month:'long'});
  return `<section class="brief"><div class="row"><span class="pill">☀️ Daily Briefing</span><span class="pill">🔥 ${streak()} day streak</span></div><h3>${esc(date)}</h3><p><small>Last updated: ${new Date(+(localStorage.getItem('rk_last_update')||Date.now())).toLocaleString(langObj().html,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></p><p>${top.map((x,i)=>`${i+1}. ${esc(x.title)}`).join('<br>')||'Aaj ki top khabar load ho rahi hai…'}</p><div style="height:12px"></div><div class="row"><button class="btn" onclick="switchView('videos')">🎬 Aaj ke videos</button><button class="btn ghost" onclick="switchView('tools')">🏆 Top tools</button></div></section>`}
 function trendingSection(){const v=viralItems().slice(0,6);if(!v.length)return '';
- return `<div class="sec">📈 Trending Discovery <small>Reddit · YouTube · Instagram signals, cross-verified</small></div><div class="trendrail">`+v.map(x=>`<div class="trendcard" onclick="openItem('${esc(x.it.id)}')">${imgTag(x.it,'trendthumb','',false)}<span class="pill">🔵 Viral</span><div style="height:8px"></div><b>${esc(x.it.title)}</b><small>${esc(x.it.source)} · ${fmtDate(x.it.time)}</small></div>`).join('')+`</div>`}
+ return `<div class="sec">📈 Trending Discovery <small>Reddit · YouTube · Instagram signals, cross-verified</small></div><div class="trendrail">`+v.map(x=>`<div class="trendcard" onclick="openItem('${jsq(x.it.id)}')">${imgTag(x.it,'trendthumb','',false)}<span class="pill">🔵 Viral</span><div style="height:8px"></div><b>${esc(x.it.title)}</b><small>${esc(x.it.source)} · ${fmtDate(x.it.time)}</small></div>`).join('')+`</div>`}
 /* ===== Profile DP / bio / account + community v2 (rk-v40) =====
    Device-only until backend: DP is resized+cropped on-device and stored
    as a small data URL in localStorage. Nothing is uploaded anywhere. */
@@ -2851,8 +2860,8 @@ function autosaveProfile(){const oldUser=prefs.username;const u=$('pusername');c
   const uh=$('prof-user-live');if(uh)uh.textContent=prefs.username?'@'+prefs.username:'@username choose karo';
   const st=$('username-status');if(st&&u){const r=usernameStatus(u.value,oldUser);st.textContent=r.msg;st.style.color=r.ok?'#2ee6a8':'#ff9f43'}},250)}
 function initials(n){return String(n||'G').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'G'}
-function avatarHtml(name,dp,cls){const d=dp&&String(dp).startsWith('data:image/')?dp:'';
- return `<span class="avatar ${cls||'av-sm'}" aria-hidden="true">${d?`<img src="${d}" alt="">`:esc(initials(name))}</span>`}
+function avatarHtml(name,dp,cls){const d=dp&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(String(dp))?dp:'';
+ return `<span class="avatar ${cls||'av-sm'}" aria-hidden="true">${d?`<img src="${esc(d)}" alt="">`:esc(initials(name))}</span>`}
 function myCommentCount(){return Object.values(comments||{}).reduce((n,cs)=>n+(cs||[]).reduce((m,c)=>m+1+((c.replies||[]).length),0),0)}
 let _crop=null; /* {img,scale,x,y} while DP cropper open */
 function saveProfile(){const oldUser=prefs.username;const u=$('pusername');if(u&&u.value.trim()){const r=usernameStatus(u.value,oldUser);if(!r.ok){toast(r.msg);return}}preserveProfileForm();const n=$('pname'),b=$('pbio');
@@ -2925,10 +2934,10 @@ function commentHtml(itId,c,parentId){const liked=!!c.liked,likes=c.likes||0;
  <div class="chead"><b>${esc(c.name||'Guest')}</b>${c.username?`<small style="color:var(--acc2);font-weight:800">@${esc(c.username)}</small>`:''}<small>${c.at?ago(c.at):''}</small></div>
  ${c.bio?`<div class="cbio">${esc(c.bio)}</div>`:''}
  <div class="ctext">${esc(c.text)}</div>
- <div class="cacts"><button class="${liked?'on':''}" onclick="likeComment('${esc(itId)}','${esc(parentId||'')}','${esc(c.id)}')" aria-label="Like comment">${liked?'❤️':'🤍'} Like${likes?' · '+likes:''}</button>
- <button onclick="toggleReply('${esc(c.id)}')">💬 Reply</button>
- <button onclick="deleteComment('${esc(itId)}','${esc(parentId||'')}','${esc(c.id)}')">🗑️ Delete</button><button onclick="reportComment('${esc(c.id)}')">🚩 Report</button><button onclick="blockUser('${esc(c.name||'')}','${esc(c.username||'')}')">⛔ Block</button>${reportedComments.includes(c.id)?'<small>Reported ✓</small>':''}</div>
- ${_replyTo===c.id?`<div class="replybox" style="margin-left:0">${avatarHtml(myName(),prefs.dp,'av-sm')}<input id="reply-input" maxlength="240" placeholder="${esc(c.name||'Guest')} ko reply karo…" onkeydown="if(event.key==='Enter')addReply('${esc(itId)}','${esc(parentId||c.id)}')"><button class="btn" onclick="addReply('${esc(itId)}','${esc(parentId||c.id)}')">Reply</button></div>`:''}
+ <div class="cacts"><button class="${liked?'on':''}" onclick="likeComment('${jsq(itId)}','${jsq(parentId||'')}','${jsq(c.id)}')" aria-label="Like comment">${liked?'❤️':'🤍'} Like${likes?' · '+likes:''}</button>
+ <button onclick="toggleReply('${jsq(c.id)}')">💬 Reply</button>
+ <button onclick="deleteComment('${jsq(itId)}','${jsq(parentId||'')}','${jsq(c.id)}')">🗑️ Delete</button><button onclick="reportComment('${jsq(c.id)}')">🚩 Report</button><button onclick="blockUser('${jsq(c.name||'')}','${jsq(c.username||'')}')">⛔ Block</button>${reportedComments.includes(c.id)?'<small>Reported ✓</small>':''}</div>
+ ${_replyTo===c.id?`<div class="replybox" style="margin-left:0">${avatarHtml(myName(),prefs.dp,'av-sm')}<input id="reply-input" maxlength="240" placeholder="${esc(c.name||'Guest')} ko reply karo…" onkeydown="if(event.key==='Enter')addReply('${esc(itId)}','${esc(parentId||c.id)}')"><button class="btn" onclick="addReply('${jsq(itId)}','${jsq(parentId||c.id)}')">Reply</button></div>`:''}
  </div></div>
  ${!parentId&&c.replies&&c.replies.length?`<div class="replies">${c.replies.map(r=>commentHtml(itId,r,c.id)).join('')}</div>`:''}`}
 let blockedUsers=store.get('rk_blocked',[]),reportedComments=store.get('rk_reports',[]);
@@ -2945,10 +2954,10 @@ function communitySection(it){const r=reactions[it.id]||'',cs=ensureCommentIds(c
  const total=visible.reduce((n,c)=>n+1+(c.replies||[]).length,0);
  return `<section class="comm"><div class="comm-head"><h3>💬 Community</h3><small>abhi is device par<br>backend ke baad sabke saath</small></div>
  <p class="comm-note">Apni raay do, reply aur like karo. Koi fake engagement nahi — abhi comments sirf tumhare device par save hote hain.</p>
- <div class="reactbar">${['🔥 Useful','🤯 Wow','🤔 Sochne wala'].map(x=>`<button class="reactbtn ${r===x?'on':''}" onclick="reactItem('${esc(it.id)}','${x}')">${x}${r===x?' ✓':''}</button>`).join('')}</div>
+ <div class="reactbar">${['🔥 Useful','🤯 Wow','🤔 Sochne wala'].map(x=>`<button class="reactbtn ${r===x?'on':''}" onclick="reactItem('${jsq(it.id)}','${x}')">${x}${r===x?' ✓':''}</button>`).join('')}</div>
  <div class="composer">${avatarHtml(myName(),prefs.dp,'av-sm')}
  <textarea id="comment-input" maxlength="240" placeholder="${esc(myName())}, apni raay likho…" aria-label="Comment likho"></textarea>
- <button class="btn" onclick="addComment('${esc(it.id)}')">Post</button></div>
+ <button class="btn" onclick="addComment('${jsq(it.id)}')">Post</button></div>
  <p class="comm-count"><b>${total} comment${total===1?'':'s'}</b>${total?'':' — pehla comment tum karo!'}</p>
  <div id="comments-list">${visible.reverse().map(c=>commentHtml(it.id,c,'')).join('')}</div></section>`}
 function reactItem(id,x){reactions[id]=reactions[id]===x?'':x;store.set('rk_react',reactions);track('reactions');openItem(id,true)}
