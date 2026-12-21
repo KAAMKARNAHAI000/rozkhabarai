@@ -1335,7 +1335,7 @@ const toolList=[
      official Instagram embeds auto-load on snap (Instagram controls its own autoplay/login).
      No creator media is copied or downloaded.
    - Auth: Supabase Google (PKCE) + email/password + email OTP. Publishable key is public client config. */
-window.RK_VERSION='rk-v100';
+window.RK_VERSION='rk-v101';
 window.RK_LIVE={updated:0,loading:false,ok:false};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1641,23 +1641,39 @@ window.rkGoogle=async function(){
     location.href=RK_SUPA+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(redirect)+'&code_challenge='+challenge+'&code_challenge_method=s256';
   }catch(e){toast('Google login shuru nahi ho paya. Dobara try karo.')}
 };
+function rkAuthShowError(msg){const el=document.getElementById('authError');if(el)el.textContent=msg;toast(msg)}
 window.rkEmailAuth=async function(email,password,signup){
-  const r=await rkAuthFetch(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',
-    {method:'POST',body:JSON.stringify({email,password})});
-  if(r.ok&&r.j&&r.j.access_token)return rkAfterLogin(r.j);
-  if(r.ok&&signup){toast('Email confirm karo — inbox mein link bheja hai 📩');go('auth');return}
-  toast(rkAuthError(r.j));
+  try{
+   const redirect=encodeURIComponent(location.origin+location.pathname);
+   const r=await rkAuthFetch(signup?'/auth/v1/signup?redirect_to='+redirect:'/auth/v1/token?grant_type=password',
+     {method:'POST',body:JSON.stringify({email,password})});
+   if(r.ok&&r.j&&r.j.access_token)return rkAfterLogin(r.j);
+   if(r.ok&&signup){toast('Email confirm karo — inbox mein link bheja hai 📩');go('auth');return}
+   rkAuthShowError(rkAuthError(r.j));
+  }catch(e){rkAuthShowError('Internet check karke dobara try karo.')}
+};
+window.rkForgot=async function(email){
+  try{
+   const r=await rkAuthFetch('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),
+     {method:'POST',body:JSON.stringify({email})});
+   closeSheet();toast(r.ok?'Reset link email par bheja hai 📩':'Reset link nahi gaya. Dobara try karo.');
+  }catch(e){toast('Internet check karke dobara try karo.')}
+};
+window.rkSetPassword=async function(password){
+  const r=await rkAuthFetch('/auth/v1/user',{method:'PUT',body:JSON.stringify({password})});
+  if(r.ok){closeSheet();toast('Password badal gaya ✅ Ab sign in karo');go('auth')}
+  else toast(rkAuthError(r.j,'Password nahi badla. Link expire ho sakta hai.'));
 };
 window.rkOtpSend=async function(email){
   const r=await rkAuthFetch('/auth/v1/otp',{method:'POST',body:JSON.stringify({email,create_user:true})});
   if(r.ok){sessionStorage.setItem('rk-otp-email',email);toast('Code email par bheja hai 📩');go('auth/verify')}
-  else toast(rkAuthError(r.j,'Code nahi gaya. Dobara try karo.'));
+  else rkAuthShowError(rkAuthError(r.j,'Code nahi gaya. Dobara try karo.'));
 };
 window.rkOtpVerify=async function(code){
   const email=sessionStorage.getItem('rk-otp-email')||'';
   const r=await rkAuthFetch('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email,token:code})});
   if(r.ok&&r.j&&r.j.access_token)return rkAfterLogin(r.j);
-  toast('Code galat ya expire ho gaya. Naya code mangao.');
+  rkAuthShowError('Code galat ya expire ho gaya. Naya code mangao.');
 };
 window.rkClaimUsername=async function(handle){
   const r=await rkAuthFetch('/rest/v1/rpc/claim_username',{method:'POST',body:JSON.stringify({p_username:handle})});
@@ -1670,7 +1686,7 @@ window.rkClaimUsername=async function(handle){
 };
 window.rkLogout=async function(){
   try{await rkAuthFetch('/auth/v1/logout',{method:'POST'})}catch(e){}
-  rkSaveSession(null);state.logged=false;persist();go('news',true);toast('Log out ho gaya');
+  rkSaveSession(null);state.logged=false;state.user=null;persist();go('news',true);toast('Log out ho gaya');
 };
 /* save/like sync to server when logged in (local always works first) */
 window.rkSyncItem=async function(kind,key,title,url,on){
@@ -1709,7 +1725,10 @@ async function rkHandleReturn(){
   if(location.hash.includes('access_token=')){
     const h=new URLSearchParams(location.hash.slice(1));
     const session={access_token:h.get('access_token'),refresh_token:h.get('refresh_token')};
+    const type=h.get('type');
     history.replaceState({},'',location.pathname);
+    if(session.access_token&&type==='recovery'){rkSaveSession(session);
+      modal('Naya password banao','<form id="newPassForm"><label>New password<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Kam se kam 8 characters"></label><button class="btn full" type="submit">Save new password</button></form>');return}
     if(session.access_token)await rkAfterLogin(session);
   }
 }
@@ -1980,7 +1999,7 @@ function videoComments(r){
    :'<div class="between note"><div><b>Join the discussion</b><p>Sign in to comment.</p></div>'+btn('auth','Sign in','btn')+'</div>')+
   (mine.length?mine.map(c=>'<div class="comment flex">'+avatar()+'<div><b>'+e(state.user?.name)+'</b><small> · @'+e(state.user?.handle)+'</small><p>'+e(c.text)+'</p></div>'+ib('delcomment/'+c.id,'trash-2','Delete comment',17)+'</div>').join(''):'<p class="small">No comments yet. Pehla comment tum karo.</p>'))
 }
-let activeVideo=-1,videoWatch=null,videoState=-1,userPaused=false
+let activeVideo=-1,videoWatch=null,videoState=-1,userPaused=false,resumeTries=0,lastResume=0
 function ytCmd(cmd,args=[]){
  const f=$$('.film')[activeVideo]?.querySelector('iframe')
  f?.contentWindow?.postMessage(JSON.stringify({event:'command',func:cmd,args}),'https://www.youtube-nocookie.com')
@@ -1997,7 +2016,8 @@ function vOverlay(html,cls=''){
 }
 function setSound(on,announce=true){
  videoSound=on;state.sound=on;persist()
- ytCmd(on?'unMute':'mute');if(on)ytCmd('setVolume',[100]);ytCmd('playVideo')
+ ytCmd(on?'unMute':'mute');if(on)ytCmd('setVolume',[100])
+ if(videoState===2&&!userPaused)ytCmd('playVideo')
  $$('.muteChip').forEach(c=>c.classList.toggle('off',on))
  if(announce)vOverlay(svg(on?'volume-2':'volume-x',44))
 }
@@ -2005,17 +2025,21 @@ function activateVideo(i){
  const list=videoList(),r=list[i];if(!r)return
  $$('.film').forEach((f,j)=>{if(j!==i){f.querySelector('iframe')?.remove();f.classList.remove('playing','isPlaying')}})
  const film=$$('.film')[i];if(!film)return
- activeVideo=i;videoIndex=i;videoState=-1;userPaused=false
+ if(activeVideo===i&&film.querySelector('iframe'))return
+ activeVideo=i;videoIndex=i;videoState=-1;userPaused=false;resumeTries=0
  film.querySelector('.muteChip')?.classList.toggle('off',videoSound)
- if(film.querySelector('iframe')){ytCmd(videoSound?'unMute':'mute');ytCmd('playVideo');return}
  film.classList.add('playing')
  /* Always start muted: browsers block unmuted autoplay and leave the video paused.
     Sound is switched on afterwards, without reloading the player. */
  const src='https://www.youtube-nocookie.com/embed/'+r.id+'?autoplay=1&mute=1&playsinline=1&loop=1&playlist='+r.id+'&rel=0&modestbranding=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)
  film.querySelector('.playSpace').innerHTML='<iframe class="yt" src="'+src+'" title="'+e(r.title)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
- const kick=()=>{if(activeVideo!==i)return;ytListen();ytCmd('mute');ytCmd('playVideo');ytCmd('setPlaybackQuality',['hd720']);
-   if(videoSound)setTimeout(()=>{if(activeVideo===i){ytCmd('unMute');ytCmd('setVolume',[100]);ytCmd('playVideo')}},500)}
- film.querySelector('iframe').addEventListener('load',()=>{kick();[700,1600,3000].forEach(ms=>setTimeout(kick,ms))})
+ /* One gentle start only. Repeated play/mute/quality commands made the
+    official player rebuffer = baar-baar play/pause. Autoplay=1&mute=1 in
+    the embed URL does the starting; we only listen for state. */
+ film.querySelector('iframe').addEventListener('load',()=>{
+   if(activeVideo!==i)return;ytListen()
+   if(videoSound)setTimeout(()=>{if(activeVideo===i&&videoState===1){ytCmd('unMute');ytCmd('setVolume',[100])}},600)
+ })
  /* preload next poster so scroll never shows a blank */
  const nx=list[i+1];if(nx){const im=new Image();im.src='https://i.ytimg.com/vi/'+nx.id+'/oardefault.jpg'}
 }
@@ -2029,7 +2053,11 @@ window.addEventListener('message',ev=>{
   videoState=info.playerState
   const film=$$('.film')[activeVideo]
   film?.classList.toggle('isPlaying',videoState===1)
-  if(videoState===2&&!userPaused&&!document.hidden&&!sheet.open)setTimeout(()=>{if(videoState===2&&!userPaused)ytCmd('playVideo')},250)
+  if(videoState===1)resumeTries=0
+  if(videoState===2&&!userPaused&&!document.hidden&&!sheet.open&&resumeTries<3&&Date.now()-lastResume>4000){
+   resumeTries++;lastResume=Date.now()
+   setTimeout(()=>{if(videoState===2&&!userPaused&&page==='videos')ytCmd('playVideo')},600)
+  }
   if(videoState===0){const feed=$('.reels');if(feed&&activeVideo<videoList().length-1)feed.scrollTo({top:(activeVideo+1)*feed.clientHeight,behavior:'smooth'})}
  }
  if(info.currentTime&&info.duration){
@@ -2041,17 +2069,19 @@ function videosInit(){
  const feed=$('.reels');if(!feed)return
  videoIndex=0;videoSound=!!state.sound
  requestAnimationFrame(()=>activateVideo(0))
- let ticking=false
- feed.onscroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
-  const next=Math.min(videoList().length-1,Math.max(0,Math.round(feed.scrollTop/feed.clientHeight)))
-  if(next!==videoIndex)activateVideo(next)})}
- clearInterval(videoWatch)
- videoWatch=setInterval(()=>{ /* watchdog: never stay paused */
-  if(page!=='videos'||document.hidden||sheet.open||userPaused||activeVideo<0)return
-  if(videoState!==1){ytListen();ytCmd(videoSound?'unMute':'mute');ytCmd('playVideo')}
- },2000)
+ let settle=null
+ feed.onscroll=()=>{clearTimeout(settle);settle=setTimeout(()=>{
+  const pos=feed.scrollTop/feed.clientHeight,next=Math.round(pos)
+  if(Math.abs(pos-next)>0.35)return /* abhi beech mein hai, switch mat karo */
+  const idx=Math.min(videoList().length-1,Math.max(0,next))
+  if(idx!==videoIndex)activateVideo(idx)
+ },140)}
+ /* No aggressive watchdog: buffering/unstarted par play command bhejne se
+    player baar-baar rukta-chalta tha. Sirf sach-much paused (state 2) par,
+    woh bhi throttled resume upar message handler mein hai. */
+ clearInterval(videoWatch);videoWatch=null
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='videos'){ytCmd('pauseVideo')}else if(!document.hidden&&page==='videos'){userPaused=false;activateVideo(videoIndex);ytCmd('playVideo')}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='videos'){ytCmd('pauseVideo')}else if(!document.hidden&&page==='videos'&&videoState===2&&!userPaused){ytCmd('playVideo')}})
 window.addEventListener('pagehide',()=>{if(page==='videos')ytCmd('pauseVideo')})
 /* Tap = sound on/off (with animation). Double tap = like + heart burst.
    Long press = pause/resume (with animation). */
@@ -2081,7 +2111,7 @@ document.addEventListener('pointerup',ev=>{
  const i=Number(layer.dataset.tap),now=Date.now(),film=layer.closest('.film')
  if(lastTap.i===i&&now-lastTap.t<320){
   clearTimeout(tapTimer);lastTap={t:0,i:-1}
-  heartBurst(film,ev.clientX,ev.clientY);likeVideoAt(i,true);ytCmd('playVideo');return
+  heartBurst(film,ev.clientX,ev.clientY);likeVideoAt(i,true);return
  }
  lastTap={t:now,i,x:ev.clientX,y:ev.clientY}
  tapTimer=setTimeout(()=>{if(userPaused){userPaused=false;ytCmd('playVideo');vOverlay(svg('play',44))}else setSound(!videoSound)},330)
@@ -2153,6 +2183,8 @@ function auth(){
   (otp
    ?'<form id="otpForm"><label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><button class="btn full" type="submit">Send 6-digit code</button></form>'
    :'<form id="authForm" data-signup="'+(reg?'1':'')+'"><label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<div class="prefix"><input name="password" id="authPassword" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" required minlength="8" placeholder="Kam se kam 8 characters">'+ib('eye','eye','Show password',18)+'</div></label><button class="btn full" type="submit">'+(reg?'Sign up with email':'Sign in')+'</button></form>')+
+  (!reg&&!otp?btn('forgot','Forgot password?','textLink'):'')+
+  '<p class="error" id="authError" role="alert"></p>'+
   btn('go/auth/'+(otp?'login':'email'),svg(otp?'key-round':'mail',18)+(otp?'Use password':'Use email OTP'),'btn light full')+
   btn('go/auth/'+(reg?'login':'signup'),reg?'Already registered? Sign in':'New here? Create an account','textLink')
  }
@@ -2349,7 +2381,8 @@ function act(action){
  if(a==='review'){state.reports[v].status=w;persist();return render(true)}
  if(a==='play')return activateVideo(Number(v))
  if(a==='auth'||a==='logincomment'||a==='authForSecurity'){backAuth=a==='logincomment'?'article/'+v+'/comments':a==='authForSecurity'?'security':'';return go('auth')}
- if(a==='google')return rkGoogle()
+ if(a==='google'){const b=document.querySelector('[data-a="google"]');if(b){b.disabled=true;b.textContent='Google khul raha hai…'}return rkGoogle()}
+ if(a==='forgot')return modal('Forgot password','<p>Apna email daalo, password reset link bhej dunga.</p><form id="forgotForm"><label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><button class="btn full" type="submit">Send reset link</button></form>')
  if(a==='resendOtp'){const em=sessionStorage.getItem('rk-otp-email');return em?rkOtpSend(em):go('auth/email')}
  if(a==='eye'){let inp=$('#authPassword');if(inp){inp.type=inp.type==='password'?'text':'password';inp.focus()}return}
  if(a==='disableTwo'){state.two=false;persist();return render(true)}
@@ -2389,9 +2422,11 @@ document.addEventListener('input',ev=>{
 })
 document.addEventListener('submit',ev=>{
  ev.preventDefault();let f=ev.target
- if(f.id==='authForm'){const em=f.email.value.trim().toLowerCase(),pw=f.password.value;if(!em||pw.length<8)return toast('Email aur 8+ character password daalo');const b=f.querySelector('[type=submit]');if(b){b.disabled=true;b.textContent='Please wait…'}return rkEmailAuth(em,pw,f.dataset.signup==='1')}
- if(f.id==='otpForm'){const em=f.email.value.trim();if(!em)return toast('Email daalo');return rkOtpSend(em)}
- if(f.id==='otpVerifyForm'){const code=f.code.value.replace(/\D/g,'').slice(0,6);if(code.length!==6)return toast('6-digit code daalo');return rkOtpVerify(code)}
+ if(f.id==='authForm'){const em=f.email.value.trim().toLowerCase(),pw=f.password.value;if(!em||pw.length<8)return toast('Email aur 8+ character password daalo');const b=f.querySelector('[type=submit]'),old=b?.textContent;if(b){b.disabled=true;b.textContent='Please wait…'}Promise.resolve(rkEmailAuth(em,pw,f.dataset.signup==='1')).finally(()=>{if(b&&document.contains(b)){b.disabled=false;b.textContent=old}});return}
+ if(f.id==='otpForm'){const em=f.email.value.trim().toLowerCase();if(!em)return toast('Email daalo');const b=f.querySelector('[type=submit]');if(b){b.disabled=true;b.textContent='Code bhej raha hoon…'}Promise.resolve(rkOtpSend(em)).finally(()=>{if(b&&document.contains(b)){b.disabled=false;b.textContent='Send 6-digit code'}});return}
+ if(f.id==='otpVerifyForm'){const code=f.code.value.replace(/\D/g,'').slice(0,6);if(code.length!==6)return toast('6-digit code daalo');const b=f.querySelector('[type=submit]');if(b){b.disabled=true;b.textContent='Verify ho raha hai…'}Promise.resolve(rkOtpVerify(code)).finally(()=>{if(b&&document.contains(b)){b.disabled=false;b.textContent='Verify & sign in'}});return}
+ if(f.id==='forgotForm'){const em=f.email.value.trim().toLowerCase();if(!em)return toast('Email daalo');return rkForgot(em)}
+ if(f.id==='newPassForm'){const pw=f.password.value;if(pw.length<8)return toast('Password kam se kam 8 characters ka rakho');return rkSetPassword(pw)}
  if(f.id==='twoForm'){return toast('2-step setup Profile se hoga')}
  if(f.id==='profileForm'){
   const name=$('#display').value.trim(),handle=$('#handle').value.trim().toLowerCase(),message=checkName(handle)
@@ -2400,6 +2435,7 @@ document.addEventListener('submit',ev=>{
    if(page==='edit')return go('profile',true)
    if(backAuth){let dest=backAuth;backAuth='';return go(dest,true)}
    return act('tour')}
+  if(page==='setup'&&!(state.user&&state.user.uid)){toast('Username claim ke liye pehle sign in karo');return go('auth')}
   if(state.user&&state.user.uid&&state.user.handle!==handle){
    $('#userError').textContent='Username claim ho raha hai…'
    rkClaimUsername(handle).then(r=>{if(r.ok){toast('@'+handle+' tumhara ho gaya 🎉');finish()}else{$('#userError').textContent=r.msg}})
