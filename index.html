@@ -2450,7 +2450,7 @@ function render(keep=false,y=0){
  let opened=keep?$$('details[open]').map(x=>x.parentElement.id||x.id):[]
  ;[page,part='',extra='']=path().split('/')
  if(page==='start'){go(state.onboarded?'news':'welcome/1',true);return}
- const views={news:home,article:()=>article(byId(part)),ai,videos,saved,profile,creator,edit:()=>state.logged?edit():profile(),search,auth,security,setup,welcome,coming,preview,admin,mycomments:myComments}
+ function videosComingSoon(){return wrap('<section class="box" style="text-align:center;padding:48px 24px;margin-top:24px"><div style="font-size:52px">🎬</div><span class="kicker">ROZKHABARAI VIDEOS</span><h1>Coming Soon</h1><p>Creator videos jald aa rahe hain. Tab tak taaza khabar News mein padho.</p>'+btn('go/news','News padho','btn')+'</section>')} const views={news:home,article:()=>article(byId(part)),ai,videos:videosComingSoon,saved,profile,creator,edit:()=>state.logged?edit():profile(),search,auth,security,setup,welcome,coming,preview,admin,mycomments:myComments}
  if(!Object.keys(views).includes(page))page='news'
  const bare=['welcome','setup','auth','coming'].includes(page)
  document.body.dataset.view=page
