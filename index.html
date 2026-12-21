@@ -814,6 +814,16 @@ button{min-height:40px}
 @media(max-width:699px){.videoPage{bottom:var(--bottom)}}
 dialog{overscroll-behavior:contain}
 img{background:var(--surface)}
+
+/* rk-v99 image honesty: no photo = branded placeholder, never a random/repeated photo */
+.noPhoto{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;background:linear-gradient(135deg,var(--tone,#8b1431),#2b0a14);color:#fff;text-align:center}
+.noPhoto b{font-family:Newsreader,Georgia,serif;font-size:1.05rem;letter-spacing:.02em}
+.noPhoto b span{color:#ffb3c2}
+.noPhoto small{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;opacity:.85}
+.heroImg.noPhoto,.articleImage.noPhoto{aspect-ratio:16/9;min-height:180px}
+.heroImg.noPhoto b,.articleImage.noPhoto b{font-size:1.8rem}
+.listPic.noPhoto{aspect-ratio:1.4}
+.thumb.noPhoto{aspect-ratio:1.2}
 </style>
 </head>
 <body>
@@ -1320,7 +1330,7 @@ const toolList=[
      official Instagram embeds auto-load on snap (Instagram controls its own autoplay/login).
      No creator media is copied or downloaded.
    - Auth: Supabase Google (PKCE) + email/password + email OTP. Publishable key is public client config. */
-window.RK_VERSION='rk-v98';
+window.RK_VERSION='rk-v99';
 window.RK_LIVE={updated:0,loading:false,ok:false};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1377,7 +1387,7 @@ function rkImg(item){
   if(!u&&item.content){const m=String(item.content).match(/<img[^>]+src=["']([^"']+)["']/i);if(m)u=m[1]}
   u=String(u||'').replace(/&amp;/g,'&');
   if(!/^https:\/\//i.test(u))return '';
-  if(/logo|icon|favicon|sprite|placeholder|1x1|pixel/i.test(u))return '';
+  if(/logo|icon|favicon|sprite|placeholder|generic|default[-_]?image|fallback|1x1|pixel/i.test(u))return '';
   return u;
 }
 async function rkFetchFeed(feed){
@@ -1429,7 +1439,7 @@ function rkToStory(it){
     why:'This is among the latest reports from '+it.name+'. Checking the original source shows what is confirmed and what is still changing.',
     detail:summary+'\n\nSource: '+it.name+'. RozKhabarAI shows the headline, a short summary and the original link only — the full report stays with the publisher.',
     sources:[[it.name,it.link]],credit:it.name,imageUrl:it.link,imgUrl:it.img||'',
-    illustrative:!it.img,alt:title,tags:(title+' '+cat+' '+(india?'india':'')).toLowerCase(),live:true,ts:when.getTime()
+    illustrative:false,alt:title,tags:(title+' '+cat+' '+(india?'india':'')).toLowerCase(),live:true,ts:when.getTime()
   };
 }
 async function rkLoadLive(force){
@@ -1452,7 +1462,7 @@ async function rkLoadLive(force){
       if(!old){seen.set(k,s)}
       else{ /* same story, more sources */
         if(!old.sources.some(x=>x[0]===s.sources[0][0]))old.sources.push(s.sources[0]);
-        if(!old.imgUrl&&s.imgUrl){old.imgUrl=s.imgUrl;old.illustrative=false} old.india=old.india||s.india;
+        if(!old.imgUrl&&s.imgUrl){old.imgUrl=s.imgUrl} old.india=old.india||s.india;
         if(s.ts>old.ts){old.ts=s.ts;old.date=s.date}
       }
     });
@@ -1471,7 +1481,10 @@ async function rkLoadLive(force){
 function rkApplyLive(list,at){
   const archive=stories.filter(s=>!s.live);
   stories.length=0;
-  list.forEach(s=>{if(s.live)s.india=(s.cat==='India'||s.cat==='Politics')?!!s.india||RK_INDIA_RE.test(s.title):RK_INDIA_RE.test(s.title)});
+  list.forEach(s=>{if(s.live){s.india=(s.cat==='India'||s.cat==='Politics')?!!s.india||RK_INDIA_RE.test(s.title):RK_INDIA_RE.test(s.title);s.illustrative=false;if(s.imgUrl&&/generic|default[-_]?image|placeholder|fallback/i.test(s.imgUrl))s.imgUrl=''}});
+  /* one photo, one story: repeated image across unrelated stories -> later ones get no photo */
+  const seenImg=new Set();
+  list.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(s=>{if(!s.imgUrl)return;const k=s.imgUrl.split('?')[0].toLowerCase();if(seenImg.has(k))s.imgUrl='';else seenImg.add(k)});
   /* News mix: India pehle, phir foreign, phir 2 India / 1 foreign — foreign upar hi dikhe,
      India highlight bana rahe. AI khabar News mein nahi, sirf AI tab ke liye aakhir mein. */
   const byFresh=(a,b)=>((b.imgUrl?1:0)-(a.imgUrl?1:0))||((b.ts||0)-(a.ts||0));
@@ -1690,7 +1703,8 @@ const link=(href,title,c='')=>'<a target="_blank" rel="noopener noreferrer" clas
 const defaults={lang:'English',theme:'maroon',saved:[],liked:[],savedVideos:[],likedVideos:[],videoMeta:{},videoMode:'shorts',sound:false,follow:[],comments:[],reports:[],user:null,two:false,logged:false,onboarded:false,read:false,hist:[],hide:[],update:0,ad:false,large:false}
 const key='roz-reader-v94'
 const asset=p=>(window.RK_ASSETS&&RK_ASSETS[p])||p
-const photoSrc=s=>s.imgUrl?('https://images.weserv.nl/?url='+encodeURIComponent(s.imgUrl.replace(/^https:\/\//,''))+'&w=900'):asset('images/'+s.id+'.webp')
+const photoSrc=s=>s.imgUrl?('https://images.weserv.nl/?url='+encodeURIComponent(s.imgUrl.replace(/^https:\/\//,''))+'&w=900'):(s.live?'':asset('images/'+s.id+'.webp'))
+const noPhoto=(s,cls)=>'<span class="'+cls+' noPhoto" role="img" aria-label="'+e(s.title)+' — no photo"><b>RozKhabar<span>AI</span></b><small>'+e(s.cat||'News')+'</small></span>'
 let state=JSON.parse(JSON.stringify(defaults))
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
 for(const k of['saved','liked','savedVideos','likedVideos','follow','comments','reports','hist','hide'])if(!Array.isArray(state[k]))state[k]=[]
@@ -1741,7 +1755,7 @@ const category=()=>categories.includes(part)?part:'Top'
 function tabs(){
  return '<div class="categoryLine"><div class="wrap catInside"><div class="scroller" role="group" aria-label="News categories">'+categories.map((c,i)=>btn('go/news/'+c,(c==='India'?flag:c==='Trending'?svg('trending-up',17):'')+t(i+9),'cat '+(category()===c?'picked':''),'','aria-pressed="'+(category()===c)+'"')).join('')+'</div>'+btn('refresh','<span class="liveDot"></span><span id="rk-live-at">'+rkLiveLabel()+'</span>','edition','Refresh live news')+'</div></div>'
 }
-const photo=(s,cls='thumb',eager=false)=>'<img class="'+cls+'" alt="'+e(s.alt||s.title)+'" decoding="async" referrerpolicy="no-referrer" '+(eager?'fetchpriority="high"':'loading="lazy"')+' src="'+e(photoSrc(s))+'" onerror="this.onerror=null;this.src=(window.RK_ASSETS&&RK_ASSETS[\'images/nisar.webp\'])||\'images/nisar.webp\'" style="object-position:'+e(s.position||'50% 50%')+'">'
+const photo=(s,cls='thumb',eager=false)=>{const src=photoSrc(s);if(!src)return noPhoto(s,cls);return '<img class="'+cls+'" alt="'+e(s.alt||s.title)+'" decoding="async" referrerpolicy="no-referrer" '+(eager?'fetchpriority="high"':'loading="lazy"')+' src="'+e(src)+'" onerror="this.onerror=null;this.outerHTML=\'<span class=&quot;'+cls+' noPhoto&quot;><b>RozKhabar<span>AI</span></b></span>\'" style="object-position:'+e(s.position||'50% 50%')+'">'}
 const flagBadge=()=>'<span class="india">'+flag+' India news</span>'
 const dot='<span class="dot" aria-hidden="true">·</span>'
 const topic=s=>'<span class="topic">'+e(categories.includes(s.cat)?t(categories.indexOf(s.cat)+9):'AI News')+'</span>'
@@ -1752,7 +1766,7 @@ function saveButton(s,text=false){
 function likeButton(s,text=false){const yes=state.liked.includes(s.id);return btn('like/'+s.id,svg('heart',20)+(text?(yes?'Liked':'Like'):''),(text?'btn soft ':'ib ')+'likeBtn '+(yes?'marked':''),yes?'Remove like':'Like','aria-pressed="'+yes+'"')}
 function storyButtons(s){return '<div class="tools">'+likeButton(s)+saveButton(s)+ib('share/'+s.id,'share-2',t(27),19)+'</div>'}
 const sourceLine=(s,showYear=false)=>'<div class="byline">'+svg('badge-check',17)+'<strong>'+e(s.sources[0][0])+'</strong>'+dot+'<time datetime="'+s.date+'">'+dateOf(s)+(showYear&&!s.live?' '+s.date.slice(0,4):'')+'</time>'+(s.sources.length>1?btn('sources/'+s.id,'+'+(s.sources.length-1)+' more source'+(s.sources.length===2?'':'s'),'moreSource'):'')+'</div>'
-const credit=s=>'<span class="credit">'+(s.live?(s.imgUrl?'Photo · Publisher · ':''):(s.illustrative?'Illustrative · ':'Photo · '))+link(s.imageUrl,e(s.credit))+(s.licenseUrl?' '+link(s.licenseUrl,'Licence'):'')+'</span>'
+const credit=s=>(s.live&&!s.imgUrl)?'':'<span class="credit">'+(s.live?'Photo · Publisher · ':(s.illustrative?'Illustrative · ':'Photo · '))+link(s.imageUrl,e(s.credit))+(s.licenseUrl?' '+link(s.licenseUrl,'Licence'):'')+'</span>'
 function trending(omit){
  return '<section class="trendBox"><div class="sectionTitle"><h2>'+svg('trending-up',25)+t(7)+'</h2>'+btn('go/news/Trending',t(30),'textLink')+'</div>'+trends().filter(s=>s.id!==omit).slice(0,5).map((s,i)=>btn(storyLink(s),'<em>0'+(i+1)+'</em><span class="trendCopy"><b>'+e(s.title)+'</b><small>'+e(s.sources[0][0])+dot+dateOf(s)+'</small></span>'+photo(s),'trendRow')).join('')+'</section>'
 }
@@ -1762,7 +1776,7 @@ function aiPromo(){
 }
 const adBox=()=>state.ad||(page==='news'&&part==='ad')?'<aside class="houseAd"><span class="kicker">AD · PREVIEW</span><h3>One story, many sources.</h3>'+btn('adOff','Hide preview','textLink')+'</aside>':''
 function row(s,compact=false){
- return '<article class="newsrow '+(compact?'compact':'')+'"><div class="rowMedia">'+btn(storyLink(s),photo(s,'listPic'),'photoBtn','Read '+s.title)+(s.illustrative?btn('sources/'+s.id,'Illustrative','illus','Photo credits'):'')+'</div><div class="rowInfo"><div class="meta">'+(s.india?flag:'')+topic(s)+(s.viral?dot+'Viral':'')+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div><h3>'+btn(storyLink(s),e(s.title),'storyTitle')+'</h3><p>'+e(s.summary)+'</p><div class="bottomLine">'+sourceLine(s)+storyButtons(s)+'</div></div></article>'
+ return '<article class="newsrow '+(compact?'compact':'')+'"><div class="rowMedia">'+btn(storyLink(s),photo(s,'listPic'),'photoBtn','Read '+s.title)+((!s.live&&s.illustrative)?btn('sources/'+s.id,'Illustrative','illus','Photo credits'):'')+'</div><div class="rowInfo"><div class="meta">'+(s.india?flag:'')+topic(s)+(s.viral?dot+'Viral':'')+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div><h3>'+btn(storyLink(s),e(s.title),'storyTitle')+'</h3><p>'+e(s.summary)+'</p><div class="bottomLine">'+sourceLine(s)+storyButtons(s)+'</div></div></article>'
 }
 function section(title,subtitle=''){return '<div class="sectionTitle bar"><h2>'+title+'</h2>'+subtitle+'</div>'}
 function deck(list){return list.map((s,i)=>row(s)+(i===1?adBox():'')).join('')}
@@ -1773,7 +1787,7 @@ function showLead(a){
  '<div class="heroMedia">'+btn(storyLink(s),photo(s,'heroImg',true),'photoBtn','Read '+s.title)+
  '<span class="topStory">'+(category()==='Top'?'Top story':category()==='India'?flag+' India news':e(category()))+'</span>'+
  (n>1?'<div class="pager">'+ib('slide/prev','chevron-left','Previous story',18)+ib('slide/next','chevron-right','Next story',18)+'</div>':'')+
- btn('sources/'+s.id,s.illustrative?'Illustrative':s.id==='nisar'?'Photo: ISRO':'Photo credits','picInfo')+'</div>'+
+ (s.live&&!s.imgUrl?'':btn('sources/'+s.id,(!s.live&&s.illustrative)?'Illustrative':s.id==='nisar'?'Photo: ISRO':'Photo credits','picInfo'))+'</div>'+
  '<div class="leadMeta"><div class="meta">'+(s.india?flagBadge():'')+topic(s)+dot+'<span class="readClock">'+svg('clock-3',14)+timeToRead(s)+' min read</span>'+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div>'+storyButtons(s)+'</div>'+
  '<h1>'+btn(storyLink(s),e(s.title),'storyTitle')+'</h1><p class="standfirst">'+e(s.summary)+'</p>'+
  '<div class="bottomLine">'+sourceLine(s,true)+(n>1?'<div class="dots">'+a.slice(0,n).map((_,j)=>btn('slide/'+j,'<span></span>',i===j?'current':'','Show story '+(j+1))).join('')+'</div>':'')+'</div></article>'
