@@ -1320,7 +1320,7 @@ const toolList=[
      official Instagram embeds auto-load on snap (Instagram controls its own autoplay/login).
      No creator media is copied or downloaded.
    - Auth: Supabase Google (PKCE) + email/password + email OTP. Publishable key is public client config. */
-window.RK_VERSION='rk-v94';
+window.RK_VERSION='rk-v97';
 window.RK_LIVE={updated:0,loading:false,ok:false};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1420,7 +1420,7 @@ function rkToStory(it){
   if(cat!=='AI'&&aiHit&&/\b(ai|chatgpt|gemini|claude|openai|artificial intelligence)\b/i.test(title))cat='AI'; /* AI news only in AI tab */
   if(cat==='AI'&&!aiHit&&['Inc42','YourStory','Microsoft AI'].includes(it.name))return null;
   const summary=(it.desc||title).slice(0,340);
-  const india=!!it.india||RK_INDIA_RE.test(title);
+  const india=(cat==='India'||cat==='Politics')?!!it.india||RK_INDIA_RE.test(title):RK_INDIA_RE.test(title);
   return {
     id:'live-'+rkHash(it.link),cat,india:cat==='AI'?india:india,
     date:when.toISOString(),title,summary,
@@ -1452,7 +1452,7 @@ async function rkLoadLive(force){
       if(!old){seen.set(k,s)}
       else{ /* same story, more sources */
         if(!old.sources.some(x=>x[0]===s.sources[0][0]))old.sources.push(s.sources[0]);
-        if(!old.imgUrl&&s.imgUrl){old.imgUrl=s.imgUrl;old.illustrative=false}
+        if(!old.imgUrl&&s.imgUrl){old.imgUrl=s.imgUrl;old.illustrative=false} old.india=old.india||s.india;
         if(s.ts>old.ts){old.ts=s.ts;old.date=s.date}
       }
     });
@@ -1471,8 +1471,9 @@ async function rkLoadLive(force){
 function rkApplyLive(list,at){
   const archive=stories.filter(s=>!s.live);
   stories.length=0;
-  const withPhoto=list.filter(s=>s.imgUrl),noPhoto=list.filter(s=>!s.imgUrl);
-  const ordered=[...withPhoto.slice(0,8),...list.filter(s=>!withPhoto.slice(0,8).includes(s))];
+  list.forEach(s=>{if(s.live)s.india=(s.cat==='India'||s.cat==='Politics')?!!s.india||RK_INDIA_RE.test(s.title):RK_INDIA_RE.test(s.title)});
+  const rank=s=>s.cat==='AI'?(s.india?4:5):s.india?(s.imgUrl?0:1):(s.imgUrl?2:3);
+  const ordered=list.slice().sort((a,b)=>(rank(a)-rank(b))||((b.ts||0)-(a.ts||0)));
   ordered.forEach(s=>stories.push(s));
   archive.forEach(s=>{if(!stories.some(x=>x.id===s.id))stories.push(s)});
   window.RK_LIVE.updated=at;window.RK_LIVE.ok=true;
@@ -1483,7 +1484,7 @@ function rkApplyLive(list,at){
 function rkLiveLabel(){
   if(!window.RK_LIVE.updated)return 'Live · updating…';
   const d=new Date(window.RK_LIVE.updated);
-  return 'Live · updated '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  return 'Live · updated '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST';
 }
 window.rkRefresh=()=>{rkLoadLive(true);if(typeof toast==='function')toast('Fresh news la raha hoon…')};
 setInterval(()=>rkLoadLive(false),30*60*1000);
@@ -1686,7 +1687,7 @@ state.hist=state.hist.slice(0,5);state.comments=state.comments.slice(0,200)
 function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('Storage is unavailable. This change lasts for this session.')}}
 const t=i=>i18n[state.lang]?.[i]||i18n.English[i]
 const byId=id=>stories.find(s=>s.id===id), storyLink=s=>'go/article/'+s.id
-const dateOf=(s,long=false)=>{if(s.live&&s.ts&&!long){let m=Math.max(1,Math.round((Date.now()-s.ts)/60000));return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'}return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:long?'long':'short',year:long?'numeric':undefined}).format(new Date(s.date))}
+const dateOf=(s,long=false)=>{if(s.live&&s.ts&&!long){let m=Math.max(1,Math.round((Date.now()-s.ts)/60000));return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'}return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:long?'long':'short',year:long?'numeric':undefined,timeZone:'Asia/Kolkata'}).format(new Date(s.date))}
 let page='news',part='',extra='',leadNo=0,query='',tt,updateVisible=false,videoIndex=0,tour=-1,backAuth=''
 let lastFocus,activeShare,scrolls={}
 history.scrollRestoration='manual'
@@ -1722,7 +1723,7 @@ function header(){
  return '<header><div class="wrap mast">'+logo()+'<nav aria-label="Main">'+navs.map(([slug,icon],i)=>btn('go/'+slug,svg(icon,21)+'<span>'+t(i+1)+'</span>','navitem '+(slug===active?'on':''),t(i+1),'id="nav-'+slug+'" '+(slug===active?'aria-current="page"':''))).join('')+'</nav><div class="utilities">'+ib('go/search','search',t(6),22)+ib('themes','palette',t(26),21)+ib('alerts','bell','Notifications',21,state.read?'':'unread')+'</div></div></header>'
 }
 const news=()=>stories.filter(s=>s.cat!=='AI'&&!state.hide.includes(s.id))
-const trends=()=>{const live=news().filter(s=>s.live);if(live.length>5)return live.slice().sort((a,b)=>(b.sources.length-a.sources.length)||(b.ts-a.ts)).slice(0,9);return ['in03','in01','in02','in04','in05','in06','in07','in08','nisar'].map(byId).filter(s=>s&&!state.hide.includes(s.id)&&s.sources.length>1)}
+const trends=()=>{const live=news().filter(s=>s.live&&s.india);if(live.length>5)return live.slice().sort((a,b)=>(b.sources.length-a.sources.length)||(b.ts-a.ts)).slice(0,9);return ['in03','in01','in02','in04','in05','in06','in07','in08','nisar'].map(byId).filter(s=>s&&!state.hide.includes(s.id)&&s.sources.length>1)}
 const timeToRead=s=>Math.max(1,Math.ceil([s.summary,...s.facts,s.unknown,s.why,s.detail].join(' ').split(' ').length/220))
 const category=()=>categories.includes(part)?part:'Top'
 function tabs(){
