@@ -1320,7 +1320,7 @@ const toolList=[
      official Instagram embeds auto-load on snap (Instagram controls its own autoplay/login).
      No creator media is copied or downloaded.
    - Auth: Supabase Google (PKCE) + email/password + email OTP. Publishable key is public client config. */
-window.RK_VERSION='rk-v97';
+window.RK_VERSION='rk-v98';
 window.RK_LIVE={updated:0,loading:false,ok:false};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1472,8 +1472,20 @@ function rkApplyLive(list,at){
   const archive=stories.filter(s=>!s.live);
   stories.length=0;
   list.forEach(s=>{if(s.live)s.india=(s.cat==='India'||s.cat==='Politics')?!!s.india||RK_INDIA_RE.test(s.title):RK_INDIA_RE.test(s.title)});
-  const rank=s=>s.cat==='AI'?(s.india?4:5):s.india?(s.imgUrl?0:1):(s.imgUrl?2:3);
-  const ordered=list.slice().sort((a,b)=>(rank(a)-rank(b))||((b.ts||0)-(a.ts||0)));
+  /* News mix: India pehle, phir foreign, phir 2 India / 1 foreign — foreign upar hi dikhe,
+     India highlight bana rahe. AI khabar News mein nahi, sirf AI tab ke liye aakhir mein. */
+  const byFresh=(a,b)=>((b.imgUrl?1:0)-(a.imgUrl?1:0))||((b.ts||0)-(a.ts||0));
+  const indiaQ=list.filter(s=>s.cat!=='AI'&&s.india).sort(byFresh);
+  const foreignQ=list.filter(s=>s.cat!=='AI'&&!s.india).sort(byFresh);
+  const aiQ=list.filter(s=>s.cat==='AI').sort((a,b)=>(Number(b.india)-Number(a.india))||byFresh(a,b));
+  const ordered=[];let ii=0,fi=0,first=true;
+  while(ii<indiaQ.length||fi<foreignQ.length){
+    const takeIndia=first?1:2;first=false;
+    for(let n=0;n<takeIndia&&ii<indiaQ.length;n++)ordered.push(indiaQ[ii++]);
+    if(fi<foreignQ.length)ordered.push(foreignQ[fi++]);
+    if(ii>=indiaQ.length)while(fi<foreignQ.length)ordered.push(foreignQ[fi++]);
+  }
+  aiQ.forEach(s=>ordered.push(s));
   ordered.forEach(s=>stories.push(s));
   archive.forEach(s=>{if(!stories.some(x=>x.id===s.id))stories.push(s)});
   window.RK_LIVE.updated=at;window.RK_LIVE.ok=true;
