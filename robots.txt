@@ -3,3 +3,4 @@ Allow: /
 Disallow: /offline.html
 
 Sitemap: https://rozkhabarai.store/sitemap.xml
+Sitemap: https://rozkhabarai.store/news-sitemap.xml
