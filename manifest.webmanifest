@@ -12,6 +12,12 @@
   ],
   "icons": [
     {
+      "src": "icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "purpose": "any",
       "sizes": "192x192",
       "src": "icons/icon-192.png",
@@ -34,12 +40,6 @@
       "sizes": "512x512",
       "src": "icons/maskable-512.png",
       "type": "image/png"
-    },
-    {
-      "purpose": "any",
-      "sizes": "any",
-      "src": "icons/icon.svg",
-      "type": "image/svg+xml"
     }
   ],
   "id": "./",
