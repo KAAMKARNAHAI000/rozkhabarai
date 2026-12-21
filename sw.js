@@ -1,6 +1,6 @@
-/* RozKhabarAI service worker rk-v118 — app shell cache, live news network-first */
-const CACHE='rk-v118';
-const SHELL=['./','index.html','manifest.webmanifest','offline.html','about.html','privacy.html','terms.html','download.html'];
+/* RozKhabarAI service worker rk-v119 — app shell cache, live news network-first */
+const CACHE='rk-v119';
+const SHELL=['./','index.html','styles.css','extra.css','app.js','live.js','data.js','icons.js','india.js','world.js','manifest.webmanifest','offline.html','about.html','privacy.html','terms.html','download.html','icons/logo.svg','icons/logo.png','icons/icon-192.png','icons/icon-512.png','fonts/newsreader.woff2','fonts/dmsans.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting()});
