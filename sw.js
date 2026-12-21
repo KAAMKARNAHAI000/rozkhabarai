@@ -1,5 +1,5 @@
-/* RozKhabarAI service worker rk-v117 — app shell cache, live news network-first */
-const CACHE='rk-v117';
+/* RozKhabarAI service worker rk-v118 — app shell cache, live news network-first */
+const CACHE='rk-v118';
 const SHELL=['./','index.html','manifest.webmanifest','offline.html','about.html','privacy.html','terms.html','download.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
