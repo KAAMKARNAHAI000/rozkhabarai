@@ -815,6 +815,10 @@ html:has(body[data-view]){scrollbar-width:thin}
 /* rk-v105 article order */
 .narratorTop{margin:4px 0 6px}
 .quickLast{margin:26px 0 18px}
+
+/* rk-v108 narrator voice picker */
+.narratorVoiceWrap{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:650}
+.narratorVoice{max-width:210px;padding:8px;border:1px solid var(--line,#ddd);border-radius:10px;font:inherit;background:var(--paper,#fff);color:inherit}
 </style>
 </head>
 <body>
@@ -1321,7 +1325,7 @@ const toolList=[
      official Instagram embeds auto-load on snap (Instagram controls its own autoplay/login).
      No creator media is copied or downloaded.
    - Auth: Supabase Google (PKCE) + email/password + email OTP. Publishable key is public client config. */
-window.RK_VERSION='rk-v107';
+window.RK_VERSION='rk-v108';
 window.RK_LIVE={updated:0,loading:false,ok:false};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1720,9 +1724,9 @@ window.addEventListener('load',async()=>{await rkLoadSeed();rkLoadLive(false);rk
 const RK_LANG_CODE={'English':'en','हिन्दी':'hi','Hinglish':'hi-Latn','தமிழ்':'ta','తెలుగు':'te','বাংলা':'bn','मराठी':'mr','ಕನ್ನಡ':'kn','മലയാളം':'ml','ગુજરાતી':'gu','ਪੰਜਾਬੀ':'pa'};
 const RK_TTS_LANG={en:'en-IN',hi:'hi-IN','hi-Latn':'hi-IN',ta:'ta-IN',te:'te-IN',bn:'bn-IN',mr:'mr-IN',kn:'kn-IN',ml:'ml-IN',gu:'gu-IN',pa:'pa-IN'};
 const RK_UI={
- en:{quick:'Quick whole summary',full:'Full story',listen:'Listen',pause:'Pause',stop:'Stop',note:'Same news, selected language. Publisher summary only — full report original source par hai.',playing:'Sunaya ja raha hai…',paused:'Ruka hua hai',done:'Khatam',translating:'Language badal raha hai…',failed:'Translation abhi nahi ho paya, original language dikha raha hoon.'},
- hi:{quick:'पूरी खबर का क्विक सारांश',full:'पूरी खबर',listen:'सुनें',pause:'रोकें',stop:'बंद करें',note:'वही खबर, चुनी हुई भाषा में। केवल प्रकाशक का सारांश — पूरी रिपोर्ट मूल स्रोत पर है।',playing:'सुनाया जा रहा है…',paused:'रुका हुआ है',done:'समाप्त',translating:'भाषा बदली जा रही है…',failed:'अनुवाद अभी नहीं हो पाया, मूल भाषा दिखा रहे हैं।'},
- 'hi-Latn':{quick:'Poori khabar ka quick summary',full:'Poori khabar',listen:'Suno',pause:'Roko',stop:'Band karo',note:'Wahi khabar, selected language mein. Publisher summary only — poori report original source par hai.',playing:'Sunaya ja raha hai…',paused:'Ruka hua hai',done:'Khatam',translating:'Language badal raha hai…',failed:'Translation abhi nahi ho paya, original dikha raha hoon.'},
+ en:{quick:'Quick whole summary',full:'Full story',listen:'Listen',pause:'Pause',stop:'Stop',note:'Same news, selected language. Publisher summary only — full report original source par hai.',playing:'Sunaya ja raha hai…',paused:'Ruka hua hai',done:'Khatam',translating:'Language badal raha hai…',voice:'Voice choose karo',preview:'Voice suno',resume:'Continue',tone:'Tone',failed:'Translation abhi nahi ho paya, original language dikha raha hoon.'},
+ hi:{quick:'पूरी खबर का क्विक सारांश',full:'पूरी खबर',listen:'सुनें',pause:'रोकें',stop:'बंद करें',note:'वही खबर, चुनी हुई भाषा में। केवल प्रकाशक का सारांश — पूरी रिपोर्ट मूल स्रोत पर है।',playing:'सुनाया जा रहा है…',paused:'रुका हुआ है',done:'समाप्त',translating:'भाषा बदली जा रही है…',voice:'आवाज़ चुनें',preview:'आवाज़ सुनें',resume:'जारी रखें',tone:'भाव',failed:'अनुवाद अभी नहीं हो पाया, मूल भाषा दिखा रहे हैं।'},
+ 'hi-Latn':{quick:'Poori khabar ka quick summary',full:'Poori khabar',listen:'Suno',pause:'Roko',stop:'Band karo',note:'Wahi khabar, selected language mein. Publisher summary only — poori report original source par hai.',playing:'Sunaya ja raha hai…',paused:'Ruka hua hai',done:'Khatam',translating:'Language badal raha hai…',voice:'Voice choose karo',preview:'Voice suno',resume:'Continue',tone:'Tone',failed:'Translation abhi nahi ho paya, original dikha raha hoon.'},
  ta:{quick:'முழு செய்தியின் சுருக்கம்',full:'முழு செய்தி',listen:'கேளுங்கள்',pause:'நிறுத்து',stop:'முடி',note:'அதே செய்தி, தேர்ந்த மொழியில். முழு அறிக்கை மூலத்தில் உள்ளது.',playing:'ஒலிக்கிறது…',paused:'நிறுத்தப்பட்டது',done:'முடிந்தது',translating:'மொழி மாற்றப்படுகிறது…',failed:'மொழிபெயர்ப்பு முடியவில்லை.'},
  te:{quick:'పూర్తి వార్త సారాంశం',full:'పూర్తి వార్త',listen:'వినండి',pause:'ఆపండి',stop:'ముగించండి',note:'అదే వార్త, ఎంచుకున్న భాషలో. పూర్తి నివేదిక మూలంలో ఉంది.',playing:'వినిపిస్తోంది…',paused:'ఆగింది',done:'పూర్తయింది',translating:'భాష మారుతోంది…',failed:'అనువాదం కుదరలేదు.'},
  bn:{quick:'পুরো খবরের সারাংশ',full:'পুরো খবর',listen:'শুনুন',pause:'থামান',stop:'বন্ধ',note:'একই খবর, বেছে নেওয়া ভাষায়। পুরো রিপোর্ট মূল সূত্রে আছে।',playing:'শোনানো হচ্ছে…',paused:'থেমে আছে',done:'শেষ',translating:'ভাষা বদলানো হচ্ছে…',failed:'অনুবাদ হয়নি।'},
@@ -1813,43 +1817,160 @@ window.rkTranslatePage=rkTranslatePage;
 let rkTrTimer=null;
 const rkTrObserver=new MutationObserver(()=>{clearTimeout(rkTrTimer);rkTrTimer=setTimeout(rkTranslatePage,180)});
 window.addEventListener('load',()=>{const rootEl=document.getElementById('root');if(rootEl)rkTrObserver.observe(rootEl,{childList:true,subtree:true});setTimeout(rkTranslatePage,600)});
-/* narrator: browser voice, selected language, play/pause/stop */
-let rkNarrating=false;
+/* narrator rk-v108: Play=shuru se, Pause toggle=wahin se continue, Stop=reset.
+   Browser speechSynthesis.pause()/resume() Android par unreliable hai, isliye
+   apna chunk queue hai: pause par current chunk cancel + jagah yaad,
+   continue par usi chunk/offset se dobara bolta hai. */
+const RK_TONE={
+ serious:{rate:.88,pitch:.85,pause:520,label:'Serious / dukh bhari'},
+ urgent:{rate:1.04,pitch:1.05,pause:260,label:'Breaking / tez'},
+ happy:{rate:1.03,pitch:1.12,pause:320,label:'Khushi / jeet'},
+ calm:{rate:.93,pitch:.97,pause:420,label:'Shaant'},
+ normal:{rate:.97,pitch:1,pause:340,label:'Normal news'}
+};
+function rkToneOf(s){
+  const t=((s.cat||'')+' '+(s.title||'')+' '+(s.summary||'')).toLowerCase();
+  if(/death|dead|killed|dies|accident|crash|flood|earthquake|fire|attack|blast|tragedy|मौत|हादसा|मारा|आग|बाढ़/.test(t))return 'serious';
+  if(/breaking|urgent|alert|live updates|just in/.test(t))return 'urgent';
+  if(/win|won|victory|champion|gold|celebrat|record|jeet|जीत|खेल|sport|cricket/.test(t))return 'happy';
+  if(/science|space|health|weather|mausam|विज्ञान/.test(t))return 'calm';
+  return 'normal';
+}
+let rkNar={id:null,chunks:[],idx:0,offset:0,playing:false,paused:false,gen:0,timer:null,tone:'normal',lang:'en'};
 function rkNarratorStatus(msg){document.querySelectorAll('.narratorStatus').forEach(el=>el.textContent=msg||'')}
-async function rkNarrate(id){
+function rkPauseBtnLabel(){
+  document.querySelectorAll('[data-narrate-action="pause"]').forEach(b=>{
+    b.textContent=rkNar.paused?('▶ '+rkUiLabel('resume')):('⏸ '+rkUiLabel('pause'));
+  });
+}
+function rkVoiceKey(){return 'rk-voice-'+rkLang()}
+function rkVoicesForLang(){
+  if(!('speechSynthesis' in window))return [];
+  const want=(RK_TTS_LANG[rkLang()]||'en-IN').toLowerCase(),pre=want.slice(0,2);
+  const all=speechSynthesis.getVoices();
+  const match=all.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(pre));
+  return match.length?match:all;
+}
+function rkChosenVoice(){
+  const vs=rkVoicesForLang();if(!vs.length)return null;
+  let saved='';try{saved=localStorage.getItem(rkVoiceKey())||''}catch(e){}
+  return vs.find(v=>(v.voiceURI||v.name)===saved)||vs.find(v=>v.lang&&v.lang.toLowerCase()===(RK_TTS_LANG[rkLang()]||'').toLowerCase())||vs[0];
+}
+function rkFillVoicePickers(){
+  const vs=rkVoicesForLang(),chosen=rkChosenVoice();
+  document.querySelectorAll('.narratorVoice').forEach(sel=>{
+    const sig=vs.map(v=>v.voiceURI||v.name).join('|')+'#'+rkLang();
+    if(sel.dataset.sig===sig)return;sel.dataset.sig=sig;
+    sel.innerHTML='';
+    if(!vs.length){const o=document.createElement('option');o.textContent='Voice load ho rahi hai…';sel.append(o);return}
+    vs.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI||v.name;
+      o.textContent=v.name+' ('+v.lang+')';if(chosen&&(v.voiceURI||v.name)===(chosen.voiceURI||chosen.name))o.selected=true;sel.append(o)});
+  });
+}
+function rkChunks(text){
+  const out=[];
+  String(text).split(/\n+/).forEach((para,pi)=>{
+    para.split(/(?<=[.!?।])\s+/).filter(Boolean).forEach(sent=>{
+      let rest=sent.trim();
+      while(rest.length>190){let cut=rest.lastIndexOf(',',190);if(cut<80)cut=rest.lastIndexOf(' ',190);if(cut<80)cut=190;
+        out.push({text:rest.slice(0,cut+1).trim(),pause:180});rest=rest.slice(cut+1).trim();}
+      if(rest)out.push({text:rest,pause:340});
+    });
+    if(out.length)out[out.length-1].pause=620;
+  });
+  return out.filter(c=>c.text.length>1);
+}
+function rkSpeakChunk(){
+  const gen=rkNar.gen;
+  if(rkNar.idx>=rkNar.chunks.length){rkNar.playing=false;rkNar.paused=false;rkNar.idx=0;rkNar.offset=0;rkPauseBtnLabel();rkNarratorStatus(rkUiLabel('done'));return}
+  const chunk=rkNar.chunks[rkNar.idx];
+  let text=chunk.text;
+  if(rkNar.offset>0&&rkNar.offset<text.length-4){text=text.slice(rkNar.offset);const sp=text.indexOf(' ');if(sp>0&&sp<24)text=text.slice(sp+1)}
+  const tone=RK_TONE[rkNar.tone]||RK_TONE.normal;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=RK_TTS_LANG[rkNar.lang]||'en-IN';
+  const voice=rkChosenVoice();if(voice)u.voice=voice;
+  u.rate=tone.rate;u.pitch=tone.pitch;
+  u.onboundary=e=>{if(gen===rkNar.gen&&typeof e.charIndex==='number')rkNar.offset=(chunk.text.length-text.length)+e.charIndex};
+  u.onend=()=>{if(gen!==rkNar.gen||rkNar.paused)return;
+    rkNar.idx++;rkNar.offset=0;
+    rkNar.timer=setTimeout(()=>{if(gen===rkNar.gen&&!rkNar.paused)rkSpeakChunk()},Math.max(chunk.pause,tone.pause-80));};
+  u.onerror=e=>{if(gen!==rkNar.gen)return;
+    if(e&&(e.error==='interrupted'||e.error==='canceled'))return;
+    rkNar.idx++;rkNar.offset=0;rkSpeakChunk();};
+  speechSynthesis.speak(u);
+}
+function rkNarStop(silent){
+  rkNar.gen++;clearTimeout(rkNar.timer);
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  rkNar.playing=false;rkNar.paused=false;rkNar.idx=0;rkNar.offset=0;rkNar.id=null;
+  rkPauseBtnLabel();if(!silent)rkNarratorStatus('');
+}
+async function rkNarrate(id){ /* Play: hamesha shuru se */
   const s=(window.stories||[]).find(x=>x.id===id)||(typeof stories!=='undefined'?stories.find(x=>x.id===id):null);
   if(!s)return;
   if(!('speechSynthesis' in window)){rkNarratorStatus('Is browser mein narrator nahi hai.');return}
-  if(rkNarrating&&speechSynthesis.paused){speechSynthesis.resume();rkNarratorStatus(rkUiLabel('playing'));return}
-  speechSynthesis.cancel();
+  rkNarStop(true);
+  const gen=rkNar.gen;
   rkNarratorStatus(rkUiLabel('translating'));
   const lang=rkLang();
-  const raw=s.title+'. '+rkFullText(s)+' '+(s.why||'')+'. '+rkUiLabel('quick')+': '+rkQuick(s);
-  const text=await rkTranslateText(raw.slice(0,2600),lang);
-  const chunks=text.split(/(?<=[.!?।])\s+/).filter(Boolean);
-  const voices=speechSynthesis.getVoices();
-  const want=RK_TTS_LANG[lang]||'en-IN';
-  const voice=voices.find(v=>v.lang&&v.lang.toLowerCase()===want.toLowerCase())||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(want.slice(0,2)));
-  rkNarrating=true;rkNarratorStatus(rkUiLabel('playing'));
-  chunks.forEach((c,i)=>{
-    const u=new SpeechSynthesisUtterance(c);u.lang=want;if(voice)u.voice=voice;u.rate=0.96;
-    if(i===chunks.length-1)u.onend=()=>{rkNarrating=false;rkNarratorStatus(rkUiLabel('done'))};
-    u.onerror=()=>{rkNarrating=false;rkNarratorStatus('')};
-    speechSynthesis.speak(u);
-  });
+  const raw=s.title+'.\n'+rkFullText(s)+'\n'+(s.why||'')+'.\n'+rkUiLabel('quick')+': '+rkQuick(s);
+  const text=await rkTranslateText(raw.slice(0,3200),lang);
+  if(gen!==rkNar.gen)return;
+  rkNar={id,chunks:rkChunks(text),idx:0,offset:0,playing:true,paused:false,gen,timer:null,tone:rkToneOf(s),lang};
+  rkPauseBtnLabel();rkFillVoicePickers();
+  rkNarratorStatus(rkUiLabel('playing')+' · '+rkUiLabel('tone')+': '+RK_TONE[rkNar.tone].label);
+  rkSpeakChunk();
+}
+function rkNarPauseToggle(){ /* Pause: roko, wapis dabao to wahin se continue */
+  if(!('speechSynthesis' in window))return;
+  if(rkNar.paused){
+    rkNar.paused=false;rkNar.gen++;rkPauseBtnLabel();
+    rkNarratorStatus(rkUiLabel('playing')+' · '+rkUiLabel('tone')+': '+RK_TONE[rkNar.tone].label);
+    rkSpeakChunk();return;
+  }
+  if(rkNar.playing){
+    rkNar.paused=true;rkNar.gen++;clearTimeout(rkNar.timer);
+    speechSynthesis.cancel();rkPauseBtnLabel();
+    rkNarratorStatus(rkUiLabel('paused')+' — '+rkUiLabel('resume'));return;
+  }
+  rkNarratorStatus('Pehle ▶ '+rkUiLabel('listen')+' dabao');
+}
+const RK_PREVIEW={en:'Namaste, main RozKhabarAI narrator hoon. Aaj ki taaza khabar suniye.',hi:'नमस्ते, मैं रोज़ख़बर एआई की आवाज़ हूँ। आज की ताज़ा खबर सुनिए।','hi-Latn':'Namaste, main RozKhabarAI narrator hoon. Aaj ki taaza khabar suniye.'};
+async function rkVoicePreview(){
+  if(!('speechSynthesis' in window))return;
+  rkNarStop(true);
+  const lang=rkLang();
+  const sample=RK_PREVIEW[lang]||await rkTranslateText(RK_PREVIEW.en,lang);
+  const u=new SpeechSynthesisUtterance(sample);
+  u.lang=RK_TTS_LANG[lang]||'en-IN';const v=rkChosenVoice();if(v)u.voice=v;u.rate=.97;u.pitch=1.02;
+  speechSynthesis.speak(u);
 }
 document.addEventListener('click',ev=>{
   const play=ev.target.closest('[data-narrate]');
   if(play){rkNarrate(play.dataset.narrate);return}
+  if(ev.target.closest('[data-narrate-preview]')){rkVoicePreview();return}
   const act=ev.target.closest('[data-narrate-action]');
-  if(!act||!('speechSynthesis' in window))return;
-  if(act.dataset.narrateAction==='pause'){
-    if(speechSynthesis.paused){speechSynthesis.resume();rkNarratorStatus(rkUiLabel('playing'))}
-    else{speechSynthesis.pause();rkNarratorStatus(rkUiLabel('paused'))}
-  }
-  if(act.dataset.narrateAction==='stop'){speechSynthesis.cancel();rkNarrating=false;rkNarratorStatus('')}
+  if(!act)return;
+  if(act.dataset.narrateAction==='pause')rkNarPauseToggle();
+  if(act.dataset.narrateAction==='stop')rkNarStop(false);
 });
-if('speechSynthesis' in window)speechSynthesis.getVoices();
+document.addEventListener('change',ev=>{
+  const sel=ev.target.closest('.narratorVoice');if(!sel)return;
+  try{localStorage.setItem(rkVoiceKey(),sel.value)}catch(e){}
+  rkVoicePreview();
+});
+window.addEventListener('hashchange',()=>rkNarStop(true));
+if('speechSynthesis' in window){
+  speechSynthesis.getVoices();
+  speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',rkFillVoicePickers);
+  let rkVoiceTimer=null;
+  window.addEventListener('load',()=>{
+    const rootEl=document.getElementById('root');
+    if(rootEl)new MutationObserver(()=>{clearTimeout(rkVoiceTimer);rkVoiceTimer=setTimeout(()=>{rkFillVoicePickers();rkPauseBtnLabel()},150)}).observe(rootEl,{childList:true,subtree:true});
+    setTimeout(rkFillVoicePickers,500);setTimeout(rkFillVoicePickers,1800);setTimeout(rkFillVoicePickers,4000);
+  });
+}
 
 </script>
 <script>'use strict'
@@ -1987,7 +2108,7 @@ function article(s){
  if(!s||state.hide.includes(s.id))return wrap(empty('file-search','Story unavailable','This story is not in your current edition.','go/news','Return to news'))
  return wrap('<article class="article"><div class="between breadcrumbs">'+back(s.cat==='AI'?'ai/global':'news',s.cat==='AI'?'AI news':'Back')+'<div class="tools">'+ib('fontsize','a-large-small','Reading size')+saveButton(s)+ib('share/'+s.id,'share-2',t(27))+'</div></div>'+
  '<figure>'+photo(s,'articleImage',true)+'<figcaption>'+credit(s)+'</figcaption></figure><div class="meta">'+(s.india?flagBadge():'')+topic(s)+dot+'<time>'+dateOf(s,true)+'</time>'+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div><h1>'+e(s.title)+'</h1>'+sourceLine(s)+
- '<div class="readBody '+(state.large?'large':'')+'"><div class="narrator narratorTop"><button type="button" class="btn" data-narrate="'+e(s.id)+'">▶ '+rkUiLabel('listen')+'</button><button type="button" class="btn light" data-narrate-action="pause">⏸ '+rkUiLabel('pause')+'</button><button type="button" class="btn light" data-narrate-action="stop">⏹ '+rkUiLabel('stop')+'</button><span class="narratorStatus" aria-live="polite"></span></div><h2>'+rkUiLabel('full')+'</h2>'+rkFullHtml(s,e)+'<div class="facts"><section><h3>'+svg('circle-check',21)+t(19)+'</h3><ul>'+s.facts.map(f=>'<li>'+e(f)+'</li>').join('')+'</ul></section><section><h3>'+svg('circle-question-mark',21)+t(20)+'</h3><p>'+e(s.unknown)+'</p></section></div><h2>'+t(21)+'</h2><p>'+e(s.why)+'</p>'+
+ '<div class="readBody '+(state.large?'large':'')+'"><div class="narrator narratorTop"><button type="button" class="btn" data-narrate="'+e(s.id)+'">▶ '+rkUiLabel('listen')+'</button><button type="button" class="btn light" data-narrate-action="pause">⏸ '+rkUiLabel('pause')+'</button><button type="button" class="btn light" data-narrate-action="stop">⏹ '+rkUiLabel('stop')+'</button><span class="narratorStatus" aria-live="polite"></span><label class="narratorVoiceWrap"><span>'+rkUiLabel('voice')+'</span><select class="narratorVoice" aria-label="Narrator voice"></select></label><button type="button" class="btn light" data-narrate-preview="1">🔊 '+rkUiLabel('preview')+'</button></div><h2>'+rkUiLabel('full')+'</h2>'+rkFullHtml(s,e)+'<div class="facts"><section><h3>'+svg('circle-check',21)+t(19)+'</h3><ul>'+s.facts.map(f=>'<li>'+e(f)+'</li>').join('')+'</ul></section><section><h3>'+svg('circle-question-mark',21)+t(20)+'</h3><p>'+e(s.unknown)+'</p></section></div><h2>'+t(21)+'</h2><p>'+e(s.why)+'</p>'+
  '<details id="more" open><summary>'+svg('book-open-text')+t(22)+svg('chevron-down')+'</summary><h3>Reporting & sources</h3>'+sources(s)+'</details></div><section class="quickBox quickLast"><h2>'+rkUiLabel('quick')+'</h2><p>'+e(rkQuick(s))+'</p><small>'+rkUiLabel('note')+'</small></section>'+
  '<div class="actionRow">'+link(s.sources[0][1],t(23)+svg('external-link',17),'btn')+likeButton(s,true)+saveButton(s,true)+btn('share/'+s.id,svg('share-2',18)+t(27),'btn light')+ib('report/'+s.id,'flag','Report a concern',18)+'</div>'+
  adBox()+comments(s)+'</article><aside class="side articleSide"><div class="box verification"><h2>'+svg('shield-check',23)+' Check the story</h2>'+sources(s)+'</div>'+related(s)+'</aside>','grid reading')
