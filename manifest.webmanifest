@@ -4,7 +4,7 @@
     "news",
     "technology"
   ],
-  "description": "Live news, AI tools ranking aur videos. Owned & managed by Arcturia Studio.",
+  "description": "RozKhabarAI is a news platform for global AI news and all, founded by Arcturia Studio. Founder: Prince. Co-founder: Dhiraj. Prince is founder and owner of Arcturia Studio.",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -13,26 +13,14 @@
   "icons": [
     {
       "purpose": "any",
-      "sizes": "192x192",
-      "src": "icons/icon-192.png",
-      "type": "image/png"
-    },
-    {
-      "purpose": "any",
-      "sizes": "512x512",
-      "src": "icons/icon-512.png",
-      "type": "image/png"
+      "sizes": "any",
+      "src": "icons/logo.svg",
+      "type": "image/svg+xml"
     },
     {
       "purpose": "maskable",
-      "sizes": "512x512",
-      "src": "icons/maskable-512.png",
-      "type": "image/png"
-    },
-    {
-      "purpose": "any",
       "sizes": "any",
-      "src": "icons/logo.svg",
+      "src": "icons/icon.svg",
       "type": "image/svg+xml"
     }
   ],

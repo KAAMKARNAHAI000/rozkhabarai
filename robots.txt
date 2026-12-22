@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /offline.html
+Disallow: /editorial-articles.json
+Disallow: /seo-manifest.json
+Disallow: /preview/
+Disallow: /admin
 
 Sitemap: https://rozkhabarai.store/sitemap.xml
 Sitemap: https://rozkhabarai.store/news-sitemap.xml
