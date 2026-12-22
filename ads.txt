@@ -1,0 +1,4 @@
+# RozKhabarAI ads.txt — AdSense publisher ID Prince ne 2026-12-22 diya.
+# Site abhi Coming Soon hai; ye file local candidate mein hai, live review
+# request relaunch ke baad hi hogi. Contact: contact@rozkhabarai.store
+google.com, pub-2389005256908831, DIRECT, f08c47fec0942fa0

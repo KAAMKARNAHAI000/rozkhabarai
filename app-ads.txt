@@ -1,0 +1,4 @@
+# RozKhabarAI app-ads.txt — AdMob app ID Prince ne 2026-12-22 diya
+# (ca-app-pub-2389005256908831~4121531530) + Banner/Native/Interstitial/Rewarded units.
+# app ads OFF hain. Contact: contact@rozkhabarai.store
+google.com, pub-2389005256908831, DIRECT, f08c47fec0942fa0
