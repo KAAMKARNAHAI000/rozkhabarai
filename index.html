@@ -942,6 +942,63 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .videoFallback p{margin:0;line-height:1.5}
 .videoAlt summary:focus-visible,.videoFallback button:focus-visible,.videoFallback a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #8b1431}
 @media(forced-colors:active){.videoAlt p,.videoFallback{border:1px solid ButtonText}}
+
+/* rk-article: 70-90w explain + WHAT/WHY/HOW/CONFIRMED sections */
+.rkExplain p{margin:0 0 14px;line-height:1.72}
+.rkExplain p:first-child{font-size:1.06em}
+.rkSec{background:var(--wash,#fbf0f3);border:1px solid var(--line,#e5e4e7);border-left:5px solid var(--tone,#8b1431);border-radius:14px;padding:14px 16px;margin:14px 0}
+.rkSec h3{margin:0 0 8px;font-size:.92rem;font-weight:850;letter-spacing:.07em;color:var(--tone,#8b1431)}
+.rkSec p{margin:0 0 8px;line-height:1.65}
+.rkSec p:last-child{margin-bottom:0}
+.rkFacts{margin:4px 0 8px;padding-left:20px;line-height:1.6}
+.rkFacts li{margin:5px 0}
+.rkFacts li::marker{color:var(--tone,#8b1431);font-weight:800}
+.rkClaimed{border-top:1px dashed var(--line,#e5e4e7);padding-top:8px}
+.rkClaimed b{color:#9a5b00}
+.rkUnknown b{color:var(--tone,#8b1431)}
+.rkStatus{font-size:.82rem;font-weight:650;opacity:.75}
+
+/* rk-article: AI Voiceover player card (phone-first, prominent) */
+.rkVoice{background:linear-gradient(135deg,#a31635,#63091f 62%,#2b0a14);color:#fff;border:1px solid #ffffff33;border-radius:18px;padding:16px;margin:18px 0;box-shadow:0 10px 28px #8b143133}
+.rkVoiceHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.rkVoiceBadge{font-weight:850;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem}
+.rkVoiceLang{font-size:.78rem;font-weight:700;color:#ffd3dd;background:#ffffff1f;border:1px solid #ffffff33;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.rkVoiceRow{display:flex;align-items:center;gap:14px}
+.rkVoicePlay{flex:none;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#63091f;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 6px 18px #0006}
+.rkVoicePlay:active{transform:scale(.97)}
+.rkVoiceIcon{font-size:1.05rem;line-height:1}
+.rkVoice.playing .rkVoicePlay{background:#ffd3dd}
+.rkVoiceMid{flex:1;min-width:0}
+.rkVoiceBar{height:8px;border-radius:999px;background:#ffffff33;overflow:hidden}
+.rkVoiceBar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffb3c2,#fff);transition:width .25s linear}
+.rkVoiceTimes{display:flex;justify-content:space-between;margin-top:6px;font-size:.8rem;font-weight:700;color:#ffd3dd;font-variant-numeric:tabular-nums}
+.rkVoiceSpeeds{display:flex;gap:8px;margin-top:14px}
+.rkVoiceSpeed{flex:1;min-height:44px;border:1px solid #ffffff44;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:750;font-size:.88rem;cursor:pointer}
+.rkVoiceSpeed.sel{background:#fff;color:#63091f;border-color:#fff}
+.rkVoicePick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.85rem;font-weight:650}
+.rkVoicePick .narratorVoice{max-width:190px;background:#ffffff14;color:#fff;border-color:#ffffff44}
+.rkVoicePick .narratorVoice option{color:#1d1b1e}
+.rkVoicePreview{min-height:44px;padding:8px 14px;border:1px solid #ffffff44;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.rkVoiceStatus{margin:10px 0 0;min-height:1.2em;color:#ffd3dd}
+.rkVoiceStatus:empty{margin:0;min-height:0}
+.rkVoicePlay:focus-visible,.rkVoiceSpeed:focus-visible,.rkVoicePreview:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #8b1431}
+@media(max-width:400px){.rkVoice{padding:14px}.rkVoicePlay{padding:0 14px;min-height:52px}.rkSec{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.rkVoiceBar i{transition:none}.rkVoicePlay:active{transform:none}}
+@media(forced-colors:active){.rkVoice,.rkSec{border:1px solid ButtonText}.rkVoiceSpeed.sel{border:2px solid Highlight;text-decoration:underline}}
+
+/* Your State, Your News: category tab + state picker */
+.cat.rkStateTab{border:1px solid var(--tone,#8b1431);color:var(--tone,#8b1431);font-weight:700}
+.cat.rkStateTab.picked{color:var(--contrast,#fff);background:var(--tone,#8b1431)}
+.cat.rkStateTab .ico{vertical-align:-3px;margin-right:5px}
+.rkStateBox{box-sizing:border-box;max-width:100%;margin:16px 0;padding:18px 20px;border:1px solid var(--line,#e5e4e7);border-left:6px solid var(--tone,#8b1431);border-radius:14px;background:var(--wash,#fbf0f3)}
+.rkStateHead h2{margin:0 0 6px;font-size:1.35rem;line-height:1.25;color:var(--ink,#1d1b1e)}
+.rkStateHead p{margin:0 0 14px;color:var(--text,#49494f);line-height:1.5}
+.rkStateLabel{display:block;margin:0 0 6px;font-weight:700;color:var(--ink,#1d1b1e)}
+.rkStateSelect{box-sizing:border-box;width:100%;max-width:420px;min-height:48px;padding:10px 14px;border:1px solid var(--line,#e5e4e7);border-radius:12px;background:var(--paper,#fff);color:var(--ink,#1d1b1e);font:inherit;font-weight:650}
+.rkStateSelect:focus-visible{outline:3px solid var(--focus,#ae3958);outline-offset:2px}
+.rkStateCount{margin:10px 0 0;color:var(--muted,#66666e);font-size:.92rem}
+@media(max-width:650px){.rkStateBox{padding:16px}.rkStateSelect{max-width:100%}}
+@media(forced-colors:active){.rkStateBox,.cat.rkStateTab,.rkStateSelect{border:1px solid ButtonText}}
 </style>
 </head>
 <body>
@@ -1471,7 +1528,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v124';
+window.RK_VERSION='rk-v125';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -2973,27 +3030,188 @@ window.rkQuick=function(s){
   return q;
 };
 
+/* rk-article: 70-90w explain (2-3 para) + 4 sections. Voice bhi yahi
+   text bolta hai. Content sirf story fields se — invent kuch nahi;
+   allegation aur confirmed alag-alag label hote hain. */
+function rkArtClean(t){return String(t||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&quot;/gi,'"').replace(/&#0?39;|&apos;/gi,"'").replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim()}
+function rkArtWords(t){return rkArtClean(t).split(/\s+/).filter(x=>/[\p{L}\p{N}]/u.test(x)).length}
+function rkArtNorm(t){return rkArtClean(t).toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim()}
+function rkArtEsc(esc){return typeof esc==='function'?esc:(t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])))}
+function rkArtSents(t){
+  let x=rkArtClean(t);if(!x)return[];
+  x=x.replace(/\b(U\.S\.A\.|U\.S\.|U\.K\.|Dr|Mr|Mrs|Ms|St|vs|approx|Rs|No)\./g,'$1\u0001');
+  return x.split(/(?<=[.!?।])\s+/).map(s=>s.replace(/\u0001/g,'.').trim())
+    .filter(s=>rkArtWords(s)>=3&&!/^(read more|click here|advertisement|sponsored)\b/i.test(s)&&!/https?:\/\//i.test(s));
+}
+function rkArtPool(s){
+  const out=[];
+  const add=t=>{rkArtSents(t).forEach(sent=>{
+    const n=rkArtNorm(sent);if(n.length<12)return;
+    const i=out.findIndex(x=>{const m=rkArtNorm(x);return m===n||m.includes(n)||n.includes(m)});
+    if(i<0){out.push(sent);return}
+    if(n.length>rkArtNorm(out[i]).length*1.3)out[i]=sent; /* detail wali lambi wahi baat jeetegi */
+  })};
+  add(s.summary);add(s.detail);(s.facts||[]).forEach(add);(s.more||[]).forEach(add);
+  return out;
+}
+function rkArtExplain(s,pool){
+  const picked=[];let words=0;
+  for(const sent of pool){
+    if(words>=70)break;
+    const w=rkArtWords(sent);
+    if(words+w<=90){picked.push(sent);words+=w}
+  }
+  if(words<70){ /* lambi sentence ka clause-trim, taaki 90 paar na ho */
+    for(const sent of pool){
+      if(words>=70)break;
+      if(picked.includes(sent))continue;
+      let frag='';
+      for(const c of sent.split(/(?<=[,;—–])\s+/)){
+        if(words+rkArtWords(frag+' '+c)<=88)frag=(frag+' '+c).trim();else break;
+      }
+      if(rkArtWords(frag)<6&&words<70){ /* clause bhi na mile to shabd-trim */
+        const room=Math.min(88-words,Math.max(0,80-words));
+        if(room>=6)frag=sent.split(/\s+/).slice(0,room).join(' ');
+      }
+      if(rkArtWords(frag)>=6){
+        if(!/[.!?।]$/.test(frag))frag=frag.replace(/[,;—–]$/,'')+'…';
+        picked.push(frag);words+=rkArtWords(frag);
+      }
+    }
+  }
+  if(words<70){ /* source chhota ho to invent nahi — source/format ki sachhi line */
+    const src=((s.sources||[]).map(x=>x&&x[0]).filter(Boolean)[0]||s.credit||'the publisher');
+    const cat=rkArtClean(s.cat||'news')||'news';
+    const sup=[
+      'RozKhabarAI is carrying this as a '+cat+' report from '+src+', and the sections below separate what happened, why it matters, how it may affect you and what is actually confirmed so far.',
+      rkArtClean(s.unknown),
+      'The original publisher link below carries the full report and any later update.',
+      ...rkArtSents(s.why)
+    ];
+    for(const sent of sup){
+      if(words>=70)break;
+      if(!sent||picked.some(x=>rkArtNorm(x)===rkArtNorm(sent)))continue;
+      const w=rkArtWords(sent);
+      if(words+w<=90){picked.push(sent);words+=w}
+    }
+  }
+  if(!picked.length&&s.title)picked.push(rkArtClean(s.title));
+  return picked;
+}
+function rkArtParas(sents){
+  if(sents.length===1){
+    const clauses=sents[0].split(/(?<=[,;—–])\s+/);
+    if(clauses.length>=2&&rkArtWords(sents[0])>40){
+      const half=Math.ceil(clauses.length/2);
+      return [clauses.slice(0,half).join(' '),clauses.slice(half).join(' ')].filter(Boolean);
+    }
+    return sents.slice();
+  }
+  if(sents.length<=2)return sents.slice();
+  const total=rkArtWords(sents.join(' ')),target=total/3,paras=[];
+  let cur=[],cw=0;
+  sents.forEach((sent,i)=>{
+    cur.push(sent);cw+=rkArtWords(sent);
+    if(paras.length<2&&cw>=target&&i<sents.length-1){paras.push(cur.join(' '));cur=[];cw=0}
+  });
+  if(cur.length)paras.push(cur.join(' '));
+  return paras;
+}
+const RK_ART_HEADS=['WHAT HAPPENED?','WHY IT MATTERS?','HOW IT AFFECTS YOU?',"WHAT'S CONFIRMED?"];
+function rkArtParts(s){
+  s=s||{};
+  const pool=rkArtPool(s);
+  const explainSents=rkArtExplain(s,pool);
+  const explain=rkArtParas(explainSents);
+  const used=new Set(explainSents.map(rkArtNorm));
+  const fresh=pool.filter(x=>!used.has(rkArtNorm(x)));
+  const src=((s.sources||[]).map(x=>x&&x[0]).filter(Boolean)[0]||s.credit||'the publisher');
+  const cat=rkArtClean(s.cat||'news')||'news';
+  let what=fresh.slice(0,2);
+  if(rkArtWords(what.join(' '))<25&&fresh[2])what.push(fresh[2]);
+  if(!what.length)what=pool.slice(0,2);
+  if(!what.length&&s.title)what=[rkArtClean(s.title)];
+  let why=rkArtSents(s.why).slice(0,2);
+  if(!why.length)why=['This is a '+cat+' report from '+src+'. The original source below shows the full context and any later update.'];
+  const impactRe=/\b(prices?|cost|fare|fee|jobs?|salary|users?|customers?|students?|farmers?|patients?|travellers?|travelers?|passengers?|residents?|families|households?|money|income|tax|loan|interest rate|ban|banned|rules?|law|deadline|launch|launched|available|services?|tickets?|train|flight|school|exam|hospital|health|weather|rain|flood|power cut|water supply|fuel|petrol|diesel|mobile|internet|app)\b|कीमत|नौकरी|छात्र|किसान|यात्री|टिकट|परीक्षा|अस्पताल|मौसम|बारिश/i;
+  const whyNorm=new Set(why.map(rkArtNorm));
+  const howSeen=new Set(),how=[];
+  [...fresh,...pool].forEach(x=>{
+    const n=rkArtNorm(x);
+    if(how.length<2&&impactRe.test(x)&&!whyNorm.has(n)&&!howSeen.has(n)){howSeen.add(n);how.push(x)}
+  });
+  if(!how.length)how.push('No direct effect on readers is stated in this report yet. If the publisher updates the story, the original source link below will carry the change first.');
+  const allegRe=/\b(alleged|allegedly|allegation|accused|claims?|claimed|suspect|suspected|reportedly|rumou?r|charged with|blamed)\b|आरोप|दावा|संदिग्ध/i;
+  const factSents=[];
+  (s.facts||[]).forEach(f=>rkArtSents(f).forEach(x=>{
+    if(!factSents.some(y=>rkArtNorm(y)===rkArtNorm(x)))factSents.push(x);
+  }));
+  if(!factSents.length)factSents.push(...pool.slice(0,3));
+  const confirmed=factSents.filter(x=>!allegRe.test(x)).slice(0,4);
+  const claimed=factSents.filter(x=>allegRe.test(x)).slice(0,3);
+  return{explain,explainWords:rkArtWords(explain.join(' ')),sections:[
+    {head:RK_ART_HEADS[0],paras:what.length?[what.join(' ')]:[]},
+    {head:RK_ART_HEADS[1],paras:[why.join(' ')]},
+    {head:RK_ART_HEADS[2],paras:[how.join(' ')]},
+    {head:RK_ART_HEADS[3],confirmed,claimed,
+     unknown:rkArtClean(s.unknown)||'Anything not listed above is not confirmed in this report yet.',
+     status:rkArtClean(s.status),src}
+  ]};
+}
+window.rkArticleParts=rkArtParts;
 window.rkFullText=function(s){
-  const parts=[];
-  const add=t=>{t=String(t||'').replace(/\s+/g,' ').trim();if(t&&!parts.some(x=>x.includes(t.slice(0,60))||t.includes(x.slice(0,60))))parts.push(t)};
-  add(s.summary);
-  String(s.detail||'').split(/\n+/).forEach(add);
-  const more=(s.more||[]).filter(Boolean);
-  for(let i=0;i<more.length;i+=2)add(more.slice(i,i+2).join(' '));
-  if(parts.join(' ').length<500)(s.facts||[]).forEach(add);
-  const src=(s.sources||[]).map(x=>x[0]).filter(Boolean);
-  if(src.length)add('Ye report '+src.join(', ')+' ki reporting par based hai. Poori original report aur taaza update ke liye neeche diya source link kholo.');
-  return parts.join('\n\n');
+  const p=rkArtParts(s),out=[...p.explain];
+  p.sections.forEach(sec=>{
+    out.push(sec.head);
+    (sec.paras||[]).forEach(x=>out.push(x));
+    (sec.confirmed||[]).forEach(x=>out.push(x));
+    (sec.claimed||[]).forEach(x=>out.push('Claim, not confirmed: '+x));
+    if(sec.unknown)out.push('Not confirmed yet: '+sec.unknown);
+    if(sec.status)out.push('Report status: '+sec.status+'.');
+  });
+  return out.filter(Boolean).join('\n\n');
 };
 window.rkFullHtml=function(s,esc){
-  const paras=rkFullText(s).split(/\n\n+/).filter(Boolean);
-  const out=[];
-  paras.forEach(p=>{
-    const sents=p.split(/(?<=[.!?।])\s+/).filter(Boolean);
-    if(sents.length>3){for(let i=0;i<sents.length;i+=3)out.push(sents.slice(i,i+3).join(' '))}
-    else out.push(p);
+  const e=rkArtEsc(esc),p=rkArtParts(s);
+  let h='<div class="rkExplain">'+p.explain.map(x=>'<p lang="'+rkDetectLang(x)+'">'+e(x)+'</p>').join('')+'</div>';
+  p.sections.forEach(sec=>{
+    h+='<section class="rkSec"><h3>'+sec.head+'</h3>'; /* heading constant hai, exact rakho */
+    (sec.paras||[]).forEach(x=>{h+='<p lang="'+rkDetectLang(x)+'">'+e(x)+'</p>'});
+    if(sec.confirmed&&sec.confirmed.length)
+      h+='<ul class="rkFacts">'+sec.confirmed.map(x=>'<li lang="'+rkDetectLang(x)+'">'+e(x)+'</li>').join('')+'</ul>';
+    if(sec.claimed&&sec.claimed.length)
+      h+='<ul class="rkFacts rkClaimed">'+sec.claimed.map(x=>'<li lang="'+rkDetectLang(x)+'"><b>Claim, not confirmed:</b> '+e(x)+'</li>').join('')+'</ul>';
+    if(sec.head===RK_ART_HEADS[3]){
+      if(!sec.confirmed.length)h+='<p>No fact is marked confirmed in this report yet.</p>';
+      h+='<p class="rkUnknown"><b>Not confirmed yet:</b> '+e(sec.unknown)+'</p>';
+      if(sec.status)h+='<p class="rkStatus">Report status: '+e(sec.status)+' · Source: '+e(sec.src)+'</p>';
+    }
+    h+='</section>';
   });
-  return out.map(p=>'<p lang="'+rkDetectLang(p)+'">'+esc(p)+'</p>').join('');
+  return h;
+};
+/* AI Voiceover player card. Play dabane par wahi article text (title +
+   explain + 4 sections) user ki chuni language (rkLang) mein bolta hai. */
+let rkVoiceSpeed=1;
+try{const v=parseFloat(localStorage.getItem('rk-voice-speed'));if([0.75,1,1.25,1.5].includes(v))rkVoiceSpeed=v}catch(e){}
+function rkFmtDur(sec){sec=Math.max(0,Math.round(sec||0));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+const RK_VOICE_LANG_NAME={en:'English',hi:'Hindi','hi-Latn':'Hinglish',ta:'Tamil',te:'Telugu',bn:'Bengali',mr:'Marathi',kn:'Kannada',ml:'Malayalam',gu:'Gujarati',pa:'Punjabi'};
+window.rkVoiceHtml=function(s,esc){
+  const e=rkArtEsc(esc);
+  const words=rkArtWords((s.title||'')+' '+rkFullText(s));
+  const total=words/150*60/rkVoiceSpeed; /* 150 wpm estimate */
+  const lang=RK_VOICE_LANG_NAME[rkLang()]||'English';
+  const speeds=[0.75,1,1.25,1.5].map(v=>
+    '<button type="button" class="rkVoiceSpeed'+(v===rkVoiceSpeed?' sel':'')+'" data-rk-voice-speed="'+v+'" data-rk-voice-for="'+e(s.id)+'" aria-pressed="'+(v===rkVoiceSpeed)+'">'+v+'x</button>').join('');
+  return '<section class="rkVoice" data-rk-voice="'+e(s.id)+'" data-rk-words="'+words+'" aria-label="AI Voiceover">'
+    +'<div class="rkVoiceHead"><span class="rkVoiceBadge">AI Voiceover</span><span class="rkVoiceLang">'+e(lang)+' voice</span></div>'
+    +'<div class="rkVoiceRow"><button type="button" class="rkVoicePlay" data-rk-voice-toggle="'+e(s.id)+'" aria-pressed="false" aria-label="'+e(rkUiLabel('listen'))+'"><span class="rkVoiceIcon" aria-hidden="true">▶</span><span class="rkVoicePlayLabel">'+e(rkUiLabel('listen'))+'</span></button>'
+    +'<div class="rkVoiceMid"><div class="rkVoiceBar" role="progressbar" aria-label="Voiceover progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>'
+    +'<div class="rkVoiceTimes"><span class="rkVoiceElapsed">0:00</span><span class="rkVoiceTotal">~'+rkFmtDur(total)+'</span></div></div></div>'
+    +'<div class="rkVoiceSpeeds" role="group" aria-label="Playback speed">'+speeds+'</div>'
+    +'<div class="rkVoicePick"><label class="narratorVoiceWrap">'+e(rkUiLabel('voice'))+' <select class="narratorVoice" aria-label="'+e(rkUiLabel('voice'))+'"></select></label>'
+    +'<button type="button" class="rkVoicePreview" data-narrate-preview>'+e(rkUiLabel('preview'))+'</button></div>'
+    +'<p class="narratorStatus rkVoiceStatus" role="status" aria-live="polite"></p></section>';
 };
 let rkTrCache={};try{rkTrCache=JSON.parse(localStorage.getItem('rk-tr-v104')||'{}')}catch(e){}
 function rkTrSave(){try{const ks=Object.keys(rkTrCache);if(ks.length>900)ks.slice(0,ks.length-900).forEach(k=>delete rkTrCache[k]);localStorage.setItem('rk-tr-v104',JSON.stringify(rkTrCache))}catch(e){}}
@@ -3061,7 +3279,7 @@ async function rkTranslateText(text,lang){
   return text;
 }
 window.rkTranslateText=rkTranslateText;
-const RK_TR_SEL='.lead h1 .storyTitle,.standfirst,.newsrow h3 .storyTitle,.newsrow .rowInfo>p,.trendCopy b,.article>h1,.quickBox>p,.readBody>p,.readBody .facts li,.relatedrow b,.viral .newsrow h3 .storyTitle';
+const RK_TR_SEL='.lead h1 .storyTitle,.standfirst,.newsrow h3 .storyTitle,.newsrow .rowInfo>p,.trendCopy b,.article>h1,.quickBox>p,.readBody>p,.readBody .facts li,.relatedrow b,.viral .newsrow h3 .storyTitle,.rkExplain p,.rkSec p,.rkSec li';
 let rkTrBusy=false,rkTrAgain=false;
 async function rkTranslatePage(){
   const lang=rkLang();
@@ -3103,12 +3321,53 @@ function rkToneOf(s){
   if(/science|space|health|weather|mausam|विज्ञान/.test(t))return 'calm';
   return 'normal';
 }
-let rkNar={id:null,chunks:[],idx:0,offset:0,playing:false,paused:false,gen:0,timer:null,tone:'normal',lang:'en'};
+let rkNar={id:null,chunks:[],idx:0,offset:0,playing:false,paused:false,gen:0,timer:null,tone:'normal',lang:'en',speed:rkVoiceSpeed,totalWords:0,progressWords:0,chunkWords:[],progTimer:null,loading:false};
 function rkNarratorStatus(msg){document.querySelectorAll('.narratorStatus').forEach(el=>{if(!el.getAttribute('role')){el.setAttribute('role','status');el.setAttribute('aria-live','polite')}el.textContent=msg||''})}
+function rkVoiceUi(){
+  document.querySelectorAll('.rkVoice').forEach(card=>{
+    const mine=!!rkNar.id&&card.dataset.rkVoice===String(rkNar.id);
+    const words=mine&&rkNar.totalWords?rkNar.totalWords:Number(card.dataset.rkWords||0);
+    const total=words/150*60/rkVoiceSpeed; /* duration estimate: words/150wpm/speed */
+    const frac=mine&&rkNar.totalWords?Math.min(1,Math.max(0,rkNar.progressWords/rkNar.totalWords)):0;
+    const bar=card.querySelector('.rkVoiceBar'),fill=card.querySelector('.rkVoiceBar i');
+    if(fill)fill.style.width=(frac*100).toFixed(1)+'%';
+    if(bar)bar.setAttribute('aria-valuenow',String(Math.round(frac*100)));
+    const el=card.querySelector('.rkVoiceElapsed'),tot=card.querySelector('.rkVoiceTotal');
+    if(el)el.textContent=rkFmtDur(frac*total);
+    if(tot)tot.textContent='~'+rkFmtDur(total);
+    card.querySelectorAll('[data-rk-voice-speed]').forEach(b=>{
+      const on=parseFloat(b.dataset.rkVoiceSpeed)===rkVoiceSpeed;
+      b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on));
+    });
+    const play=card.querySelector('[data-rk-voice-toggle]');
+    if(play){
+      const active=mine&&(rkNar.playing||rkNar.loading),paused=mine&&rkNar.paused;
+      const label=paused?rkUiLabel('resume'):(active?rkUiLabel('pause'):rkUiLabel('listen'));
+      play.setAttribute('aria-pressed',String(!!active&&!paused));
+      play.setAttribute('aria-label',label);
+      const ic=play.querySelector('.rkVoiceIcon'),lb=play.querySelector('.rkVoicePlayLabel');
+      if(ic)ic.textContent=active&&!paused?'⏸':'▶';
+      if(lb)lb.textContent=label;
+      card.classList.toggle('playing',!!active&&!paused);
+    }
+  });
+}
+function rkProgStop(){if(rkNar.progTimer){clearInterval(rkNar.progTimer);rkNar.progTimer=null}}
+function rkProgStart(){
+  rkProgStop();
+  rkNar.progTimer=setInterval(()=>{
+    if(!rkNar.playing||rkNar.paused)return;
+    const tone=RK_TONE[rkNar.tone]||RK_TONE.normal;
+    const cap=rkNar.chunkWords.slice(0,rkNar.idx+1).reduce((a,b)=>a+b,0);
+    rkNar.progressWords=Math.min(cap,rkNar.progressWords+(150/60)*rkVoiceSpeed*tone.rate*0.25);
+    rkVoiceUi();
+  },250);
+}
 function rkPauseBtnLabel(){
   document.querySelectorAll('[data-narrate-action="pause"]').forEach(b=>{
     b.textContent=rkNar.paused?('▶ '+rkUiLabel('resume')):('⏸ '+rkUiLabel('pause'));
   });
+  rkVoiceUi();
 }
 function rkVoiceKey(){return 'rk-voice-'+rkLang()}
 function rkVoicesForLang(){
@@ -3149,7 +3408,7 @@ function rkChunks(text){
 }
 function rkSpeakChunk(){
   const gen=rkNar.gen;
-  if(rkNar.idx>=rkNar.chunks.length){rkNar.playing=false;rkNar.paused=false;rkNar.idx=0;rkNar.offset=0;rkPauseBtnLabel();rkNarratorStatus(rkUiLabel('done'));return}
+  if(rkNar.idx>=rkNar.chunks.length){rkNar.playing=false;rkNar.paused=false;rkNar.idx=0;rkNar.offset=0;rkNar.progressWords=rkNar.totalWords;rkProgStop();rkPauseBtnLabel();rkNarratorStatus(rkUiLabel('done'));return}
   const chunk=rkNar.chunks[rkNar.idx];
   let text=chunk.text;
   if(rkNar.offset>0&&rkNar.offset<text.length-4){text=text.slice(rkNar.offset);const sp=text.indexOf(' ');if(sp>0&&sp<24)text=text.slice(sp+1)}
@@ -3157,20 +3416,22 @@ function rkSpeakChunk(){
   const u=new SpeechSynthesisUtterance(text);
   u.lang=RK_TTS_LANG[rkNar.lang]||'en-IN';
   const voice=rkChosenVoice();if(voice)u.voice=voice;
-  u.rate=tone.rate;u.pitch=tone.pitch;
+  u.rate=Math.min(2,Math.max(.4,tone.rate*rkVoiceSpeed));u.pitch=tone.pitch;
   u.onboundary=e=>{if(gen===rkNar.gen&&typeof e.charIndex==='number')rkNar.offset=(chunk.text.length-text.length)+e.charIndex};
   u.onend=()=>{if(gen!==rkNar.gen||rkNar.paused)return;
+    rkNar.progressWords=rkNar.chunkWords.slice(0,rkNar.idx+1).reduce((a,b)=>a+b,0);rkVoiceUi();
     rkNar.idx++;rkNar.offset=0;
     rkNar.timer=setTimeout(()=>{if(gen===rkNar.gen&&!rkNar.paused)rkSpeakChunk()},Math.max(chunk.pause,tone.pause-80));};
   u.onerror=e=>{if(gen!==rkNar.gen)return;
     if(e&&(e.error==='interrupted'||e.error==='canceled'))return;
     rkNar.idx++;rkNar.offset=0;rkSpeakChunk();};
+  rkProgStart();
   speechSynthesis.speak(u);
 }
 function rkNarStop(silent){
-  rkNar.gen++;clearTimeout(rkNar.timer);
+  rkNar.gen++;clearTimeout(rkNar.timer);rkProgStop();
   if('speechSynthesis' in window)speechSynthesis.cancel();
-  rkNar.playing=false;rkNar.paused=false;rkNar.idx=0;rkNar.offset=0;rkNar.id=null;
+  rkNar.playing=false;rkNar.paused=false;rkNar.idx=0;rkNar.offset=0;rkNar.id=null;rkNar.loading=false;rkNar.progressWords=0;rkNar.totalWords=0;
   rkPauseBtnLabel();if(!silent)rkNarratorStatus('');
 }
 async function rkNarrate(id){ 
@@ -3179,14 +3440,17 @@ async function rkNarrate(id){
   if(!('speechSynthesis' in window)){rkNarratorStatus('Is browser mein narrator nahi hai.');return}
   rkNarStop(true);
   const gen=rkNar.gen;
+  rkNar.id=id;rkNar.loading=true;rkPauseBtnLabel();
   rkNarratorStatus(rkUiLabel('translating'));
   const lang=rkLang();
-  const raw=s.title+'.\n'+rkFullText(s)+'\n'+(s.why||'')+'.\n'+rkUiLabel('quick')+': '+rkQuick(s);
-  const text=await rkTranslateText(raw.slice(0,3200),lang);
+  const raw=String(s.title||'')+'.\n'+rkFullText(s); /* title + 70-90w explain + 4 sections */
+  const text=await rkTranslateText(raw.slice(0,6000),lang);
   if(gen!==rkNar.gen)return;
   /* RK254: translation na ho to awaaz ki language asal text ki hogi */
-  const spokenLang=text===raw.slice(0,3200)?rkDetectLang(text,s.lang):lang;
-  rkNar={id,chunks:rkChunks(text),idx:0,offset:0,playing:true,paused:false,gen,timer:null,tone:rkToneOf(s),lang:spokenLang};
+  const spokenLang=text===raw.slice(0,6000)?rkDetectLang(text,s.lang):lang;
+  const chunks=rkChunks(text),chunkWords=chunks.map(c=>rkArtWords(c.text));
+  rkNar={id,chunks,idx:0,offset:0,playing:true,paused:false,gen,timer:null,tone:rkToneOf(s),lang:spokenLang,
+    speed:rkVoiceSpeed,totalWords:chunkWords.reduce((a,b)=>a+b,0),progressWords:0,chunkWords,progTimer:null,loading:false};
   rkPauseBtnLabel();rkFillVoicePickers();
   rkNarratorStatus(rkUiLabel('playing')+' · '+rkUiLabel('tone')+': '+RK_TONE[rkNar.tone].label);
   rkSpeakChunk();
@@ -3199,12 +3463,32 @@ function rkNarPauseToggle(){
     rkSpeakChunk();return;
   }
   if(rkNar.playing){
-    rkNar.paused=true;rkNar.gen++;clearTimeout(rkNar.timer);
+    rkNar.paused=true;rkNar.gen++;clearTimeout(rkNar.timer);rkProgStop();
     speechSynthesis.cancel();rkPauseBtnLabel();
     rkNarratorStatus(rkUiLabel('paused')+' — '+rkUiLabel('resume'));return;
   }
   rkNarratorStatus('Pehle ▶ '+rkUiLabel('listen')+' dabao');
 }
+function rkVoiceToggle(id){
+  if(rkNar.loading&&String(rkNar.id)===String(id)){rkNarStop(false);return} /* loading me dobara dabao = cancel */
+  if(String(rkNar.id)===String(id)&&(rkNar.playing||rkNar.paused)){rkNarPauseToggle();return}
+  rkNarrate(id);
+}
+function rkSetVoiceSpeed(v){
+  v=parseFloat(v);if(![0.75,1,1.25,1.5].includes(v))return;
+  rkVoiceSpeed=v;rkNar.speed=v;
+  try{localStorage.setItem('rk-voice-speed',String(v))}catch(e){}
+  if(rkNar.playing&&!rkNar.paused&&rkNar.chunks.length){
+    const chunk=rkNar.chunks[rkNar.idx];
+    if(chunk&&rkNar.offset>0) /* progress ko asal offset par snap, phir restart */
+      rkNar.progressWords=rkNar.chunkWords.slice(0,rkNar.idx).reduce((a,b)=>a+b,0)+rkArtWords(chunk.text.slice(0,rkNar.offset));
+    rkNar.gen++;clearTimeout(rkNar.timer);
+    if('speechSynthesis' in window)speechSynthesis.cancel();
+    rkSpeakChunk(); /* wahi chunk, nayi speed */
+  }
+  rkVoiceUi();
+}
+window.rkVoiceToggle=rkVoiceToggle;window.rkSetVoiceSpeed=rkSetVoiceSpeed;
 const RK_PREVIEW={en:'Namaste, main RozKhabarAI narrator hoon. Aaj ki taaza khabar suniye.',hi:'नमस्ते, मैं रोज़ख़बर एआई की आवाज़ हूँ। आज की ताज़ा खबर सुनिए।','hi-Latn':'Namaste, main RozKhabarAI narrator hoon. Aaj ki taaza khabar suniye.'};
 async function rkVoicePreview(){
   if(!('speechSynthesis' in window))return;
@@ -3212,10 +3496,14 @@ async function rkVoicePreview(){
   const lang=rkLang();
   const sample=RK_PREVIEW[lang]||await rkTranslateText(RK_PREVIEW.en,lang);
   const u=new SpeechSynthesisUtterance(sample);
-  u.lang=RK_TTS_LANG[lang]||'en-IN';const v=rkChosenVoice();if(v)u.voice=v;u.rate=.97;u.pitch=1.02;
+  u.lang=RK_TTS_LANG[lang]||'en-IN';const v=rkChosenVoice();if(v)u.voice=v;u.rate=.97*rkVoiceSpeed;u.pitch=1.02;
   speechSynthesis.speak(u);
 }
 document.addEventListener('click',ev=>{
+  const tog=ev.target.closest('[data-rk-voice-toggle]');
+  if(tog){rkVoiceToggle(tog.dataset.rkVoiceToggle);return}
+  const spd=ev.target.closest('[data-rk-voice-speed]');
+  if(spd){rkSetVoiceSpeed(spd.dataset.rkVoiceSpeed);return}
   const play=ev.target.closest('[data-narrate]');
   if(play){rkNarrate(play.dataset.narrate);return}
   if(ev.target.closest('[data-narrate-preview]')){rkVoicePreview();return}
@@ -3244,6 +3532,105 @@ if('speechSynthesis' in window){
     setTimeout(rkFillVoicePickers,500);setTimeout(rkFillVoicePickers,1800);setTimeout(rkFillVoicePickers,4000);
   });
 }
+
+/* ===== Your State, Your News (route news/YourState) =====
+   State picker + keyword match. Choice localStorage 'rk-state' mein
+   save hoti hai (default Maharashtra). Story match: state ka naam +
+   uske bade sheher title/summary/tags/detail mein, poore shabd/phrase
+   ke roop mein (word-boundary) — 'goa' se 'goal' match nahi hoga.
+   Kuch aam shabd jaan-boojh kar chhode hain jo galat match laate:
+   'up'/'mp'/'ap' (bahut aam), 'gaya' (Hinglish 'ho gaya'), 'mandi'
+   (bazaar), 'anand'/'nadia'/'sagar' (naam/aam shabd). Ek hi naam
+   wale sheher (Aurangabad, Bilaspur, Udaipur) sirf ek state mein
+   hain taaki doosre state ki khabar galti se na aaye.
+   Chandigarh Punjab/Haryana dono mein hai (dono ki rajdhani hai). */
+window.rkStates=[
+ {name:'Andhra Pradesh',cities:['Andhra','Visakhapatnam','Vizag','Vijayawada','Guntur','Tirupati','Nellore','Kurnool','Rajahmundry','Kadapa','Anantapur','Amaravati','Kakinada','Srikakulam','Ongole','Eluru','Chittoor']},
+ {name:'Arunachal Pradesh',cities:['Arunachal','Itanagar','Naharlagun','Pasighat','Tawang','Ziro','Bomdila','Tezu','Namsai','Aalo','Daporijo','Changlang','Khonsa','Roing']},
+ {name:'Assam',cities:['Guwahati','Silchar','Dibrugarh','Jorhat','Nagaon','Tinsukia','Tezpur','Bongaigaon','Dhubri','Diphu','Karimganj','Goalpara','Barpeta','Kokrajhar','Nalbari','Golaghat','Sivasagar','Hojai','Kaziranga','Brahmaputra','Barak Valley']},
+ {name:'Bihar',cities:['Patna','Bodh Gaya','Bhagalpur','Muzaffarpur','Purnia','Darbhanga','Begusarai','Katihar','Munger','Chhapra','Danapur','Saharsa','Sasaram','Hajipur','Siwan','Motihari','Nawada','Buxar','Kishanganj','Sitamarhi','Madhubani','Samastipur','Bettiah','Nalanda','Vaishali','Champaran','Mithila']},
+ {name:'Chhattisgarh',cities:['Raipur','Bhilai','Bilaspur','Korba','Durg','Rajnandgaon','Raigarh','Jagdalpur','Ambikapur','Dhamtari','Mahasamund','Kabirdham','Dantewada','Narayanpur','Sukma','Kondagaon','Balod','Bemetara','Surajpur','Balrampur','Jashpur','Kanker','Bastar']},
+ {name:'Goa',cities:['Panaji','Panjim','Margao','Vasco da Gama','Mapusa','Ponda','Bicholim','Curchorem','Cuncolim','Valpoi','Canacona','Quepem','Sanguem','Pernem','Calangute','Candolim','Anjuna','Colva','Palolem','Arambol','Morjim','Mandrem','Siolim','Porvorim','Mandovi']},
+ {name:'Gujarat',cities:['Ahmedabad','Surat','Vadodara','Baroda','Rajkot','Bhavnagar','Jamnagar','Junagadh','Gandhinagar','Nadiad','Bharuch','Valsad','Mehsana','Morbi','Surendranagar','Kutch','Bhuj','Porbandar','Godhra','Navsari','Amreli','Ankleshwar','Gandhidham','Veraval','Somnath','Dwarka','Palanpur','Vapi','Patan','Botad','Dahod']},
+ {name:'Haryana',cities:['Gurugram','Gurgaon','Faridabad','Panipat','Ambala','Yamunanagar','Rohtak','Hisar','Karnal','Sonipat','Panchkula','Bhiwani','Sirsa','Bahadurgarh','Jind','Kurukshetra','Kaithal','Rewari','Palwal','Hansi','Narnaul','Fatehabad','Gohana','Charkhi Dadri','Mahendragarh','Jhajjar','Nuh','Chandigarh','Manesar','Sohna']},
+ {name:'Himachal Pradesh',cities:['Himachal','Shimla','Dharamshala','Solan','Baddi','Nahan','Kullu','Manali','Chamba','Una','Hamirpur','Kangra','Kinnaur','Lahaul','Spiti','Sirmaur','Sundernagar','Jogindernagar','Kasol','Manikaran']},
+ {name:'Jharkhand',cities:['Ranchi','Jamshedpur','Dhanbad','Bokaro','Deoghar','Phusro','Hazaribagh','Giridih','Ramgarh','Medininagar','Daltonganj','Chirkunda','Chaibasa','Dumka','Adityapur','Sahibganj','Pakur','Garhwa','Chatra','Koderma','Godda','Gumla','Lohardaga','Simdega','Khunti','Latehar','Palamu','Tatanagar','Jharia','Sindri']},
+ {name:'Karnataka',cities:['Bengaluru','Bangalore','Mysuru','Mysore','Hubballi','Hubli','Mangaluru','Mangalore','Belagavi','Kalaburagi','Gulbarga','Davanagere','Ballari','Vijayapura','Shivamogga','Tumakuru','Udupi','Hassan','Dharwad','Raichur','Bidar','Hospet','Gadag','Bhadravati','Chitradurga','Kolar','Mandya','Chikmagalur','Bagalkot','Koppal','Madikeri','Kodagu','Coorg']},
+ {name:'Kerala',cities:['Thiruvananthapuram','Trivandrum','Kochi','Cochin','Kozhikode','Calicut','Thrissur','Kollam','Palakkad','Alappuzha','Kottayam','Kannur','Malappuram','Wayanad','Idukki','Kasaragod','Pathanamthitta','Ernakulam','Aluva','Angamaly','Perumbavoor','Muvattupuzha','Kothamangalam','Tripunithura','Kalamassery','Kakkanad']},
+ {name:'Madhya Pradesh',cities:['Bhopal','Indore','Jabalpur','Gwalior','Ujjain','Dewas','Satna','Ratlam','Rewa','Katni','Singrauli','Burhanpur','Khandwa','Morena','Bhind','Shivpuri','Vidisha','Chhindwara','Chhatarpur','Damoh','Mandsaur','Khargone','Neemuch','Pithampur','Narmadapuram','Hoshangabad','Itarsi','Seoni','Balaghat','Ashoknagar','Datia','Betul','Sehore','Raisen','Rajgarh','Shajapur','Jhabua','Alirajpur','Barwani','Anuppur','Umaria','Shahdol','Dindori','Mandla','Tikamgarh','Panna','Sidhi']},
+ {name:'Maharashtra',cities:['Mumbai','Pune','Nagpur','Nashik','Thane','Aurangabad','Chhatrapati Sambhajinagar','Sambhajinagar','Solapur','Kolhapur','Amravati','Nanded','Sangli','Ahmednagar','Ahilyanagar','Jalgaon','Akola','Latur','Dhule','Ratnagiri','Satara','Beed','Chandrapur','Parbhani','Wardha','Yavatmal','Gondia','Osmanabad','Dharashiv','Hingoli','Washim','Gadchiroli','Bhandara','Buldhana','Raigad','Palghar','Sindhudurg','Navi Mumbai','Kalyan','Dombivli','Vasai','Virar','Mira Bhayandar','Bhiwandi','Ulhasnagar','Malegaon','Ichalkaranji','Jalna','Bhusawal','Panvel','Badlapur','Baramati']},
+ {name:'Manipur',cities:['Imphal','Thoubal','Bishnupur','Churachandpur','Kakching','Ukhrul','Senapati','Tamenglong','Chandel','Kangpokpi','Moreh','Jiribam','Noney','Kamjong','Pherzawl','Tengnoupal']},
+ {name:'Meghalaya',cities:['Shillong','Tura','Jowai','Nongstoin','Williamnagar','Baghmara','Resubelpara','Khliehriat','Mawkyrwat','Nongpoh','Ampati','Mairang','Sohra','Cherrapunji','Dawki']},
+ {name:'Mizoram',cities:['Aizawl','Lunglei','Champhai','Kolasib','Serchhip','Lawngtlai','Siaha','Mamit','Khawzawl','Hnahthial','Saitual','Thenzawl','Vairengte','Bairabi','Kawnpui']},
+ {name:'Nagaland',cities:['Kohima','Dimapur','Mokokchung','Tuensang','Wokha','Zunheboto','Mon','Phek','Kiphire','Longleng','Peren','Noklak','Shamator','Tseminyu','Niuland','Chumukedima','Medziphema','Jalukie']},
+ {name:'Odisha',cities:['Bhubaneswar','Cuttack','Rourkela','Berhampur','Sambalpur','Puri','Balasore','Bhadrak','Baripada','Jharsuguda','Jeypore','Barbil','Khordha','Rayagada','Bhawanipatna','Dhenkanal','Bargarh','Kendujhar','Keonjhar','Sunabeda','Paralakhemundi','Talcher','Angul','Jajpur','Jagatsinghpur','Kendrapara','Nayagarh','Balangir','Bolangir','Nuapada','Kalahandi','Koraput','Malkangiri','Nabarangpur','Gajapati','Ganjam','Kandhamal','Sundargarh','Mayurbhanj','Orissa','Konark','Chilika']},
+ {name:'Punjab',cities:['Ludhiana','Amritsar','Jalandhar','Patiala','Bathinda','Mohali','Pathankot','Hoshiarpur','Batala','Moga','Abohar','Malerkotla','Khanna','Phagwara','Muktsar','Barnala','Rajpura','Firozpur','Ferozepur','Kapurthala','Sangrur','Faridkot','Gurdaspur','Rupnagar','Ropar','Fatehgarh Sahib','Tarn Taran','Mansa','Fazilka','Chandigarh','Zirakpur','Kharar','Anandpur Sahib','Nangal']},
+ {name:'Rajasthan',cities:['Jaipur','Jodhpur','Udaipur','Kota','Bikaner','Ajmer','Alwar','Bharatpur','Sikar','Pali','Sri Ganganagar','Ganganagar','Jaisalmer','Nagaur','Tonk','Chittorgarh','Bundi','Barmer','Hanumangarh','Dausa','Jhunjhunu','Bhilwara','Sawai Madhopur','Karauli','Dholpur','Baran','Jhalawar','Pratapgarh','Banswara','Dungarpur','Rajsamand','Sirohi','Jalore','Churu']},
+ {name:'Sikkim',cities:['Gangtok','Namchi','Gyalshing','Geyzing','Mangan','Soreng','Pakyong','Rangpo','Singtam','Rhenock','Rongli','Jorethang','Dentam','Sombaria','Kaluk','Rinchenpong','Uttarey','Legship','Tashiding','Yuksom','Pelling','Ravangla']},
+ {name:'Tamil Nadu',cities:['Chennai','Coimbatore','Madurai','Tiruchirappalli','Trichy','Salem','Tirunelveli','Erode','Vellore','Thoothukudi','Dindigul','Thanjavur','Kanchipuram','Cuddalore','Kanyakumari','Nagercoil','Karur','Namakkal','Dharmapuri','Krishnagiri','Hosur','Tiruppur','Pollachi','Udumalpet','Palani','Theni','Virudhunagar','Sivakasi','Rajapalayam','Ramanathapuram','Rameswaram','Sivaganga','Karaikudi','Pudukkottai','Perambalur','Ariyalur','Thiruvarur','Nagapattinam','Mayiladuthurai','Chidambaram','Villupuram','Tindivanam','Kallakurichi','Tiruvannamalai','Ranipet','Tirupattur','Ambur','Chengalpattu','Tambaram','Avadi','Ambattur']},
+ {name:'Telangana',cities:['Hyderabad','Warangal','Karimnagar','Nizamabad','Khammam','Ramagundam','Mahbubnagar','Nalgonda','Adilabad','Suryapet','Miryalaguda','Siddipet','Jagtial','Mancherial','Nirmal','Kothagudem','Palwancha','Bhadrachalam']},
+ {name:'Tripura',cities:['Agartala','Dharmanagar','Kailashahar','Belonia','Ambassa','Khowai','Teliamura','Kumarghat','Bishalgarh','Sonamura','Sabroom','Amarpur','Kamalpur','Jirania','Mohanpur','Ranirbazar','Kanchanpur','Panisagar']},
+ {name:'Uttar Pradesh',cities:['Lucknow','Kanpur','Varanasi','Agra','Noida','Greater Noida','Ghaziabad','Prayagraj','Allahabad','Meerut','Gorakhpur','Bareilly','Aligarh','Moradabad','Saharanpur','Jhansi','Ayodhya','Mathura','Muzaffarnagar','Firozabad','Loni','Hapur','Modinagar','Bulandshahr','Khurja','Dadri','Jewar','Gautam Buddha Nagar','Baghpat','Baraut','Rampur','Shahjahanpur','Farrukhabad','Mainpuri','Etah','Budaun','Pilibhit','Lakhimpur Kheri','Sitapur','Hardoi','Unnao','Rae Bareli','Sultanpur','Amethi','Pratapgarh','Jaunpur','Azamgarh','Ballia','Deoria','Kushinagar','Maharajganj','Basti','Siddharthnagar','Balrampur','Gonda','Bahraich','Shravasti','Barabanki','Fatehpur','Banda','Hamirpur','Mahoba','Lalitpur','Chitrakoot','Mirzapur','Sonbhadra','Bhadohi','Chandauli','Ghazipur','Mau']},
+ {name:'Uttarakhand',cities:['Dehradun','Haridwar','Roorkee','Haldwani','Rudrapur','Kashipur','Rishikesh','Kotdwar','Pithoragarh','Almora','Nainital','Chamoli','Uttarkashi','Tehri','Pauri','Champawat','Bageshwar','Udham Singh Nagar','Uttaranchal','Mussoorie','Dhanaulti','Chakrata','Vikasnagar','Doiwala']},
+ {name:'West Bengal',cities:['Kolkata','Calcutta','Howrah','Durgapur','Asansol','Siliguri','Darjeeling','Kharagpur','Bardhaman','Burdwan','Malda','Murshidabad','Hooghly','Jalpaiguri','Cooch Behar','Birbhum','Bankura','Purulia','Midnapore','Medinipur','Haldia','Kalimpong','Alipurduar','Dinajpur','North 24 Parganas','South 24 Parganas','Barasat','Bidhannagar','Salt Lake','New Town','Rajarhat','Dum Dum','Barrackpore','Bhatpara','Kanchrapara','Naihati','Titagarh','Khardaha','Panihati','Kamarhati','Baranagar','Madhyamgram','Habra','Bangaon','Basirhat']},
+ {name:'Andaman and Nicobar Islands',cities:['Andaman','Nicobar','Port Blair','Sri Vijaya Puram','Diglipur','Rangat','Mayabunder','Car Nicobar','Hut Bay','Campbell Bay','Kamorta','Katchal','Little Andaman','Shaheed Dweep','Swaraj Dweep','Baratang']},
+ {name:'Chandigarh',cities:['Chandigarh']},
+ {name:'Dadra and Nagar Haveli and Daman and Diu',cities:['Dadra','Nagar Haveli','Silvassa','Daman','Diu']},
+ {name:'Delhi',cities:['Delhi','New Delhi']},
+ {name:'Jammu and Kashmir',cities:['Jammu','Kashmir','Srinagar','Anantnag','Baramulla','Sopore','Kathua','Udhampur','Rajouri','Poonch','Kupwara','Pulwama','Budgam','Ganderbal','Bandipora','Kulgam','Shopian','Doda','Kishtwar','Ramban','Reasi','Samba','Awantipora','Tral','Pampore','Bijbehara','Pahalgam','Kokernag','Qazigund','Banihal','Patnitop','Katra','Vaishno Devi']},
+ {name:'Ladakh',cities:['Leh','Kargil','Nubra','Zanskar','Padum','Diskit','Hunder','Turtuk','Pangong','Changthang','Nyoma','Chushul','Demchok','Hanle','Tso Moriri','Drass','Sankoo']},
+ {name:'Lakshadweep',cities:['Kavaratti','Agatti','Amini','Andrott','Kalpeni','Minicoy','Kadmat','Kiltan','Chetlat','Bitra','Bangaram']},
+ {name:'Puducherry',cities:['Puducherry','Pondicherry','Karaikal','Mahe','Yanam','Ariyankuppam','Villianur','Bahour','Nettapakkam','Ozhukarai','Kalapet','Lawspet']}
+];
+window.rkStateCurrent=function(){
+  try{
+    const v=localStorage.getItem('rk-state');
+    if(v&&window.rkStates.some(s=>s.name===v))return v;
+  }catch(e){}
+  return 'Maharashtra';
+};
+const rkStateNorm=v=>' '+String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+window.rkStateStories=function(list,stateName){
+  const name=stateName||window.rkStateCurrent();
+  const st=window.rkStates.find(s=>s.name===name)||window.rkStates.find(s=>s.name==='Maharashtra');
+  const keys=[st.name].concat(st.cities||[]).map(rkStateNorm).filter(k=>k.trim().length>2);
+  return (Array.isArray(list)?list:[]).filter(s=>{
+    if(!s)return false;
+    const tags=Array.isArray(s.tags)?s.tags.join(' '):(s.tags||'');
+    const hay=rkStateNorm([s.title||'',s.summary||'',tags,s.detail||''].join(' '));
+    return keys.some(k=>hay.includes(k));
+  });
+};
+window.rkStateHtml=function(count){
+  const cur=window.rkStateCurrent();
+  const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const opts=window.rkStates.map(s=>'<option value="'+esc(s.name)+'"'+(s.name===cur?' selected':'')+'>'+esc(s.name)+'</option>').join('');
+  const n=(typeof count==='number'&&isFinite(count))?Math.max(0,Math.floor(count)):null;
+  const line=n===null?'':(n>0?esc(cur)+' ki '+n+' khabar mili.':esc(cur)+' ki abhi koi khabar nahi mili — doosra state chuno ya thodi der mein phir dekho.');
+  return '<section class="rkStateBox" aria-label="Your State, Your News">'
+    +'<div class="rkStateHead"><h2>Your State, Your News</h2>'
+    +'<p lang="hi-Latn">Apna state chuno — usi state aur uske bade shehron ki khabar yahan dikhegi. Choice is device par save rehti hai.</p></div>'
+    +'<label class="rkStateLabel" for="rkStateSelect">State / UT chuno</label>'
+    +'<select id="rkStateSelect" class="rkStateSelect" data-rk-state aria-label="Apna state chuno">'+opts+'</select>'
+    +(line?'<p class="rkStateCount" aria-live="polite">'+line+'</p>':'')
+    +'</section>';
+};
+document.addEventListener('change',ev=>{
+  const sel=ev.target&&ev.target.closest?ev.target.closest('[data-rk-state]'):null;
+  if(!sel)return;
+  const v=sel.value;
+  if(!window.rkStates.some(s=>s.name===v))return;
+  try{localStorage.setItem('rk-state',v)}catch(e){}
+  try{leadNo=0}catch(e){}
+  try{feedLimit=30}catch(e){}
+  if(typeof render==='function'){
+    render(true);
+    const again=document.querySelector('[data-rk-state]');
+    if(again)again.focus({preventScroll:true});
+  }else{
+    location.reload();
+  }
+});
 
 </script>
 <script src="ads.config.js"></script>
@@ -3312,9 +3699,9 @@ function header(){
 const news=()=>stories.filter(s=>!rkIsAI(s)&&!state.hide.includes(s.id))
 const trends=()=>{const live=news().filter(s=>s.live&&s.india);if(live.length>5)return live.slice().sort((a,b)=>(((Date.now()-a.ts<36e5)?0:1)-((Date.now()-b.ts<36e5)?0:1))||(b.ts-a.ts)||(b.sources.length-a.sources.length)).slice(0,9);return ['in03','in01','in02','in04','in05','in06','in07','in08','nisar'].map(byId).filter(s=>s&&!state.hide.includes(s.id)&&s.sources.length>1)}
 const timeToRead=s=>Math.max(1,Math.ceil([s.summary,...s.facts,s.unknown,s.why,s.detail].join(' ').split(' ').length/220))
-const category=()=>categories.includes(part)?part:'Top'
+const category=()=>part==='YourState'?'YourState':categories.includes(part)?part:'Top'
 function tabs(){
- return '<div class="categoryLine"><div class="wrap catInside"><div class="scroller" role="group" aria-label="News categories">'+categories.map((c,i)=>btn('go/news/'+c,(c==='India'?flag:c==='Trending'?svg('trending-up',17):'')+t(i+9),'cat '+(category()===c?'picked':''),'','aria-pressed="'+(category()===c)+'"')).join('')+'</div>'+btn('refresh','<span class="liveDot"></span><span id="rk-live-at">'+rkLiveLabel()+'</span>','edition','Refresh live news')+'</div></div>'
+ return '<div class="categoryLine"><div class="wrap catInside"><div class="scroller" role="group" aria-label="News categories">'+categories.map((c,i)=>btn('go/news/'+c,(c==='India'?flag:c==='Trending'?svg('trending-up',17):'')+t(i+9),'cat '+(category()===c?'picked':''),'','aria-pressed="'+(category()===c)+'"')+(c==='India'?btn('go/news/YourState',svg('compass',17)+'Your State, Your News','cat rkStateTab '+(category()==='YourState'?'picked':''),'','aria-pressed="'+(category()==='YourState')+'"'):'')).join('')+'</div>'+btn('refresh','<span class="liveDot"></span><span id="rk-live-at">'+rkLiveLabel()+'</span>','edition','Refresh live news')+'</div></div>'
 }
 /* resume14 RK254/RK249: content-level language + publisher image
    description. Script se language pehchano (declared lang pehle);
@@ -3390,7 +3777,7 @@ function showLead(a){
  if(!s)return ''
  return '<article lang="'+rkStoryLang(s)+'" class="lead">'+
  '<div class="heroMedia">'+btn(storyLink(s),photo(s,'heroImg',true),'photoBtn','Read '+s.title)+
- '<span class="topStory">'+(category()==='Top'?'Top story':category()==='India'?flag+' India news':e(category()))+'</span>'+
+ '<span class="topStory">'+(category()==='Top'?'Top story':category()==='India'?flag+' India news':category()==='YourState'?'Your State, Your News':e(category()))+'</span>'+
  (n>1?'<div class="pager">'+ib('slide/prev','chevron-left','Previous story',18)+ib('slide/next','chevron-right','Next story',18)+'</div>':'')+
  btn('sources/'+s.id,s.illustrative?'Illustrative':s.id==='nisar'?'Photo: ISRO':'Photo credits','picInfo','Photo credits: '+s.title)+'</div>'+
  '<div class="leadMeta"><div class="meta">'+(s.india?flagBadge():'')+topic(s)+dot+'<span class="readClock">'+svg('clock-3',14)+timeToRead(s)+' min read</span>'+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div>'+storyButtons(s)+'</div>'+
@@ -3399,6 +3786,7 @@ function showLead(a){
 }
 function filtered(){
  let v=category(),a=news()
+ if(v==='YourState')return window.rkStateStories?window.rkStateStories(a):a.filter(s=>s.india)
  if(v==='Top')return a
  if(v==='India')return a.filter(s=>s.india)
  if(v==='Trending')return trends()
@@ -3407,10 +3795,10 @@ function filtered(){
 function home(){
  const a=filtered(),c=category(),s=a[leadNo%Math.min(5,a.length)],rest=a.filter(item=>item!==s)
  return tabs()+(updateVisible||part==='update'?updateBanner():'')+'<main class="wrap grid home '+(c==='India'?'nation':'')+'" id="main">'+
- '<div class="left">'+(c==='Trending'?'<div class="note">Trending = latest stories covered by multiple publishers. No fake view counts.</div>':'')+
- (a.length?showLead(a):'<h1 class="srOnly">RozKhabarAI news</h1>'+empty('newspaper','No stories in this edition','Try another category.','go/news','All news'))+'</div>'+
+ '<div class="left">'+(c==='Trending'?'<div class="note">Trending = latest stories covered by multiple publishers. No fake view counts.</div>':c==='YourState'&&window.rkStateHtml?window.rkStateHtml(a.length):'')+
+ (a.length?showLead(a):'<h1 class="srOnly">RozKhabarAI news</h1>'+(c==='YourState'?empty('compass','Is state ki khabar abhi nahi mili','Upar se doosra state chuno, ya thodi der mein phir dekho — nayi khabar aate hi yahan dikhegi.','go/news/India','India news dekho'):empty('newspaper','No stories in this edition','Try another category.','go/news','All news')))+'</div>'+
  '<aside class="side">'+(c==='Trending'?aiPromo()+related(lead):trending(s?.id)+aiPromo())+'</aside>'+
- '<section class="stream">'+(rest.length?section(c==='Top'?t(8):'More in '+e(c))+deckPaged(rest,feedLimit,'loadMore','Purani khabar aur dekho','feed'):section('More stories')+deck(news().filter(z=>!a.includes(z)).slice(0,4)))+'</section></main>'
+ '<section class="stream">'+(rest.length?section(c==='Top'?t(8):c==='YourState'?'More from '+(window.rkStateCurrent?window.rkStateCurrent():'your state'):'More in '+e(c))+deckPaged(rest,feedLimit,'loadMore','Purani khabar aur dekho','feed'):c==='YourState'&&!a.length?'':section('More stories')+deck(news().filter(z=>!a.includes(z)).slice(0,4)))+'</section></main>'
 }
 function empty(icon,title,desc,a,cta){return '<div class="empty"><span class="iconBlock">'+svg(icon,30)+'</span><h2 lang="'+rkDetectLang(title)+'">'+title+'</h2><p lang="'+rkDetectLang(desc)+'">'+desc+'</p>'+(a?btn(a,cta,'btn'):'')+'</div>'}
 const footer=()=>'<footer class="wrap"><div><strong>RozKhabarAI</strong> © Arcturia Studio · RozKhabarAI is a news platform for global AI news and all, founded by Arcturia Studio. Founder: Prince. Co-founder: Dhiraj. Prince is founder and owner of Arcturia Studio.</div><div><a href="about.html" class="textLink">About</a><a href="privacy.html" class="textLink">Privacy</a><a href="terms.html" class="textLink">Terms</a><a href="download.html" class="textLink">⬇ Download Android App</a><a href="mailto:contact@rozkhabarai.store" class="textLink">contact@rozkhabarai.store</a>'+btn('go/welcome/1','First-time tour','textLink')+'</div></footer>'
@@ -3435,7 +3823,7 @@ function article(s){
  if(!s||state.hide.includes(s.id))return wrap(empty('file-search','Story unavailable','This story is not in your current edition.','go/news','Return to news'))
  return wrap('<article lang="'+rkStoryLang(s)+'" class="article"><div class="between breadcrumbs">'+back(s.cat==='AI'?'ai/global':'news',s.cat==='AI'?'AI news':'Back')+'<div class="tools">'+ib('fontsize','a-large-small','Reading size')+saveButton(s)+ib('share/'+s.id,'share-2',t(27))+'</div></div>'+
  '<figure>'+photo(s,'articleImage',true)+'<figcaption>'+credit(s)+'</figcaption></figure><div class="meta">'+(s.india?flagBadge():'')+topic(s)+dot+'<time>'+dateOf(s,true)+'</time>'+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div><h1>'+e(s.title)+'</h1>'+sourceLine(s)+
- '<div class="readBody '+(state.large?'large':'')+'"><h2>'+rkUiLabel('full')+'</h2>'+rkFullHtml(s,e)+'<div class="facts"><section><h3>'+svg('circle-check',21)+t(19)+'</h3><ul>'+s.facts.map(f=>'<li>'+e(f)+'</li>').join('')+'</ul></section><section><h3>'+svg('circle-question-mark',21)+t(20)+'</h3><p>'+e(s.unknown)+'</p></section></div><h2>'+t(21)+'</h2><p>'+e(s.why)+'</p>'+
+ '<div class="readBody '+(state.large?'large':'')+'">'+rkVoiceHtml(s,e)+rkFullHtml(s,e)+'<div class="facts"><section><h3>'+svg('circle-check',21)+t(19)+'</h3><ul>'+s.facts.map(f=>'<li>'+e(f)+'</li>').join('')+'</ul></section><section><h3>'+svg('circle-question-mark',21)+t(20)+'</h3><p>'+e(s.unknown)+'</p></section></div><h2>'+t(21)+'</h2><p>'+e(s.why)+'</p>'+
  '<details id="more" open><summary>'+svg('book-open-text')+t(22)+svg('chevron-down')+'</summary><h3>Reporting & sources</h3>'+sources(s)+'</details></div><section class="quickBox quickLast"><h2>'+rkUiLabel('quick')+'</h2><p>'+e(rkQuick(s))+'</p><small>'+rkUiLabel('note')+'</small></section>'+
  '<div class="actionRow">'+link(s.sources[0][1],t(23)+svg('external-link',17),'btn',t(23)+': '+s.sources[0][0])+likeButton(s,true)+saveButton(s,true)+btn('share/'+s.id,svg('share-2',18)+t(27),'btn light',t(27)+': '+s.title)+ib('report/'+s.id,'flag','Report a concern',18)+'</div>'+
  rkSlot('article','sponsor',1,s)+comments(s)+rkSlot('article','google',2,s)+'</article><aside class="side articleSide"><div class="box verification"><h2>'+svg('shield-check',23)+' Check the story</h2>'+sources(s)+'</div>'+related(s)+'</aside>','grid reading')
