@@ -1528,7 +1528,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v125';
+window.RK_VERSION='rk-v126';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -3030,7 +3030,10 @@ window.rkQuick=function(s){
   return q;
 };
 
-/* rk-article: 70-90w explain (2-3 para) + 4 sections. Voice bhi yahi
+/* rk-article: explanation length khabar par depend karti hai (Dhiraj
+   correction 2026-12-22: 70-90 sirf example tha, fixed cap nahi) —
+   chhoti khabar chhoti, badi khabar lambi, 2-3 para base, badi mein
+   zyada. Phir 4 sections. Voice bhi yahi
    text bolta hai. Content sirf story fields se — invent kuch nahi;
    allegation aur confirmed alag-alag label hote hain. */
 function rkArtClean(t){return String(t||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&quot;/gi,'"').replace(/&#0?39;|&apos;/gi,"'").replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim()}
@@ -3051,68 +3054,56 @@ function rkArtPool(s){
     if(i<0){out.push(sent);return}
     if(n.length>rkArtNorm(out[i]).length*1.3)out[i]=sent; /* detail wali lambi wahi baat jeetegi */
   })};
-  add(s.summary);add(s.detail);(s.facts||[]).forEach(add);(s.more||[]).forEach(add);
+  add(s.summary);add(s.detail);(s.facts||[]).forEach(add);(s.more||[]).forEach(add);add(s.quick);add(s.why);
   return out;
 }
+function rkArtTarget(s,pool){
+  /* Length story ke size/importance se: pool detail, facts, sources,
+     corroboration. Koi fixed word cap nahi. */
+  const poolWords=rkArtWords(pool.join(' '));
+  const facts=(s.facts||[]).length;
+  const sources=(s.sources||[]).length;
+  const corr=Number(s.independentCorroboration||0);
+  let target;
+  if(poolWords<70)target=Math.max(22,Math.round(poolWords*0.8));        /* chhoti khabar, chhota explain */
+  else if(poolWords<130)target=48+Math.round((poolWords-70)*0.45);     /* medium ~48-75 */
+  else if(poolWords<220)target=75+Math.round((poolWords-130)*0.4);     /* badi ~75-111 */
+  else target=111+Math.min(34,Math.round((poolWords-220)*0.22));       /* bahut badi, max ~145 */
+  if(corr>=3||sources>=3)target+=10;                                    /* zyada source = badi khabar */
+  if(facts>=5)target+=6;
+  if(s.live)target+=3;
+  return Math.min(target,Math.max(20,poolWords-15)); /* sections ke liye kuch bacha rakho */
+}
 function rkArtExplain(s,pool){
+  const target=rkArtTarget(s,pool);
   const picked=[];let words=0;
   for(const sent of pool){
-    if(words>=70)break;
+    if(words>=target)break;
     const w=rkArtWords(sent);
-    if(words+w<=90){picked.push(sent);words+=w}
-  }
-  if(words<70){ /* lambi sentence ka clause-trim, taaki 90 paar na ho */
-    for(const sent of pool){
-      if(words>=70)break;
-      if(picked.includes(sent))continue;
-      let frag='';
-      for(const c of sent.split(/(?<=[,;—–])\s+/)){
-        if(words+rkArtWords(frag+' '+c)<=88)frag=(frag+' '+c).trim();else break;
-      }
-      if(rkArtWords(frag)<6&&words<70){ /* clause bhi na mile to shabd-trim */
-        const room=Math.min(88-words,Math.max(0,80-words));
-        if(room>=6)frag=sent.split(/\s+/).slice(0,room).join(' ');
-      }
-      if(rkArtWords(frag)>=6){
-        if(!/[.!?।]$/.test(frag))frag=frag.replace(/[,;—–]$/,'')+'…';
-        picked.push(frag);words+=rkArtWords(frag);
-      }
-    }
-  }
-  if(words<70){ /* source chhota ho to invent nahi — source/format ki sachhi line */
-    const src=((s.sources||[]).map(x=>x&&x[0]).filter(Boolean)[0]||s.credit||'the publisher');
-    const cat=rkArtClean(s.cat||'news')||'news';
-    const sup=[
-      'RozKhabarAI is carrying this as a '+cat+' report from '+src+', and the sections below separate what happened, why it matters, how it may affect you and what is actually confirmed so far.',
-      rkArtClean(s.unknown),
-      'The original publisher link below carries the full report and any later update.',
-      ...rkArtSents(s.why)
-    ];
-    for(const sent of sup){
-      if(words>=70)break;
-      if(!sent||picked.some(x=>rkArtNorm(x)===rkArtNorm(sent)))continue;
-      const w=rkArtWords(sent);
-      if(words+w<=90){picked.push(sent);words+=w}
-    }
+    /* aakhri sentence target se thoda upar ja sakta hai, beech mein nahi kaat-te */
+    if(words+w<=target+25||!picked.length){picked.push(sent);words+=w}
   }
   if(!picked.length&&s.title)picked.push(rkArtClean(s.title));
   return picked;
 }
 function rkArtParas(sents){
+  const total=rkArtWords(sents.join(' '));
   if(sents.length===1){
     const clauses=sents[0].split(/(?<=[,;—–])\s+/);
-    if(clauses.length>=2&&rkArtWords(sents[0])>40){
+    if(clauses.length>=2&&total>40){
       const half=Math.ceil(clauses.length/2);
       return [clauses.slice(0,half).join(' '),clauses.slice(half).join(' ')].filter(Boolean);
     }
     return sents.slice();
   }
-  if(sents.length<=2)return sents.slice();
-  const total=rkArtWords(sents.join(' ')),target=total/3,paras=[];
+  /* para count length se: chhoti 1-2, medium 2-3, badi 3-5 */
+  const want=total<=55?2:total<=110?3:total<=160?4:5;
+  const nPara=Math.min(want,sents.length);
+  const target=total/nPara,paras=[];
   let cur=[],cw=0;
   sents.forEach((sent,i)=>{
     cur.push(sent);cw+=rkArtWords(sent);
-    if(paras.length<2&&cw>=target&&i<sents.length-1){paras.push(cur.join(' '));cur=[];cw=0}
+    if(paras.length<nPara-1&&cw>=target&&i<sents.length-1){paras.push(cur.join(' '));cur=[];cw=0}
   });
   if(cur.length)paras.push(cur.join(' '));
   return paras;
@@ -3443,7 +3434,7 @@ async function rkNarrate(id){
   rkNar.id=id;rkNar.loading=true;rkPauseBtnLabel();
   rkNarratorStatus(rkUiLabel('translating'));
   const lang=rkLang();
-  const raw=String(s.title||'')+'.\n'+rkFullText(s); /* title + 70-90w explain + 4 sections */
+  const raw=String(s.title||'')+'.\n'+rkFullText(s); /* title + khabar-size explain + 4 sections */
   const text=await rkTranslateText(raw.slice(0,6000),lang);
   if(gen!==rkNar.gen)return;
   /* RK254: translation na ho to awaaz ki language asal text ki hogi */
