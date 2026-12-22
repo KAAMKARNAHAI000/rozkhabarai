@@ -3766,7 +3766,7 @@ function section(title,subtitle=''){return '<div class="sectionTitle bar"><h2>'+
 function deck(list,ctx){const plan=(ctx&&window.rkAdPlan)?window.rkAdPlan(ctx,list.length):[];return list.map((s,i)=>row(s)+plan.filter(p=>p.after===i+1).map(p=>window.rkAdRender?window.rkAdRender({context:ctx,kind:p.kind,after:p.after,story:s}):'').join('')).join('')}
 function deckPaged(list,limit,action,label,ctx){return deck(list.slice(0,limit),ctx)+(list.length>limit?'<div style="text-align:center;padding:22px 0 8px">'+btn(action,label+' ('+(list.length-limit)+' aur)','btn soft')+'</div>':'<p class="small" style="text-align:center;padding:18px 0">Saari khabar dikh gayi · '+list.length+' stories</p>')}
 function showLead(a){
- let i=leadNo%Math.min(5,a.length),s=a[i],n=Math.min(5,a.length)
+ const _wp=a.filter(x=>x.imgUrl);if(_wp.length)a=_wp.concat(a.filter(x=>!x.imgUrl));let i=leadNo%Math.min(5,a.length),s=a[i],n=Math.min(5,a.length)
  if(!s)return ''
  return '<article lang="'+rkStoryLang(s)+'" class="lead">'+
  '<div class="heroMedia">'+btn(storyLink(s),photo(s,'heroImg',true),'photoBtn','Read '+s.title)+
@@ -3786,7 +3786,7 @@ function filtered(){
  return a.filter(s=>v===s.cat)
 }
 function home(){
- const a=filtered(),c=category(),s=a[leadNo%Math.min(5,a.length)],rest=a.filter(item=>item!==s)
+ let a=filtered();const _wp2=a.filter(x=>x.imgUrl);if(_wp2.length)a=_wp2.concat(a.filter(x=>!x.imgUrl));const c=category(),s=a[leadNo%Math.min(5,a.length)],rest=a.filter(item=>item!==s)
  return tabs()+(updateVisible||part==='update'?updateBanner():'')+'<main class="wrap grid home '+(c==='India'?'nation':'')+'" id="main">'+
  '<div class="left">'+(c==='Trending'?'<div class="note">Trending = latest stories covered by multiple publishers. No fake view counts.</div>':c==='YourState'&&window.rkStateHtml?window.rkStateHtml(a.length):'')+
  (a.length?showLead(a):'<h1 class="srOnly">RozKhabarAI news</h1>'+(c==='YourState'?empty('compass','Is state ki khabar abhi nahi mili','Upar se doosra state chuno, ya thodi der mein phir dekho — nayi khabar aate hi yahan dikhegi.','go/news/India','India news dekho'):empty('newspaper','No stories in this edition','Try another category.','go/news','All news')))+'</div>'+
