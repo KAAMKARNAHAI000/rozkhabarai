@@ -1809,13 +1809,14 @@ function rkImg(item){
   return '';
 }
 /* rk-v118 */
-window.rkProxy=function(u,w){return 'https://images.weserv.nl/?url='+encodeURIComponent(String(u||'').replace(/^https:\/\//,''))+'&w='+(w||800)+'&q=75&output=jpg'};
+window.rkProxy=function(u,w){return 'https://images.weserv.nl/?url='+encodeURIComponent(String(u||'').replace(/^https:\/\//,''))+'&w='+(w||640)+'&q=70&output=webp'};
 window.rkImgFail=function(img){
   const orig=img.dataset.orig||'';
   const step=Number(img.dataset.step||0);
   img.dataset.t=String(Date.now());
-  if(orig&&step<1){img.dataset.step='1';img.src=orig;return}
-  if(orig&&step<2){img.dataset.step='2';img.src=window.rkProxy(orig,480);return}
+  if(orig&&step<1){img.dataset.step='1';img.src=window.rkProxy(orig,480);return}
+  if(orig&&step<2){img.dataset.step='2';img.src=window.rkProxy(orig,320);return}
+  if(orig&&step<3){img.dataset.step='3';img.src=orig;return}
   img.remove(); 
 };
 
@@ -1825,7 +1826,7 @@ setInterval(function(){
     if(img.complete&&img.naturalWidth>0)return;
     const t=Number(img.dataset.t||0);
     if(!t){img.dataset.t=String(Date.now());return}
-    if(Date.now()-t>9000&&img.getBoundingClientRect().top<innerHeight*2)window.rkImgFail(img);
+    if(Date.now()-t>5000&&img.getBoundingClientRect().top<innerHeight*2)window.rkImgFail(img);
   });
 },3000);
 async function rkFetchFeed(feed){
@@ -3733,7 +3734,7 @@ function rkCleanImgAlt(raw,title){
  return a;
 }
 const rkStoryLang=s=>rkDetectLang(((s&&s.title)||'')+' '+((s&&s.summary)||''),s&&s.lang);
-const RK_PHOTO_DIM={'heroImg':[1200,585,'(max-width:650px) 92vw,1200px'],'articleImage':[1200,625,'(max-width:650px) 92vw,820px'],'comingPic':[1200,675,'(max-width:650px) 92vw,1200px'],'listPic':[560,400,'(max-width:650px) 28vw,360px'],'thumb':[400,333,'(max-width:650px) 30vw,300px']};const photo=(s,cls='thumb',eager=false)=>{const d=RK_PHOTO_DIM[cls]||RK_PHOTO_DIM.thumb;const dim=' width="'+d[0]+'" height="'+d[1]+'" sizes="'+d[2]+'"';return s.imgUrl?'<img class="'+cls+' rkPhoto" alt="'+e(rkCleanImgAlt(s.imgAlt||s.alt,s.title))+'"'+(rkCleanImgAlt(s.imgAlt||s.alt,s.title)?' lang="'+rkStoryLang(s)+'"':'')+'  '+(eager?'fetchpriority="high" loading="eager"':'loading="lazy"')+' decoding="async"'+dim+' referrerpolicy="no-referrer" data-cat="'+e(s.cat||'News')+'" data-orig="'+e(s.imgUrl)+'" src="'+e(rkProxy(s.imgUrl,eager?1200:d[0]))+'" onerror="rkImgFail(this)" style="object-position:'+e(s.position||'50% 50%')+'">':(s.live?'':'<img class="'+cls+'" alt="'+e(rkCleanImgAlt(s.imgAlt||s.alt,s.title))+'"'+(rkCleanImgAlt(s.imgAlt||s.alt,s.title)?' lang="'+rkStoryLang(s)+'"':'')+'  '+(eager?'fetchpriority="high" loading="eager"':'loading="lazy"')+' decoding="async"'+dim+' src="'+asset('images/'+s.id+'.webp')+'" onerror="rkImgFail(this)" style="object-position:'+e(s.position||'50% 50%')+'">')}
+const RK_PHOTO_DIM={'heroImg':[800,390,'(max-width:650px) 92vw,1200px'],'articleImage':[800,417,'(max-width:650px) 92vw,820px'],'comingPic':[1200,675,'(max-width:650px) 92vw,1200px'],'listPic':[400,286,'(max-width:650px) 28vw,360px'],'thumb':[320,267,'(max-width:650px) 30vw,300px']};const photo=(s,cls='thumb',eager=false)=>{const d=RK_PHOTO_DIM[cls]||RK_PHOTO_DIM.thumb;const dim=' width="'+d[0]+'" height="'+d[1]+'" sizes="'+d[2]+'"';return s.imgUrl?'<img class="'+cls+' rkPhoto" alt="'+e(rkCleanImgAlt(s.imgAlt||s.alt,s.title))+'"'+(rkCleanImgAlt(s.imgAlt||s.alt,s.title)?' lang="'+rkStoryLang(s)+'"':'')+'  '+(eager?'fetchpriority="high" loading="eager"':'loading="lazy"')+' decoding="async"'+dim+' referrerpolicy="no-referrer" data-cat="'+e(s.cat||'News')+'" data-orig="'+e(s.imgUrl)+'" src="'+e(rkProxy(s.imgUrl,eager?800:d[0]))+'" onerror="rkImgFail(this)" style="object-position:'+e(s.position||'50% 50%')+'">':(s.live?'':'<img class="'+cls+'" alt="'+e(rkCleanImgAlt(s.imgAlt||s.alt,s.title))+'"'+(rkCleanImgAlt(s.imgAlt||s.alt,s.title)?' lang="'+rkStoryLang(s)+'"':'')+'  '+(eager?'fetchpriority="high" loading="eager"':'loading="lazy"')+' decoding="async"'+dim+' src="'+asset('images/'+s.id+'.webp')+'" onerror="rkImgFail(this)" style="object-position:'+e(s.position||'50% 50%')+'">')}
 const flagBadge=()=>'<span class="india">'+flag+' India news</span>'
 const dot='<span class="dot" aria-hidden="true">·</span>'
 const topic=s=>'<span class="topic">'+e(categories.includes(s.cat)?t(categories.indexOf(s.cat)+9):'AI News')+'</span>'
