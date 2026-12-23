@@ -1,9 +1,9 @@
 'use strict';
 /* RozKhabarAI — ADS CONFIG: ek hi jagah (single source of truth).
    Prince: AdSense/AdMob IDs sirf ISI file mein daalni hain, aur kahin nahi.
-   AdSense publisher ID mil gaya hai (2026-12-22) lekin site Coming Soon
-   hai, isliye enabled:false hi rahega — relaunch + Prince approval ke baad
-   hi ON hoga. Live review request abhi nahi karni. Fake/demo ID kabhi nahi.
+   AdSense publisher ID mil gaya hai (2026-12-22), site live hai aur
+   Dhiraj ke relaunch order par adsense.enabled:true hai (AdSense review
+   approval pending tak slot blank reh sakta hai). Fake/demo ID kabhi nahi.
    APNE ADS PAR KABHI CLICK NAHI karna — Google account band kar deta hai.
 
    Fail-closed rule: enabled:true tabhi kaam karega jab ID ka format bilkul
@@ -133,9 +133,10 @@ window.RK_ADS_CONFIG = {
   window.RK_ADS = { web: v.web === true, app: v.app === true };
   window.RK_ADS_VALIDATION = v;
 
-  /* AdSense script loader: sirf tab load hoga jab enabled:true + teeno slot
-     ID valid + reader consent ho. Abhi enabled:false hai, isliye kuch load
-     nahi hota. Relaunch par Prince approval ke baad hi enabled karna. */
+  /* AdSense script loader: enabled:true + teeno slot ID valid + reader ne
+     ads withdraw na kiye hon (rkConsentAds opt-out) tab load hota hai.
+     CSP (build_restart.py index head) mein pagead2/googlesyndication/
+     doubleclick allowed hona zaroori hai, warna browser loader block karega. */
   window.rkLoadAdsense = function () {
     var cfg = window.RK_ADS_CONFIG;
     if (!cfg || !window.rkValidateAdsConfig(cfg).web) return false;
