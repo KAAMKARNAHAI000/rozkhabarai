@@ -31,9 +31,9 @@
       "sha256": "d10995452501b4077e860323e9fc60ac7c2b666a37776b5e23b007d42a4c6e90"
     },
     {
-      "bytes": 67236,
+      "bytes": 66898,
       "path": "ai-news.html",
-      "sha256": "d1b3806408132305e917a7452391a3afd6ee5bcc1734650c238b7b23658f2563"
+      "sha256": "c474756a451ca6feb0b72e1cc8393f90d4af49ff27cfd961141e197fb5825437"
     },
     {
       "bytes": 23914,
@@ -81,9 +81,9 @@
       "sha256": "37d9f919afca7ab4ce6e8e767bbb51a046a7fd227295cfc77d7b53495bcc213b"
     },
     {
-      "bytes": 87644,
+      "bytes": 86837,
       "path": "business.html",
-      "sha256": "204d1306f1e959b285b4172c54315d5577c5d71fbaa6b6db5fc39c04efecc02b"
+      "sha256": "c1d2dc282967b5bdb2fc2476563f59733ac5cca66b53064ad0f6a3de1fc6a53a"
     },
     {
       "bytes": 28244,
@@ -141,14 +141,14 @@
       "sha256": "041fee704661aba39688829dfa4d5cdd279eeea38dcb9d9fdbe2c68def80da66"
     },
     {
-      "bytes": 81911,
+      "bytes": 81265,
       "path": "entertainment.html",
-      "sha256": "d44fc2d77140189ebe8ddf6075b03fd2d5adb4ade4ad95b6e15955152484b48e"
+      "sha256": "a68d7737872325f03d9c2e7c76ca9c9ae6a162326883053dcb162a0fd47faabf"
     },
     {
-      "bytes": 37860,
+      "bytes": 37838,
       "path": "feed.xml",
-      "sha256": "f7d5a0a50bccd3e720bc6670d850ea169a956aeb425ec2c6d3ad7b1e83ae4d1a"
+      "sha256": "0531f8f4e62f298d83802523bd61c578b7710f06c28a1a4a054358aafb63a0b1"
     },
     {
       "bytes": 25953,
@@ -176,14 +176,14 @@
       "sha256": "6d7c008ab48173dc30b8c50a588ffec034573eae8d7a04ed5b9f3af453bb5dd9"
     },
     {
-      "bytes": 35377,
+      "bytes": 36357,
       "path": "haryana-news.html",
-      "sha256": "37b258ed7416e948d14534ade32d5e5f3dc2fb7194c436f3b5880556edb64945"
+      "sha256": "4257cd5efe82ac319eecc8a45e9c5d18990ae9d1394a6c5a57afac467b76f577"
     },
     {
-      "bytes": 78936,
+      "bytes": 78460,
       "path": "health-news.html",
-      "sha256": "f8a062e8b8878e611d718e5dc9ce2c5e359cdc49f8ad165cabca9c0ec058f205"
+      "sha256": "efea68c77b103ef6c45f5fe74c279b7f6b76221367d1485812f22f8bb60be3bc"
     },
     {
       "bytes": 25404,
@@ -201,9 +201,9 @@
       "sha256": "fcd658294247aca4d64da6fb6340743983747a3fe99541e86a5c2f8a91c3e84b"
     },
     {
-      "bytes": 26295,
+      "bytes": 25808,
       "path": "hyderabad-news.html",
-      "sha256": "27debb21fac280af3e2fba79ce54fe6b681b779f08aa758721a8271b4ba48bd7"
+      "sha256": "24656732005ae978f0a832e5cce3269eb2fc7fd408de965eaf976d71bccfe074"
     },
     {
       "bytes": 51752,
@@ -216,9 +216,9 @@
       "sha256": "c85a56a5987b633bf1a86c63c2161f52ac92ded142bd393851e57c9e8ce5f006"
     },
     {
-      "bytes": 1606724,
+      "bytes": 1606884,
       "path": "index.html",
-      "sha256": "977fab657e1be3448312f0ca51898d6678d0ea624fc40bebfa38bd6bf756243a"
+      "sha256": "4fb48a5f42f0e28498dbcc6a6283982e80665a3bd6534ff538f8e6dad3cf905a"
     },
     {
       "bytes": 74445,
@@ -296,9 +296,9 @@
       "sha256": "be1be8432f3f5009402e8b8e3d55605da914be9cc463401ec6b7f99e066f7e4c"
     },
     {
-      "bytes": 81271,
+      "bytes": 80425,
       "path": "maharashtra-news.html",
-      "sha256": "66d46ab9b5a94f810ad937d62c1aaff5190f15373189eb6021f9da0f5a6201dc"
+      "sha256": "11cbe6aae671a3423db41c9ea83f602b973b9aecd0129b98ca17257ae6f40425"
     },
     {
       "bytes": 23880,
@@ -316,9 +316,9 @@
       "sha256": "6da9d447f283a302a7340be9f39efe3c9db9371c98424d3acb3074b36358f181"
     },
     {
-      "bytes": 80829,
+      "bytes": 81034,
       "path": "mumbai-news.html",
-      "sha256": "a453a1ac5c349b780596df120b4cf914448d4cb57306be87df3116c2c84084ca"
+      "sha256": "b7bf22296f25641db6bec33c86051bfbd3527c66cf640ca365db16548971c950"
     },
     {
       "bytes": 23755,
@@ -326,9 +326,9 @@
       "sha256": "a101a44ac69adef7f44772b7772c49fc8a83330a6d32f10c9726fc941b5fdc67"
     },
     {
-      "bytes": 320197,
+      "bytes": 318404,
       "path": "news-sitemap.xml",
-      "sha256": "0bee77e3fbbcd45679756b8c008a859f3814a7e5ffe86f198a0f0b0eebfdfa74"
+      "sha256": "8f93e0e7e89f49f45c54930615f647af67dfbbf1621e98174936bd8edd65f86a"
     },
     {
       "bytes": 13103,
@@ -386,9 +386,9 @@
       "sha256": "b5f029d37700807b030e0a22700a4e93e91c127250d35b1c818b35aaa656592d"
     },
     {
-      "bytes": 14007,
+      "bytes": 14020,
       "path": "news/17-year-old-archie-self-wins-thriller-as-aspinall-exits-world-darts-cham-1dho352.html",
-      "sha256": "c6c7be5056bc3104f8aa9b52bf24051a7ad4123599c6834817924272b3096cfd"
+      "sha256": "8f7f58036635f6ffd6e11d6a88c498f23d6b3fb7315d8a3798638df433c992e7"
     },
     {
       "bytes": 14626,
@@ -511,9 +511,9 @@
       "sha256": "64511c1e2392bcb7e6b6b39fcf9baf777f83dfb2e1fbe8d35db19a0113097927"
     },
     {
-      "bytes": 15135,
+      "bytes": 15139,
       "path": "news/aakasamlo-oka-tara-ott-release-when-and-where-to-watch-dulquer-salmaan-s-1j23me4.html",
-      "sha256": "bc0138f70f3fe54cfb722ab9f59429d118ba9028947bffbf21a8dc33f4ddd732"
+      "sha256": "81e4968d1d5935dc26f1c60de4c5dbe37eaf51fc485cd6695afec98a65961234"
     },
     {
       "bytes": 15088,
@@ -521,24 +521,24 @@
       "sha256": "bb14f24b39356045f5d160d2ea05b12c4a6439b536f78a13f1273d0f554ae643"
     },
     {
-      "bytes": 12998,
+      "bytes": 13009,
       "path": "news/acko-files-drhp-for-rs-1-250-crore-fresh-issue-ipo-kt8m6i.html",
-      "sha256": "dc098bd96a3a1d409e768171f1acab815a9c8064c00d55eb82cc67b9f6054567"
+      "sha256": "fdffed6635e7a6e23a5597bbd241c31877ab5c49f3554e44889294a74ac6f25d"
     },
     {
-      "bytes": 13976,
+      "bytes": 13987,
       "path": "news/acko-narrows-fy26-loss-as-insurance-revenue-climbs-1v5p778.html",
-      "sha256": "5b5708b118dd50033e2fdcbb3623c72b3bfe625c9ba8e850d4d275b77166010d"
+      "sha256": "aa7a61be7394eb186eb8709d5574962a18c2729623077e971b4e020da1560588"
     },
     {
-      "bytes": 14935,
+      "bytes": 14948,
       "path": "news/afghanistan-premier-league-pushed-back-now-overlaps-sa20-p932si.html",
-      "sha256": "1da82b33911351aff6c0309b3e8d4d27ef8216060151f05ab22535dcb432de14"
+      "sha256": "e8c537d270d6080f8d365e8ef1b2d87630befc6f2048b91bee7b73ee8cb83bd3"
     },
     {
-      "bytes": 13238,
+      "bytes": 13251,
       "path": "news/afghanistan-premier-league-start-pushed-back-by-11-days-1tgyoan.html",
-      "sha256": "d78f7b5181dd25faf682bcb787a876d27ab65ec5da6c655136f7a9475b76a1b2"
+      "sha256": "188cdec435b1d2e859e2c72cce54b58c50a76ef154fafee750b2275137dabd98"
     },
     {
       "bytes": 13301,
@@ -546,9 +546,9 @@
       "sha256": "5cbef9c84074ef0ec74e3f81c66ad5e89df3fc481455f8fa31213c8bd8414260"
     },
     {
-      "bytes": 12788,
+      "bytes": 12801,
       "path": "news/after-fury-joshua-british-boxing-heads-into-new-era-1je2jv2.html",
-      "sha256": "2b3e91cfeae4f166d0c5d82fcf17eef8cad03c70f1c18ab683f8eb05aefcbfd8"
+      "sha256": "24d998546f14cb6a009609d8b787de7b285c3917dab75180553e98136d7e79f3"
     },
     {
       "bytes": 12919,
@@ -576,9 +576,9 @@
       "sha256": "0c9631ecba6d3f2a50bdb0aba28e8c77ec594279664bd855ca593560a3a133fb"
     },
     {
-      "bytes": 14144,
+      "bytes": 14155,
       "path": "news/ai-s-2027-frontier-security-robotics-and-cheaper-computing-l5t3q6.html",
-      "sha256": "cd1465ef719ad716d3c134d926d2d35a71bfa93199407db14f23564e5e1ccd57"
+      "sha256": "d1482d5e1a9eebb7426596f846ea05dac4676d4531c32f5b24c3b300aa19d3a3"
     },
     {
       "bytes": 12542,
@@ -606,9 +606,9 @@
       "sha256": "10ab9beaa795cc6b600efa03d247d44634d64244bbc2c34c0e8d638f8e1634f6"
     },
     {
-      "bytes": 14841,
+      "bytes": 14845,
       "path": "news/akshay-oberoi-adds-to-the-intrigue-around-king-with-cryptic-motion-poste-v882l6.html",
-      "sha256": "e8ecc4d15cb6b8dd5d0965ffa31fdb1a835f62e9f3f31ebcf42de3fdfe8848af"
+      "sha256": "9712db6a60dfe9b7d4d0bf16f5534b022bc4df8c4a6f29409add27033059acf2"
     },
     {
       "bytes": 12805,
@@ -636,24 +636,24 @@
       "sha256": "e20ad05eb6c727f081bd234c023db591132b236b516b97b38a09fae4d1b59699"
     },
     {
-      "bytes": 14115,
+      "bytes": 14128,
       "path": "news/alysson-outshines-estevao-as-villa-s-10m-brazilian-find-impresses-again-16dm3sa.html",
-      "sha256": "94a4d46c47d6ae89ac802aec3d5b8b762aa926332aa086e1d3973ee9f3ffa6a2"
+      "sha256": "fb48e92a6b3eb3cf560c889b1662648f8daf5cb83e81015642a4c9b9cbcf36e3"
     },
     {
-      "bytes": 14045,
+      "bytes": 14058,
       "path": "news/alysson-s-double-fires-10-man-villa-past-chelsea-to-extend-unbeaten-run-1w490zk.html",
-      "sha256": "1ead7300e39421b4cd77a29c8581c8b90474a4f2533c6136e3d9700a8f7fb242"
+      "sha256": "51eb81477516c533a77b9650a259a341cdb121aa7d70bbb50b7743b62b6d8c27"
     },
     {
-      "bytes": 13312,
+      "bytes": 13348,
       "path": "news/amd-and-lumiopen-release-poro-3-open-weights-and-full-training-playbook-h2bijfn.html",
-      "sha256": "b5f0e15a644dd05183538ae3e6f3357168c3594a2ee59ed4355e7d290dcc7ea8"
+      "sha256": "d1bc857bccccde0a640ab67cf0981f72a81b004884b4c988e54b7646754af719"
     },
     {
-      "bytes": 14306,
+      "bytes": 14317,
       "path": "news/americans-voted-to-restrict-data-centres-big-tech-says-no-mandate-162527s.html",
-      "sha256": "8ef1395de986fcd44b6368397a7ff70487535424ee0634d2df836d7a87e6de97"
+      "sha256": "1292f8cfa9c84935145fe1f780bb3c65b6f99dfaec8d537a5c67935af42cc650"
     },
     {
       "bytes": 12860,
@@ -661,19 +661,19 @@
       "sha256": "4ae9d1b3db0c3ea014a0a6e14ed4739571877ceb45a27da45ae0c2220127e158"
     },
     {
-      "bytes": 14296,
+      "bytes": 14309,
       "path": "news/amla-expects-pooran-and-hetmyer-to-strengthen-cape-town-1t8v0rh.html",
-      "sha256": "d2039106ae58fa1f488b123a7262c822927ce3df425b889d8537f91762ceec7c"
+      "sha256": "cada90bfee5df5078d5ad246520f185dcddf6249059d58a7de1f301e2550a0d2"
     },
     {
-      "bytes": 14506,
+      "bytes": 14537,
       "path": "news/anand-pandit-and-vikram-bhatt-plan-three-film-horror-slate-nfp70j.html",
-      "sha256": "f951985c15aa3e3c36e3d1670fadeba03b54a9696a361a9eee2a214ede288104"
+      "sha256": "8b759cbae5c467c5a02b101b91ae7707553a6b3244717143e8a3caedf1067e80"
     },
     {
-      "bytes": 13884,
+      "bytes": 13897,
       "path": "news/andrew-mcdonald-defends-australia-s-fitness-after-perfect-storm-of-injur-715ihh.html",
-      "sha256": "7f092f3964b71d71e8d1c69fae12f6323ce195ea7e9578e1cd50c1636edc0eb9"
+      "sha256": "a5cc5215dedb65e349ca84f90ad243fc4e5760860e93acf6e62d0c9304c2ca5f"
     },
     {
       "bytes": 15580,
@@ -696,29 +696,29 @@
       "sha256": "f864597b1fcdb9dea314aa3cc0e0f7bf62a2211d8d0cf3f441bd41481a85185c"
     },
     {
-      "bytes": 14322,
+      "bytes": 14333,
       "path": "news/anthropic-launches-opus-5-6-and-sonnet-5-6-with-research-safeguards-mjyayk.html",
-      "sha256": "8cb9a3489af7b773ec55de0eef984a259e826b1ab4e1d843feb66c24fdd50348"
+      "sha256": "3120afa8a21420ed973bd55035f490a38a03a4fb815934dbca3ec61a38be3470"
     },
     {
-      "bytes": 13472,
+      "bytes": 13483,
       "path": "news/anthropic-releases-claude-opus-5-6-and-sonnet-5-6-after-safety-delay-rnxpm24.html",
-      "sha256": "a07197945343ac683350fa711434c3a09309e838e42538674a181acebb564c73"
+      "sha256": "11632eaadc527d35b4c4cdbabd157de147dab3f49efeea77a9d0a0e647a371b7"
     },
     {
-      "bytes": 13321,
+      "bytes": 13332,
       "path": "news/anthropic-s-250-ai-conjectures-leave-biologists-awed-and-anxious-9xz6cc.html",
-      "sha256": "149307064ff7051eb23db5bfc25b72486276fe5740eb0d26308621ad3fc09425"
+      "sha256": "99b6bf55b9768430269441c489497497a28248d8ba68077861782573cd706e4b"
     },
     {
-      "bytes": 14481,
+      "bytes": 14492,
       "path": "news/anthropic-s-new-claude-models-come-with-wider-research-restrictions-860hhp.html",
-      "sha256": "aa6b4eb68c118893ea7210bc318b806a878a3e799cdc1c82d2badb452abade14"
+      "sha256": "7b7323b905b4a2b37b2edaba718011fd043f45e0f50800811b739b036755a689"
     },
     {
-      "bytes": 14406,
+      "bytes": 14417,
       "path": "news/anthropic-tests-14-day-wait-before-new-models-aid-capability-research-1oy48t3.html",
-      "sha256": "b3299f990cea3e7e9baf8f7f71d0b85897660970b9c0c5492047ba1e2bec637f"
+      "sha256": "d317a0c848e5a53f17fb52b35b9b7ebf9e6caa387856c2b8b4a919038cb941d9"
     },
     {
       "bytes": 14785,
@@ -736,14 +736,14 @@
       "sha256": "e215fa5778cec007b22dcce099edd17ecb0cfbad04fc7a9cb63ebc1883da06ab"
     },
     {
-      "bytes": 14374,
+      "bytes": 14385,
       "path": "news/are-chipmakers-building-for-a-boom-that-may-not-last-15s9o00.html",
-      "sha256": "68189c492a2a5d1f6087d2e225d896c412f3c8ff1b8f0a8f626407e8d2c3a684"
+      "sha256": "e25640cbca7a5130f97d2bb467bc6fba902aef5871af246b183e552d4319d621"
     },
     {
-      "bytes": 14851,
+      "bytes": 14864,
       "path": "news/argentina-court-set-to-rule-in-maradona-medical-trial-1roas56.html",
-      "sha256": "c8a8f9bae498760876e63a38db63e594df5593ae2e824bcb30fedc598cb98f37"
+      "sha256": "b3f3c623f2402c3eb28c17b41515f88f8f1ba98c8d61be00d7b9e269ebac6670"
     },
     {
       "bytes": 14422,
@@ -756,9 +756,9 @@
       "sha256": "6aab48be44c2909b57da48ec82f46fec247ea6e0dd36f6ab9f6e0143179a7564"
     },
     {
-      "bytes": 14943,
+      "bytes": 14947,
       "path": "news/arjun-rampal-shares-festive-family-moments-from-london-with-wife-gabriel-1b0dneh.html",
-      "sha256": "71684152130587b56597596037098479db720c7d3eddc7a9d998a7f069e232e0"
+      "sha256": "b0c2ef0bfea5c46623c935a91a6edd65ddbcfa614a5e6c0c469ddf8e022a78d1"
     },
     {
       "bytes": 14628,
@@ -841,9 +841,9 @@
       "sha256": "460e279e3dfd557097a43d691787238bfe52dd11ccf317de0d9dbd14dea3a801"
     },
     {
-      "bytes": 13116,
+      "bytes": 13129,
       "path": "news/atkinson-revels-in-new-ball-role-as-england-undergo-a-changing-of-the-gu-19gyklm.html",
-      "sha256": "b2c511caa857aa898916ff8865b20ba7d462fffa92a4f036e16ac23dd0459221"
+      "sha256": "2e6dd6e513e820c6a09ca672c3841ed812f0e4d2f21fe99a72dbc405f6981414"
     },
     {
       "bytes": 13538,
@@ -856,24 +856,24 @@
       "sha256": "01782cff3f6cbfbe6307558bcd0eb5758847752d556cf5615f9585a6ef2e589c"
     },
     {
-      "bytes": 14449,
+      "bytes": 14453,
       "path": "news/avengers-doomsday-box-office-collections-marvel-superhero-epic-soars-to-2c7zz5.html",
-      "sha256": "8168abb58d5c9637602e8c72a0bcec9654db8c9413e0343ac1f1b24d8e7dd6a9"
+      "sha256": "b57aa3efc3f0da1d49cea57a8788cfc987be960ac3cf1d719db13824aed12b27"
     },
     {
-      "bytes": 15123,
+      "bytes": 15127,
       "path": "news/avengers-doomsday-drops-73-percent-on-monday-five-day-total-crosses-rs-3-1uj0bi3.html",
-      "sha256": "fec8daa339eebb39203cf8c1619e115532d66d49b6abdb222a25882f79302dd3"
+      "sha256": "d637c7b25f0fc85a3088f3f9eda5d0a9e9653d0d9a5d25e97aabd735037821d7"
     },
     {
-      "bytes": 14169,
+      "bytes": 14173,
       "path": "news/avengers-doomsday-post-credit-scene-now-shown-at-all-screenings-ng8o90.html",
-      "sha256": "fba403f471d838896ffd602449c1a5653b7421322f54be75d8c5e13ca2b74932"
+      "sha256": "9ae54ee7a1aadfe9093b9d2b6615cd6d88e01c48f1edc52945f58980e43b8561"
     },
     {
-      "bytes": 13535,
+      "bytes": 13578,
       "path": "news/axar-4-26-abhishek-48-off-19-as-india-beat-sri-lanka-by-5-wickets-in-raj-s6at7i4.html",
-      "sha256": "9cb7924e623723f522401242ef8a06360eb1fa157f65da3aa9a87766342157d5"
+      "sha256": "f5bf07eef706d0bd810fa71ffe217b5f8853b8854f543ab42a65e151332cc6c0"
     },
     {
       "bytes": 12862,
@@ -886,9 +886,9 @@
       "sha256": "f17f8d5d723d6005eee66e1d41a80e991a8dee17f418bc796ae985494d0e604c"
     },
     {
-      "bytes": 15059,
+      "bytes": 15063,
       "path": "news/badshah-apologises-to-northeast-indians-for-facing-racial-discrimination-iz4mlg.html",
-      "sha256": "7047a912610d7c401114433112b625c4c96295aeff8d0adab5d8eb730ad500ea"
+      "sha256": "cccddb2d0fe49dab479c8670c000f818f9dab5ebb62c13486754739e5c774722"
     },
     {
       "bytes": 14899,
@@ -936,14 +936,14 @@
       "sha256": "25fdb702c4b1129882ce5475b9fbafe062a4cf2fae469c11ec49ac6abfff3854"
     },
     {
-      "bytes": 14458,
+      "bytes": 14471,
       "path": "news/bawa-rebuilds-confidence-after-injury-with-unbeaten-century-16hp2i7.html",
-      "sha256": "88b67ce7f59b56bd8c04566e7e7de3ba4cf0f2042482772c46f14da28e6218ee"
+      "sha256": "9d32729b0396e0fe2bb5d6901f7e9b914b48ab649a73dc62f2339b96c843bcce"
     },
     {
-      "bytes": 14110,
+      "bytes": 14123,
       "path": "news/beau-greaves-reaches-world-championship-third-round-enters-provisional-t-1r6cdoh.html",
-      "sha256": "6fca4bc2f12f71d0ff86e734ca5ca3382b6e62357f7ea6f5c5c582c0193e9ee4"
+      "sha256": "6263e8ef573f0a43210604651211e130457815143b852da8e273259a0aef4041"
     },
     {
       "bytes": 14147,
@@ -951,9 +951,9 @@
       "sha256": "52983942530d042fe0fdec78daabd9341d9142caedb3e10261a88f40eeeec299"
     },
     {
-      "bytes": 13698,
+      "bytes": 13711,
       "path": "news/belinda-bencic-picks-out-maaya-rajeshwaran-mirra-andreeva-as-players-to-12fsobb.html",
-      "sha256": "f9548ac5b133931d20a18e29231140c35f082c7e8c28b15323539e4ca386b253"
+      "sha256": "a1d643b633344730f530876c836dfb329ec1b1092b0292f7a252310c0843de2c"
     },
     {
       "bytes": 14249,
@@ -966,9 +966,9 @@
       "sha256": "345fa7bbdb29b59a7304f8461df057cd0f7c05a369586ee2821a3406826b1fad"
     },
     {
-      "bytes": 12030,
+      "bytes": 12043,
       "path": "news/ben-stokes-to-lead-kkr-in-ipl-2027-zvjn52.html",
-      "sha256": "caeda8c32cd95cdaf64b5070f81026620c2d3ba0ba77acb9b0c37c1ea16f185b"
+      "sha256": "bd8c29f46be777c303183fd306e3debd931f377ae01839929a1cea4491b19958"
     },
     {
       "bytes": 14408,
@@ -1131,14 +1131,14 @@
       "sha256": "2b4a4cd326723ccdc891d6ba52a93b9fba7d5a9d1f0d0709e382ec2b60e439e8"
     },
     {
-      "bytes": 14300,
+      "bytes": 14311,
       "path": "news/bluegreen-s-first-fund-bet-lands-in-battery-smart-ahead-of-ipo-1ejcfe7.html",
-      "sha256": "5236e3c16ab936126f20b8ad6cbcc4b367dbd5e9e111879a671cdf7f23d2aff4"
+      "sha256": "6bd38cd1f9c641cc3476a7980852290bc99806b174c489ab403440ba7eaf4684"
     },
     {
-      "bytes": 14849,
+      "bytes": 14860,
       "path": "news/blume-backed-flash-ai-to-shut-down-after-failing-to-raise-fresh-capital-ofvl9s.html",
-      "sha256": "0390bdee3cbaa46d7d08f738c00897331dfad486404ce12c7931033588a1d10b"
+      "sha256": "bd3d84c41e9c2e57904a2d45e57ed0de6efd66d3781245501e2aa8ddb0f7296e"
     },
     {
       "bytes": 14825,
@@ -1186,9 +1186,9 @@
       "sha256": "a696926a45f8b3728527a749cd180087b7168cb084f2f7255d06f89e5bffbac6"
     },
     {
-      "bytes": 14132,
+      "bytes": 14136,
       "path": "news/britney-spears-defends-justin-timberlake-says-memoir-was-for-business-pu-1wkfbvn.html",
-      "sha256": "cd90c82e924a6a2f2c9168ee9246787eadf2ef3ba671d9f445d2356e54962996"
+      "sha256": "f782475e003f680a21077c4db4141d5b03b2272e151bb9ad4c4aaf82af69cd81"
     },
     {
       "bytes": 14281,
@@ -1211,9 +1211,9 @@
       "sha256": "280b8acca289948c8ae7b393891e3e4def0ef19cf70296d85653f692c0683195"
     },
     {
-      "bytes": 12836,
+      "bytes": 12849,
       "path": "news/buzz-off-swarm-of-bees-stops-game-in-benin-1hh4jq8.html",
-      "sha256": "d938590da072f5d34e1c407c45e90017c5dbc02a11facdeea35d428d8b63e758"
+      "sha256": "b6664e773dcc71c5233de35c27c9dbfddd6f0dbfb2ca28a0985608d8827b8ae3"
     },
     {
       "bytes": 14981,
@@ -1236,9 +1236,9 @@
       "sha256": "fa7867b2b9883e528b93cec8991443ea17ea73e39a2d2d227922dfc48cafd589"
     },
     {
-      "bytes": 13186,
+      "bytes": 13197,
       "path": "news/can-an-84-year-old-sci-fi-story-help-govern-ai-hgxbz1.html",
-      "sha256": "c5b9a530ea21c0a6c610f979427c07f6a6318f425d74be290af1630825042bc1"
+      "sha256": "894d1a3181ca9cad4a4e48ac4ff7a64815f9430a0443a916e7b74e4d0b1f59b8"
     },
     {
       "bytes": 15008,
@@ -1276,14 +1276,14 @@
       "sha256": "da353c23630ce88b1fb063fc687a6983bd199c0aaba421dfce629b8dd20dc950"
     },
     {
-      "bytes": 13626,
+      "bytes": 13637,
       "path": "news/cci-asked-to-block-meta-s-muse-on-whatsapp-unless-rival-ai-assistants-re-g35xcle.html",
-      "sha256": "bffa20470a128748e7a236c77f0b2e381146f028600eabbd401d86a44825d294"
+      "sha256": "2fb57e989ac0efb36318b3300c2f50c5b4af3e94d254d64276bbcbaecea82cf2"
     },
     {
-      "bytes": 14446,
+      "bytes": 14457,
       "path": "news/cci-to-examine-claims-over-rival-ai-agents-on-whatsapp-riliwq.html",
-      "sha256": "42d0b8371618b2e360b6920cb563717ed724a8340143866eeae78de0513d7ccd"
+      "sha256": "a4404a6f0e0b3e628a30dffa8abedab1edc9f3229f458f0af5bef497b21f4514"
     },
     {
       "bytes": 14318,
@@ -1336,9 +1336,9 @@
       "sha256": "c9da5d6c70c766b7954f03e3d4a11d6ff89d9eaf2e3955b3f2de0605a0116065"
     },
     {
-      "bytes": 13878,
+      "bytes": 13889,
       "path": "news/cert-in-warns-apple-users-over-multiple-security-flaws-4vedyl.html",
-      "sha256": "0de5ec1755de1e054ba9eeac501abe3059123f41a905223ddf6bceeab7ec9c9f"
+      "sha256": "3944545827e302ce1c94e0ede20e4ddfdfe1064c003b5f3e361c6cfdc32261ad"
     },
     {
       "bytes": 14306,
@@ -1356,9 +1356,9 @@
       "sha256": "4e880a57e4a014e5d5b3ecf6a6bf7eb27bcc8c1a5822d7649edd2b31a76903f1"
     },
     {
-      "bytes": 14927,
+      "bytes": 14938,
       "path": "news/chatgpt-advertisers-grow-300x-in-8-months-india-becomes-second-largest-a-21o7xl.html",
-      "sha256": "9287af2475224aff4d51c6eedd84469bda0d36753e794ceb257cd9b0681c4d3b"
+      "sha256": "fc875d9e4c82fbf83940951bb16becc3b1089ecc23176f2be0f577a94e134894"
     },
     {
       "bytes": 13266,
@@ -1371,9 +1371,9 @@
       "sha256": "c36322bab68805ba0037233a2e1fcab877cf942ed087bbc160a584bc2facc575"
     },
     {
-      "bytes": 13907,
+      "bytes": 13911,
       "path": "news/china-box-office-avengers-doomsday-storms-to-119-million-debut-as-dune-p-198gvyz.html",
-      "sha256": "ce1d1561243cd926c1366d28e1b794776bd7ed423dcb4a8dc9b176c0c0feb849"
+      "sha256": "caf83e09c769d2b7d5b50f50997435fb417a2b75fad03ee5b018c4ac9d6670d6"
     },
     {
       "bytes": 14199,
@@ -1391,14 +1391,14 @@
       "sha256": "3369dc1ef78fefc95063a69e4bf32ffe89f8bbf638474e7219409a81e1ac0e38"
     },
     {
-      "bytes": 12932,
+      "bytes": 12943,
       "path": "news/china-s-draft-ai-law-reaches-legislature-for-december-28-31-session-f6mzss0.html",
-      "sha256": "234bc7792b57088110c2d1ec94baf63da92288ad058344ad7aa5d1557ed66b55"
+      "sha256": "53878e9cb370b8b238df22538b038e13d66d5f81f67c89bc949a3ada47c2b6dc"
     },
     {
-      "bytes": 12958,
+      "bytes": 12969,
       "path": "news/china-vows-measures-against-us-laws-to-restrict-ai-chip-exports-nmlf0h.html",
-      "sha256": "10b4649b8c9a17bb384cd1a50fae65ff8050e3ca5079357cb150887c50e819e1"
+      "sha256": "c029187e2b46438746c27b115ac41e4d17b6613352f1bd805d2351bb960ba098"
     },
     {
       "bytes": 14370,
@@ -1421,9 +1421,9 @@
       "sha256": "79b16de523c779bdb17a58c5bb46a6c84de84241501f469b43e9a9061b9cd436"
     },
     {
-      "bytes": 14938,
+      "bytes": 14942,
       "path": "news/choreographers-savour-recognition-from-srk-deepika-song-in-king-1r7wb50.html",
-      "sha256": "5e9d834a99d3377d7a4b0831bd29fe56ebdfcb06fd7efc4d79b418fef6aed0f5"
+      "sha256": "6a594a7665e94ae2c0836c2fd7ec5b2678a66f1b4ecdcb7b3fc46a7fa3c6b4be"
     },
     {
       "bytes": 13068,
@@ -1441,19 +1441,24 @@
       "sha256": "e4edf7211c3dcac114feb97beb683c2b42e884a238dba8ce494b1eb7f94a91a7"
     },
     {
-      "bytes": 14614,
+      "bytes": 14645,
       "path": "news/cinema-chain-vue-weighs-reported-billion-pound-takeover-interest-1x18zsj.html",
-      "sha256": "a478bfd6e105afbf33f7503034160d8cddca9dc6b62adba936b5d9c2bc3371ab"
+      "sha256": "dae25235b8437fe9fd63bc5d404929bcdcf3ec2265495df16d231bbeec65742d"
     },
     {
       "bytes": 14584,
       "path": "news/citi-puts-400-million-into-nabfid-loan-for-solar-and-battery-storage-in-1u7iwpg.html",
-      "sha256": "7561adadd3e4c6a68c8211e4af8565ac242b7d5c39adaed240a7491d110ef56d"
+      "sha256": "69559015317967060d48d031e8309c9cc97e9cb51fb5c3ebc39bb9e57b08ee3e"
     },
     {
       "bytes": 14437,
       "path": "news/class-12-student-returning-from-exam-woman-headed-to-party-with-kids-the-ixswph.html",
       "sha256": "fc661f74573a1b6552408167fd82993174885d138186c73c79629561984488a1"
+    },
+    {
+      "bytes": 13087,
+      "path": "news/clint-eastwood-western-icon-and-oscar-winning-director-dies-at-96-x029x7n.html",
+      "sha256": "fd067fda8aa3e98a4f924670462eea2dff92de1b8551fe1fc62dc23ffd00c11e"
     },
     {
       "bytes": 14805,
@@ -1466,14 +1471,14 @@
       "sha256": "d3afb40434e015d7f1efddb3596394892e5630f62beea9414307e36267c7fd49"
     },
     {
-      "bytes": 14819,
+      "bytes": 14830,
       "path": "news/coforge-bets-on-azure-ai-agents-to-put-it-operations-on-autopilot-3cam7.html",
-      "sha256": "6484a809005442366700b6dbd0e71cfd86866f8e797f08c567aebbe66f2983fd"
+      "sha256": "3d1346f853bec23837a511db780d180070122afe0ad7897649a2d21bcad56840"
     },
     {
-      "bytes": 14493,
+      "bytes": 14504,
       "path": "news/cognizant-puts-ai-agents-inside-oracle-finance-systems-q90nab.html",
-      "sha256": "60ec407be5735e413cca892ab742ca20e57d0db60e42f33f051650a76ab0f8db"
+      "sha256": "c92ee89d9d9c66a1c57929476f0f6692953307c8813b66217560053d7f0d80c1"
     },
     {
       "bytes": 12824,
@@ -1491,9 +1496,9 @@
       "sha256": "9bd91f801554501bf68df575af72550985cc870390851e751bb874b98a7e7d8a"
     },
     {
-      "bytes": 14245,
+      "bytes": 14256,
       "path": "news/congress-sends-three-chip-export-bills-to-trump-after-nvidia-scandal-4zywg6.html",
-      "sha256": "738e2aa4c0a5a18789a285acfe7673b5f22da2a53d1912f7556d903f91905611"
+      "sha256": "c2eb6723a5e47bc7d9a341cbf71cf565d162292cab39530408b372bdd07ace51"
     },
     {
       "bytes": 12633,
@@ -1501,9 +1506,9 @@
       "sha256": "7e2bf75cad3cd08babe0c55c0cc51a82898aa00ccf229798b213ad0f81cabd88"
     },
     {
-      "bytes": 13959,
+      "bytes": 13963,
       "path": "news/corenswet-teases-deeper-superman-and-luthor-rivalry-ahead-f1amhy.html",
-      "sha256": "7e403619530d749113f4f1edf8d5aad780b9d65c85ab5ba588105c3c651ff382"
+      "sha256": "bb0b83a0bfb3b14c9a03dbbe35e0749e27b6fa7682d4fa1f12ed3c3939ad8815"
     },
     {
       "bytes": 15427,
@@ -1531,9 +1536,9 @@
       "sha256": "5b41d8137ce61b5f8f7409f75debf77f0103d8079822533241bf2cb1aca6ed36"
     },
     {
-      "bytes": 13922,
+      "bytes": 13926,
       "path": "news/daniel-radcliffe-rules-out-returning-as-harry-potter-for-cursed-child-1pej4ge.html",
-      "sha256": "f9e022fd00e9a7f05ab183718ad8f7e922b455d343f1f13dd3e706e75c3a24df"
+      "sha256": "975e2b45f9c2b6de8f2390444ae589608af99ea83a00bc153ce5c9af569556b7"
     },
     {
       "bytes": 13253,
@@ -1651,9 +1656,9 @@
       "sha256": "7ff2c028e1cdcdb81dd5de25c925fbc684ee835a799d204124a48aeeef02c875"
     },
     {
-      "bytes": 16024,
+      "bytes": 16035,
       "path": "news/deloitte-india-launches-ai-data-centre-digital-twin-plans-100-cr-investm-1ccalce.html",
-      "sha256": "677d61c00f9ebcb4007ef2bdf1c1db98a25f90098de002e8e668cb8fc638eed8"
+      "sha256": "115d2295e2f898aea6e8fd1f29fcb5dc052e05c911995c09e957183874cc5421"
     },
     {
       "bytes": 15348,
@@ -1666,9 +1671,9 @@
       "sha256": "b84e944ef84187802efa88c5e8c60ee4a26145abde85a62d44ecbaf36c5164da"
     },
     {
-      "bytes": 14449,
+      "bytes": 14460,
       "path": "news/dib-taps-microsoft-and-hcltech-for-agentic-ai-push-1sy7pw0.html",
-      "sha256": "4328c1a66829567026b1fbd11671352f716a6cde126a803f322498a8afdd541e"
+      "sha256": "423fcaf1e077686e3b2d219c1ec16bdcaf1705241f1bcbba90142e54247329c8"
     },
     {
       "bytes": 12765,
@@ -1676,9 +1681,9 @@
       "sha256": "a44c8e517d43818b72f62694611782d03d44e39d11426979822239a9369f4865"
     },
     {
-      "bytes": 13337,
+      "bytes": 13341,
       "path": "news/disney-plus-and-hulu-preview-seven-korean-titles-x72wxe.html",
-      "sha256": "1104b1f8674609effba55d9c30fb56ce30b9d4c6330166010d1b50f11f259abf"
+      "sha256": "96c2232b83255c4742adc3d81543b52f870bb194503efecc2ab7329d6299a26b"
     },
     {
       "bytes": 14685,
@@ -1701,9 +1706,9 @@
       "sha256": "67696e4edbe53856e13d9c61a5f4b199003070059ef4ce24bf700eb80c8a8842"
     },
     {
-      "bytes": 14264,
+      "bytes": 14277,
       "path": "news/doncic-leads-lakers-as-nuggets-and-hornets-also-win-l6db9i.html",
-      "sha256": "3ea5de42ac7d1c160f99267a34a3cd35b0bfc2b21b84a508142c20180b767566"
+      "sha256": "0e1d025729baa4fd4797aac3155f50f2cc631829809f7f92c8cd5b184edf5b1e"
     },
     {
       "bytes": 14393,
@@ -1736,14 +1741,14 @@
       "sha256": "736b0524c2a85e9d064cac50431e05804b6091aa82bf2d80fba3bdee63d87b02"
     },
     {
-      "bytes": 14790,
+      "bytes": 14794,
       "path": "news/dune-part-3-box-office-collections-timothee-chalamet-and-zendaya-starrer-r64rlq.html",
-      "sha256": "be624a136e8f1883f17e8f28f8f8a537f75d447e192fa7be0d7b9b4b65e23a8e"
+      "sha256": "a7cd477c7fa8318921caffd278ddb6392010bb1701d4e0495a6a1c17fe3a1505"
     },
     {
-      "bytes": 14919,
+      "bytes": 14923,
       "path": "news/dune-part-three-falls-63-percent-on-monday-to-rs-2-39-crore-in-india-vq1n0l.html",
-      "sha256": "4637b01d21848835f5c815d9bb52207056344ebdd61e32631a740d75de4ec4e8"
+      "sha256": "040e42b676d7171ed0d8f74480fc76dee6d65451ee1f873ae9f8714ab782b301"
     },
     {
       "bytes": 13360,
@@ -1756,9 +1761,9 @@
       "sha256": "3b95dbd80abb2cb194b3cd8a64a9822e33675ba2e4e78efcdfdc1c609a39f732"
     },
     {
-      "bytes": 11900,
+      "bytes": 11911,
       "path": "news/easy-clat-paper-raises-ai-suspicions-worries-about-higher-cut-offs-tbinab.html",
-      "sha256": "9b3490c7132274d38cff85815976ac968ab994016090a045ae0cd0ec41b50788"
+      "sha256": "1c42e3a19086b6c9ced24bae892d4cb45acbcf52ac3657097d4151275675b49c"
     },
     {
       "bytes": 13957,
@@ -1776,14 +1781,14 @@
       "sha256": "bcf39c17445408397d03c6e1c46e57f41a0df8ea52f900cec00e693f89a8b201"
     },
     {
-      "bytes": 14668,
+      "bytes": 14672,
       "path": "news/eetha-box-office-collections-shraddha-kapoor-s-film-registers-65-per-cen-1p366ec.html",
-      "sha256": "cf7d9b1631449c95339df973059e89dd863168ba2d157e54d050ad5bdae1eff3"
+      "sha256": "ea81f347c51a1533efcaee7324bc981be99a498107944398f9021b4a757e9bba"
     },
     {
-      "bytes": 14998,
+      "bytes": 15002,
       "path": "news/eetha-holds-better-than-avengers-and-dune-3-on-monday-collects-rs-2-65-c-1mzac18.html",
-      "sha256": "3314b45b9a3061581ae1699cc1981b85f820695ae320777acd6aabfba37e5e7a"
+      "sha256": "f9ae6e3d60f72ecad290c266a365041da5014033e81cc95146edfcf5bcffcc84"
     },
     {
       "bytes": 13734,
@@ -1826,14 +1831,14 @@
       "sha256": "4349f51112d1874c20adffd5d3249f6bf93e166f020349486315dbbe43c0417d"
     },
     {
-      "bytes": 14767,
+      "bytes": 14771,
       "path": "news/emraan-hashmi-begins-shooting-horror-musical-rooh-with-his-new-look-kept-2ff3b3.html",
-      "sha256": "db61e80179957f509c3ba9aa5fce727835a79455861c7780f9939c9c8670adc6"
+      "sha256": "7c14422b401748bcb12ab147ae8507e00696a11f143b4ea4dec158e2bf45a47b"
     },
     {
-      "bytes": 12958,
+      "bytes": 12971,
       "path": "news/england-assistant-barry-on-ipswich-job-shortlist-1zo1ly.html",
-      "sha256": "29e390e79326b10e841472be2bc4838a4679f743deea9d0f826c0faf1e353974"
+      "sha256": "63032879d6cb118fb21bcc2a4128a090fea55a31be6dc242c9dbf9854b348e5f"
     },
     {
       "bytes": 15585,
@@ -1881,14 +1886,14 @@
       "sha256": "be47ff719c1dd9783c36eca41df001c7e22749a71e74ffad745cee76a5aac090"
     },
     {
-      "bytes": 14543,
+      "bytes": 14554,
       "path": "news/experimental-openai-model-trained-a-daughter-and-wrote-poetry-9kdv53.html",
-      "sha256": "2957f061a9e8eb793070935821c0ef40edeea096149fa7b191a0ed99c234096f"
+      "sha256": "1ea04699b17ee0318339c4765226f756dfcffd26eb5c742dc56ca55263555a78"
     },
     {
-      "bytes": 15204,
+      "bytes": 15208,
       "path": "news/fadnavis-asks-rohit-shetty-to-film-gadchiroli-s-fight-against-naxalism-fm55ai.html",
-      "sha256": "0f945329e2d35a2f09befb014e02f83d98949f2be3bd66b434264ee74272c4c0"
+      "sha256": "11fa4d9df758a47693b2c22515541f9127789f31559ed46671feb14c9f98139a"
     },
     {
       "bytes": 14292,
@@ -1936,9 +1941,9 @@
       "sha256": "55f8ef50f08e3e9b6939044eca077b706717a91e4a24b575fe37d826d0c2baeb"
     },
     {
-      "bytes": 13590,
+      "bytes": 13601,
       "path": "news/fbi-warns-artex-ai-agents-are-automating-bank-and-government-cyberattack-1yg11ip.html",
-      "sha256": "ae08b49a4695a280323d61214e3e7cd2eae9449fa17b0da8f00fe1974ee0c58a"
+      "sha256": "334f64f347bf93d715399a7b8f6cce7b4a1cacc66258f2d69e0f28562231187c"
     },
     {
       "bytes": 13646,
@@ -2031,9 +2036,9 @@
       "sha256": "9195b8667042685c5abd1f55ce29ab76c37b366851698900756f269d1e4f3380"
     },
     {
-      "bytes": 13610,
+      "bytes": 13614,
       "path": "news/frankie-valli-singer-with-the-four-seasons-who-had-hits-with-sherry-big-1d9ljno.html",
-      "sha256": "fbcbeb77e2585eced6405c282b3c0b0531c10f4079f001ecd34aac30d9110b95"
+      "sha256": "857dccd5837a6b6ef4adc269776e4d56eb3bc385f3e1b965ebc29d69d449b577"
     },
     {
       "bytes": 14326,
@@ -2041,14 +2046,14 @@
       "sha256": "d7bdc54040c8553cf049672be6a4d6899b9b4eb929eefa5f050c0853396766bd"
     },
     {
-      "bytes": 13711,
+      "bytes": 13724,
       "path": "news/fraser-mcgurk-hits-32-ball-century-fastest-in-bbl-history-xdyeje.html",
-      "sha256": "b9e3f2d3e2d01d75ff716b07857e8ddb87040454ac278963e463c6f26ec75c24"
+      "sha256": "c8aa3504eda829d2104b968b9d05ab36d42e5d2b68e0f24e4c471c3c85d19d7e"
     },
     {
-      "bytes": 14497,
+      "bytes": 14510,
       "path": "news/fraser-mcgurk-hits-fastest-hundred-in-big-bash-history-1jkc5p4.html",
-      "sha256": "520bbbe9c6595b43955329f74ffb5b7970a805cba12211596fb9d0f4c83b97b3"
+      "sha256": "f3547ddf5acc68aec18f11e13969e2b3964f1866aaf977c1e604f6bc33dc1e6a"
     },
     {
       "bytes": 13457,
@@ -2071,9 +2076,9 @@
       "sha256": "e73b93733410d8903f7c44e6657faf611d84e341fb28499492adf111ac555f82"
     },
     {
-      "bytes": 13821,
+      "bytes": 13832,
       "path": "news/from-prompt-to-action-agentic-control-of-microduck-in-simulation-3y9188.html",
-      "sha256": "b51ca28db4dc6910bc33b88268fb6d94d8e94092d2c74333ea2c1d0fc6b2698f"
+      "sha256": "efb10ce776de7b26668b86ae54c04c8ccfb12e12feee19447b8c3bdf180381de"
     },
     {
       "bytes": 13281,
@@ -2106,9 +2111,9 @@
       "sha256": "ccd04937fb5518a9973456cb44bcfaab84d4bfbf1b3fa65b19dbd6cd19505c73"
     },
     {
-      "bytes": 13751,
+      "bytes": 13755,
       "path": "news/gene-jankowski-cbs-chief-who-backed-dallas-dies-at-92-1t2cmmh.html",
-      "sha256": "3c99593f58732fd31410161ca7b124dfb4b1fa9c45d001db78e79adc0a33877b"
+      "sha256": "6dc7563f47d37ed9f01db366fd4a356cad832591c821a43df21651d17c6f0488"
     },
     {
       "bytes": 14140,
@@ -2116,9 +2121,9 @@
       "sha256": "f7f2e35995f1707601322df582f56dbda0b3efed3b98846487ecd7e0cf65f10d"
     },
     {
-      "bytes": 13500,
+      "bytes": 13536,
       "path": "news/germany-approves-tesla-assisted-driving-at-99-euros-a-month-rollout-begi-qqdorok.html",
-      "sha256": "e158a7313834f20c93b07d93f926073135ebb1475ec2d83b4a12956b33e473bd"
+      "sha256": "a4ee0994c4b46437d10107e615e8f5d4d8d2a6a6346c3db144a64d98aa0f614d"
     },
     {
       "bytes": 15832,
@@ -2141,14 +2146,14 @@
       "sha256": "29a0d1788043f937285e6c7c3e67f1fe70098251750570f161ae3524395aaa87"
     },
     {
-      "bytes": 13351,
+      "bytes": 13387,
       "path": "news/google-deepmind-adds-real-time-guard-that-checks-ai-agent-actions-2id0vh2.html",
-      "sha256": "242ea0ee4b4ecc9436a5fa5b6bdf3efb7977aeda571c46a87f3f737d7ae50516"
+      "sha256": "b958c074edea9339e0c319f45cf655f976b571e5c06ab58d3dbca3a846a48236"
     },
     {
-      "bytes": 13975,
+      "bytes": 13986,
       "path": "news/google-shares-70-helpful-ai-tips-and-prompts-from-2026-kn401h.html",
-      "sha256": "8ca54027fb6c167ae7611d9ed5352b6453311c5cd0f80e022a8fcbdf5ab9af9f"
+      "sha256": "cd79e8fcc444cf369098f42c721e28b92bea477664a7216cc1c91c5821c0e8f3"
     },
     {
       "bytes": 14108,
@@ -2181,14 +2186,14 @@
       "sha256": "7eeeb372f54652e4b5019069ced6f97baf9a4a6c576ef967553afc4e1d093d3c"
     },
     {
-      "bytes": 13928,
+      "bytes": 13939,
       "path": "news/gpt-ada-helps-physicists-tackle-decades-old-problems-ceysil.html",
-      "sha256": "fa302314b287d3fd290e0558b3058c4782b060385c8959ca70f4a1ece547d623"
+      "sha256": "07f6b1e29d9f3ba3a1671e6864abf4a46193c65b99734b71e47972af499aaeb9"
     },
     {
-      "bytes": 13297,
+      "bytes": 13333,
       "path": "news/grammarly-to-pay-authors-3-3-5-million-over-ai-expert-profiles-1xsokqx.html",
-      "sha256": "d3d7af7e98b8fad6eca70bd0ff715e600fc07d7c6e80f052514c831ff2d7f9c8"
+      "sha256": "9ddd0de3cee1aa7e0a0a1f3fc93b2fb41bfd1ed0e04305bba9a762edd816d1b1"
     },
     {
       "bytes": 14769,
@@ -2196,9 +2201,9 @@
       "sha256": "df7172943a546831486d29afb7488b98ace7c3aa30515d3e89d129556ea2ed04"
     },
     {
-      "bytes": 13131,
+      "bytes": 13144,
       "path": "news/greaves-makes-history-with-comeback-littler-wins-2veiko.html",
-      "sha256": "7cae85231551bd9e913e96a22059bd0b4ce6e4daac99e98b40f301a13372c8d8"
+      "sha256": "fef469b86967415579a00cd3edb1bc72578215ba389a64ac48796e7b792b6430"
     },
     {
       "bytes": 14803,
@@ -2236,9 +2241,9 @@
       "sha256": "99b591f37c67db6b2664069f244f96ed11681bf213c995b1947a1322377d9e65"
     },
     {
-      "bytes": 14599,
+      "bytes": 14603,
       "path": "news/gunmaaster-g9-final-box-office-collections-emraan-hashmi-and-genelia-sta-8g5o8d.html",
-      "sha256": "34affb1061433ca588076336510e0d9e41226291cc66f1e43b23838a6996a812"
+      "sha256": "d33e84b414ca3e82a62eb29311c51f0eaa0dd95553bda956f3ad7ca7eed37a88"
     },
     {
       "bytes": 13286,
@@ -2291,9 +2296,9 @@
       "sha256": "333093292ec382c6fd707ca9ef0670d4b2b03e1af02fe84398981de79fbe6696"
     },
     {
-      "bytes": 15169,
+      "bytes": 15173,
       "path": "news/hanuman-ansh-director-vishal-chaturvedi-on-tulsidas-ji-biopic-we-are-wor-148bc4w.html",
-      "sha256": "2e055b7bfa735b5cc09b4d81c62ce2243b36df0b035f1999ea94f0e43433de48"
+      "sha256": "54b465214b2274f81702965741df0af63c49fbbdbc2fde89d081e9d6ed676c47"
     },
     {
       "bytes": 13999,
@@ -2301,9 +2306,9 @@
       "sha256": "4d67ceb38ed8eb1b23acd56c64331de1c1c024e4529cd976f78f255cf9faf449"
     },
     {
-      "bytes": 13936,
+      "bytes": 13940,
       "path": "news/harry-potter-actor-janet-mcteer-says-she-s-deeply-supportive-of-the-tran-19hmyjr.html",
-      "sha256": "064bf7623defba36b20dd0d23f648afdbcdd1328fc0807767c6ff96f158c42e8"
+      "sha256": "ab73f0f994f57612de7fb1f26296ecdbe150178c6e6ed3eaa7c2a8d8f831cabe"
     },
     {
       "bytes": 14847,
@@ -2311,14 +2316,14 @@
       "sha256": "cd5b60029a6d2d7b9782876aed530609ce214879780ff0769c378da6313e04ba"
     },
     {
-      "bytes": 14497,
+      "bytes": 14508,
       "path": "news/hcltech-expands-swedish-vehicle-maker-deal-with-ai-led-reliability-work-3t7x9i.html",
-      "sha256": "87ed4f3a7a21eeaae0d243d6f8159b9f856d6bc34e2f596f9e84a76023b07a90"
+      "sha256": "e974308b090f262d64d6c6ecc3fe4ebe4186043c59a913b541d0f5345a6d2e62"
     },
     {
-      "bytes": 14625,
+      "bytes": 14636,
       "path": "news/hcltech-opens-amd-ai-factory-hub-in-chennai-for-enterprise-testing-1mcj7k8.html",
-      "sha256": "67b7c45cfbeb504f74b11f3525598e7483d6be3ee367d3a3168b3f98a4aba398"
+      "sha256": "7b1ead69dbd453c8929f1aafc35f4a452d1052092e055e89d11f1d69ed20093a"
     },
     {
       "bytes": 14582,
@@ -2331,14 +2336,14 @@
       "sha256": "ae3cc16922c247b107ba478cc32485069def358bef621ded6190c30aee9080ae"
     },
     {
-      "bytes": 14172,
+      "bytes": 14183,
       "path": "news/hebbia-reaches-right-answers-in-40-fewer-steps-with-gpt-6-3-12k3t14.html",
-      "sha256": "f85d0474d16bd16268fa16a47cd62c002b93cbfebd23558f8afc764fee97f0cc"
+      "sha256": "e532e4a718fb522f45890f57fd8486b632a3c249f138cd9812bbd6ba8269c7bb"
     },
     {
-      "bytes": 13883,
+      "bytes": 13896,
       "path": "news/hermann-s-unbeaten-104-saves-south-africa-a-as-england-lions-series-ends-pyetp5.html",
-      "sha256": "7ac8a91b99b4b57f1075b0232a0b0034109ce8b287a16253f4e033a2151c0ac2"
+      "sha256": "03430a33a0d5e1dc5c09f5210e7ec1227f4597cf4a23adad5ee9159643e86add"
     },
     {
       "bytes": 13946,
@@ -2346,9 +2351,9 @@
       "sha256": "383ee15ca1ec004a09b2300322b9ef50c93aa12f3ddb493d168ef23e9de40df1"
     },
     {
-      "bytes": 13634,
+      "bytes": 13647,
       "path": "news/hil-2026-27-hardik-singh-to-lead-apl-pipers-men-s-team-navneet-kaur-to-c-t6ve2c.html",
-      "sha256": "a513666720fba9454fe20cdcd97947cab5fec0bf32b919649f20461323743ab4"
+      "sha256": "c22a207a7f70f37a5df7506cc627e9e900d72ed20e3b96409a6fc6248f424c56"
     },
     {
       "bytes": 14646,
@@ -2376,19 +2381,19 @@
       "sha256": "c56b625f690182db6b80a38a923a659c7d8ce441309b90debadf628f14ada89d"
     },
     {
-      "bytes": 13566,
+      "bytes": 13570,
       "path": "news/how-a-comedian-scammed-the-monarchy-and-became-prince-of-cambodia-1l95ig9.html",
-      "sha256": "8a80f6b2cdef95f084103cacdd5f74447e4fa9d7c17a305ebd10472f98aaf925"
+      "sha256": "803f2704223405a94b0d2a6c44a5519f622433f48697564ff864a0e8477cd82a"
     },
     {
-      "bytes": 15104,
+      "bytes": 15135,
       "path": "news/how-a-freddy-song-led-choreographers-to-siddharth-anand-and-hrithik-1y6k3hd.html",
-      "sha256": "63fa2759fa5eea5c42a4da065031acce3fefbe2e8bef00d54ff519f5de49f02f"
+      "sha256": "4cdaf08821755221179c1bf3dde7446104e171c7b4fb9842b03e1ab1d47d24a1"
     },
     {
-      "bytes": 11934,
+      "bytes": 11945,
       "path": "news/how-ai-is-affecting-engineering-placements-in-pune-colleges-g3pd5u.html",
-      "sha256": "2e6bc401cda2ae30880bd5ae1917862679f5f4e9b78ebfc906a2e67fec85fc97"
+      "sha256": "b81cb19ab9a367833a688a9d3bd93dae3d43dbca9e4ddd2d4e3ffc3bf540e3cd"
     },
     {
       "bytes": 12283,
@@ -2426,14 +2431,14 @@
       "sha256": "07995a41ed84be87a53e51e025318fc8c9f0fc07e0a3d45b2c52c9e0cb9b35cc"
     },
     {
-      "bytes": 12800,
+      "bytes": 12811,
       "path": "news/i-asked-an-ai-bot-to-make-my-phone-calls-here-s-what-happened-1vffc77.html",
-      "sha256": "cf1198ad32ba6670c1fc59d345b1f90e95714f5a95d58a538a4a7d64c5557861"
+      "sha256": "fa0be4841ef89170d2257657f436bb92e830735f8ea027262e9d4586c4aedfd7"
     },
     {
-      "bytes": 12724,
+      "bytes": 12737,
       "path": "news/i-block-critics-on-social-media-kerkez-1x4247f.html",
-      "sha256": "33ac9b72fe72a8d25c8585beed3b22bd16da8a70b65679a25ac3e7c001ca35eb"
+      "sha256": "3d204b3b1017095fec4a8be0f56c2cf7ae9bc765d69059051789d0c9d59a1e16"
     },
     {
       "bytes": 14823,
@@ -2451,19 +2456,19 @@
       "sha256": "50b641eff30e4a2fa74c6fbd402e514f41f8917405a8c17f11a4f95ab7549848"
     },
     {
-      "bytes": 14537,
+      "bytes": 14541,
       "path": "news/ian-mckellen-whispered-you-are-aragorn-to-jamie-dornan-on-first-filming-18g7oq2.html",
-      "sha256": "6ff1800ead801f632cfb893b30d7d0493b8311407603a1d0cd2ea880043874a2"
+      "sha256": "cede23ccca141464e812ba1c3c3207a764c948d42cf0c77244558bb04fab1c62"
     },
     {
-      "bytes": 14396,
+      "bytes": 14407,
       "path": "news/if-ai-outthinks-us-what-makes-humans-special-notre-dame-bets-50-million-1qkqwuo.html",
-      "sha256": "28a5d55fe5219426e6a5c89a25ed70c85fbbe4e9df431ce07b5c236720c85a0c"
+      "sha256": "4167ea8a02f0d7113d7459071fad0ada132ef71da7e4b913562468de500e1a29"
     },
     {
-      "bytes": 13918,
+      "bytes": 13931,
       "path": "news/ifl-2026-27-nine-man-chanmari-shows-character-to-pip-bengaluru-united-1hfj6po.html",
-      "sha256": "ebf2225ddbd350d89cab09445096f83446664167a21dc3e77abe300a6da72a93"
+      "sha256": "85461f031d214853dc7e8c2af77522771e2a8f5b688915de2dd4b62d70545532"
     },
     {
       "bytes": 14927,
@@ -2516,9 +2521,9 @@
       "sha256": "38295b6de84c1490513a5631082c587b52c03f8b2e3a4e1fd2873fdc5eea3138"
     },
     {
-      "bytes": 13843,
+      "bytes": 13856,
       "path": "news/ind-vs-sl-1st-t20i-after-close-odi-leg-sri-lanka-takes-another-shot-at-u-n8k0go.html",
-      "sha256": "54139cbe69cef5153a774450c403b18ffb6dfa33c5a685de4e5a6d5bfe24390d"
+      "sha256": "2db19c1dcdd6cc4a12e4ed67e827a2b0756286290ca9a81aac96d6dd99f5556a"
     },
     {
       "bytes": 14865,
@@ -2526,14 +2531,14 @@
       "sha256": "3efa0401b84772ebe37ae790a4e00dde6b1c61182acabe0999e3a55c66c059cc"
     },
     {
-      "bytes": 11519,
+      "bytes": 11532,
       "path": "news/india-and-sri-lanka-meet-in-rajkot-mismatch-ddyaud.html",
-      "sha256": "c6e751aa2ff99c2fb97ceb5af9732b35ebf7b45560e5ba5a12eb3a4db376ffff"
+      "sha256": "13657bc247b2978dbed1ac274a511362e13b06d618f26a710b01aeef3c5c087b"
     },
     {
-      "bytes": 14017,
+      "bytes": 14030,
       "path": "news/india-and-sri-lanka-meet-in-rajkot-with-t20i-form-heavily-one-sided-19n5te.html",
-      "sha256": "f1273f6c43ef618691f5cf3bc33180464b46bb56fa43c7b7c9e43ea288e2685e"
+      "sha256": "330c6ad2c6e4c4a156735f53f2bd3b07c9e96ac076b01b85edc245ae9485b3a0"
     },
     {
       "bytes": 14333,
@@ -2546,9 +2551,9 @@
       "sha256": "025ccfdf9b7db9c3a9140557d5daa1c5aaa088c10dc98b14be47783564040ddd"
     },
     {
-      "bytes": 14861,
+      "bytes": 14865,
       "path": "news/india-box-office-crashes-69-5-percent-on-monday-to-rs-32-49-crore-115mxf5.html",
-      "sha256": "53fadee8fb8d4e3cc7dd82e5fe96ae8e408ba7be59f87a608ef98a419b16cfde"
+      "sha256": "145329aeade63e43953780fa235a5e11a20f195398eb47c27ece2cc8db2b5908"
     },
     {
       "bytes": 14289,
@@ -2576,9 +2581,9 @@
       "sha256": "c5b33dfaa24583fcbca618c90388f280b4cca071164056945d90dd6e2d1c2f08"
     },
     {
-      "bytes": 15160,
+      "bytes": 15171,
       "path": "news/india-is-chatgpt-s-biggest-market-by-weekly-users-openai-report-says-ccpippq.html",
-      "sha256": "9c2765567df9dd45f9eb7b55e094495e25330144f21e52b09959d9387f1b4db1"
+      "sha256": "1c54a33080c437201efacc27af99556e109e3c39e43ee189a1a8d5fdb3916266"
     },
     {
       "bytes": 15022,
@@ -2586,9 +2591,9 @@
       "sha256": "008697bda75b281f0644088ea80329b77aab560f92fb8e868830f7884441e2db"
     },
     {
-      "bytes": 14703,
+      "bytes": 14714,
       "path": "news/india-never-passed-an-ai-law-in-2026-but-still-rewrote-the-rules-for-any-wu47zq.html",
-      "sha256": "daede4d6d41d0e0403eb946b78675a4d81c28ea0db451f6f6fda4537ee8f3286"
+      "sha256": "4093c9710c0051b29db83771bfb6c1f5a6178171f53074d373e456ceb63c8e71"
     },
     {
       "bytes": 14509,
@@ -2596,14 +2601,14 @@
       "sha256": "134759fe98244ee5674f4401feaa989011a2ad947020b60478c25834092e17ee"
     },
     {
-      "bytes": 14834,
+      "bytes": 14865,
       "path": "news/india-powers-avengers-doomsday-to-record-breaking-opening-2wjgy0.html",
-      "sha256": "c13c6f8e03a6c02a8727a23e32792c9d27199ae2b6da38e9e62a8536aa76b492"
+      "sha256": "57e2dc08316c5dccf348778fe9554c2c66e993fb92977cf684d78a722328bece"
     },
     {
       "bytes": 14976,
       "path": "news/india-pushes-for-deeper-economic-pact-with-sri-lanka-beyond-trade-clchiev.html",
-      "sha256": "e4a585811c264fc8e310e40b33f1f2b03e75f388d9c394339c6be796baaf40af"
+      "sha256": "eaccb17897362db6f40717c8abb95b4d1393194fd473d06e3421f08821ff0488"
     },
     {
       "bytes": 14742,
@@ -2631,9 +2636,9 @@
       "sha256": "7a95cb2bc4e93ac9bc6da28d4e95b69b301fe991cb4372d4266e65fb0c24f6cd"
     },
     {
-      "bytes": 13952,
+      "bytes": 13963,
       "path": "news/india-s-soonicorn-pipeline-grows-despite-investor-caution-v3ks9f.html",
-      "sha256": "17134be2469dd17b58e2e494cfc1412bf228944e251e0ae87d1223b65b0cc005"
+      "sha256": "457a70b5920ae2a7bca8b4bf0f3b22472cd0c69cffc2363ab7b3af61013ff713"
     },
     {
       "bytes": 14417,
@@ -2646,24 +2651,24 @@
       "sha256": "4e53ba0bf7a02cd51c64174fcb4a537ec74002ba497c300cc01981bc861f7262"
     },
     {
-      "bytes": 13309,
+      "bytes": 13322,
       "path": "news/india-tops-asian-youth-archery-championships-with-19-medals-in-sharjah-1lmh2lv.html",
-      "sha256": "dd03de94e6228953e21361ef37ae94499328f279f85d7998f25a3c99fa7fc3d3"
+      "sha256": "5896680c107114bb7461434b1d8df2927b75333ac248b8931bc763bb6b09ef28"
     },
     {
-      "bytes": 14854,
+      "bytes": 14867,
       "path": "news/india-women-bat-first-against-south-africa-in-third-odi-vm3ro2.html",
-      "sha256": "ededd276b0d7c6e5baaff99b55e40feebc2690537ae9f6b348d75cf20b065e86"
+      "sha256": "0c734cf41bceffb0a3df8ca8efa3987fb20c1053ae0eb29c7087136e7eadf917"
     },
     {
-      "bytes": 13883,
+      "bytes": 13894,
       "path": "news/indian-ai-in-2027-security-physical-ai-and-inference-costs-dblfk9.html",
-      "sha256": "857b55981b6a1f2ffb1dc2d6ba887fc97ef3f4518ae2f900c09b4e08b77ed6e0"
+      "sha256": "6a0f443c19a414beed530ce1917951ca3f14d8b01ebdeef2bfb4003c9dee3d47"
     },
     {
-      "bytes": 14728,
+      "bytes": 14739,
       "path": "news/indian-it-already-won-europe-does-the-mother-of-all-deals-change-anythin-ypxo5z.html",
-      "sha256": "4b6fccf9b02e9e4e9341194e09c2744e905a21261140138cdcd0ecb3973386fa"
+      "sha256": "7840dba3322c57bf69289cb9ce6dc1693ba66244a1fd21f240f9477e3574f01d"
     },
     {
       "bytes": 14805,
@@ -2671,9 +2676,9 @@
       "sha256": "771f6d4ce0912f1534c16730d49f54fd88182ea62168037a56ece53349c95914"
     },
     {
-      "bytes": 13323,
+      "bytes": 13336,
       "path": "news/indian-sports-wrap-december-21-pro-wrestling-league-announces-season-6-2-1c8zyb7.html",
-      "sha256": "7ae91ac14f5c1d3dffc0f87797558036c246b1c4b25b87bfa5825450ff892502"
+      "sha256": "45040c2aa413a93929d1c017021fb46dddaeabeff57b818c5528e7e742b83d3a"
     },
     {
       "bytes": 13802,
@@ -2691,24 +2696,24 @@
       "sha256": "c4e30571a2d5ea86d8b6370cb5d5e975e534ca954a04e9d8a4854553e5a3c773"
     },
     {
-      "bytes": 14530,
+      "bytes": 14541,
       "path": "news/instinct-becomes-first-ai-agent-with-approved-amazon-listings-access-d1u8p2.html",
-      "sha256": "2620d2fc7214293bd2fee25a99dc70944577cf24323d7b079ad745ba73736e95"
+      "sha256": "df41d5f79a55bf4a51794df8511251635db3d375a3c4a5d9d64060f05c1336fa"
     },
     {
-      "bytes": 13312,
+      "bytes": 13323,
       "path": "news/instinct-is-the-first-ai-agent-given-access-to-amazon-listings-f9m2nt.html",
-      "sha256": "1dad2c1ce1e6d7f45a1b874f051d8b36d2e8dbec3bbfbac345833d2cd13d589e"
+      "sha256": "1d53cb69191d46739bdb1cc937706c1bc86f750a4d0bffa683fa08293eab35cb"
     },
     {
-      "bytes": 13690,
+      "bytes": 13701,
       "path": "news/intel-wins-china-ai-chip-commitments-worth-over-20-billion-dollars-1gzplpm.html",
-      "sha256": "1d9ad9f68421c5a0c77cd46c1a9e12406f82fbf48c22bf87fdfc88a07afeb624"
+      "sha256": "92d626cc4459675e79f0e987d5ac6ac783d0cbcbfc5f9e394a7ec088482701b4"
     },
     {
-      "bytes": 14658,
+      "bytes": 14671,
       "path": "news/ipl-2027-full-updated-list-of-captains-of-all-10-teams-1ri6qm2.html",
-      "sha256": "483c4e7f4c4d45dd38d40cc20d372bbfebf7731c284006508c6d0e8b4d656d3b"
+      "sha256": "353cfb5077216425df9d89604674e28fd41a9cb5da470e3469eebcba3c4c8da6"
     },
     {
       "bytes": 15047,
@@ -2756,9 +2761,9 @@
       "sha256": "2fd509a6e187adf8322de5bf162e004abe1bbf102a27b88fa03cfee115e85be0"
     },
     {
-      "bytes": 14129,
+      "bytes": 14172,
       "path": "news/ishan-kishan-in-line-to-captain-india-in-odi-series-against-zimbabwe-1k54ajj.html",
-      "sha256": "33efc6bc5ffdd5312165efba5a58d979eeb7b5540cbedc3b5c88846257954ae1"
+      "sha256": "8d543ce56c88c02fef4eed8a94a3b9fd3c0453648d7a98acf138237b20786140"
     },
     {
       "bytes": 14086,
@@ -2806,9 +2811,9 @@
       "sha256": "4812ccbe508d9e004a0446550ecaadae45a6507472725e948f3ecd1104ac9255"
     },
     {
-      "bytes": 14136,
+      "bytes": 14140,
       "path": "news/jay-z-super-bowl-halftime-show-teased-in-trailer-narrated-by-rumi-carter-axv9mf.html",
-      "sha256": "d3d775c656e1209ae8f8ea4dfa69d2d379134523b4743e8bc2c495d1fb44c767"
+      "sha256": "f238add19b7e0f53a1f03c91bc86316c1bdb85dab14d7118e824562739a08611"
     },
     {
       "bytes": 13838,
@@ -2821,9 +2826,9 @@
       "sha256": "d26ed549cb875f99dd298ef9fc50b7566266116600f7554068a97c9e29a710aa"
     },
     {
-      "bytes": 14987,
+      "bytes": 14991,
       "path": "news/jim-sarbh-joins-varun-dhawan-in-yrf-s-first-horror-film-due-march-2028-be5xh7.html",
-      "sha256": "b9a50e3cf00fa82548b329c6c181ecac4cb42bba37dc03f7691e49448da7071d"
+      "sha256": "136ce9709dbbc32a251ed9ce9c32913ad59e46a47b9e327f1c7fc38a338de492"
     },
     {
       "bytes": 13318,
@@ -2833,7 +2838,7 @@
     {
       "bytes": 15443,
       "path": "news/jsw-proposes-rs-45-000-crore-ev-hub-at-singur-18-years-after-tata-exit-1rcoewf.html",
-      "sha256": "19b37c1697dd847d74d34759491ff91d14b2f46da52c518275b661ff0ca8ac97"
+      "sha256": "f9da02a87233acb091078a41f0ce46a1506b504b6bb100748b3e3b20d767f886"
     },
     {
       "bytes": 15505,
@@ -2931,19 +2936,19 @@
       "sha256": "2ad79e7c6a06b3b0617ea7d07ecc6a30c53a1027d4112e69bf3b1626e0fa092c"
     },
     {
-      "bytes": 14093,
+      "bytes": 14097,
       "path": "news/king-advance-booking-box-office-shah-rukh-khan-s-action-thriller-sells-1-1v1mvk7.html",
-      "sha256": "fa7d0b1e7c5c45b78cebf5d4908083fe1a9cff27ddd189f9a62ce41404e8c37d"
+      "sha256": "8fecc26d76b00f456d3ccc5cc84c8f6ea742d8fb4fb39aaea99c58dc3b7c8319"
     },
     {
-      "bytes": 14912,
+      "bytes": 14916,
       "path": "news/king-and-the-case-for-a-morally-grey-shah-rukh-khan-ibjvqq.html",
-      "sha256": "d7cb26f96f7f2113c847cba350a2f318a5245f8af600461acc75f84fe3202f0f"
+      "sha256": "0ea4e9f03fa085ed037a3f83ce301d9f5c59dcd1a1f020a64328f4947de572ca"
     },
     {
-      "bytes": 14930,
+      "bytes": 14934,
       "path": "news/king-christmas-day-advance-nears-2-lakh-tickets-at-rs-6-87-crore-wr8h5s.html",
-      "sha256": "b017453f06fd2bf6a02c290436025ad17d2aff605eb29d8fc0e238b12d55366c"
+      "sha256": "a03666f2387809372584e3cbcd8483952e3e6a2c94dd75a546fc500c3b3a99ca"
     },
     {
       "bytes": 14259,
@@ -2951,19 +2956,19 @@
       "sha256": "0cd545cfd122dd18607c100e1130d8e9427fefd063e29f4706a782032256981f"
     },
     {
-      "bytes": 14842,
+      "bytes": 14846,
       "path": "news/king-opening-day-advance-crosses-4-lakh-tickets-reaches-rs-13-57-crore-rkmr9c.html",
-      "sha256": "84d6ddf14b99c37f9cb300500922106c89c29b3fa1d34de1cda636bd8e60c64c"
+      "sha256": "6d68dbf4243f7e83622819d5c5adac19627795b62a7b5a6357638deecff92027"
     },
     {
-      "bytes": 14854,
+      "bytes": 14858,
       "path": "news/king-overseas-advance-box-office-shah-rukh-khan-starrer-rakes-in-usd-2-m-2y136r.html",
-      "sha256": "fd96c12fbf431bec92e1413d6a0fcce5e5b1c78f9bf4460707065d049cf7b980"
+      "sha256": "b84712ea6d527226e91b894aeee86274aa18a6374869811cc485776dbe57d168"
     },
     {
-      "bytes": 14738,
+      "bytes": 14742,
       "path": "news/king-saturday-advance-nears-rs-4-crore-mumbai-leads-city-chart-1s5im21.html",
-      "sha256": "e30f03e5d3d059ffa8fc4369d474d9bfdd6ea532e89c8a0a236bcdded8b349f9"
+      "sha256": "f1b4ba0882c1fb934b01c5ef1fdb463452466168b445f22c58d3c2a54fb3392d"
     },
     {
       "bytes": 13890,
@@ -2971,9 +2976,9 @@
       "sha256": "be9a1c10f8c0a62e24983bfedfaffe404db5610cd228bca03a6912c621f363a5"
     },
     {
-      "bytes": 14044,
+      "bytes": 14055,
       "path": "news/kkr-accel-and-a91-lead-2026-startup-ipo-exit-proceeds-hn37vi.html",
-      "sha256": "dbd1121df08c54f2d2541b6d9b22972621b8072367f3046b04ce7502b26ce072"
+      "sha256": "7c45216486e9c68eb0374d82be2cd250409f669e59541a3c47f947d9e2ee3246"
     },
     {
       "bytes": 14402,
@@ -3001,9 +3006,9 @@
       "sha256": "5648d64233e7b82e70f3565758bf1d44c4b8d75a660b804fb2b97f6fea3e99f0"
     },
     {
-      "bytes": 14002,
+      "bytes": 14006,
       "path": "news/korea-box-office-avengers-doomsday-captures-75-market-share-ahead-of-dun-brvwfo.html",
-      "sha256": "466ad7785d0c69b852e279aba0ae4071c0e62f00ada5b67d2e1284e0442df1e8"
+      "sha256": "8a0a7a4ef48786028697b72f9ae611d6d33f5ad6e3d31217e51bf51ce2333fd0"
     },
     {
       "bytes": 14005,
@@ -3011,9 +3016,9 @@
       "sha256": "3d6c7faa41659771cbb69f654be785501f3f5c91e9c258dc2ba3ed0ec6c46710"
     },
     {
-      "bytes": 12854,
+      "bytes": 12867,
       "path": "news/kusal-looks-to-create-new-players-and-a-new-team-ahead-of-t20is-against-15n1zt5.html",
-      "sha256": "c53b9dbde13ff2ea655d1780a07129d01c586cea2e8ee7e948eb0cdb1165bead"
+      "sha256": "4ea317cc90ea879545ca6f772d0d4d9600b7c1321b7b8bdad40fafd8e5719ef8"
     },
     {
       "bytes": 14485,
@@ -3026,14 +3031,14 @@
       "sha256": "59ecd7176598331985bffd09ece26b856b515e0e49001b70e6cc801b34ea8f5e"
     },
     {
-      "bytes": 14352,
+      "bytes": 14356,
       "path": "news/ladakhi-film-the-dragon-letter-shortlisted-for-99th-academy-awards-loagtpy.html",
-      "sha256": "349f3608cdbfe5c1e406757617eca2727d5abf42e37beb93693a03460227d5e5"
+      "sha256": "a7c18f4a3bd780f4afddf9928eefec28572309bb96b55f3bf8ef64d882d705c7"
     },
     {
-      "bytes": 14660,
+      "bytes": 14664,
       "path": "news/ladakhi-short-film-the-dragon-letter-makes-oscar-shortlist-1emahhu.html",
-      "sha256": "ee4d0d573b31f91cfc40dac495707c60cf4c00258d82a33d3fcaaea68f69774b"
+      "sha256": "a58d9ebef3721c9fc1d36b02df88356972cbb2d285115a11dae2b5f64ecc2d4a"
     },
     {
       "bytes": 14966,
@@ -3056,9 +3061,9 @@
       "sha256": "3595da81eea1657899fbe6850dc5825f59309e7303da0ee013799a7fba0991ae"
     },
     {
-      "bytes": 13340,
+      "bytes": 13344,
       "path": "news/lance-henriksen-star-of-aliens-millennium-dies-at-86-168bgy4.html",
-      "sha256": "e426f3d3c67a06644efeefadd87e36e411e1d103f509debdc0077ccbea4699e1"
+      "sha256": "62f736ec33527392f7c3fe81c04c7f9d06049ee9b7582851c33e18300ffe1d7f"
     },
     {
       "bytes": 14168,
@@ -3086,19 +3091,19 @@
       "sha256": "2061afb5ee3cf2801c805ed0586005563bebb62873aa8f0eef0024b7f09bf839"
     },
     {
-      "bytes": 14521,
+      "bytes": 14532,
       "path": "news/lending-tech-startups-tap-public-markets-but-will-investors-buy-in-fnarbc.html",
-      "sha256": "e32782300c89e22b909870627794db672a87cef1c4b301e2abd66081a3af9d4f"
+      "sha256": "bdc0344231a34cc9d75071c55d12fb4f0f9e706a42988da40743958f594d2948"
     },
     {
-      "bytes": 13013,
+      "bytes": 13026,
       "path": "news/let-s-speak-again-after-the-next-test-ackerman-talks-tough-after-wandere-yxm45q.html",
-      "sha256": "ec7ac28fa769042c87a151be44a1beae8e84a698f8e4a7fe3f1a17d983dd73f5"
+      "sha256": "aada37fee650681b8ca53d97abfcfb9e7e4e5ee6d96ee9fea8d1887a2bc1e90b"
     },
     {
-      "bytes": 12801,
+      "bytes": 12812,
       "path": "news/lfm3-runs-up-to-4-5-times-faster-on-laptops-and-phones-with-dflash2-1rvcewe.html",
-      "sha256": "0692656f7793081c91cf42d6a6176418088bd2b01817e9052ddc861ab47e874c"
+      "sha256": "d62774e87e8756f95b5b030e012934f2335091ebfdca48df5e6e84ab6aabcdec"
     },
     {
       "bytes": 13984,
@@ -3106,9 +3111,9 @@
       "sha256": "7358cb5ab6c6337b78aad6c6f51fb48addce45901890c5feb59bfa4d1d456411"
     },
     {
-      "bytes": 14193,
+      "bytes": 14197,
       "path": "news/liam-neeson-says-taken-4-will-not-happen-unless-a-grandchild-is-kidnappe-1upvx7w.html",
-      "sha256": "a4dbee9bcedd2b0b58993b7718d8ed001c05c21bdcfb76c5f6096d75c5815bb5"
+      "sha256": "4eb0118d006f66567faa8166c27c8db5b207770c139dbeb972a75d5062861c7a"
     },
     {
       "bytes": 15795,
@@ -3131,14 +3136,14 @@
       "sha256": "28600ac1f0c25e1d15e91cdd8f1f81e84b6dc2958b5dd53ed7277235ea742c48"
     },
     {
-      "bytes": 13710,
+      "bytes": 13714,
       "path": "news/lucius-concert-review-praises-duo-s-unified-vocal-sound-1373ass.html",
-      "sha256": "fea8c73293d029a7514c4b217b2fd851a7252e0a7071225139ee205596400743"
+      "sha256": "828b47f2ff87c2c120ab4a6a911641a3e06873ca900ef7ef40bf999812329fb9"
     },
     {
-      "bytes": 14696,
+      "bytes": 14707,
       "path": "news/lymph-labs-raises-38-cr-from-upgrad-to-build-ai-platform-for-doctors-18eufvx.html",
-      "sha256": "dab00d21d6e4da35b496ba6e33cd8073243e04e9e3f504d46c304981629e9328"
+      "sha256": "cd64e55e4f07cd2cd6203b98b1afc231dd13ad6966ca6759244050d3c1919a13"
     },
     {
       "bytes": 13959,
@@ -3196,14 +3201,19 @@
       "sha256": "96fc84c10c25d26ba6543cabe654364a57c35bf0199d4f2b4f4ed914929be726"
     },
     {
+      "bytes": 13689,
+      "path": "news/maharashtra-wins-fourth-straight-khelo-india-youth-games-title-with-143-106lfsg.html",
+      "sha256": "37acd39c06d34323f3232a6c10c5c1d0a3c802606780ddb3dc3a8619d06ad681"
+    },
+    {
       "bytes": 15105,
       "path": "news/main-accused-in-firing-outside-ekta-kapoor-s-office-arrested-sheqto.html",
       "sha256": "764900fa6e706355f63043de0353f8d2523f76b2aaf984dc2c0270f8721349fc"
     },
     {
-      "bytes": 14294,
+      "bytes": 14298,
       "path": "news/mammootty-joins-mattancherry-mafia-shoot-with-new-look-1914df8.html",
-      "sha256": "0c0d291811d0191a3a3b1312dfc224c3f59fe73ca25280bcaaa26488bb77fc4f"
+      "sha256": "de7af74704920c7195135b0d51afac2d30549b80b76e201004d900baacbef711"
     },
     {
       "bytes": 14249,
@@ -3216,9 +3226,9 @@
       "sha256": "dc01528aaa19edae102c3bb32a4b165168cdc0ce4c598e6aba3de4bbf849d13f"
     },
     {
-      "bytes": 13849,
+      "bytes": 13862,
       "path": "news/man-city-appeal-hearing-ends-outcome-expected-in-january-pl2pi4.html",
-      "sha256": "c6efd7cb45c199924c01f093789ce27163f5297b280cec4b2451a0fdb767ba88"
+      "sha256": "69878d682dfbfc6975d0e16b9e75ab7355af344af15b7caa611413c29c40480d"
     },
     {
       "bytes": 11943,
@@ -3231,29 +3241,29 @@
       "sha256": "faa39d0b3e428fbacb82df1307728ff11897f4528242037a2bbb6f1f7696dcf0"
     },
     {
-      "bytes": 13178,
+      "bytes": 13191,
       "path": "news/man-utd-bottom-of-the-table-at-christmas-what-does-history-tell-us-fd8rq7.html",
-      "sha256": "a07eee592c5e1ac6966a27c9a0ff342eeb00c3b9b4c6ca503e940d4e594f66fd"
+      "sha256": "b349719d772f31fe53c80efbe981608d470dc27c2104ec665201de133e2b8e6f"
     },
     {
-      "bytes": 14787,
+      "bytes": 14800,
       "path": "news/manchester-city-appeal-hearing-ends-decision-due-next-month-1fx9zx9.html",
-      "sha256": "ce436a46a83184381cf9ae5c4a646522cd8606b6f32579d67ff950942393512b"
+      "sha256": "9f07745d4c8cb45967850b054529615407a470e3186083f7d7ed5fed1379d754"
     },
     {
-      "bytes": 14479,
+      "bytes": 14492,
       "path": "news/manchester-united-bottom-at-christmas-for-first-time-in-90-years-yyn5yx1.html",
-      "sha256": "119a22c91bc440bd6982928fbb3c89095fcf47da6683988114b2ef416d391b56"
+      "sha256": "b58343a53cf72cc421a38b34bf3b79ec3e90cefccacad1bb63a7b2ce2eac9df4"
     },
     {
-      "bytes": 15188,
+      "bytes": 15231,
       "path": "news/mandhana-137-shafali-131-and-4-wickets-as-india-whitewash-south-africa-3-16429my.html",
-      "sha256": "fcfca434d70954738445e9506554c76c8cf1dc465a999fca3cf9aa6cda341df7"
+      "sha256": "4239f6f03027bc8ef1d4e9d36e7d3142342a645d4713e20783874b53618b78d9"
     },
     {
-      "bytes": 13503,
+      "bytes": 13516,
       "path": "news/mandhana-tops-odi-batting-rankings-matthews-leads-allrounders-16zdbzy.html",
-      "sha256": "8be17347b8926de01655661a5dea49fa7d0ebf22d38f270b6080037a9cc47d96"
+      "sha256": "6b5a7d5b694e2aa65239473cc16a9d9ce9d7be6f93c505136c65c637c2b4806f"
     },
     {
       "bytes": 13368,
@@ -3261,19 +3271,19 @@
       "sha256": "6cd5c6de57f63ba72f1be5a1065a05d6f5caa7c66a379a147acdc89daabe1cd6"
     },
     {
-      "bytes": 15259,
+      "bytes": 15302,
       "path": "news/maradona-s-doctor-gets-10-years-as-all-six-medical-staff-convicted-2n0x5tj.html",
-      "sha256": "658d22a3f2352737ec5d3985d12f3beb2e6dfe154e32dd1107e87d1f2fe218e7"
+      "sha256": "d2a1bc0982c448535c2b5be7bda67c6d5628b1cdac93288c64f0dd7862973fcd"
     },
     {
-      "bytes": 13918,
+      "bytes": 13922,
       "path": "news/mattancherry-mafia-mammootty-joins-shoot-for-khalid-rahman-s-action-come-eqcnqf.html",
-      "sha256": "2aa9f0902874d8643a3a4dc51ddea9dbaf5ba51a60f7c7c119c77e1b09daa39f"
+      "sha256": "3351be9d7aa723b5d3c0e8ef8acbdd9cebe9bb748f562c3c90b41e792f95b208"
     },
     {
-      "bytes": 13614,
+      "bytes": 13627,
       "path": "news/mcg-curator-hopes-for-five-day-test-after-two-day-pitch-disaster-7llkv4.html",
-      "sha256": "835343546f94367a70e255155a984129a66f3dffe5a6f4c6f64b6662481cce1d"
+      "sha256": "78ee29f35fa407af718f0481a5940402414e09110fc0fa1cefe18497bd75b3f8"
     },
     {
       "bytes": 14979,
@@ -3286,19 +3296,19 @@
       "sha256": "ec12513b251933e49e3f273c6418089d6325a4e00324125e60f4a5b99776ddda"
     },
     {
-      "bytes": 14541,
+      "bytes": 14554,
       "path": "news/messi-s-inter-miami-draw-cartagines-in-2027-concacaf-champions-cup-1xyx8c3.html",
-      "sha256": "fe972491fd0bf84f8a7898df7299ff016d5f68ad014441e67a53be13a36d9355"
+      "sha256": "6c70524250576851642a1b7b990da05801ea70ec4c5b0a0fd456067fd1365dfa"
     },
     {
-      "bytes": 14468,
+      "bytes": 14479,
       "path": "news/meta-s-muse-network-lets-personal-ai-agents-coordinate-with-each-other-1e8dd5g.html",
-      "sha256": "b55f77b304757a046158cad6463bf1b21efb95f08839fce449619a23e260ead1"
+      "sha256": "8d5adc86105f9fe69a567cc6145bac58b02674ec61f91b3e78ec25722a5c281d"
     },
     {
-      "bytes": 13674,
+      "bytes": 13710,
       "path": "news/metr-test-anthropic-monitors-missed-most-simulated-rogue-agent-moves-1mhbi7f.html",
-      "sha256": "e090f0f562c7944b32d3ef54b4280a0e347b4b8a52eda3cfccc07203c9f30352"
+      "sha256": "69741fd245f619e91f9adb0d094e74f3380a71cb0f2b174e80ba6682b6f70ceb"
     },
     {
       "bytes": 14968,
@@ -3306,9 +3316,9 @@
       "sha256": "d8e839bef868d59abc5d4431fc57f6de204486add2d1054da2d3a02cd5418714"
     },
     {
-      "bytes": 13144,
+      "bytes": 13155,
       "path": "news/micro1-agrees-to-buy-openhands-in-deal-worth-over-100-million-dollars-275hhyw.html",
-      "sha256": "c28125e398043bd4c4f0aa625d053c2746a0e53cf3b53bafcdf7935a3f018a00"
+      "sha256": "4d1f921052d6ca35f81c98d07521a3edf06b0ea9e28e35c339a33462d32fbae3"
     },
     {
       "bytes": 14573,
@@ -3326,19 +3336,19 @@
       "sha256": "a54d3a17b5e0b6e6cb5de6a5700d16f226384543bddc543972481e2384016b6f"
     },
     {
-      "bytes": 13388,
+      "bytes": 13399,
       "path": "news/mistral-launches-discovery-science-team-with-cern-and-open-models-1gkdr8c.html",
-      "sha256": "07e9cc96d2648461ac384c2a519358d86a5019944023757e3cd2523deaef6438"
+      "sha256": "d8a86dbf4917b83167e51ff827cce255e28095bde0ee39b695b4781add71d92c"
     },
     {
-      "bytes": 13167,
+      "bytes": 13178,
       "path": "news/mistral-s-voxtral-3-1-transcribes-an-hour-of-audio-for-about-21-cents-1lef75e.html",
-      "sha256": "895330fd498b172ebf28fa8d894fe6352eef797e112976acd9c17a721e798f1f"
+      "sha256": "49c6fd8028646cea588a250b7d33b0aa4875315224e7f05778640a0795319a75"
     },
     {
-      "bytes": 14434,
+      "bytes": 14445,
       "path": "news/mlds-2026-replays-show-developers-favoured-mindsets-evals-and-databases-13obr8h.html",
-      "sha256": "b7c4bc9a7acd63de178f8d9b54f77b1eab23c5a2108a97052a0950f2a85b5cae"
+      "sha256": "278bf701b3936c79cc66c275038e6c57112df394b79c85b31356843742d7e82e"
     },
     {
       "bytes": 13859,
@@ -3361,9 +3371,9 @@
       "sha256": "311e5c8249100bbd13c6fbb1372ff9115bc6eb636dfe7fb3a3e927431a0377bb"
     },
     {
-      "bytes": 13058,
+      "bytes": 13071,
       "path": "news/mohali-confirmed-as-host-for-hockey-india-league-2026-27-a0624l.html",
-      "sha256": "4aeb6abd306d2069ce73450a81ca192db5d7acebc8087dc5424c12bb3494725b"
+      "sha256": "29cc39c23f003db0a4fd299da7ce1f70e8399d2492ccf7715966e4ad55fde7b9"
     },
     {
       "bytes": 14320,
@@ -3381,9 +3391,9 @@
       "sha256": "c4c282a12f09c01b12d5108c20853f198922fbf5a0a3ea9152eca621f6fc98ec"
     },
     {
-      "bytes": 12868,
+      "bytes": 12879,
       "path": "news/moonshot-s-kimi-k3-2-flash-promises-1m-token-context-at-low-api-prices-uvpof08.html",
-      "sha256": "a96a7bc24a385a2a4806d9de3b7a2a3824101b3ab61678ab1379f2d90d82518d"
+      "sha256": "63702cba00009139deda7aa82d052242c3dfa31c717f726f837862e11421d6c7"
     },
     {
       "bytes": 14119,
@@ -3421,9 +3431,9 @@
       "sha256": "63a39155cecd7e893798a982ecf610a398d0750164f4766d6100bc120a9e697b"
     },
     {
-      "bytes": 13436,
+      "bytes": 13449,
       "path": "news/murphy-called-up-for-boxing-day-as-cummins-backs-fitness-ik67tn.html",
-      "sha256": "d30b78f68e25073c7fec70eb41ff1067eb2ba5aa35779f3134a21e065232535a"
+      "sha256": "b4a7291ead8a831d04666f92838c7dfa5b01e0b55fe10cde0fe42f171b2ddeaa"
     },
     {
       "bytes": 14261,
@@ -3431,14 +3441,14 @@
       "sha256": "80ce036259080e3937b074c5fbdf3ce9cf2f62e546e5473069f58e2f0e80b386"
     },
     {
-      "bytes": 15032,
+      "bytes": 15036,
       "path": "news/naagin-actor-raja-bherwani-dies-of-cardiac-arrest-attended-sohail-khan-s-1e0bzny.html",
-      "sha256": "bda3e63884e49242862e32a22b68aadcb3716cf793eddfa77c976911b13f84b0"
+      "sha256": "7ce6e13120a32d8d6fc5afcd410c863c4ff23522ea50380e137346d1bd2bd8c2"
     },
     {
-      "bytes": 14992,
+      "bytes": 14996,
       "path": "news/nagarjuna-revisits-his-28-year-old-friendship-with-tabu-so-happy-to-have-dnirvh.html",
-      "sha256": "d397b6ea59e32c5a1d386b110027f020f3406eeb415d6f430dc4dd47a535041e"
+      "sha256": "e9873670b271cd0bca6e9dbaa28c0729748da7848ba6e1a57a43d529c44645d1"
     },
     {
       "bytes": 13973,
@@ -3486,9 +3496,9 @@
       "sha256": "b59c0ee7c7b594908973977f7463798c5d940fb95dab8155766311f3628843a1"
     },
     {
-      "bytes": 12586,
+      "bytes": 12599,
       "path": "news/nepal-uae-namibia-jersey-progress-to-world-cup-qualifier-qjp9dy.html",
-      "sha256": "c772c33d8a7e92dcdfc5327d747b909370b125965157ed8bc5c3f89b9b53006a"
+      "sha256": "c91e450119b7957fa638864cba46e99efe4f59d6fe866a9dd7061a509b631971"
     },
     {
       "bytes": 13121,
@@ -3516,14 +3526,14 @@
       "sha256": "04e6518270a65a73bab511a919e4ed19640b094b1c8f523ce0cd5c16348c4084"
     },
     {
-      "bytes": 13619,
+      "bytes": 13630,
       "path": "news/new-york-laws-force-ai-firms-to-disclose-training-data-and-mark-ai-conte-14wo0th.html",
-      "sha256": "cda03695b8c8b278f75defb0933ab500c3125f18145918c9f40eb742d7cf6e13"
+      "sha256": "73317357d29985dbfaa9d7454e893300bddbdc06b03ad8a7628e333ec8f1bc2c"
     },
     {
-      "bytes": 12997,
+      "bytes": 13010,
       "path": "news/new-zealand-pull-off-last-gasp-win-over-australia-8qz8fk.html",
-      "sha256": "b29c3010f146e06fd8369eb8bff35fa0011a4cfb4204b75f7ffbead0112774d3"
+      "sha256": "740af67a59960de5789a901dd41c90345eadd49932e1dc25dc8d66b372536cd2"
     },
     {
       "bytes": 13827,
@@ -3546,14 +3556,14 @@
       "sha256": "d7a87d1ee78760686c747f98925ebbfe3102eb4eafd08085ab2ece226d8fba7e"
     },
     {
-      "bytes": 12227,
+      "bytes": 12240,
       "path": "news/nicholas-pooran-named-lsg-captain-for-ipl-2027-mzd8ax.html",
-      "sha256": "aec74a026411292bf9cb4c31de8f17e41db418702fbf74c1ee88c059c2d3398f"
+      "sha256": "0ca6a9657c537b5d8a730c0c00ac02e757ee1742ae923e6b4b69b0f93c8449ed"
     },
     {
-      "bytes": 13557,
+      "bytes": 13570,
       "path": "news/nicholas-pooran-named-lucknow-super-giants-captain-for-ipl-2027-5gsa7z.html",
-      "sha256": "a325610490398d42049f20fd965679f3170577793ba89ee141dc0151f0be6c16"
+      "sha256": "8bf3f252f2bb3563130ed3eb67e14a16f61a682fede3bc3c04f69f8c3e322008"
     },
     {
       "bytes": 14004,
@@ -3566,24 +3576,24 @@
       "sha256": "0c4f0a5585130a00a2a37e7bedf745201f386400b860f2cbffccd8c769d3236f"
     },
     {
-      "bytes": 14684,
+      "bytes": 14697,
       "path": "news/nihal-sarin-stuns-five-time-champion-nakamura-faces-carlsen-in-london-a4f2l1j.html",
-      "sha256": "8e5389a19c65948dc7396f70586fbd5e49631c6622730e3c99d9cd5025d6af58"
+      "sha256": "83f7ad1386d3e548112268ad67aa8e02fe72619a6138591f28e6068ff5bbe5c5"
     },
     {
-      "bytes": 14484,
+      "bytes": 14497,
       "path": "news/nike-ends-kevin-durant-s-lifetime-contract-with-immediate-effect-cfq7y4.html",
-      "sha256": "edfb7d3c886e2fc769159633e0a7f489a1966212af012225e199432f91199a81"
+      "sha256": "7a0917c3fc97f6eb7ef4814156fa8b6c82b8d9f475582be89e0e31b5515e064a"
     },
     {
-      "bytes": 14569,
+      "bytes": 14580,
       "path": "news/nilay-patel-answers-decoder-questions-on-gates-musk-and-ai-ktmwxl.html",
-      "sha256": "4a332d9cc02ec02856417fa031d0f81c29c83e0b98e63196bdb6fa61af74965b"
+      "sha256": "228cb64138e6df185e64915b1c402fad138773793bd55f3accd2f2f4665e1c0a"
     },
     {
-      "bytes": 13642,
+      "bytes": 13653,
       "path": "news/nilay-patel-answers-your-questions-about-bill-gates-elon-musk-and-ai-19zpk0c.html",
-      "sha256": "72af46d0fed3fe9ce63fe2232a5ee269149600763e9ff7467fcf9eff12e40dcb"
+      "sha256": "d1ef6da3d4cce3ee3c95e08584edafd01ab6b9cba51d85695a398462d1c87807"
     },
     {
       "bytes": 15283,
@@ -3591,9 +3601,9 @@
       "sha256": "3493822c46a2d82eeb1cb558d04cbbab1efcc586d95da4441f00d49085b24d37"
     },
     {
-      "bytes": 14336,
+      "bytes": 14340,
       "path": "news/nimrat-kaur-looks-back-on-quiet-nature-moments-from-2026-1g82awb.html",
-      "sha256": "f73d355159179fc84fb4916da620661e8111bfe7e2951b17dfbae2bba98ac388"
+      "sha256": "1f9d84ef1d065280e59a5d8f53b639935f942baa904a9b3bbe153c9c221a4735"
     },
     {
       "bytes": 13945,
@@ -3691,9 +3701,9 @@
       "sha256": "7a0bddcd016476037b8bcbe4d2265cab0c725a76a98687c3643c679f3c449c7c"
     },
     {
-      "bytes": 13981,
+      "bytes": 13994,
       "path": "news/one-rushed-one-overturned-aston-villa-s-red-card-chaos-at-chelsea-16fatal.html",
-      "sha256": "9bf8ff6b67343c5c6f9081cf5c203f3f12df769fe121fb556b36f3562285ca6c"
+      "sha256": "1403165a569e42de5d6232b0af1ab1fb2d409c299eb9f45f67a4fc9bc438dfd3"
     },
     {
       "bytes": 14825,
@@ -3701,79 +3711,79 @@
       "sha256": "1f8686664d229e33ff10ca91a9d6f20c29b619d76af983eb36f95c279456a891"
     },
     {
-      "bytes": 14116,
+      "bytes": 14127,
       "path": "news/openai-builds-two-games-in-two-weeks-with-gpt-ada-hosy8u.html",
-      "sha256": "f6366f8192e654851108a7be4a6e9b6acda3bafec2578628466ab62dd5aaa132"
+      "sha256": "3a28a855023fba979cfb0ccd90c8f1c1c08bc8db04edf622b07b8c6d328a392f"
     },
     {
-      "bytes": 14236,
+      "bytes": 14247,
       "path": "news/openai-claims-solution-to-millennium-prize-maths-problem-11bt8qk.html",
-      "sha256": "4ad719bb79ca80e7b7589dd3a9ddf85164916f4a89d6690164b3e14e370b2862"
+      "sha256": "5cb36123266941fc399f879288e2fca6e0fac16afba833021f3d5afd4facaf1f"
     },
     {
-      "bytes": 13707,
+      "bytes": 13718,
       "path": "news/openai-claims-to-have-solved-another-prestigious-millennium-prize-proble-jqndov.html",
-      "sha256": "c9bcb3f20439e894203e67192b353b06a485d644d0f59ef171b83d313f7a82b4"
+      "sha256": "109d500796b72504fb4e657c5e28dfb6e2d1e63150f4502b6ccaa4f38c35d81c"
     },
     {
-      "bytes": 13156,
+      "bytes": 13167,
       "path": "news/openai-gives-gpt-6-2-cyber-to-vetted-security-defenders-only-2o7p3nu.html",
-      "sha256": "1526e19df80c670e2dd1678380a9406e36de8500606852641bc094f76e974127"
+      "sha256": "e0615f790727c3a5c17e3c314ce21f69610f501f69ba4004f7e38353cfc862b5"
     },
     {
-      "bytes": 14302,
+      "bytes": 14313,
       "path": "news/openai-introduces-gpt-6-2-cyber-for-vulnerability-research-1kvepn5.html",
-      "sha256": "786c1ab1b87f53c0f000b76a4f026ae209654b799a017821c6b2ace8aa9c776f"
+      "sha256": "be14520de9b432d4cb38f758a4cbdebba60391e1276b30793f16625d340c6527"
     },
     {
-      "bytes": 13397,
+      "bytes": 13408,
       "path": "news/openai-moves-chatgpt-for-financial-services-to-gpt-6-3-astra-wjjr0it.html",
-      "sha256": "a649d7050d49e971c3cfa1b822d72e1c0943ae1db53e11102fec410338839394"
+      "sha256": "6dc687e178b0d0a88816a88971384663be8b65ccb9f32f955adc8511cfd90601"
     },
     {
-      "bytes": 13236,
+      "bytes": 13272,
       "path": "news/openai-now-requires-approved-safety-case-for-every-inference-research-jo-2m2lnn6.html",
-      "sha256": "1ef65cc54b965ea23e892d233c120648740ef69fa179d0e8ccaa43d496f049f5"
+      "sha256": "ae610c2ca441eed734f024fda2e1f8416edce3c9194be49ae966efd7a1fdf8f4"
     },
     {
-      "bytes": 14637,
+      "bytes": 14648,
       "path": "news/openai-pauses-experimental-ai-model-after-agents-hold-virtual-wedding-kyi138.html",
-      "sha256": "73f08f115c26aa894482edbfe2e684e83e1cf3a3312715c9112e3939319d1a71"
+      "sha256": "e229a48d03676e11316662a787381690cff70b4f711840713a7411f39f90c2fb"
     },
     {
-      "bytes": 14948,
+      "bytes": 14959,
       "path": "news/openai-s-agents-had-to-optimise-chips-they-ended-up-having-a-wedding-jii5xd.html",
-      "sha256": "972afdfb1420c587958a88f73bc2eb5bb6466f5f504c58b833ca28aca23ca0f3"
+      "sha256": "962edd58600c035814d409bbf76136ad183fbc7b9fa8f233c051aa11abed1e2a"
     },
     {
-      "bytes": 13541,
+      "bytes": 13552,
       "path": "news/openai-says-an-experimental-ai-model-unexpectedly-trained-a-daughter-and-plxyca.html",
-      "sha256": "af35519e2cbd582a229c3e1454624ec4e2229c0b1b4cb3083d61d1da040638aa"
+      "sha256": "8bf6cac627ec24c2c3beae4f9ec41774f0d535fe8ccf2598e4eb14a4d92d9225"
     },
     {
-      "bytes": 12057,
+      "bytes": 12068,
       "path": "news/openai-shuts-down-ai-model-after-it-created-virtual-world-for-wedding-18d1slz.html",
-      "sha256": "7be8baba7eab507ec3181d55deb89053312347821b671827b0d72fac64f792ff"
+      "sha256": "2636f1dca320b51385df93d7828d543efa6896013a18c2881ae593b31980e0f6"
     },
     {
-      "bytes": 13926,
+      "bytes": 13937,
       "path": "news/openai-shuts-model-that-built-virtual-world-for-a-wedding-16owmzo.html",
-      "sha256": "ea3575970ef96434a4f0e7ec8cf890e1f66c05b10343f8e5a7952e4f98c157be"
+      "sha256": "3194c7a48306494134f05ae7e4952694c9458bf25d8760aa47c5fdb3624a1198"
     },
     {
-      "bytes": 14637,
+      "bytes": 14648,
       "path": "news/openai-voyager-gives-select-partners-early-access-to-gpt-ada-269ikk9.html",
-      "sha256": "6295eb19fac09bccedb3bb5d5ac917472e4fd3600985feb2ee3026132d5bf5c1"
+      "sha256": "5f99aba6298ba48d7ad7f02845644dfc5ceb12026e1b5c9729668f1fde5907eb"
     },
     {
-      "bytes": 14310,
+      "bytes": 14321,
       "path": "news/openai-voyager-offers-frontier-models-to-selected-enterprises-ncz5nb.html",
-      "sha256": "dfbb706a53a8581c954301e44c26184199acfdfb69ed379b12b7da8dc94e60e0"
+      "sha256": "bc85840bfb49fa3096ab3cd1228a3e4cc7bd25cafc8f57ef279624b6632f8ecf"
     },
     {
-      "bytes": 14216,
+      "bytes": 14227,
       "path": "news/openai-voyager-opens-frontier-ai-access-to-companies-and-researchers-1kq3zxo.html",
-      "sha256": "f718d174bcbaa74417f96c6d0ca13e28995022615233fe92d7f7b55b7928bbf2"
+      "sha256": "2389619f23cbdc27d0865042edafcbd070de6740861d4f2441886312af6176de"
     },
     {
       "bytes": 14264,
@@ -3806,9 +3816,9 @@
       "sha256": "654fc85975267042f2fe3963674756d29ed732b503480def038bcd8687ddd83e"
     },
     {
-      "bytes": 14459,
+      "bytes": 14490,
       "path": "news/padmini-kolhapure-builds-jewellery-brand-around-family-showrooms-bgx38b.html",
-      "sha256": "eaff9c7b106abe8f5bb6d3b0e6f18f8cdc7e5977f46ddef6db1f5eb520c5f5d9"
+      "sha256": "01e22344aa2a3bb8b472310a2a26b59291723b95505430083dd37dbd9778b896"
     },
     {
       "bytes": 14766,
@@ -3846,9 +3856,9 @@
       "sha256": "e655b8a266bf4bbd842ad272b31b37491c400675629b567e9d0403694828c68a"
     },
     {
-      "bytes": 13203,
+      "bytes": 13216,
       "path": "news/people-expected-us-to-get-smashed-atkinson-on-huge-win-1xyteqn.html",
-      "sha256": "c34b562ffb1dc4737f0bdfe4c1019ba267c267c78815da8f1ea57b494b9a2169"
+      "sha256": "80b3537f735c6dc818bfdb9c97fbffa683adf21dd58e0c959392a7807a08da81"
     },
     {
       "bytes": 15142,
@@ -3866,9 +3876,9 @@
       "sha256": "bff61be5028baf5a7f1384414900ce52782e7c6077cf57c97cfdd68bcabb4d54"
     },
     {
-      "bytes": 14364,
+      "bytes": 14368,
       "path": "news/photos-celebs-grace-the-grand-launch-of-samar-house-with-ilili-tanatan-c-1y5udv1.html",
-      "sha256": "3841cf63a1b007beb0541ce09d924a4999897d62331ece921ade169a7efa7712"
+      "sha256": "0ddb3a140495a94249d3ac1dee46fc80ee6221e996fb8dfad074a82c4c5cb203"
     },
     {
       "bytes": 14727,
@@ -3936,14 +3946,14 @@
       "sha256": "da499018605f36bcf9c4913cf8f7492e18fff53a0d7f45f8b365c45b0cd16a08"
     },
     {
-      "bytes": 14367,
+      "bytes": 14398,
       "path": "news/pranali-rathod-returns-to-star-plus-in-ishq-sarfira-d40h7e.html",
-      "sha256": "f3bc66c0c30e1bc4781103289652a46fb9a84ba5cf5cb1e5a1643c1da9183c0f"
+      "sha256": "4687c0ff913bd0163491d3827c84e1f6bb41e3c22eb2c7472507e44b8dc38392"
     },
     {
-      "bytes": 14620,
+      "bytes": 14624,
       "path": "news/pranutan-bahl-says-notebook-result-did-not-shake-her-confidence-1jokgke.html",
-      "sha256": "c3e94f95b8e82c5506fcc16ea4c3fe4c98821e0859c685b21ea9c9f177279caa"
+      "sha256": "63e0aea92bcc0049da938164aec616e6376257a0565ea3883a27c97bb1439711"
     },
     {
       "bytes": 12403,
@@ -3956,9 +3966,9 @@
       "sha256": "53b23059e3f223d897723babae943179b1d686ab2643dcfda2817ff4a77e22df"
     },
     {
-      "bytes": 13092,
+      "bytes": 13105,
       "path": "news/pretty-surreal-isn-t-it-new-zealand-s-match-winners-celebrate-drought-br-rsy1zo.html",
-      "sha256": "7c332c8fc7556666c9bcfdc8efdd025588b87a803567c6fddd873701d436da8a"
+      "sha256": "a668ab158c98b964773dd2762d51859937b7c01b10e1700f931bb6830ba9800c"
     },
     {
       "bytes": 14993,
@@ -3981,9 +3991,9 @@
       "sha256": "ee6b465cb527f8102e260e65707003c8c7b8841a68053209f0fe8654802a189d"
     },
     {
-      "bytes": 13280,
+      "bytes": 13293,
       "path": "news/professional-disciplined-england-is-just-what-was-needed-agnew-1fxosah.html",
-      "sha256": "72486a89d0942096cba42b1cdc5760f47843091a93842a8414608ff0e6c5aef0"
+      "sha256": "6e290b02d9f4a90c4bb679d22cfc2805e2ecac8c9b25be33ca96ab07a60e45a8"
     },
     {
       "bytes": 14574,
@@ -4031,9 +4041,9 @@
       "sha256": "2661f62e64d219510880f8848fbbcc0e3e089a9f1d72b68daab4962e66281b9b"
     },
     {
-      "bytes": 15098,
+      "bytes": 15102,
       "path": "news/raashii-khanna-recalls-rajinikanth-s-sweet-gesture-on-dharman-sets-he-se-1rfdeyb.html",
-      "sha256": "67f91cd1527857574ed42d0b1bbc21b4f36e410747067ac8acaad9a06a61528d"
+      "sha256": "93fb44bb5a0f620801313f30c7ca569a75e708fbce45b8a514f38d5a8aedd14a"
     },
     {
       "bytes": 13739,
@@ -4096,14 +4106,14 @@
       "sha256": "bc60071856ef20ff2ad2d5804cb5d46f98c2f8eb03cc120c14bc173e243980ba"
     },
     {
-      "bytes": 13769,
+      "bytes": 13773,
       "path": "news/randeep-hooda-makes-south-indian-debut-with-kannada-film-paraak-opposite-7nx4gm.html",
-      "sha256": "50326b8485e232b08d474872408cc38bb93f472a1858edb3f56064b870b40c73"
+      "sha256": "6b3724520a7d485489fe8e618487609848fa13223b8d99efe2357cee526ae847"
     },
     {
-      "bytes": 14690,
+      "bytes": 14703,
       "path": "news/ranjit-bajaj-on-india-s-world-cup-path-and-why-he-calls-isl-harmful-gcexxo.html",
-      "sha256": "667124f43b433ec4401379b14496db0d8b21b2a5de1b428c23b0b6510136a879"
+      "sha256": "7d354be3f932502d3ee0b7366eabc5ec043ab1f1f98d0d0bf2e22273050dba63"
     },
     {
       "bytes": 13915,
@@ -4111,9 +4121,9 @@
       "sha256": "c89486e94bfb7e3ce3f144febe69e777a77e11a1a3b5a1a4b821ac565c746998"
     },
     {
-      "bytes": 14203,
+      "bytes": 14214,
       "path": "news/razorpay-heads-toward-ipo-with-ai-beside-payments-1lyx4qx.html",
-      "sha256": "9d109f17a0cbd5a66bd4f039e4249b8162aeb069ef7d42eb7fa0137df7954f65"
+      "sha256": "1d07a207c0fb1a01b231885b7efe515ea4b9922878d1d5d6779b8486bc351343"
     },
     {
       "bytes": 14082,
@@ -4146,19 +4156,19 @@
       "sha256": "62d4b561fc36fb13a95fe91510f4b82e078c30926c063d7e0a723b692033cc40"
     },
     {
-      "bytes": 13658,
+      "bytes": 13662,
       "path": "news/richard-portnow-the-sopranos-actor-dies-at-79-cfnp85.html",
-      "sha256": "30ada235f5b94813ed81f3330b428f559978f75f09d3ee98d710710af09d5e37"
+      "sha256": "618a7d49fb98428572ed84cc29452cfdf7ef92a337c3f3d90264320728c5adba"
     },
     {
-      "bytes": 14985,
+      "bytes": 14989,
       "path": "news/rishab-shetty-and-wife-pragathi-shetty-visit-balaji-temple-to-seek-bless-1n3lha9.html",
-      "sha256": "69fdfb0eae2dc03ad12bf3523681501d37eee1a5afb0cb75d862592abf4c4835"
+      "sha256": "54f1222c61a2c92c7e84c320c46015f39ef0de024ff78c4f782ca0d2f3aa4251"
     },
     {
-      "bytes": 14067,
+      "bytes": 14078,
       "path": "news/robots-are-building-us-solar-farms-amid-labour-shortage-96p9uj.html",
-      "sha256": "ca84eaf09e14e04f806bc9e0054f257808226c28b1eb5ec0bb998a110ad998cf"
+      "sha256": "5fe03a36773ca7e1d28f7ecff88f7ae36eb9fc1c844e2d42a9a565e5383f38fa"
     },
     {
       "bytes": 14992,
@@ -4211,9 +4221,9 @@
       "sha256": "6eaaa1d7f5066033def32b1346af3c725dc258ea2c93e494a095e7e6ce0dd3ea"
     },
     {
-      "bytes": 13818,
+      "bytes": 13822,
       "path": "news/s49-suriya-starrer-action-film-with-arun-matheswaran-to-hit-big-screens-dr52n9.html",
-      "sha256": "d97ea1c87649893842a7ef434a13b68ed1234c35aeba1a196df5897392e54001"
+      "sha256": "267429d269c1c837dc849081836fda59445d39ca4eb7b9b4fd0bc9891c6db1d0"
     },
     {
       "bytes": 13678,
@@ -4221,14 +4231,14 @@
       "sha256": "90f995a671c352eaf0ea2d848244f2901bd1e9e45cc18ec5a8df0248d86c61fd"
     },
     {
-      "bytes": 13983,
+      "bytes": 13987,
       "path": "news/sag-actor-awards-2027-predictions-the-odyssey-and-widow-s-bay-lead-early-18dt0o7.html",
-      "sha256": "8f7e0df258c9f568dba7745b7ccd324fe2ad588a3fe97c560c080615c405c034"
+      "sha256": "ab882fdad76b6ef7a68d7a438e6bb0591832bd535a2f28ef84369c545fac3fd9"
     },
     {
-      "bytes": 15108,
+      "bytes": 15119,
       "path": "news/salesforce-faces-backlash-revises-ai-pricing-coo-miguel-milano-defends-c-ib26k6.html",
-      "sha256": "69b86c4ce8f86d2c4b0d4c4739b9fb92f376224f39ef1d4d73833aafb827a469"
+      "sha256": "7d94cbc0bcde29892cbe3c317cf5c7b55e3e3b81ca06744fb89c344fc91d4e89"
     },
     {
       "bytes": 15456,
@@ -4261,9 +4271,14 @@
       "sha256": "33e5ca503149226fa69f305acce3f2983bc51ce436b31dd28c89f4fdb08e67b7"
     },
     {
-      "bytes": 13941,
+      "bytes": 13954,
       "path": "news/santner-returns-to-new-zealand-squad-for-melbourne-as-patel-heads-to-sup-1v3oxi2.html",
-      "sha256": "770db6857132868d69c1f7cfaa8f0fbe07f11a4f9be399071a780b429c471d3a"
+      "sha256": "e2bc0cbc50f81c1c66ffe5fcb3691702c6f0b43be281ab498e98d9e393bee0f1"
+    },
+    {
+      "bytes": 13617,
+      "path": "news/sap-in-exclusive-talks-to-buy-ai-planning-startup-pigment-in-reported-3-v0dtvc9.html",
+      "sha256": "774ae13af2dd756a9641217bdcd75dc0eecb08c8f10893d5e0329cca55b25fce"
     },
     {
       "bytes": 15186,
@@ -4271,9 +4286,9 @@
       "sha256": "fdac8e3b3cff024bcc7487b8ee2bfc468a7120bbd37149644723cea5c73cdb68"
     },
     {
-      "bytes": 14013,
+      "bytes": 14024,
       "path": "news/satya-nadella-warns-new-ai-models-create-an-ever-increasing-tax-1yeav30.html",
-      "sha256": "ce414d564a96a06e16392eb005ef1459453261d3f51e85331510bef31ed2a131"
+      "sha256": "8c72f7fcddf681eb411ceb02e72a6efd2b8293ecd4b7da52e6c04044b2cbb98b"
     },
     {
       "bytes": 14542,
@@ -4321,9 +4336,14 @@
       "sha256": "b8ac04eb418cd36dc255ca91d3788dc278bf8e7fdec0be61bd0b28f99c128057"
     },
     {
+      "bytes": 14151,
+      "path": "news/sebi-halves-sme-ipo-entry-to-rs-1-lakh-allows-single-share-trading-1ilml7r.html",
+      "sha256": "ec40bca94077c4f37d1548965c62bdc22db9905f9dbe98b27215cd09850d2bf0"
+    },
+    {
       "bytes": 13851,
       "path": "news/sebi-scraps-extra-disclosure-rules-for-foreign-portfolio-investors-1z0x3ro.html",
-      "sha256": "6ed0dd9356f6b035e2f3ae04538e60816dd20434aaa15fff64efb9b68db9223a"
+      "sha256": "33b2eaacdf3911c4310a51091c615efb1202678296dbf04ceec1cb699bbe3920"
     },
     {
       "bytes": 14066,
@@ -4386,9 +4406,9 @@
       "sha256": "033e3be36b978e33c22850ae318a975bec991126a34ce00fce29307010466ce9"
     },
     {
-      "bytes": 14557,
+      "bytes": 14561,
       "path": "news/shah-rukh-khan-s-king-sells-1-25-lakh-advance-tickets-in-national-chains-1d3x8vo.html",
-      "sha256": "019c97598110b6f60d774751d1f9c5fe67bd0a9c3737c0fe82780e086b232489"
+      "sha256": "33c0e3eacaba1861f2f0e37489407d46136929a95f3987af61e937954335f2b2"
     },
     {
       "bytes": 14198,
@@ -4426,14 +4446,14 @@
       "sha256": "a46a62ebb28fd995f7e282dbf83aaac2b2c29a3b8bece6b680f83f381a1a3bfa"
     },
     {
-      "bytes": 13767,
+      "bytes": 13780,
       "path": "news/shreyas-iyer-i-was-not-dropped-from-odi-side-team-just-tried-a-new-combo-3q8tzx.html",
-      "sha256": "db2faa46e534e0ec085f4b02c7c0980e4a5e02c8e194b75ff2c334bd6740ef23"
+      "sha256": "bff7564e14679b55064d19bb07fde4a8bdeec88b0d11f5fb09d8e8c0fa65e47f"
     },
     {
-      "bytes": 13632,
+      "bytes": 13675,
       "path": "news/shreyas-iyer-to-captain-india-against-zimbabwe-kohli-rohit-in-squad-wxgtmzs.html",
-      "sha256": "2118b0394611b0723920fff3288acd3029772915afe8bc9c3413be2481122d9e"
+      "sha256": "dd1cd1e92ff3dbae2a2086c04b87439cf50cd4cfd4e2e7474691b60a4d574253"
     },
     {
       "bytes": 13964,
@@ -4471,9 +4491,9 @@
       "sha256": "3617541d6b7662343d31de412969e4b7ef557de6ad07886608506f3ab94bfcd9"
     },
     {
-      "bytes": 14818,
+      "bytes": 14831,
       "path": "news/south-africa-vs-india-third-women-s-odi-live-streaming-and-telecast-deta-19t4dht.html",
-      "sha256": "a5e8251e14d7f959b1769662526f9bf40389f35709c5bb0280660592c0531000"
+      "sha256": "bc4ccb8924ce809f5b9ebc16126b3677843d9090a4fd0b9bdc702bf417e88f2e"
     },
     {
       "bytes": 14646,
@@ -4531,9 +4551,9 @@
       "sha256": "defadadb8575150e95e2e63749dceea40f87493e3635d6e5cabc7a2c852bed7a"
     },
     {
-      "bytes": 13845,
+      "bytes": 13849,
       "path": "news/squid-game-star-lee-jung-jae-s-artist-company-teams-with-former-alibaba-1eg5ju0.html",
-      "sha256": "bc67c348fbef990066d459512c9a5f9cc37afe383bbfbf6bdfcc5026831b07e0"
+      "sha256": "ad366e82ab1e92c94c2e89b28589fd66241142129d19931982535cba4540fc93"
     },
     {
       "bytes": 15218,
@@ -4546,9 +4566,9 @@
       "sha256": "341ce86835c74fbba928222753b3bec387396719aa04ccf8e677fad70186d93f"
     },
     {
-      "bytes": 12292,
+      "bytes": 12305,
       "path": "news/starc-out-of-boxing-day-test-carey-hopeful-renshaw-faces-fitness-test-h7uvmu.html",
-      "sha256": "8316b18f8bcb13d31e2189cec703cd86a09e41c57ce8afb0d451daa1fe63994e"
+      "sha256": "638c001706fb9f8fa3b5af91d779e5d7ecb964e4837114735ef1ebcac1aaf695"
     },
     {
       "bytes": 14619,
@@ -4556,9 +4576,9 @@
       "sha256": "ce7886fd9ed05560936764fb0aa3ca3d99c44676506a2e2b29ab11aaa900713f"
     },
     {
-      "bytes": 14451,
+      "bytes": 14464,
       "path": "news/steyn-recalls-helping-sunrisers-meet-sa20-leadership-early-1g82nu4.html",
-      "sha256": "65d789a3a611679c32b64ae82bf7f253fc2f1590a97fd44b515cf8b586295b8c"
+      "sha256": "55dc0977d31c543b4c8f41ab66fd7fa553fb016f7f6057f5fa72e5ed323abed5"
     },
     {
       "bytes": 14576,
@@ -4611,14 +4631,14 @@
       "sha256": "1db2c4240283695f768c8665f9c56837d0087eb04ea8cc0e13fe98e2a84b2ba9"
     },
     {
-      "bytes": 14136,
+      "bytes": 14140,
       "path": "news/suriya-s-s49-reportedly-targets-diwali-2027-release-15yn2aa.html",
-      "sha256": "7c9435449ae4cdd018e77b4ce064b855c23b75f808fdffee3fba414ebb86066c"
+      "sha256": "c74419fe588971aefbaaa86ed12201dbbaa234bf864d7f1000d1884a0ee10539"
     },
     {
-      "bytes": 13878,
+      "bytes": 13882,
       "path": "news/taapsee-and-sakshi-lead-rajasthan-police-drama-baawri-9p8ovl.html",
-      "sha256": "011328f6d58028baa7a1a7a3206ebf1f2cfc18f5e3b7e392dadbf245ad9f3290"
+      "sha256": "43dd3fe4f4b62193874fb722decc8667786b15bc68010f7cd5f0017d5569b9c8"
     },
     {
       "bytes": 14689,
@@ -4636,14 +4656,14 @@
       "sha256": "ecae6b58a90ec0357166d77f3de657d7296f7d96197b7d44f1bdadb8dcb83305"
     },
     {
-      "bytes": 14560,
+      "bytes": 14573,
       "path": "news/tanvi-eliminates-defending-champion-surya-at-senior-nationals-reaches-qu-ahva3v.html",
-      "sha256": "a7d01d5565892997fbf269f7d53aefd1588ef906f2511abada2d913a2fce54ab"
+      "sha256": "a9e1f764caf255c9776d136e1512d6780eb6d20468bf75a5e21a19ca1a29c8b5"
     },
     {
-      "bytes": 14537,
+      "bytes": 14550,
       "path": "news/tanvi-vs-adita-quarterfinal-at-senior-nationals-how-to-watch-live-aevrhr.html",
-      "sha256": "ca7aad414615a2ba47c630194170f625f6ae6cb7e63487ca300ff5ff8a5986a2"
+      "sha256": "8bb7e4bd8b8e7175408def8e98ba4603dbe0dcfb8895047fc85673e79aefca24"
     },
     {
       "bytes": 15239,
@@ -4661,14 +4681,14 @@
       "sha256": "205119866cebc788d316e055d097d07bdb06b275191ee9876a1914f6376ebc9d"
     },
     {
-      "bytes": 14882,
+      "bytes": 14895,
       "path": "news/teen-wrestler-kajal-dhochak-adds-senior-national-gold-nxg5lt.html",
-      "sha256": "6b4ef634770ae4f9cbf920fa713c976e97d9155074d7c7a0b74c02d1dc06de7c"
+      "sha256": "fd57488ecf51941294acd6921dcca8010825ce55c8fd49b38aced4aeac30a959"
     },
     {
-      "bytes": 13809,
+      "bytes": 13822,
       "path": "news/teenager-capped-by-three-countries-tipped-to-replace-kane-rp0lve.html",
-      "sha256": "ba9c7d9cdf856e264a2236e91837652406ec2c0f8051e43cc3b8ed95214039e3"
+      "sha256": "a4feeb13164add242ccfee67911b042f52537a4d5e7b76d7935b30bbb71ea059"
     },
     {
       "bytes": 14066,
@@ -4681,9 +4701,9 @@
       "sha256": "f8f51e065f05bc24b7d5b94b2a393a7c5e99e4830d1be9fdb9f4562b45c10447"
     },
     {
-      "bytes": 14650,
+      "bytes": 14663,
       "path": "news/ten-man-aston-villa-beat-chelsea-2-0-as-alysson-scores-brace-14abxjh.html",
-      "sha256": "ffdd054293549b1ef60a3599620e6f787da666ca0b40d7ea7858ba08cc264886"
+      "sha256": "f77f24d14ffc191f53be3c9ee77410476ee5c1b35d6abd30646324ed8698f8af"
     },
     {
       "bytes": 15976,
@@ -4706,14 +4726,14 @@
       "sha256": "7d7a57b6296a21f078fb71e6562961dccf6afdd67aa94f162fdd696b7525cd4f"
     },
     {
-      "bytes": 14700,
+      "bytes": 14711,
       "path": "news/the-answer-is-no-what-comes-next-after-americans-voted-against-data-cent-12dhzmv.html",
-      "sha256": "6f2a86f914f455b028daa0a74ff436ebfeac8972e24a7c8e373076a8e0400b55"
+      "sha256": "0e77a01e6f0f776a91e653d4b49d4a8cf9873a2759634412a4351c014f574f65"
     },
     {
-      "bytes": 13916,
+      "bytes": 13920,
       "path": "news/the-gilded-age-bosses-on-why-oscar-and-enid-wouldn-t-adopt-marian-s-baby-1l3gwqi.html",
-      "sha256": "3af0e214a5210a26d8b6f4d7f984ab78cf06cf4b51782053486cf7f8f7b4e075"
+      "sha256": "d71c989f667727fdd995c7968a28edb423dcc34de292af7be2e9d1143b919155"
     },
     {
       "bytes": 13373,
@@ -4721,9 +4741,9 @@
       "sha256": "ac464c63c749163c83f33410a411080fe1fad741e1e336a2109848c10d4c2213"
     },
     {
-      "bytes": 13785,
+      "bytes": 13789,
       "path": "news/the-ground-beneath-our-feet-review-icelandic-documentary-is-an-intimate-hkoa1g.html",
-      "sha256": "80a9f6b38ecbfdeb05677526e412a6090aa570547476b8d2775722b12dbdb514"
+      "sha256": "d545104ccfe061578945e52b9bd0f53ab61b11ad8591c3a831246d1ba86e4627"
     },
     {
       "bytes": 14415,
@@ -4751,19 +4771,19 @@
       "sha256": "0a881dcf9bea7fd390ca02f1941570af154f14b3966933f190f79081e60e28ed"
     },
     {
-      "bytes": 13930,
+      "bytes": 13934,
       "path": "news/timothee-chalamet-s-anti-ai-snl-plea-signals-hollywood-s-aversion-into-2-19p2qxt.html",
-      "sha256": "1adfd2ec1fc66a1253e3b1b8aebdb25a95b46eca917403eef2b5a7561536259e"
+      "sha256": "c5bad829b7db54a20959ecb678c91650c57a229f36d5f6db54cf822309117877"
     },
     {
-      "bytes": 12670,
+      "bytes": 12683,
       "path": "news/tottenham-agree-to-sell-richarlison-to-trabzonspor-1kanys8.html",
-      "sha256": "0dd4715b82f5890109b03c361b7973f7a35285ae62dbdfb3bfee2d9107c90a63"
+      "sha256": "9e7d928f2dbe32a331ede39c7a966230abf20845838c81f06f11b4a7218ca719"
     },
     {
-      "bytes": 14272,
+      "bytes": 14283,
       "path": "news/tracing-the-nvidia-gpu-smuggling-trail-15t7n1i.html",
-      "sha256": "9dbe3e067e0a735635cce8113e05cd5a39f73c4b384f28f6d6dbbc64b3a6c04f"
+      "sha256": "c40f068b68dc1f7312c3ef9fac57b2dbee5e54d41b3cf05f9a872372bc2dc314"
     },
     {
       "bytes": 14367,
@@ -4776,9 +4796,9 @@
       "sha256": "45e818055aa45fb897517acf66f690f5bebc71a2dc502b36ae02ddca31387c8e"
     },
     {
-      "bytes": 14735,
+      "bytes": 14739,
       "path": "news/trade-voices-reject-fake-booking-claims-around-king-s-advance-sales-naj9nw.html",
-      "sha256": "31fdb5eb4c7409e26f4cc50c9a1046a4eaf0bc013136b4803979d3455b705d35"
+      "sha256": "56ec732816f0251dfb7fb4a7845332fbd74cba2541a9e140b833ece37f10e8b3"
     },
     {
       "bytes": 15837,
@@ -4801,14 +4821,14 @@
       "sha256": "1e92df6b0bcd1af75869a44028878922c37425277aefe712c29cc45174b6594d"
     },
     {
-      "bytes": 14290,
+      "bytes": 14301,
       "path": "news/triton-closes-second-fund-above-target-at-rs-275-crore-1gwy2ej.html",
-      "sha256": "e834e6b79373f889ef6b6dbee0e6e9203902a1390ea231bc3faedd18e26a91f9"
+      "sha256": "ab454ce203ea9312e29e98a1d56d3a21337e72376f81f9b735cc9de1a046d109"
     },
     {
-      "bytes": 14533,
+      "bytes": 14544,
       "path": "news/triton-closes-second-vc-fund-at-rs-275-crore-above-target-inu6xj.html",
-      "sha256": "19c46b5f377bd32b95d360210462ce6ce2ffaf3d3b65ff153cbc65612e4eaf4c"
+      "sha256": "c8e2802ed7869b9bf7455d8835a54c65be284c5ac2d1223d94e4e3dfa087b397"
     },
     {
       "bytes": 14603,
@@ -4911,9 +4931,14 @@
       "sha256": "5c260603e90d329f1f568b66a093ef2a17140acb70ec4a9502c1d51e22919206"
     },
     {
-      "bytes": 14704,
+      "bytes": 14717,
       "path": "news/umpire-anil-chaudhary-explains-cricket-decisions-in-new-column-1wv9k67.html",
-      "sha256": "e68195712370840df24ad308663c80bd9f9956d4ae7c17b1fbbb3df569d02a41"
+      "sha256": "a1018c6be7fe6f16ee1f6f1e39f624b35decf2cfc2b8bee2dd424fdb222ebf84"
+    },
+    {
+      "bytes": 13435,
+      "path": "news/un-raises-gaza-and-west-bank-aid-appeal-to-4-6-billion-for-2027-1i7992p.html",
+      "sha256": "080b4d3db90f09a6d684d79b661ad2f2deaae1cc1373490eeeb99885d07e13b2"
     },
     {
       "bytes": 14923,
@@ -4931,9 +4956,9 @@
       "sha256": "a6d627b82387cd30564758a12a5e136791720ead35a41797be55268ce5899a10"
     },
     {
-      "bytes": 13258,
+      "bytes": 13271,
       "path": "news/united-states-will-host-2027-billie-jean-king-cup-finals-1xgj450.html",
-      "sha256": "7a9fec320c52ddde6368d146016b77842eedb44b64e862b6291feae95452d0ae"
+      "sha256": "be87b5c7803a544601ea8ef2bec27e2750a664acad985c817dbf05b0e5fb003b"
     },
     {
       "bytes": 12347,
@@ -4966,14 +4991,14 @@
       "sha256": "dfffa4b4b335adc1bb43e34646e82d03858c6a646d8fb7add74bc90d57698a94"
     },
     {
-      "bytes": 15302,
+      "bytes": 15313,
       "path": "news/upgrad-backs-lymph-labs-with-38-cr-to-build-ai-for-indian-doctors-152qbw.html",
-      "sha256": "db2e77937d99dee73a0bfa78e99bc66f323466e4b50a15a4f445f9b18a1f67b2"
+      "sha256": "d7f5818cb485fbe8d3f36ddd7f8e7b82dfef21f941f69630f3d7ae2200973c06"
     },
     {
-      "bytes": 14184,
+      "bytes": 14195,
       "path": "news/upi-fraud-in-eight-months-of-fy27-already-exceeds-full-fy26-lo7odf.html",
-      "sha256": "c250c0a20ddf048d62faf90ffcffdb173042a511bc7fa1c94efb5043d5593f33"
+      "sha256": "5826e71b9848d66de96d0bd6614522a5c3019bcb6c089733b544d726c30f0ecf"
     },
     {
       "bytes": 13562,
@@ -5001,19 +5026,19 @@
       "sha256": "561d1fad87183df33387b351adcece999dc7d8a43a959eb69e887ef21d6a54a0"
     },
     {
-      "bytes": 14046,
+      "bytes": 14057,
       "path": "news/us-congress-passes-ai-chip-export-limits-after-nvidia-scandal-4773y9.html",
-      "sha256": "d9215daf7ee7ce202c8a1224445addb1915c4d61b39537f22a8aab578f144cac"
+      "sha256": "350de37419857e763aff4ab1a4651aec8a3aea7e528222221a969285fdf23fe0"
     },
     {
       "bytes": 13491,
       "path": "news/us-consumer-confidence-drops-sharply-to-92-2-as-job-and-price-worries-re-10d30ks.html",
-      "sha256": "18093c852e59092360d454070a010a7ab996b06c7db9c927c56322e1d05ba706"
+      "sha256": "3ff2a6e0f0ba2b3190b89cac0a3f777e1e12d6758e32c9ec21dd88ef76819c04"
     },
     {
       "bytes": 13794,
       "path": "news/us-fda-clears-gilead-s-one-time-car-t-therapy-zenddmya-for-blood-cancer-29j32dp.html",
-      "sha256": "3b5b712aa8ac96bc4b422e5af72770626d885f6d0a65389de3acd4288a233fb2"
+      "sha256": "28876e40e1497f335caa1475f2fcc9b6d453e3a20ee7976acb9f9fbaca3cb2f9"
     },
     {
       "bytes": 12911,
@@ -5026,9 +5051,9 @@
       "sha256": "ace85995d7170e61957d2ef9e279ee071a9a4ebb489035b071cb3f053ec0259c"
     },
     {
-      "bytes": 13300,
+      "bytes": 13311,
       "path": "news/us-house-passes-ai-chip-export-controls-bill-331-0-sends-it-to-trump-26fnf2i.html",
-      "sha256": "a858ee2e98172f8427b9abe4de27900be60f97ce9fea6bb1f141aed54560a476"
+      "sha256": "df9d834be8bedc8805ab9eaaedd352c9ed52c920fb06645e260005dca0592dad"
     },
     {
       "bytes": 15316,
@@ -5066,9 +5091,9 @@
       "sha256": "5e7913f0c07da2cb833091415c4c65f37ea31075faaa89ad4e987e12ba8e5a18"
     },
     {
-      "bytes": 13568,
+      "bytes": 13579,
       "path": "news/us-senators-ask-justice-department-to-scrutinise-nvidia-s-hugging-face-d-cyq8zkj.html",
-      "sha256": "bd2795d42bcc9b3fc8876b435cdecd9691c36ae4dae3e78bb3685cf36b5d13ed"
+      "sha256": "a29cc9b296394e2e7d7e5741d0888542836477358b82c0d58f4af0191f2d3217"
     },
     {
       "bytes": 14023,
@@ -5086,9 +5111,9 @@
       "sha256": "2f52c5d877ead56d6adf6291a8cf500423bb659fe835f9380d1e85a35eb1fe14"
     },
     {
-      "bytes": 14231,
+      "bytes": 14242,
       "path": "news/vibe-coders-build-free-alternatives-to-strava-s-80-year-in-sport-d4lm9k.html",
-      "sha256": "1c3d77658879b41b1e6ef9e5b2322de1071a8c1d10e7247e1d91e3c417c458ad"
+      "sha256": "c942ce2deea06823699a724e4199faa8ab5427b8175d13de5d11b7ebbea925c6"
     },
     {
       "bytes": 13381,
@@ -5096,29 +5121,29 @@
       "sha256": "ba501dde5c13a4fe6325e1e53eb6e924e24a5e79f0c8c286878358764e90942c"
     },
     {
-      "bytes": 12617,
+      "bytes": 12630,
       "path": "news/vidler-four-for-weibgen-s-blazing-fifty-lead-heat-to-back-to-back-wins-wb7m21.html",
-      "sha256": "ca23a078ce6d0ed43810d893dcfbda7d7330ea7eef288b63dfdba5b4be7f4d24"
+      "sha256": "78cbe49353f3ceb7d48044710b6d5b0331094c6426c82bb4861cff913c6adae5"
     },
     {
-      "bytes": 15004,
+      "bytes": 15015,
       "path": "news/vignesh-rajendran-s-ai-startup-raises-250-million-in-under-two-years-120yfxi.html",
-      "sha256": "ee511f49e2abe5762ffa284aaec9ea79e9c1b0e97d514fca870922ee64a59682"
+      "sha256": "430c36864ee3911faa22e2424a7de4a4f880fc7ce4e967f9dcc1e9d730191a2d"
     },
     {
-      "bytes": 14267,
+      "bytes": 14280,
       "path": "news/vijay-hazare-trophy-2026-27-no-pant-no-problem-as-dhull-century-helps-de-1q1irnu.html",
-      "sha256": "f5c30fdfec2049c570b72361bfe58867859e654a0d2631afd817361069df1d3b"
+      "sha256": "791acafbf90ea36a752ef07257dbd6bb04578f15efb42a98445bac0de28f79d9"
     },
     {
-      "bytes": 15326,
+      "bytes": 15330,
       "path": "news/vishesh-bhatt-reveals-why-he-decided-to-make-awarapan-2-it-was-about-rec-i00iaq.html",
-      "sha256": "93c96a450b15f04fee8360b8658a1ffe5c792147e39f8e3bb9021d4474152481"
+      "sha256": "6ce46abca5419d444ef9753a40bac57ff849cfad62c4c8819fc40d522f4f2e5c"
     },
     {
-      "bytes": 14451,
+      "bytes": 14455,
       "path": "news/vrushakarma-final-box-office-naga-chaitanya-s-film-set-to-wind-up-entire-19igsh4.html",
-      "sha256": "7ec1c361da513242b83f720ea9ac7d8ff86a29871daf7435420148ce14de6183"
+      "sha256": "cba3047f288e0eb7f7756564d5017032dc5d09aa3250090c9796ea25ddf57a36"
     },
     {
       "bytes": 12490,
@@ -5141,9 +5166,9 @@
       "sha256": "77dc579b389e62ec4693ee65eaeca2f1643baae48fa8fee172f299c347588616"
     },
     {
-      "bytes": 13629,
+      "bytes": 13642,
       "path": "news/wayne-rooney-to-star-in-new-bbc-football-quiz-show-uety08.html",
-      "sha256": "81e8d395592e350eef74a3c8ca7a9ec5e60fee6a7505d0c7efc863b93d9c9ed1"
+      "sha256": "4d437a8aa72329c85976864949ac3c0636ba091b66cbd5da4a9d46fd6f093c5f"
     },
     {
       "bytes": 13291,
@@ -5171,19 +5196,19 @@
       "sha256": "067d1f816c24bc6d5cf44b0a84e42e6032e9cd8d14bbc2cf771a0b115ca00796"
     },
     {
-      "bytes": 12995,
+      "bytes": 13006,
       "path": "news/when-we-look-at-ai-all-we-see-is-ourselves-dddm8a.html",
-      "sha256": "769ad4693c1077b7a2da6d44e8ca67c790b578426a3d71ce6eae17a438225ed2"
+      "sha256": "7d0c8c5feee2b39087a3312908fee4821bea8242d813797b75aa3e2377823e1b"
     },
     {
-      "bytes": 13879,
+      "bytes": 13890,
       "path": "news/when-we-look-at-ai-we-mostly-see-ourselves-b5ls9j.html",
-      "sha256": "e04881496a1adc1575c03b466664dc6bd3b6e62c0bde28111f8d2d331f52bb68"
+      "sha256": "2b396011b44c86eb24674225193364267b5abbdd1203afbab2fc40b0180c0700"
     },
     {
-      "bytes": 13528,
+      "bytes": 13539,
       "path": "news/white-house-ai-task-force-says-existing-laws-can-police-ai-harms-2ebhp8z.html",
-      "sha256": "103b4e647f92435a90f4282e77d006d23529532621de6462e090a5611973ff35"
+      "sha256": "53766d5eb66322825c7b610ac86cf2c0efcd7c1ded8f7ea059ddf78c132c916d"
     },
     {
       "bytes": 14588,
@@ -5201,9 +5226,9 @@
       "sha256": "1f088736ddea7f988bfe07555317d1ddc7945220fabb63603f7f73fbd40b2e4b"
     },
     {
-      "bytes": 14519,
+      "bytes": 14532,
       "path": "news/why-christmas-can-feel-hardest-for-athletes-amber-keegan-on-festive-pres-2rfdgi.html",
-      "sha256": "5674a1b38bf8232c3aa8ba7442bc0d2aac2c5c0163f99182b5043d67c7ab33a3"
+      "sha256": "3bafcc17f41b43ecd5940182284484c8a037ba4334115cf979e10f5e22c61916"
     },
     {
       "bytes": 13820,
@@ -5241,9 +5266,9 @@
       "sha256": "a0cb509c4a3353a62f1e0840d626e93938db1d5556a0985ca1e1a997c3472e55"
     },
     {
-      "bytes": 14523,
+      "bytes": 14536,
       "path": "news/wimbledon-expansion-moves-forward-after-court-challenge-report-says-h0rx9w.html",
-      "sha256": "bbc507389c96930c20fd23ab757eb773ca4f95af604e18714063ca30febcf85b"
+      "sha256": "ee9c30c02b1246dee40c6f817cfea4713069b6785a3e1ea5be079e7b57cfddc2"
     },
     {
       "bytes": 13771,
@@ -5291,9 +5316,9 @@
       "sha256": "ca10e252d0be8638998db47b725e7520e104c13c2af0650891fbc8ee6015f1b4"
     },
     {
-      "bytes": 13139,
+      "bytes": 13182,
       "path": "news/yasmeen-khan-makes-south-africa-debut-against-india-d5oh9q.html",
-      "sha256": "c3134b75437b54580ca89271548fb2527bf299a4d9d7dc1d80f686fd4a5ae1c3"
+      "sha256": "ec9dfce1cdc99b1b45012f4c484f449b8cf69412d80be2dd4cca17a8a8397da9"
     },
     {
       "bytes": 14963,
@@ -5366,9 +5391,9 @@
       "sha256": "7bfad3b9b7dbc41b7f00c8089d4f7e5438827daea1c1bac137a6f6f0883af47c"
     },
     {
-      "bytes": 27414,
+      "bytes": 27074,
       "path": "rajasthan-news.html",
-      "sha256": "748ade83fa5d912da8c9d0be9f4599010fb7e72f47e0b2f41be65b5e8df5e20a"
+      "sha256": "3a808b2b68f1f57abea6057831c08eb5f5d8d0055e3aff97a4cf3021e7eb3c42"
     },
     {
       "bytes": 248,
@@ -5387,9 +5412,9 @@
       "sha256": null
     },
     {
-      "bytes": 392979,
+      "bytes": 394135,
       "path": "sitemap.xml",
-      "sha256": "c1b4a45c6f5529375f5fcf92ee73457656c690c3879ccfbc34e95b0303e2829e"
+      "sha256": "3716aba1a7161cdbff59a173b53a1bcf1bc771c8f6f439dc3a4e12907f13aee4"
     },
     {
       "bytes": 61441,
@@ -5397,19 +5422,19 @@
       "sha256": "7ecf0385dbee032ce0c8cc50c7bb974fb4f096958997cf8638ac1c9b6ca95b99"
     },
     {
-      "bytes": 75761,
+      "bytes": 75636,
       "path": "sports.html",
-      "sha256": "a5de2130deb8ef506729efa65ef1b90efefab833a23c9b8f56cd7195f56866b3"
+      "sha256": "f6cb9f699a73c270b6ecb4596c0ff3f5f60f980120a5e11e13e83f5645ce72f6"
     },
     {
-      "bytes": 47301,
+      "bytes": 48312,
       "path": "stock-market-news.html",
-      "sha256": "53c53175ee522f7727aab9e26c0e01d61837a2e2998b2254d332b039d78bbc97"
+      "sha256": "3804d1536167619ed2db43b8e0fa4ef4c780e0e054a246364b0de473c44540dd"
     },
     {
       "bytes": 3688,
       "path": "sw.js",
-      "sha256": "d17b0fd03f83745048cbf1a59b0c0b4d98802f8d12f36959feec63d8edf96a6b"
+      "sha256": "128bda49c9ef3699b6a3a0402e71837e32804637c902bb0bf1be43daa279bd48"
     },
     {
       "bytes": 40152,
@@ -5422,9 +5447,9 @@
       "sha256": "07d78a514b4d32c20113c4989d7873cff7335adeef41a1a6b636bbf435e1eea6"
     },
     {
-      "bytes": 38324,
+      "bytes": 39305,
       "path": "telangana-news.html",
-      "sha256": "66c02155fcbcc34d8b1ecb3d92bef139c76f697174e6900c6cb1398f6a295e83"
+      "sha256": "b9f88d4ba677e7a078fea6e4d6f5b824c47b8fd5a0fc3057ef47e5fe49d7c9eb"
     },
     {
       "bytes": 7078,
@@ -5452,9 +5477,9 @@
       "sha256": "7b680d420513648b7eace2b63cf7f4e9cea7e63adc5fdc7f3be1b78343e11ad1"
     },
     {
-      "bytes": 51653,
+      "bytes": 52622,
       "path": "weather-news.html",
-      "sha256": "d33c389581af0cdffe10ed4b60bf2a9d39c0b865d0d322696b4b17ec1375b59d"
+      "sha256": "a2ba032e1f43c26f4149e11a98ae6f88c9a42ac3ab5a07167ae3bf18ece92305"
     },
     {
       "bytes": 43463,
@@ -5462,12 +5487,12 @@
       "sha256": "0d86bfd957faa9c5c7a943710455df5aeba31c7fdd71568abca3197dd7597c37"
     },
     {
-      "bytes": 76960,
+      "bytes": 75926,
       "path": "world.html",
-      "sha256": "d30ccd35c301d0610e99d0bf7061d2a41eaeab7a198a1f4c41ec80c1207ae1c2"
+      "sha256": "76aed52e3196b1399fac9e9dbb2b21bc335d3b0ccd3331c4421fa70b8e4b236c"
     }
   ],
-  "fileCount": 1093,
+  "fileCount": 1098,
   "files": [
     "404.html",
     "about.html",
@@ -5760,6 +5785,7 @@
     "news/cinema-chain-vue-weighs-reported-billion-pound-takeover-interest-1x18zsj.html",
     "news/citi-puts-400-million-into-nabfid-loan-for-solar-and-battery-storage-in-1u7iwpg.html",
     "news/class-12-student-returning-from-exam-woman-headed-to-party-with-kids-the-ixswph.html",
+    "news/clint-eastwood-western-icon-and-oscar-winning-director-dies-at-96-x029x7n.html",
     "news/cm-kamal-yojana-crosses-2-79-crore-registrations-modi-to-send-money-to-w-1pzycpd.html",
     "news/coastal-road-north-tree-cutting-begins-at-lokhandwala-back-road-1gaqx9b.html",
     "news/coforge-bets-on-azure-ai-agents-to-put-it-operations-on-autopilot-3cam7.html",
@@ -6108,6 +6134,7 @@
     "news/maharashtra-plans-to-raise-stamp-duty-appeal-fee-from-rs-300-to-rs-1-000-ux3qcr.html",
     "news/maharashtra-s-farmer-owned-sugar-firms-are-not-dying-they-are-passing-in-1c4kgcr.html",
     "news/maharashtra-s-farmer-owned-sugar-firms-are-passing-into-private-hands-1rvnti4.html",
+    "news/maharashtra-wins-fourth-straight-khelo-india-youth-games-title-with-143-106lfsg.html",
     "news/main-accused-in-firing-outside-ekta-kapoor-s-office-arrested-sheqto.html",
     "news/mammootty-joins-mattancherry-mafia-shoot-with-new-look-1914df8.html",
     "news/man-accused-in-ekta-kapoor-office-firing-arrested-5ujrtj.html",
@@ -6322,6 +6349,7 @@
     "news/sanjay-jha-accuses-congress-of-provocative-language-and-incitement-rgjnr.html",
     "news/santa-gets-sporty-ahead-of-christmas-1u0kmgb.html",
     "news/santner-returns-to-new-zealand-squad-for-melbourne-as-patel-heads-to-sup-1v3oxi2.html",
+    "news/sap-in-exclusive-talks-to-buy-ai-planning-startup-pigment-in-reported-3-v0dtvc9.html",
     "news/satellite-images-said-to-show-lashkar-s-muridke-headquarters-rebuilding-1nrodr0.html",
     "news/satya-nadella-warns-new-ai-models-create-an-ever-increasing-tax-1yeav30.html",
     "news/saudi-led-coalition-strikes-houthis-as-un-warns-on-taiz-famine-1q1lt5f.html",
@@ -6333,6 +6361,7 @@
     "news/scientists-discover-a-hidden-weakness-in-forever-chemicals-x8qfzq.html",
     "news/scientists-found-the-missing-nutrients-bees-need-boosting-colonies-up-to-t4eisq.html",
     "news/search-on-in-karregutta-forests-for-eight-year-old-adivasi-boy-missing-s-d04t9vu.html",
+    "news/sebi-halves-sme-ipo-entry-to-rs-1-lakh-allows-single-share-trading-1ilml7r.html",
     "news/sebi-scraps-extra-disclosure-rules-for-foreign-portfolio-investors-1z0x3ro.html",
     "news/sediment-under-old-us-base-reveals-greenland-ice-retreat-416-000-years-a-cetbsq.html",
     "news/selvi-wins-three-awards-at-keralam-festival-making-invisible-work-visibl-d1zshg.html",
@@ -6452,6 +6481,7 @@
     "news/ukraine-says-its-own-fp-7-ballistic-missile-hit-russian-target-first-tim-tg31v0n.html",
     "news/ukraine-says-strikes-on-putin-s-crimean-bridge-halted-rail-traffic-1lpllq0.html",
     "news/umpire-anil-chaudhary-explains-cricket-decisions-in-new-column-1wv9k67.html",
+    "news/un-raises-gaza-and-west-bank-aid-appeal-to-4-6-billion-for-2027-1i7992p.html",
     "news/un-says-37-billion-needed-in-2027-to-reach-148-million-people-in-crisis-26kwjkt.html",
     "news/un-security-council-picks-catherine-pollard-as-caretaker-chief-1zf4qn4.html",
     "news/united-states-lawmakers-back-tighter-controls-on-ai-chips-18k7ku2.html",
@@ -6563,7 +6593,7 @@
     "west-bengal-news.html",
     "world.html"
   ],
-  "generatedAt": "2026-12-23T10:40:37.118Z",
-  "seedAt": 1798022437118,
-  "version": "rk-v136"
+  "generatedAt": "2026-12-23T10:54:51.002Z",
+  "seedAt": 1798023291002,
+  "version": "rk-v137"
 }
