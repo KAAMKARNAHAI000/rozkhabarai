@@ -962,6 +962,7 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkStatus{font-size:.82rem;font-weight:650;opacity:.75}
 
 /* rk-article: AI Voiceover player card (phone-first, prominent) */
+.rkComment{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.rkReply{margin-left:44px}.rkDp{position:relative;flex:none;width:38px;height:38px;border-radius:50%;background:var(--tone);color:#fff;display:grid;place-items:center;overflow:hidden;font-weight:800}.rkDp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rkCommentBody{flex:1;min-width:0}.rkCommentBody p{margin:4px 0}.rkCommentActions{display:flex;gap:18px}.rkCLike.marked{color:#c2183f;font-weight:800}.rkReplyBox{margin-top:10px}.rkReplyBox textarea{width:100%}
 .rkTopActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:4px 0 16px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.rkTopActions .btn{flex:1;min-width:100px}
 .rkVoice{background:linear-gradient(135deg,#a31635,#63091f 62%,#2b0a14);color:#fff;border:1px solid #ffffff33;border-radius:18px;padding:16px;margin:18px 0;box-shadow:0 10px 28px #8b143133}
 .rkVoiceHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
@@ -1535,7 +1536,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v146';
+window.RK_VERSION='rk-v147';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -2262,18 +2263,36 @@ window.rkSaveProfile=async function(candidate){
     return false;
   }catch(e){window.rkProfileError='Profile save nahi hua — tumhare edits yahin hain, dobara try karo.';return false}
 };
-window.rkPostComment=async function(storyKey,text){
+window.rkPostComment=async function(storyKey,text,parentId){
   if(!window.rkServiceOn('comments'))return {ok:false,msg:'Comments abhi band hain.'};
   const s=rkSession();if(!s||!state.user||!state.user.uid||!state.user.handle)return {ok:false,msg:'Sign in + username claim ke baad comment server par jayega.'};
+  const payload={user_id:state.user.uid,article_key:String(storyKey),body:String(text).slice(0,500)};
+  if(parentId)payload.parent_id=parentId;
   const r=await rkAuthFetch('/rest/v1/comments',{method:'POST',headers:{'Prefer':'return=representation'},
-    body:JSON.stringify({user_id:state.user.uid,article_key:String(storyKey),body:String(text).slice(0,500)})});
+    body:JSON.stringify(payload)});
   return r.ok?{ok:true,row:Array.isArray(r.j)?r.j[0]:null}:{ok:false,msg:'Comment server par nahi gaya, is device par save hai.'};
 };
 window.rkLoadComments=async function(storyKey){
   if(!window.rkServiceOn('comments'))return [];
-  try{const r=await rkAuthFetch('/rest/v1/comments?article_key=eq.'+encodeURIComponent(storyKey)+'&status=eq.visible&select=id,user_id,body,created_at&order=created_at.desc&limit=50');
-  if(Array.isArray(r.j))return r.j}catch(e){}
+  try{
+    const r=await rkAuthFetch('/rest/v1/comments?article_key=eq.'+encodeURIComponent(storyKey)+'&status=eq.visible&select=id,user_id,parent_id,body,created_at&order=created_at.asc&limit=200');
+    const rows=Array.isArray(r.j)?r.j:[];
+    if(!rows.length)return [];
+    const uids=[...new Set(rows.map(x=>x.user_id))];
+    const pr=await rkAuthFetch('/rest/v1/profiles?id=in.('+uids.join(',')+')&select=id,username,display_name,avatar_url');
+    const prof={};(Array.isArray(pr.j)?pr.j:[]).forEach(x=>prof[x.id]=x);
+    const lr=await rkAuthFetch('/rest/v1/comment_likes?comment_id=in.('+rows.map(x=>x.id).join(',')+')&select=comment_id,user_id');
+    const likes={};(Array.isArray(lr.j)?lr.j:[]).forEach(x=>{(likes[x.comment_id]=likes[x.comment_id]||[]).push(x.user_id)});
+    const me=state.user&&state.user.uid;
+    return rows.map(x=>({...x,username:(prof[x.user_id]||{}).username||'',name:(prof[x.user_id]||{}).display_name||'Reader',
+      photo:(prof[x.user_id]||{}).avatar_url||'',likeCount:(likes[x.id]||[]).length,likedByMe:!!me&&(likes[x.id]||[]).includes(me)}));
+  }catch(e){}
   return [];
+};
+window.rkLikeComment=async function(commentId,on){
+  const s=rkSession();if(!s||!state.user||!state.user.uid)return {ok:false,msg:'Like ke liye sign in karo.'};
+  if(on){const r=await rkAuthFetch('/rest/v1/comment_likes',{method:'POST',headers:{'Prefer':'resolution=ignore-duplicates'},body:JSON.stringify({comment_id:commentId,user_id:state.user.uid})});return {ok:r.ok}}
+  const r=await rkAuthFetch('/rest/v1/comment_likes?comment_id=eq.'+encodeURIComponent(commentId)+'&user_id=eq.'+encodeURIComponent(state.user.uid),{method:'DELETE'});return {ok:r.ok};
 };
 
 /* RK-AUTH-RETURN-CORE-BEGIN */
@@ -3862,11 +3881,31 @@ function related(s){
 function sources(s){
  return '<div class="sourceList">'+s.sources.map(([n,u],i)=>link(u,'<span>'+svg(i?'newspaper':'badge-check',20)+'<b>'+e(n)+'</b></span>'+svg('external-link',17))).join('')+'</div><p class="small">Reported on '+dateOf(s,true)+'. This reading edition reflects the information available at the time.</p>'+credit(s)
 }
+function rkDp(name,photo){const ok=photo&&/^https:\/\//i.test(photo);return '<span class="rkDp">'+(ok?'<img src="'+e(photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<b>'+e(String(name||'R').trim()[0]?.toUpperCase()||'R')+'</b></span>'}
+function rkCommentHtml(c,s,depth){
+ const uname=c.username?'@'+c.username:(c.name||'Reader');
+ const liked=c.likedByMe;
+ let h='<div class="comment rkComment'+(depth?' rkReply':'')+'">'+rkDp(c.name||c.username,c.photo)+'<div class="rkCommentBody"><b>'+e(uname)+'</b>'+(c.name&&c.username?'<small> '+e(c.name)+'</small>':'')+'<p lang="'+rkDetectLang(c.body||c.text||'')+'">'+e(c.body||c.text||'')+'</p>'
+ +'<div class="rkCommentActions">'+btn('clike/'+c.id,svg('heart',15)+' '+(c.likeCount||0),'textLink rkCLike'+(liked?' marked':''),'Like comment by '+uname,'aria-pressed="'+!!liked+'"')
+ +btn('replyto/'+c.id,svg('message-circle',15)+' Reply','textLink','Reply to '+uname)+'</div>'
+ +'<div class="rkReplyBox" id="reply-'+e(c.id)+'" hidden>'+(state.logged?'<form class="replyForm" data-id="'+e(s.id)+'" data-parent="'+e(c.id)+'"><textarea aria-label="Reply to '+e(uname)+'" maxlength="500" rows="2" placeholder="'+e(uname)+' ko reply karo…" required></textarea><button class="btn" type="submit">Reply post karo</button></form>':'<p class="small">Reply ke liye sign in karo.</p>'+btn('logincomment/'+s.id,'Sign in','btn'))+'</div>'
+ +'</div></div>';
+ return h;
+}
 function comments(s){
- const mine=state.comments.filter(x=>x.story===s.id&&!x.hidden)
- return '<section id="comments">'+section(t(24),mine.length?'<small>'+mine.length+' on this device</small>':'')+
+ const mine=state.comments.filter(x=>x.story===s.id&&!x.hidden&&!x.serverId);
+ window._rkCom=window._rkCom||{};
+ if(!window._rkCom[s.id]&&!window._rkCom[s.id+'_loading']){window._rkCom[s.id+'_loading']=1;
+   if(window.rkLoadComments)rkLoadComments(s.id).then(rows=>{window._rkCom[s.id]=rows;delete window._rkCom[s.id+'_loading'];if(typeof render==='function')render(true)}).catch(()=>{window._rkCom[s.id]=[];delete window._rkCom[s.id+'_loading']});}
+ const server=window._rkCom[s.id]||[];
+ const local=mine.map(c=>({id:c.id,parent_id:c.parentId||null,body:c.text,username:state.user?.handle||'',name:state.user?.name||'Reader',photo:state.user?.photo||'',likeCount:0,likedByMe:false}));
+ const all=[...server,...local];
+ const tops=all.filter(c=>!c.parent_id);
+ const repliesOf=id=>all.filter(c=>c.parent_id===id);
+ const list=tops.length?tops.map(c=>rkCommentHtml(c,s,0)+repliesOf(c.id).map(r=>rkCommentHtml(r,s,1)).join('')).join(''):'<p class="small">No comments yet. Pehla comment tum karo.</p>';
+ return '<section id="comments">'+section(t(24),all.length?'<small>'+all.length+' comments</small>':'')+
  (state.logged?'<form id="commentForm" data-id="'+s.id+'"><textarea aria-label="Add a comment" maxlength="600" rows="3" placeholder="What would you add to this story?" required></textarea><div class="between"><small>Be respectful · No spam</small><button class="btn" type="submit">Post comment</button></div></form>':'<div class="between note"><div><b>Join the discussion</b><p>Guests can read. Sign in to comment.</p></div>'+btn('logincomment/'+s.id,'Sign in','btn')+'</div>')+
- (mine.length?mine.map(c=>'<div class="comment flex">'+avatar()+'<div><b>'+e(state.user?.name)+'</b><small> · @'+e(state.user?.handle)+'</small><p lang="'+rkDetectLang(c.text)+'">'+e(c.text)+'</p></div>'+ib('delcomment/'+c.id,'trash-2','Delete comment: '+String(c.text||'').slice(0,60),17)+'</div>').join(''):'<p class="small">No comments yet. Pehla comment tum karo.</p>')+'</section>'
+ list+'</section>'
 }
 function article(s){
  if(!s||state.hide.includes(s.id))return wrap(empty('file-search','Story unavailable','This story is not in your current edition.','go/news','Return to news'))
@@ -4453,6 +4492,8 @@ function act(action){
  if(a==='fontsize')return modal('Reading size','<p>Adjust article summaries, facts and details.</p>'+panels([['size/normal','type','Standard','',!state.large?svg('check'):''],['size/large','a-large-small','Large','',state.large?svg('check'):'']]),'smallDialog')
  if(a==='size'){state.large=v==='large';persist();closeSheet();return render(true)}
  if(a==='sources')return modal('Sources & credits',sources(byId(v)))
+ if(a==='replyto'){const b=document.getElementById('reply-'+v);if(b){b.hidden=!b.hidden;if(!b.hidden)b.querySelector('textarea')?.focus()}return}
+ if(a==='clike'){if(!state.logged)return go('auth');const rows=(window._rkCom&&Object.values(window._rkCom).flat().filter(x=>x&&typeof x==='object'))||[];const c=rows.find(x=>x.id===v);const on=!(c&&c.likedByMe);if(c){c.likedByMe=on;c.likeCount=Math.max(0,(c.likeCount||0)+(on?1:-1));render(true)}if(window.rkLikeComment)rkLikeComment(v,on).then(r=>{if(!r.ok)toast(r.msg||'Like nahi gaya')});return}
  if(a==='gocomments'){const c=document.querySelector('#comments');if(c){c.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>c.querySelector('textarea')?.focus({preventScroll:true}),600)}return}
  if(a==='share')return shareStory(byId(v))
  if(a==='copy'){
@@ -4564,6 +4605,12 @@ document.addEventListener('submit',ev=>{
   const _vcid=String(Date.now());state.comments.unshift({id:_vcid,story:'video:'+f.dataset.id,text,pending:true});persist()
   if(window.rkPostComment)rkPostComment('video:'+f.dataset.id,text).then(r=>{const c=state.comments.find(x=>x.id===_vcid);if(c){c.pending=false;c.localOnly=!r.ok;if(r.ok&&r.row&&r.row.id)c.serverId=r.row.id;persist();render(true)}toast(r.ok?'Comment post ho gaya':r.msg)})
   closeSheet();render(true);return toast('Comment bhej raha hoon…')
+ }
+ if(f.classList&&f.classList.contains('replyForm')){
+  let text=f.querySelector('textarea').value.trim();if(!text||!state.logged)return
+  const _cid=String(Date.now());state.comments.unshift({id:_cid,story:f.dataset.id,text,parentId:f.dataset.parent,pending:true});persist();
+  if(window.rkPostComment)rkPostComment(f.dataset.id,text,f.dataset.parent).then(r=>{const c=state.comments.find(x=>x.id===_cid);if(c){c.pending=false;c.localOnly=!r.ok;if(r.ok&&r.row&&r.row.id)c.serverId=r.row.id;persist();if(window._rkCom)delete window._rkCom[f.dataset.id];render(true)}toast(r.ok?'Reply post ho gaya':r.msg)});
+  render(true);return toast('Reply bhej raha hoon…')
  }
  if(f.id==='commentForm'){
   let text=f.querySelector('textarea').value.trim();if(!text||!state.logged)return
