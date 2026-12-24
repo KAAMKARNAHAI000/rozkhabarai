@@ -1534,7 +1534,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v142';
+window.RK_VERSION='rk-v143';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -2188,7 +2188,7 @@ async function rkRefreshSession(){return rkStore.refresh()}
 async function rkAuthFetch(path,opts,retried){
   opts=opts||{};opts.headers=Object.assign({'apikey':RK_KEY,'Content-Type':'application/json'},opts.headers||{});
   if(!retried&&rkStore.mode==='cookie'&&rkStore.accessExpired())await rkRefreshSession();
-  const s=rkSession();if(s&&s.access_token)opts.headers.Authorization='Bearer '+s.access_token;
+  const s=rkSession();if(s&&s.access_token&&!opts.noAuth)opts.headers.Authorization='Bearer '+s.access_token;
   const r=await fetch(RK_SUPA+path,opts);
   let j=null;try{j=await r.json()}catch(e){}
   if(r.status===401&&!retried&&rkStore.canRefresh()&&await rkRefreshSession())return rkAuthFetch(path,opts,true);
@@ -2704,8 +2704,9 @@ window.rkGoogle=async function(){
     const verifier=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
     const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-    sessionStorage.setItem('rk-pkce',verifier);
-    const redirect=location.origin+location.pathname;
+    try{sessionStorage.setItem('rk-pkce',verifier)}catch(e){}
+    try{localStorage.setItem('rk-pkce',JSON.stringify({v:verifier,at:Date.now()}))}catch(e){}
+    const redirect=location.origin+'/';
     location.href=RK_SUPA+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(redirect)+'&code_challenge='+challenge+'&code_challenge_method=s256';
   }catch(e){toast('Google login shuru nahi ho paya. Dobara try karo.')}
 };
@@ -2769,7 +2770,7 @@ window.rkLogout=async function(){
   rkRecovery=null;rkMfaClear();try{rkPendingHashSession=null}catch(e){}
   try{localStorage.removeItem('rk-last-uid');localStorage.removeItem('rk-sync-pending-v1');localStorage.removeItem('rk-tr-v104');rkTrCache={}}catch(e){}
   try{navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage({type:'rk-purge-pages'})}catch(e){}
-  try{sessionStorage.removeItem('rk-otp-email');sessionStorage.removeItem('rk-pkce')}catch(e){}
+  try{sessionStorage.removeItem('rk-otp-email');sessionStorage.removeItem('rk-pkce');localStorage.removeItem('rk-pkce')}catch(e){}
   if(typeof resetReader==='function')resetReader();
   else{state.logged=false;state.user=null;state.saved=[];state.savedSnap={};state.liked=[];state.savedVideos=[];state.likedVideos=[];state.videoMeta={};state.comments=[];state.reports=[];state.follow=[];state.creatorDrafts=[];state.hide=[];state.hist=[];state.two=false;state.read=false;persist()}
   try{query=''}catch(e){} /* J018: A ki search B ko nahi dikhegi */
@@ -2943,13 +2944,15 @@ async function rkHandleReturn(){
     }
     go('auth');toast('Link expire ho gaya ya pehle use ho chuka hai. Naya link mangao.');return;
   }
-  const verifier=sessionStorage.getItem('rk-pkce')||'';
-  try{sessionStorage.removeItem('rk-pkce')}catch(e){}
+  let verifier='';try{verifier=sessionStorage.getItem('rk-pkce')||''}catch(e){}
+  if(!verifier){try{const p=JSON.parse(localStorage.getItem('rk-pkce')||'null');if(p&&p.v&&Date.now()-p.at<15*60*1000)verifier=p.v}catch(e){}}
+  try{sessionStorage.removeItem('rk-pkce');localStorage.removeItem('rk-pkce')}catch(e){}
+  if(!verifier){go('auth');toast('Google login yahin se dobara Continue dabakar pura karo.');return}
   const r=rkStore.mode==='cookie'
     ?await rkStore.login('pkce',{auth_code:ret.code,code_verifier:verifier})
-    :await rkAuthFetch('/auth/v1/token?grant_type=pkce',{method:'POST',body:JSON.stringify({auth_code:ret.code,code_verifier:verifier})});
+    :await rkAuthFetch('/auth/v1/token?grant_type=pkce',{method:'POST',noAuth:true,body:JSON.stringify({auth_code:ret.code,code_verifier:verifier})});
   if(r.ok&&r.j&&r.j.access_token){await rkAfterLogin(r.j);return}
-  go('auth');toast('Google login pura nahi ho paya. Dobara try karo.');
+  go('auth');toast('Google login pura nahi ho paya. Dobara Continue dabao.');
 }
 let rkSeedLoading=false,rkSeedLastOk=0;
 async function rkLoadSeed(force){
@@ -2977,7 +2980,7 @@ function rkPruneOldCaches(){try{const keep=new Set(['rk-live-cache-v119','rk-sho
 window.addEventListener('load',async()=>{rkPruneOldCaches();
   /* resume15 RK005: persisted logged/two local flag auth nahi hai. Co */
   if(rkStore.mode!=='cookie'&&state.logged&&!(rkSession()&&rkSession().access_token)){state.logged=false;state.two=false;persist();if(typeof render==='function')render(true)}
-  await rkLoadSeed();rkLoadLive(false);rkLoadShorts();await rkHandleReturn();
+  await rkHandleReturn();await rkLoadSeed();rkLoadLive(false);rkLoadShorts();
   if(rkStore.mode==='cookie'&&!rkSession()){
     const restored=await rkStore.restore(); 
     if(restored&&rkSession()){
@@ -2998,8 +3001,9 @@ window.addEventListener('load',async()=>{rkPruneOldCaches();
     return;
   }
   /* resume18 RK005: legacy token server-verify; reject/mismatch/facto */
-  const s=rkSession();
+  let s=rkSession();
   if(s&&s.access_token&&state.logged&&state.user&&state.user.uid){
+    if(rkStore.accessExpired()&&rkStore.canRefresh()){await rkRefreshSession();s=rkSession()||s}
     let verdict='keep';
     try{const vr=await fetch(RK_SUPA+'/auth/v1/user',
       {headers:{'apikey':RK_KEY,Authorization:'Bearer '+s.access_token}});
