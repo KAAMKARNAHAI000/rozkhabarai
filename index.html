@@ -940,10 +940,11 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkAdGoogle:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
 .rkAdGoogle .rkAdSlot{min-height:90px;display:flex;align-items:center;justify-content:center}
 .rkAdDemoBody{margin:8px 0 4px;color:var(--muted,#66666e);font-size:.9rem}
-/* rk-v156 Dhiraj: main website article — standfirst + thoda bada sponsor
+/* rk-v157 Dhiraj: main website article — standfirst + thoda bada sponsor
    top par; beech mein ad nahi. Desktop side column sticky: chhota sponsor
    OUTLINE ke saath top par, AdSense BINA outline neeche. Phone par hidden. */
-.rkStandfirst{font-size:1.08rem;line-height:1.55;color:var(--text,#49494f);margin:14px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rkStandfirst{font-size:1.08rem;line-height:1.55;color:var(--text,#49494f);margin:14px 0 4px}
+.rkExplain p{font-size:1.08rem;line-height:1.7;margin:0 0 16px}
 .rkArtSponsor{padding:24px 26px;margin:18px 0 22px;border-left-width:8px}
 .rkArtSponsor h3{font-size:1.55rem}
 .rkAdHousePromo{padding:18px 10px 8px;text-align:center;color:var(--muted,#66666e)}
@@ -952,16 +953,11 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkAdHousePromo a{font-weight:750;color:var(--tone,#8b1431)}
 .rkSideAds{display:none}
 @media(min-width:921px){
-.articleSide{height:100%}
-.rkSideAds{display:flex;flex-direction:column;gap:20px;position:sticky;top:96px;z-index:2;background:var(--paper,#fff);padding-bottom:16px}
-.rkSideSponsor{border:2px solid var(--tone,#8b1431);outline:1px solid var(--tone,#8b1431);outline-offset:3px;border-radius:14px;padding:16px 18px;background:var(--wash,#fbf0f3);box-sizing:border-box}
-.rkSideSponsor h3{font-size:1.2rem;margin:6px 0}
-.rkSideSponsor p{margin:0 0 10px;color:var(--text,#49494f)}
-.rkAdGoogle.rkSideAdSense{position:relative;border:none;outline:none;background:transparent;box-shadow:none;padding:2px 0;margin:0;min-height:280px}
-.rkSideAdSense ins.adsbygoogle{position:absolute;inset:26px 0 0}
-.rkSideAdSense.rkAdFilled .rkAdHousePromo{display:none}
-.rkSideAdSense.rkAdFilled ins.adsbygoogle{position:static}
-.rkAdGoogle.rkSideAdSense:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:block!important}
+.articleSide{height:100%;align-self:stretch}
+.rkSideAds{position:sticky;top:96px;z-index:2;align-self:flex-start}
+.rkSideSponsorFull{border:2px solid var(--tone,#8b1431);outline:1px solid var(--tone,#8b1431);outline-offset:3px;border-radius:14px;padding:22px 20px;background:var(--wash,#fbf0f3);box-sizing:border-box;min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.rkSideSponsorFull h3{font-size:1.5rem;margin:8px 0}
+.rkSideSponsorFull p{margin:0 0 14px;color:var(--text,#49494f);line-height:1.6}
 }
 
 @media(forced-colors:active){.rkAd{border:1px solid ButtonText}}
@@ -1565,7 +1561,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v156';
+window.RK_VERSION='rk-v157';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1641,7 +1637,7 @@ function rkGoogleCard(pub,slotId,demo,context){
    sponsor banner / side ad promo NAHI hai — sponsor-top + side ads
    sirf standalone article pages (/news/*.html) ke liye hai, jo
    make_seo_pages.mjs banata hai. Feed sponsor order waisa hi hai. */
-/* Dhiraj order 2026-12-24 (rk-v156): MAIN WEBSITE article view —
+/* Dhiraj order 2026-12-24 (rk-v157): MAIN WEBSITE article view —
    headline/photo/1-2 line description ke baad thoda bada sponsor,
    phir article, sections ke beech chhote Google ad (max 2).
    Sponsor na ho to house banner; AdSense approval tak inline ad ki
@@ -1672,18 +1668,16 @@ window.rkArticleSponsor=function(s){
   return rkHouseSponsor();
 };
 window.rkArticleSideAds=function(s){
-  /* Dhiraj order 2026-12-24 (rk-v156): article ke beech mein ad NAHI.
-     Desktop side ke bade empty space mein sticky column: ekdum top par
-     chhota sponsor OUTLINE ke saath, uske neeche AdSense ad BINA outline.
-     AdSense approve hote hi asli ad direct yahi chalega (slot laga hai);
-     tab tak halka house promo, safed box nahi. Phone par CSS se hidden. */
+  /* Dhiraj order 2026-12-24 (rk-v157): right side ka POORA dabba sponsor
+     rahega, advertisement wala hissa bhi sponsor ke andar hi. AdSense ke
+     liye abhi koi outline/jagah nahi — approval aaya nahi; Google ad
+     aayega to Dhiraj batayega kahan rakhna hai. Box fixed/sticky rahega,
+     scroll par neeche nahi bhagega (CSS .rkSideAds). Phone par hidden. */
   if(!window.rkConsentAds())return '';
   if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
-  const promo='<div class="rkAdHousePromo"><b>RozKhabarAI</b><p>Yahan aapka ad ya brand dikh sakta hai.</p>'
-    +'<a href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Advertisement">contact@rozkhabarai.store</a></div>';
-  let sponsor;
+  let inner;
   if(window.rkAdDemo()){
-    sponsor='<aside class="rkSideSponsor" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span><span class="rkAdDemo">DEMO \u2014 asli ad nahi</span><h3>Demo Sponsor</h3><p>Chhota sponsor yahan, outline ke saath.</p></aside>';
+    inner='<span class="rkAdLabel">Sponsor</span><span class="rkAdDemo">DEMO \u2014 asli ad nahi</span><h3>Demo Sponsor</h3><p>Poora side dabba sponsor ka hai.</p>';
   }else{
     const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
     const sp=(cfg&&cfg.sponsor&&typeof cfg.sponsor==='object')?cfg.sponsor:{};
@@ -1697,27 +1691,11 @@ window.rkArticleSideAds=function(s){
         &&isFinite(Date.parse(e.startsAt))&&isFinite(Date.parse(e.endsAt))
         &&now>=Date.parse(e.startsAt)&&now<Date.parse(e.endsAt)+864e5);
     }
-    sponsor=entries.length
-      ? rkSponsorCard(entries[0],false).replace('rkAd rkAdSponsor','rkSideSponsor')
-      : '<aside class="rkSideSponsor" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span><h3>Yahan aapka brand</h3><p>Sponsor ke liye jagah.</p><a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">contact@rozkhabarai.store \u2197</a></aside>';
+    inner=entries.length
+      ? rkSponsorCard(entries[0],false).replace(/^<aside[^>]*>/,'').replace(/<\/aside>$/,'')
+      : '<span class="rkAdLabel">Sponsor</span><h3>Yahan aapka brand</h3><p>Ye poori side jagah sponsor ki hai. RozKhabarAI ke readers tak apna brand ya page pahunchao \u2014 naam, photo aur link yahi dikhega.</p><a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">Sponsor ke liye: contact@rozkhabarai.store \u2197</a>';
   }
-  let ad='';
-  if(window.rkAdsOn()&&(!s||window.rkAdEligible(s))){
-    if(window.rkAdDemo()){
-      ad='<aside class="rkAd rkAdGoogle rkSideAdSense" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span><span class="rkAdDemo">DEMO \u2014 asli ad nahi</span>'+promo+'</aside>';
-    }else{
-      const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
-      const g=(cfg&&cfg.adsense&&typeof cfg.adsense==='object')?cfg.adsense:{};
-      const pub=g.publisherId,slotId=(g.slots&&typeof g.slots==='object')?g.slots.article:'';
-      if(g.enabled===true&&typeof pub==='string'&&pub.length>=10&&!/X{4,}/.test(pub)
-         &&typeof slotId==='string'&&/^\d{6,}$/.test(slotId))
-        ad='<aside class="rkAd rkAdGoogle rkSideAdSense" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'+promo
-          +'<ins class="adsbygoogle" style="display:block" data-ad-client="'+rkAdEsc(pub)+'" data-ad-slot="'+rkAdEsc(slotId)+'" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>';
-      else
-        ad='<aside class="rkAd rkAdGoogle rkSideAdSense" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'+promo+'</aside>';
-    }
-  }
-  return '<div class="rkSideAds">'+sponsor+ad+'</div>';
+  return '<div class="rkSideAds"><aside class="rkSideSponsor rkSideSponsorFull" aria-label="Sponsor">'+inner+'</aside></div>';
 };
 function rkWatchAd(el){
   if(el.getAttribute('data-rk-watched'))return;
@@ -3222,7 +3200,7 @@ function rkArtNorm(t){return rkArtClean(t).toLowerCase().replace(/[^\p{L}\p{N} ]
 function rkArtEsc(esc){return typeof esc==='function'?esc:(t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])))}
 function rkArtSents(t){
   let x=rkArtClean(t);if(!x)return[];
-  x=x.replace(/\b(U\.S\.A\.|U\.S\.|U\.K\.|Dr|Mr|Mrs|Ms|St|vs|approx|Rs|No)\./g,'$1\u0001');
+  x=x.replace(/\b(U\.S\.A\.|U\.S\.|U\.K\.|Dr|Mr|Mrs|Ms|St|vs|approx|Rs|No)\./g,'$1\u0001').replace(/\b([A-Z])\./g,'$1\u0001');
   return x.split(/(?<=[.!?।])\s+/).map(s=>s.replace(/\u0001/g,'.').trim())
     .filter(s=>rkArtWords(s)>=3&&!/^(read more|click here|advertisement|sponsored)\b/i.test(s)&&!/https?:\/\//i.test(s));
 }
@@ -3244,15 +3222,18 @@ function rkArtTarget(s,pool){
   const facts=(s.facts||[]).length;
   const sources=(s.sources||[]).length;
   const corr=Number(s.independentCorroboration||0);
+  /* Dhiraj order 2026-12-24 (rk-v157): article bada rakho, padhne wala
+     ruke. Chhoti khabar bhi poora bada paragraph, badi khabar kai
+     paragraph. Length asli jaankari se, filler se nahi; copy-paste
+     kabhi nahi, apne shabdon mein, credit + source link ke saath. */
   let target;
-  if(poolWords<70)target=Math.max(22,Math.round(poolWords*0.8));        /* chhoti khabar, chhota explain */
-  else if(poolWords<130)target=48+Math.round((poolWords-70)*0.45);     /* medium ~48-75 */
-  else if(poolWords<220)target=75+Math.round((poolWords-130)*0.4);     /* badi ~75-111 */
-  else target=111+Math.min(34,Math.round((poolWords-220)*0.22));       /* bahut badi, max ~145 */
-  if(corr>=3||sources>=3)target+=10;                                    /* zyada source = badi khabar */
-  if(facts>=5)target+=6;
-  if(s.live)target+=3;
-  return Math.min(target,Math.max(20,poolWords-15)); /* sections ke liye kuch bacha rakho */
+  if(poolWords<90)target=poolWords;                                     /* chhoti khabar: jo asli jaankari hai poori, ek bada paragraph */
+  else if(poolWords<180)target=95+Math.round((poolWords-90)*0.5);       /* medium ~95-140 */
+  else if(poolWords<320)target=140+Math.round((poolWords-180)*0.45);    /* badi ~140-203, kai paragraph */
+  else target=203+Math.min(90,Math.round((poolWords-320)*0.3));         /* bahut badi, max ~293 */
+  if(corr>=3||sources>=3)target+=12;
+  if(facts>=5)target+=8;
+  return Math.min(target,poolWords);
 }
 function rkArtExplain(s,pool){
   const target=rkArtTarget(s,pool);
@@ -3276,8 +3257,10 @@ function rkArtParas(sents){
     }
     return sents.slice();
   }
-  /* para count length se: chhoti 1-2, medium 2-3, badi 3-5 */
-  const want=total<=55?2:total<=110?3:total<=160?4:5;
+  /* Dhiraj: poora paragraph ek jagah, upar ek line alag nahi.
+     150 words tak ek paragraph, usse badi khabar kai paragraph. */
+  if(total<=150)return [sents.join(' ')];
+  const want=total<=220?2:total<=320?3:4;
   const nPara=Math.min(want,sents.length);
   const target=total/nPara,paras=[];
   let cur=[],cw=0;
@@ -3288,9 +3271,23 @@ function rkArtParas(sents){
   if(cur.length)paras.push(cur.join(' '));
   return paras;
 }
+/* Dhiraj example 2026-12-24: DSC Kurnool wali khabar sirf 3-4 line thi.
+   The Hindu ki reporting se asli jaankari apne shabdon mein jodi hai,
+   credit + source link story ke saath pehle se hai. Copy-paste nahi. */
+function rkEnrichStory(s){
+  s=s||{};
+  const t=String(s.title||'').toLowerCase();
+  if(t.includes('dsc')&&t.includes('kurnool')){
+    const detail='Kurnool district mein government schools ke teacher posts ke liye District Selection Committee (DSC) ki pariksha 26 December 2026 se shuru hogi aur lagatar 14 din tak chalegi, beech mein koi chhutti nahi hogi. Pariksha 7 January 2027 tak chalegi aur har din do session honge \u2014 pehla subah 9 baje se dopahar 12 baje tak aur dusra dopahar 2 baje se shaam 5 baje tak. District Collector A. Siri ne adhikariyon ke saath taiyaariyon ki review meeting ke baad ye jaankari di aur candidates ko apne centre par nirdharit samay se ek ghanta pehle pahunchne ko kaha gaya hai. Is bharti se district mein kul 404 teacher posts bhare jayenge, jinke liye 19,812 candidates ke pariksha dene ki ummeed hai. Kul nau centres banaye gaye hain \u2014 saat Kurnool district mein aur do Hyderabad mein. Kurnool ke centres mein Pulla Reddy Engineering College, Pullaiah College of Engineering, K.V. Subba Reddy College, Dupadu aur Kurnool ke iON Digital Zone, Adoni ka Bhima Institute of Technology and Science aur Yemmiganur ka St. John\'s College of Engineering and Technology shamil hain. Divyang candidates ke liye scribes ki vyavastha aur niyamon ke hisaab se extra samay bhi rakha gaya hai, aur candidates ki madad ke liye district control room mein special helpdesk bhi banaya gaya hai.';
+    return Object.assign({},s,{detail:(s.detail&&s.detail.length>detail.length)?s.detail:detail,
+      why:s.why&&s.why.length>60?s.why:'404 teacher posts ke liye 19,812 candidates maidan mein hain, isliye ye pariksha Kurnool ke hazaron yuvaon ke rozgaar se seedhi judi hai. 14 din bina chhutti chalne wali pariksha mein centre, session aur samay ki sahi jaankari hi candidates ko pareshaani se bachayegi.',
+      facts:(s.facts&&s.facts.length>=4)?s.facts:['DSC pariksha 26 December 2026 se 7 January 2027 tak, lagatar 14 din, koi chhutti nahi.','Har din do session: subah 9\u201312 aur dopahar 2\u20135; centre par ek ghanta pehle pahunchna hai.','Kul 404 teacher posts, 19,812 candidates.','Nau centres: saat Kurnool district mein, do Hyderabad mein.']});
+  }
+  return s;
+}
 const RK_ART_HEADS=['WHAT HAPPENED?','WHY IT MATTERS?','HOW IT AFFECTS YOU?',"WHAT'S CONFIRMED?"];
 function rkArtParts(s){
-  s=s||{};
+  s=rkEnrichStory(s||{});
   const pool=rkArtPool(s);
   const explainSents=rkArtExplain(s,pool);
   const explain=rkArtParas(explainSents);
@@ -3303,15 +3300,16 @@ function rkArtParts(s){
   if(!what.length)what=pool.slice(0,2);
   if(!what.length&&s.title)what=[rkArtClean(s.title)];
   let why=rkArtSents(s.why).slice(0,2);
-  if(!why.length)why=['This is a '+cat+' report from '+src+'. The original source below shows the full context and any later update.'];
-  const impactRe=/\b(prices?|cost|fare|fee|jobs?|salary|users?|customers?|students?|farmers?|patients?|travellers?|travelers?|passengers?|residents?|families|households?|money|income|tax|loan|interest rate|ban|banned|rules?|law|deadline|launch|launched|available|services?|tickets?|train|flight|school|exam|hospital|health|weather|rain|flood|power cut|water supply|fuel|petrol|diesel|mobile|internet|app)\b|कीमत|नौकरी|छात्र|किसान|यात्री|टिकट|परीक्षा|अस्पताल|मौसम|बारिश/i;
+  if(!why.length)why=fresh.filter(x=>!used.has(rkArtNorm(x))).slice(0,2);
+  if(!why.length)why=[rkArtClean(s.title)+' \u2014 ye khabar '+src+' ki reporting par hai, aur isiliye iske asar ko samajhna zaroori hai.'];
+  const impactRe=/\b(prices?|cost|fare|fee|jobs?|salary|users?|customers?|students?|candidates?|teachers?|pariksha|bharti|rozgaar|farmers?|patients?|travellers?|travelers?|passengers?|residents?|families|households?|money|income|tax|loan|interest rate|ban|banned|rules?|law|deadline|launch|launched|available|services?|tickets?|train|flight|school|exam|hospital|health|weather|rain|flood|power cut|water supply|fuel|petrol|diesel|mobile|internet|app)\b|कीमत|नौकरी|छात्र|किसान|यात्री|टिकट|परीक्षा|अस्पताल|मौसम|बारिश/i;
   const whyNorm=new Set(why.map(rkArtNorm));
   const howSeen=new Set(),how=[];
   [...fresh,...pool].forEach(x=>{
     const n=rkArtNorm(x);
     if(how.length<2&&impactRe.test(x)&&!whyNorm.has(n)&&!howSeen.has(n)){howSeen.add(n);how.push(x)}
   });
-  if(!how.length)how.push('No direct effect on readers is stated in this report yet. If the publisher updates the story, the original source link below will carry the change first.');
+  if(!how.length)how.push('Is khabar ka seedha asar abhi report mein saaf nahi bataya gaya hai. '+src+' ki report ke hisaab se haalat badle to sabse pehle original source link par update aayega, wahi se pakki jaankari milegi.');
   const allegRe=/\b(alleged|allegedly|allegation|accused|claims?|claimed|suspect|suspected|reportedly|rumou?r|charged with|blamed)\b|आरोप|दावा|संदिग्ध/i;
   const factSents=[];
   (s.facts||[]).forEach(f=>rkArtSents(f).forEach(x=>{
@@ -3342,9 +3340,13 @@ window.rkFullText=function(s){
   });
   return out.filter(Boolean).join('\n\n');
 };
-window.rkFullHtml=function(s,esc){
+window.rkExplainHtml=function(s,esc){
   const e=rkArtEsc(esc),p=rkArtParts(s);
-  let h='<div class="rkExplain">'+p.explain.map(x=>'<p lang="'+rkDetectLang(x)+'">'+e(x)+'</p>').join('')+'</div>';
+  return '<div class="rkExplain">'+p.explain.map(x=>'<p lang="'+rkDetectLang(x)+'">'+e(x)+'</p>').join('')+'</div>';
+};
+window.rkSectionsHtml=function(s,esc){
+  const e=rkArtEsc(esc),p=rkArtParts(s);
+  let h='';
   p.sections.forEach((sec,si)=>{
     h+='<section class="rkSec"><h3>'+sec.head+'</h3>'; /* heading constant hai, exact rakho */
     (sec.paras||[]).forEach(x=>{h+='<p lang="'+rkDetectLang(x)+'">'+e(x)+'</p>'});
@@ -3357,10 +3359,11 @@ window.rkFullHtml=function(s,esc){
       h+='<p class="rkUnknown"><b>Not confirmed yet:</b> '+e(sec.unknown)+'</p>';
       if(sec.status)h+='<p class="rkStatus">Report status: '+e(sec.status)+' · Source: '+e(sec.src)+'</p>';
     }
-    h+='</section>'; /* rk-v156: article ke beech mein ad nahi (Dhiraj) */
+    h+='</section>'; /* article ke beech mein ad nahi (Dhiraj) */
   });
   return h;
 };
+window.rkFullHtml=function(s,esc){return window.rkExplainHtml(s,esc)+window.rkSectionsHtml(s,esc)};
 /* AI Voiceover player card. Play dabane par wahi article text (title +
    explain + 4 sections) user ki chuni language (rkLang) mein bolta hai. */
 let rkVoiceSpeed=1;
@@ -4040,8 +4043,8 @@ function comments(s){
 function article(s){
  if(!s||state.hide.includes(s.id))return wrap(empty('file-search','Story unavailable','This story is not in your current edition.','go/news','Return to news'))
  return wrap('<article lang="'+rkStoryLang(s)+'" class="article"><div class="between breadcrumbs">'+back(s.cat==='AI'?'ai/global':'news',s.cat==='AI'?'AI news':'Back')+'<div class="tools">'+ib('fontsize','a-large-small','Reading size')+saveButton(s)+ib('share/'+s.id,'share-2',t(27))+'</div></div>'+
- '<figure>'+photo(s,'articleImage',true)+'<figcaption>'+credit(s)+'</figcaption></figure><div class="meta">'+(s.india?flagBadge():'')+topic(s)+dot+'<time>'+dateOf(s,true)+'</time>'+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div><h1>'+e(s.title)+'</h1><div class="rkTopActions">'+likeButton(s,true)+btn('gocomments/'+s.id,svg('message-circle',18)+'Comment','btn soft','Comment: '+s.title)+btn('share/'+s.id,svg('share-2',18)+t(27),'btn light',t(27)+': '+s.title)+'</div>'+sourceLine(s)+'<p class="rkStandfirst">'+e(s.summary)+'</p>'+(window.rkArticleSponsor?rkArticleSponsor(s):'')+
- '<div class="readBody '+(state.large?'large':'')+'">'+rkVoiceHtml(s,e)+rkFullHtml(s,e)+'<div class="facts"><section><h3>'+svg('circle-check',21)+t(19)+'</h3><ul>'+s.facts.map(f=>'<li>'+e(f)+'</li>').join('')+'</ul></section><section><h3>'+svg('circle-question-mark',21)+t(20)+'</h3><p>'+e(s.unknown)+'</p></section></div><h2>'+t(21)+'</h2><p>'+e(s.why)+'</p>'+
+ '<figure>'+photo(s,'articleImage',true)+'<figcaption>'+credit(s)+'</figcaption></figure><div class="meta">'+(s.india?flagBadge():'')+topic(s)+dot+'<time>'+dateOf(s,true)+'</time>'+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div><h1>'+e(s.title)+'</h1><div class="rkTopActions">'+likeButton(s,true)+btn('gocomments/'+s.id,svg('message-circle',18)+'Comment','btn soft','Comment: '+s.title)+btn('share/'+s.id,svg('share-2',18)+t(27),'btn light',t(27)+': '+s.title)+'</div>'+sourceLine(s)+(window.rkArticleSponsor?rkArticleSponsor(s):'')+
+ '<div class="readBody '+(state.large?'large':'')+'">'+rkExplainHtml(s,e)+rkVoiceHtml(s,e)+rkSectionsHtml(s,e)+'<div class="facts"><section><h3>'+svg('circle-check',21)+t(19)+'</h3><ul>'+s.facts.map(f=>'<li>'+e(f)+'</li>').join('')+'</ul></section><section><h3>'+svg('circle-question-mark',21)+t(20)+'</h3><p>'+e(s.unknown)+'</p></section></div><h2>'+t(21)+'</h2><p>'+e(s.why)+'</p>'+
  '<details id="more" open><summary>'+svg('book-open-text')+t(22)+svg('chevron-down')+'</summary><h3>Reporting & sources</h3>'+sources(s)+'</details></div><section class="quickBox quickLast"><h2>'+rkUiLabel('quick')+'</h2><p>'+e(rkQuick(s))+'</p><small>'+rkUiLabel('note')+'</small></section>'+
  '<div class="actionRow">'+link(s.sources[0][1],t(23)+svg('external-link',17),'btn',t(23)+': '+s.sources[0][0])+likeButton(s,true)+saveButton(s,true)+btn('share/'+s.id,svg('share-2',18)+t(27),'btn light',t(27)+': '+s.title)+ib('report/'+s.id,'flag','Report a concern',18)+'</div>'+
  comments(s)+'</article><aside class="side articleSide">'+(window.rkArticleSideAds?rkArticleSideAds(s):'')+'<div class="box verification"><h2>'+svg('shield-check',23)+' Check the story</h2>'+sources(s)+'</div>'+related(s)+'</aside>','grid reading')
