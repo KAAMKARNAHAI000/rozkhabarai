@@ -1538,7 +1538,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v151';
+window.RK_VERSION='rk-v152';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -4403,7 +4403,8 @@ function render(keep=false,y=0){
  if(!Object.keys(views).includes(page))page='news'
  const bare=['welcome','setup','auth','coming'].includes(page)
  document.body.dataset.view=page
- document.title='RozKhabarAI · '+(page==='article'?byId(part)?.title||'Article':page[0].toUpperCase()+page.slice(1))
+ const RK_TITLES={news:'RozKhabarAI (Roz Khabar AI) — India & World News, AI Tools',ai:'AI News & Tools — RozKhabarAI (Roz Khabar AI)',videos:'Videos — RozKhabarAI (Roz Khabar AI)',saved:'Saved — RozKhabarAI',profile:'Profile — RozKhabarAI',search:'Search — RozKhabarAI',welcome:'Welcome — RozKhabarAI (Roz Khabar AI)',auth:'Sign in — RozKhabarAI',setup:'Profile setup — RozKhabarAI',security:'2-step verification — RozKhabarAI',edit:'Edit profile — RozKhabarAI',mycomments:'My comments — RozKhabarAI',coming:'Coming soon — RozKhabarAI',preview:'Preview — RozKhabarAI',admin:'Admin — RozKhabarAI'}
+ document.title=page==='article'?((byId(part)?.title||'Article')+' — RozKhabarAI'):(RK_TITLES[page]||RK_TITLES.news)
  if(!keep)newPhoto=''
  window._rkWasQ=document.activeElement&&document.activeElement.id==='q';window._rkQSel=window._rkWasQ?document.activeElement.selectionStart:null
  root.innerHTML=(bare?'<header class="simple"><div class="mast wrap">'+logo()+ib('go/news','x','Return to news')+'</div></header>':header())+views[page]()+(!bare&&page!=='videos'?footer():'')
