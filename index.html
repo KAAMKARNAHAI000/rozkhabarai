@@ -1595,7 +1595,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v164';
+window.RK_VERSION='rk-v165';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1622,7 +1622,7 @@ window.rkAdSlot=function(s){return !!(window.rkAdsOn&&window.rkAdsOn()&&window.r
 window.rkAdPlan=function(context,count){
   const n=Math.max(0,Math.floor(Number(count)||0)),out=[];
   if(context==='feed'){
-    for(let a=3;a<=n&&out.length<4;a+=6)out.push({context:context,kind:'sponsor',after:a});
+    [2,9,15,21].forEach(a=>{if(a<=n&&out.length<4)out.push({context:context,kind:'sponsor',after:a})}); /* rk-v165 Dhiraj: left feed ka neeche wala sponsor ek box upar (3rd ke baad se 2nd ke baad) */
     [13,28].forEach(a=>{if(a<=n)out.push({context:context,kind:'google',after:a})});
   }else if(context==='article'){
     if(n>=1)out.push({context:context,kind:'sponsor',after:1});
@@ -1684,7 +1684,7 @@ function rkHouseSponsor(){
     +'<h3>Yahan aapka brand</h3><p>RozKhabarAI ke readers tak apna brand ya page pahunchao. Sponsor banner mein aapka naam, photo aur link rahega.</p>'
     +'<a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">Sponsor ke liye: contact@rozkhabarai.store \u2197</a></aside>';
 }
-/* Dhiraj order 2026-12-24 (rk-v163, rk-v164 mein badla) MAIN FEED
+/* Dhiraj order 2026-12-24 (rk-v163, rk-v164/rk-v165 mein badla) MAIN FEED
    sponsor layout: Top Story aur Latest news ke beech wali line par
    sponsor box, right side list mein har 2 news ke baad sponsor
    (2nd ke neeche, 4th-5th ke beech), neeche blank hisse
