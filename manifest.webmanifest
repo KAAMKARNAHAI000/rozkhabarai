@@ -1,5 +1,5 @@
 {
-  "background_color": "#8b1431",
+  "background_color": "#ffffff",
   "categories": [
     "news",
     "technology"
@@ -31,5 +31,5 @@
   "scope": "./",
   "short_name": "RozKhabarAI",
   "start_url": "./",
-  "theme_color": "#8b1431"
+  "theme_color": "#ffffff"
 }
