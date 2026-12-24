@@ -1113,6 +1113,40 @@ html[data-rk-text-size="big"] .rkSec p,html[data-rk-text-size="big"] .rkFacts li
  .rowInfo h3{font-size:1.18rem;line-height:1.2}
  .rowMedia .listPic,.rowMedia img{width:100%;height:auto;aspect-ratio:1.15;object-fit:cover;border-radius:10px}
 }
+
+/* rk-v173 mobile-first: sponsor saaf dikhe, card tang na ho, header bheed kam.
+   PC layout nahi badla — sirf 650px se neeche. */
+@media(max-width:650px){
+ .mast{padding-inline:12px}
+ .brand{font-size:1.12rem!important}
+ .apkPill{font-size:.68rem;padding:8px 8px;min-height:40px}
+ .utilities .ib{width:34px;min-width:34px;height:40px}
+ .catInside .scroller{padding-inline:12px;scroll-padding-inline:12px}
+ main,.wrap{padding-inline:14px}
+ .lead h1{font-size:1.58rem;line-height:1.18}
+ .rkFeedSponsor-line,.rkFeedSponsor-feed,.rkFeedSponsor-rail,.rkArtSponsor{padding:14px 16px;margin-block:14px}
+ .rkAdSponsor h3{font-size:1.08rem}
+ .rkAdSponsor p{font-size:.9rem;line-height:1.45}
+ .rkAdCta{min-height:40px;word-break:break-all}
+ .newsrow{grid-template-columns:minmax(0,1fr) 104px;gap:12px;padding-block:14px}
+ .rowInfo h3{font-size:1.06rem;line-height:1.25}
+ .rowInfo p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .rowMedia .listPic,.rowMedia img{width:104px;height:88px;aspect-ratio:auto;object-fit:cover;border-radius:10px}
+ .article h1{font-size:1.62rem;line-height:1.18}
+ .rkVoice{padding:14px}
+ .btn.full{min-height:52px;font-size:1rem}
+ body{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media(max-width:360px){
+ .brand{font-size:1rem!important}
+ .apkPill{font-size:.62rem;padding:7px 6px}
+ .newsrow{grid-template-columns:minmax(0,1fr) 88px}
+ .rowMedia .listPic,.rowMedia img{width:88px;height:76px}
+}
+
+/* rk-v173: app ke andar Download the App button/link chhupa */
+html.rk-in-app .apkPill{display:none!important}
+html.rk-in-app a[href="download.html"]{display:none!important}
 </style>
 </head>
 <body>
@@ -1633,12 +1667,24 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v172';
+window.RK_VERSION='rk-v173';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
 
 window.RK_ADS={web:false,app:false};
+/* rk-v173: app (APK/WebView) ke andar 'Download the App' nahi dikhega —
+   user app pehle se download kar chuka hai. Sirf website browser mein dikhe. */
+(function(){try{
+  var inApp=Number(window.RK_ANDROID_APP_VERSION||0)>0
+    ||/RozKhabarAI-Android|; wv\)/i.test(navigator.userAgent||'');
+  if(inApp){window.RK_IN_APP=true;
+    var mark=function(){document.documentElement.classList.add('rk-in-app')};
+    if(document.documentElement)mark();
+    document.addEventListener('DOMContentLoaded',mark);
+  }
+}catch(e){}})();
+
 /* RK292/RK293 consent gate: switch ON hona kaafi nahi — reader ki e */
 window.rkConsentAds=function(){try{const s=JSON.parse(localStorage.getItem('roz-reader-v94')||'{}');return s.consentAdsOff!==true}catch(e){return true}};/* ads default ON (opt-out): sirf Profile>Privacy se withdraw (consentAdsOff) rokta hai; purana default consentAds:false choice nahi tha */
 window.rkAdsOn=function(){if(!window.rkConsentAds())return false;const inApp=Number(window.RK_ANDROID_APP_VERSION||0)>0;return inApp?!!window.RK_ADS.app:!!window.RK_ADS.web};
@@ -1735,8 +1781,7 @@ function rkHouseSponsor(){
    nahi hai to house sponsor box, fake brand kabhi nahi, contact ke
    saath. Ad-free/consent-off ko sponsor nahi dikhega. */
 window.rkFeedSponsor=function(kind){
-  if(!window.rkConsentAds())return '';
-  if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
+  if(!window.rkConsentAds())return ''; /* rk-v173 app mein bhi sponsor */
   const cls='rkAd rkAdSponsor rkFeedSponsor rkFeedSponsor-'+kind;
   if(window.rkAdDemo())return rkSponsorCard({title:'Demo Sponsor',body:'Sponsor yahan dikhega.'},true).replace('rkAd rkAdSponsor',cls);
   const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
@@ -1769,19 +1814,18 @@ window.rkFeedSponsor=function(kind){
    hai, fill hote hi house promo chhup jayega — rkWatchAd + CSS). */
 window.rkFeedBottomAd=function(){
   if(!window.rkConsentAds())return '';
-  if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
+  const rkInApp=!!window.RK_IN_APP||Number(window.RK_ANDROID_APP_VERSION||0)>0; /* rk-v173 */
   const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
   const g=(cfg&&cfg.adsense&&typeof cfg.adsense==='object')?cfg.adsense:{};
   const pub=g.publisherId,slotId=(g.slots&&typeof g.slots==='object')?g.slots.feed:'';
-  const ins=(g.enabled===true&&typeof pub==='string'&&pub.length>=10&&!/X{4,}/.test(pub)&&typeof slotId==='string'&&/^\d{6,}$/.test(slotId))
+  const ins=(!rkInApp&&g.enabled===true&&typeof pub==='string'&&pub.length>=10&&!/X{4,}/.test(pub)&&typeof slotId==='string'&&/^\d{6,}$/.test(slotId))
     ?'<ins class="adsbygoogle" style="display:block" data-ad-client="'+rkAdEsc(pub)+'" data-ad-slot="'+rkAdEsc(slotId)+'" data-ad-format="auto" data-full-width-responsive="true"></ins>':'';
   return '<aside class="rkAd rkAdGoogle rkFeedBottomAd" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'
     +'<div class="rkAdHousePromo"><h3>Yahan advertisement aayega</h3><p>Ye jagah Google ad ke liye hai. Apna brand dikhana hai to likho — contact@rozkhabarai.store</p></div>'
     +ins+'</aside>';
 };
 window.rkArticleSponsor=function(s){
-  if(!window.rkConsentAds())return '';
-  if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
+  if(!window.rkConsentAds())return ''; /* rk-v173 */
   if(window.rkAdDemo())return rkSponsorCard({title:'Demo Sponsor',body:'Sponsor ka thoda bada banner yahan dikhega — headline, photo aur description ke baad.'},true).replace('rkAdSponsor','rkAdSponsor rkArtSponsor');
   const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
   const sp=(cfg&&cfg.sponsor&&typeof cfg.sponsor==='object')?cfg.sponsor:{};
