@@ -1534,7 +1534,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v141';
+window.RK_VERSION='rk-v142';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -4664,6 +4664,91 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
   }).catch(()=>{});
 }
+</script>
+<script>
+
+/* ===== Subscription ₹49/month ad-free + Referral (14 din dono ko) =====
+   Entitlement sirf server RPC se sach hai; localStorage se ad-free kabhi nahi.
+   Payment gateway abhi nahi — fake pay button nahi, pending saaf dikhta hai. */
+window.rkAdFreeUntil=null;
+window.rkReferralRow=null;
+window.rkAdFreeActive=function(){return !!(window.rkAdFreeUntil&&Date.parse(window.rkAdFreeUntil)>Date.now())};
+(function(){const oA=window.rkAdsOn,oC=window.rkConsentAds;
+ window.rkAdsOn=function(){if(window.rkAdFreeActive())return false;return oA?oA():false};
+ window.rkConsentAds=function(){if(window.rkAdFreeActive())return false;return oC?oC():true};})();
+window.rkLoadReferral=async function(){
+ const r=await rkAuthFetch('/rest/v1/rpc/rk_my_referral',{method:'POST',body:'{}'});
+ if(!r||!r.ok)throw new Error('referral_not_ready');
+ const row=Array.isArray(r.j)?r.j[0]:r.j;
+ window.rkReferralRow=row||null;
+ window.rkAdFreeUntil=(row&&row.ad_free_until)||null;return row;};
+window.rkRedeemReferral=async function(code){
+ const r=await rkAuthFetch('/rest/v1/rpc/rk_redeem_referral',{method:'POST',
+  body:JSON.stringify({p_code:String(code||'').trim().toUpperCase()})});
+ if(!r||!r.ok){const m=String((r&&r.j&&(r.j.message||r.j.hint))||'');
+  throw new Error(/invalid_code/.test(m)?'Ye code galat hai. Dobara check karo.'
+   :/self_referral/.test(m)?'Apna khud ka code apply nahi hota. Dost ka code lagao.'
+   :/already_redeemed/.test(m)?'Tum referral benefit pehle le chuke ho.'
+   :/not_signed_in/.test(m)?'Pehle sign in karo.'
+   :'Code apply nahi hua. Dobara try karo.');}
+ const row=Array.isArray(r.j)?r.j[0]:r.j;
+ window.rkAdFreeUntil=(row&&row.ad_free_until)||null;return row;};
+window.rkSubscriptionCard=function(row,loggedIn){
+ const active=window.rkAdFreeActive();
+ const until=active?new Date(window.rkAdFreeUntil).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+ let h='<section class="box explain" id="rkSubscription"><h3>Ad-free Subscription</h3>'
+ +'<p><b>₹49/month</b> — sirf saare ads band karne ke liye. News sabke liye free rahegi.</p>'
+ +(active?'<p><b>Ad-free active hai</b> · '+until+' tak. Ads band hain.</p>':'<p>Abhi ad-free active nahi hai.</p>')
+ +'<p>Payment activation abhi pending hai — abhi paisa nahi liya jayega.</p>'
+ +'<h4>Referral — dono ko 14 din free ad-free</h4>'
+ +'<p>Apna code share karo. Har dost ke code apply karne par tumhe aur dost ko, dono ko 14 din milenge. Tum kitne bhi doston ko refer kar sakte ho, din judte jayenge.</p>';
+ if(!loggedIn){h+='<p>Referral code ke liye pehle sign in karo.</p>';}
+ else if(row&&row.code){
+  h+='<p>Apna code: <b id="rkRefCode">'+rkAdEsc(row.code)+'</b></p>'
+  +'<button class="btn" type="button" id="rkRefCopy">Code copy / share karo</button>'
+  +(row.redeemed?'<p>Tum referral benefit le chuke ho.</p>'
+   :'<p><label>Dost ka code <input id="rkRefInput" placeholder="RK-XXXXXXXX" autocomplete="off" style="text-transform:uppercase"></label></p>'
+    +'<button class="btn full" type="button" id="rkRefApply">Code apply karo — 14 din free</button>');
+ }else{h+='<p id="rkRefLoading">Referral code load ho raha hai…</p>';}
+ return h+'<p class="small" id="rkRefMsg" role="status"></p></section>';};
+function rkRefMsg(t){const m=document.getElementById('rkRefMsg');if(m)m.textContent=t;}
+function rkMountSubscription(){
+ const grid=document.querySelector('.profileGrid');
+ if(!grid||document.getElementById('rkSubscription'))return;
+ const loggedIn=!!(typeof state!=='undefined'&&state.logged&&state.user&&state.user.uid);
+ const holder=document.createElement('div');
+ holder.innerHTML=window.rkSubscriptionCard(window.rkReferralRow,loggedIn);
+ grid.appendChild(holder.firstChild);
+ const copy=document.getElementById('rkRefCopy');
+ if(copy)copy.onclick=async()=>{const code=(window.rkReferralRow||{}).code||'';
+  const text='RozKhabarAI par mera referral code '+code+' lagao, dono ko 14 din ad-free milega: https://rozkhabarai.store/';
+  try{if(navigator.share){await navigator.share({title:'RozKhabarAI referral',text,url:'https://rozkhabarai.store/'});rkRefMsg('Share ho gaya.');return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text);rkRefMsg('Code copy ho gaya — dost ko bhej do.');}
+  catch(e){rkRefMsg('Code: '+code);}};
+ const apply=document.getElementById('rkRefApply');
+ if(apply)apply.onclick=async()=>{const inp=document.getElementById('rkRefInput');
+  const code=inp?inp.value.trim():'';
+  if(!code){rkRefMsg('Pehle dost ka code daalo.');return;}
+  apply.disabled=true;rkRefMsg('Code check ho raha hai…');
+  try{await window.rkRedeemReferral(code);await window.rkLoadReferral().catch(()=>{});
+   const card=document.getElementById('rkSubscription');if(card)card.remove();
+   rkMountSubscription();rkRefMsg('Ho gaya! 14 din ad-free mil gaya — ads band hain.');}
+  catch(e){apply.disabled=false;rkRefMsg(e.message||'Code apply nahi hua.');}};
+ if(loggedIn&&!window.rkReferralRow){
+  window.rkLoadReferral().then(()=>{const card=document.getElementById('rkSubscription');
+    if(card){card.remove();rkMountSubscription();}})
+   .catch(()=>{const l=document.getElementById('rkRefLoading');
+    if(l)l.textContent='Referral code abhi load nahi hua. Page dobara kholo.';});}
+}
+if(typeof MutationObserver!=='undefined'){
+ let rkSubTimer=0;
+ new MutationObserver(()=>{clearTimeout(rkSubTimer);
+  rkSubTimer=setTimeout(rkMountSubscription,250);})
+  .observe(document.documentElement,{childList:true,subtree:true});}
+/* Login session ho to entitlement jaldi load karo taaki ads pehle se band rahen. */
+(function(){try{const s=JSON.parse(localStorage.getItem('roz-reader-v94')||'{}');
+ if(s.logged&&s.user&&s.user.uid)setTimeout(()=>{window.rkLoadReferral().catch(()=>{});},600);}catch(e){}})();
+
 </script>
 </body>
 </html>
