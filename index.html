@@ -938,6 +938,17 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkAdGoogle .rkAdSlot{min-height:90px;display:flex;align-items:center;justify-content:center}
 .rkAdDemoBody{margin:8px 0 4px;color:var(--muted,#66666e);font-size:.9rem}
 @media(forced-colors:active){.rkAd{border:1px solid ButtonText}}
+/* rk-v163 Dhiraj main feed sponsor layout */
+.rkFeedSponsor{margin-block:14px}
+.rkFeedSponsor-line{margin:0 0 22px;padding:22px 26px}
+.rkFeedSponsor-line h3{font-size:1.45rem}
+.rkFeedSponsor-rail{margin:6px 0;padding:16px 18px}
+.rkFeedSponsor-rail h3{font-size:1.1rem}
+.rkFeedSponsor-rail p{font-size:.92rem}
+.rkFeedSponsor-blank{min-height:300px;display:flex;flex-direction:column;justify-content:center;margin-block:0}
+.rkFeedSponsor-feed{margin-block:18px}
+.rkSponsorVideo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:8px 0;background:#000}
+
 
 /* resume14 RK137/RK144: transcript details + p */
 .videoAlt{pointer-events:auto;margin-top:6px;color:#fff;font-size:.82rem}
@@ -1583,7 +1594,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v162';
+window.RK_VERSION='rk-v163';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1637,9 +1648,11 @@ function rkSponsorCard(sp,demo){
   if(!demo&&!head&&!body)return '';
   const url=/^https:\/\/[^\s]+$/.test(String(sp.url||''))?rkAdEsc(sp.url):'';
   const img=/^https:\/\/[^\s]+$/.test(String(sp.image||''))?rkAdEsc(sp.image):'';
+  const vid=/^https:\/\/[^\s]+\.(mp4|webm)(\?[^\s]*)?$/i.test(String(sp.video||''))?rkAdEsc(sp.video):'';
   return '<aside class="rkAd rkAdSponsor" aria-label="Sponsored content"><span class="rkAdLabel">Sponsored · Partner</span>'
     +(demo?'<span class="rkAdDemo">DEMO — asli ad nahi</span>':'')
-    +(img?'<img class="rkSponsorImg" src="'+img+'" alt="'+head+'" loading="lazy">':'')
+    +(vid?'<video class="rkSponsorVideo" src="'+vid+'" controls muted playsinline preload="metadata"></video>':'')
+    +(img&&!vid?'<img class="rkSponsorImg" src="'+img+'" alt="'+head+'" loading="lazy">':'')
     +(head?'<h3>'+head+'</h3>':'')+(body?'<p>'+body+'</p>':'')
     +(url?'<a class="rkAdCta" href="'+url+'" target="_blank" rel="noopener noreferrer sponsored nofollow">'+rkAdEsc(sp.cta||'Jaano aur')+' ↗</a>':'')
     +'</aside>';
@@ -1670,6 +1683,42 @@ function rkHouseSponsor(){
     +'<h3>Yahan aapka brand</h3><p>RozKhabarAI ke readers tak apna brand ya page pahunchao. Sponsor banner mein aapka naam, photo aur link rahega.</p>'
     +'<a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">Sponsor ke liye: contact@rozkhabarai.store \u2197</a></aside>';
 }
+/* Dhiraj order 2026-12-24 (rk-v163) MAIN FEED sponsor layout:
+   Top Story aur Latest news ke beech wali line par sponsor box,
+   right side list mein 3rd-4th ke beech sponsor, neeche blank hisse
+   mein sponsor, feed ke beech-beech mein sponsor (rkAdPlan feed).
+   Sponsor kuch bhi ho sakta hai, video sponsor bhi. Abhi real sponsor
+   nahi hai to house sponsor box, fake brand kabhi nahi, contact ke
+   saath. Ad-free/consent-off ko sponsor nahi dikhega. */
+window.rkFeedSponsor=function(kind){
+  if(!window.rkConsentAds())return '';
+  if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
+  const cls='rkAd rkAdSponsor rkFeedSponsor rkFeedSponsor-'+kind;
+  if(window.rkAdDemo())return rkSponsorCard({title:'Demo Sponsor',body:'Sponsor yahan dikhega.'},true).replace('rkAd rkAdSponsor',cls);
+  const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
+  const sp=(cfg&&cfg.sponsor&&typeof cfg.sponsor==='object')?cfg.sponsor:{};
+  if(sp.enabled===true){
+    const valid=(typeof window.rkValidateAdsConfig==='function')?window.rkValidateAdsConfig(cfg):null;
+    let entries=(valid&&Array.isArray(valid.sponsorEntries))?valid.sponsorEntries:(Array.isArray(sp.entries)?sp.entries:[]);
+    const now=Date.now();
+    entries=entries.filter(e=>e&&e.active===true&&typeof e.title==='string'&&e.title.trim()
+      &&/^https:\/\/[^\s]+$/.test(String(e.url||''))
+      &&isFinite(Date.parse(e.startsAt))&&isFinite(Date.parse(e.endsAt))
+      &&now>=Date.parse(e.startsAt)&&now<Date.parse(e.endsAt)+864e5);
+    if(entries.length){
+      const pick={line:0,rail:1,blank:2}[kind]||0;
+      return rkSponsorCard(entries[pick%entries.length],false).replace('rkAd rkAdSponsor',cls);
+    }
+  }
+  const copy={
+    line:['Yahan aapka brand','Top Story ke baad, Latest news se pehle — ye sponsor ki jagah hai. Video sponsor bhi chalega.'],
+    rail:['Yahan aapka brand','Ye jagah sirf sponsor ke liye hai.'],
+    blank:['Yahan aapka brand','RozKhabarAI ke readers tak apna brand ya page pahunchao — naam, photo/video aur link yahi dikhega.']
+  }[kind]||['Yahan aapka brand','Ye sponsor ki jagah hai.'];
+  return '<aside class="'+cls+'" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span>'
+    +'<h3>'+copy[0]+'</h3><p>'+copy[1]+'</p>'
+    +'<a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">Sponsor ke liye: contact@rozkhabarai.store \u2197</a></aside>';
+};
 window.rkArticleSponsor=function(s){
   if(!window.rkConsentAds())return '';
   if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
@@ -1771,7 +1820,12 @@ window.rkAdRender=function(slot){
       &&/^https:\/\/[^\s]+$/.test(String(e.url||''))
       &&isFinite(Date.parse(e.startsAt))&&isFinite(Date.parse(e.endsAt))
       &&now>=Date.parse(e.startsAt)&&now<Date.parse(e.endsAt)+864e5);
-    if(!entries.length)return ''; /* sponsor na ho to khaali jagah nahi (rk-v149) */
+    if(!entries.length){
+      /* rk-v163 Dhiraj: feed ke beech-beech mein sponsor dikhta rahe.
+         Real sponsor na ho to house sponsor box (fake brand nahi). */
+      if(context==='feed')return rkHouseSponsor().replace('rkArtSponsor','rkFeedSponsor rkFeedSponsor-feed');
+      return ''; /* sponsor na ho to khaali jagah nahi (rk-v149) */
+    }
     if(!rkAdSessionOk(kind,context,after))return '';
     const idx=window.rkAdPlan(context,after).filter(p=>p.kind==='sponsor').length-1;
     return rkSponsorCard(entries[idx%entries.length],false);
@@ -2128,6 +2182,21 @@ function rkApplyLive(list,at,origin){
   previous.forEach(s=>{if(!have.has(s.id)&&Date.now()-(s.ts||0)<=7*24*3600e3){s.archive=true;stories.push(s);have.add(s.id)}});
   if(stories.length>950)stories.length=950;
   archive.forEach(s=>{if(!stories.some(x=>x.id===s.id))stories.push(s)});
+  /* Dhiraj shikayat 2026-12-24 (rk-v163): ek hi khabar home page par
+     baar-baar aa rahi thi (Air India wali right list mein do baar aur
+     Latest mein bhi). Wajah: seed wali khabar aur live fetch wali wahi
+     khabar alag id ke saath dono reh jati thi, purani previous list bhi
+     wapas jud jati thi. Ab ek khabar ek hi baar: title ya source URL
+     mil jaye to duplicate hatao, pehli (taaza) wali rakho. */
+  const _seenT=new Set(),_seenU=new Set(),_dedup=[];
+  for(const s of stories){
+    const tk=rkTitleKey(s.title||'');
+    const uk=s.sources&&s.sources[0]?rkCanonUrl(s.sources[0][1]):'';
+    if((tk&&_seenT.has(tk))||(uk&&_seenU.has(uk)))continue;
+    if(tk)_seenT.add(tk);if(uk)_seenU.add(uk);
+    _dedup.push(s);
+  }
+  stories.length=0;_dedup.forEach(s=>stories.push(s));
   window.RK_LIVE.updated=at;window.RK_LIVE.origin=origin||'';window.RK_LIVE.ok=(origin==='fetch'||origin==='seed');
   if(typeof render==='function'&&!['videos','auth','welcome','setup'].includes(page))render(true);
   const el=document.getElementById('rk-live-at');
@@ -4129,7 +4198,7 @@ function storyButtons(s){return '<div class="tools">'+likeButton(s)+saveButton(s
 const sourceLine=(s,showYear=false)=>'<div class="byline">'+svg('badge-check',17)+'<strong>'+e(s.sources[0][0])+'</strong>'+dot+'<time datetime="'+e(s.date)+'">'+dateOf(s)+(showYear&&!s.live?' '+s.date.slice(0,4):'')+'</time>'+(s.sources.length>1?btn('sources/'+s.id,'+'+(s.sources.length-1)+' more source'+(s.sources.length===2?'':'s'),'moreSource','More sources for: '+s.title):'')+'</div>'
 const credit=s=>'<span class="credit">'+(s.live?(s.imgUrl?'Photo · ':''):(s.illustrative?'Illustrative · ':'Photo · '))+link(s.photoSource||(s.sources&&s.sources[0]&&s.sources[0][1])||s.imageUrl,e(s.photoCredit||s.credit))+(s.licenseUrl?' '+link(s.licenseUrl,'Licence'):'')+'</span>'
 function trending(omit){
- return '<section class="trendBox"><div class="sectionTitle"><h2>'+svg('trending-up',25)+t(7)+'</h2>'+btn('go/news/Trending',t(30),'textLink')+'</div>'+trends().filter(s=>s.id!==omit).slice(0,5).map((s,i)=>btn(storyLink(s),'<em>0'+(i+1)+'</em><span class="trendCopy" lang="'+rkStoryLang(s)+'"><b>'+e(s.title)+'</b><small>'+e(s.sources[0][0])+dot+dateOf(s)+'</small></span>'+photo(s),'trendRow')).join('')+'</section>'
+ return '<section class="trendBox"><div class="sectionTitle"><h2>'+svg('trending-up',25)+t(7)+'</h2>'+btn('go/news/Trending',t(30),'textLink')+'</div>'+trends().filter(s=>s.id!==omit).slice(0,5).map((s,i)=>btn(storyLink(s),'<em>0'+(i+1)+'</em><span class="trendCopy" lang="'+rkStoryLang(s)+'"><b>'+e(s.title)+'</b><small>'+e(s.sources[0][0])+dot+dateOf(s)+'</small></span>'+photo(s),'trendRow')+(i===2&&window.rkFeedSponsor?window.rkFeedSponsor('rail'):'')).join('')+'</section>'
 }
 const brandIcon=(tool,c='')=>'<span class="tile '+tool.logo+' '+c+'" aria-hidden="true"><img src="'+asset('icons/'+tool.logo+(tool.logo==='canva'?'.png':'.svg'))+'" alt="" onerror="this.parentNode.textContent=\''+e(tool.name.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase())+'\'"></span>'
 /* resume10: viral sirf evidence+claimType+expiry ke saath (RK108); catalogue
@@ -4169,12 +4238,12 @@ function filtered(){
  return a.filter(s=>v===s.cat)
 }
 function home(){
- let a=filtered();const _wp2=a.filter(x=>x.imgUrl);if(_wp2.length)a=_wp2.concat(a.filter(x=>!x.imgUrl));const c=category(),s=a[leadNo%Math.min(5,a.length)],rest=a.filter(item=>item!==s)
+ let a=filtered();const _wp2=a.filter(x=>x.imgUrl);if(_wp2.length)a=_wp2.concat(a.filter(x=>!x.imgUrl));const c=category(),s=a[leadNo%Math.min(5,a.length)],_railIds=c==='Trending'?[]:trends().filter(x=>x.id!==s?.id).slice(0,5).map(x=>x.id),rest=a.filter(item=>item!==s&&!_railIds.includes(item.id))
  return tabs()+(updateVisible||part==='update'?updateBanner():'')+'<main class="wrap grid home '+(c==='India'?'nation':'')+'" id="main">'+
  '<div class="left">'+(c==='Trending'?'<div class="note">Trending = latest stories covered by multiple publishers. No fake view counts.</div>':c==='YourState'&&window.rkStateHtml?window.rkStateHtml(a.length):'')+
  (a.length?showLead(a):'<h1 class="srOnly">RozKhabarAI news</h1>'+(c==='YourState'?empty('compass','Is state ki khabar abhi nahi mili','Upar se doosra state chuno, ya thodi der mein phir dekho — nayi khabar aate hi yahan dikhegi.','go/news/India','India news dekho'):empty('newspaper','No stories in this edition','Try another category.','go/news','All news')))+'</div>'+
- '<aside class="side">'+(c==='Trending'?aiPromo()+related(lead):trending(s?.id)+aiPromo())+'</aside>'+
- '<section class="stream">'+(rest.length?section(c==='Top'?t(8):c==='YourState'?'More from '+(window.rkStateCurrent?window.rkStateCurrent():'your state'):'More in '+e(c))+deckPaged(rest,feedLimit,'loadMore','Purani khabar aur dekho','feed'):c==='YourState'&&!a.length?'':section('More stories')+deck(news().filter(z=>!a.includes(z)).slice(0,4)))+'</section></main>'
+ '<aside class="side">'+(c==='Trending'?aiPromo()+related(lead):trending(s?.id)+aiPromo()+(window.rkFeedSponsor?window.rkFeedSponsor('blank'):''))+'</aside>'+
+ '<section class="stream">'+(c==='Top'&&window.rkFeedSponsor?window.rkFeedSponsor('line'):'')+(rest.length?section(c==='Top'?t(8):c==='YourState'?'More from '+(window.rkStateCurrent?window.rkStateCurrent():'your state'):'More in '+e(c))+deckPaged(rest,feedLimit,'loadMore','Purani khabar aur dekho','feed'):c==='YourState'&&!a.length?'':section('More stories')+deck(news().filter(z=>!a.includes(z)).slice(0,4)))+'</section></main>'
 }
 function empty(icon,title,desc,a,cta){return '<div class="empty"><span class="iconBlock">'+svg(icon,30)+'</span><h2 lang="'+rkDetectLang(title)+'">'+title+'</h2><p lang="'+rkDetectLang(desc)+'">'+desc+'</p>'+(a?btn(a,cta,'btn'):'')+'</div>'}
 const footer=()=>'<footer class="wrap"><div><strong>RozKhabarAI</strong> © Arcturia Studio · RozKhabarAI is a news platform for global AI news and all, founded by Arcturia Studio. Founder: Prince. Co-founder: Dhiraj. Prince is founder and owner of Arcturia Studio.</div><div><a href="about.html" class="textLink">About</a><a href="privacy.html" class="textLink">Privacy</a><a href="terms.html" class="textLink">Terms</a><a href="download.html" class="textLink">⬇ Download Android App</a><a href="mailto:contact@rozkhabarai.store" class="textLink">contact@rozkhabarai.store</a>'+btn('go/welcome/1','First-time tour','textLink')+'</div></footer>'
