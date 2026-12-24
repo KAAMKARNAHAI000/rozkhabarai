@@ -940,20 +940,29 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkAdGoogle:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
 .rkAdGoogle .rkAdSlot{min-height:90px;display:flex;align-items:center;justify-content:center}
 .rkAdDemoBody{margin:8px 0 4px;color:var(--muted,#66666e);font-size:.9rem}
-/* rk-v155 Dhiraj: main website article — standfirst, thoda bada sponsor,
-   sections ke beech chhota ad, house promo (khaali safed box nahi) */
+/* rk-v156 Dhiraj: main website article — standfirst + thoda bada sponsor
+   top par; beech mein ad nahi. Desktop side column sticky: chhota sponsor
+   OUTLINE ke saath top par, AdSense BINA outline neeche. Phone par hidden. */
 .rkStandfirst{font-size:1.08rem;line-height:1.55;color:var(--text,#49494f);margin:14px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rkArtSponsor{padding:24px 26px;margin:18px 0 22px;border-left-width:8px}
 .rkArtSponsor h3{font-size:1.55rem}
-.rkAdInline{position:relative;padding:12px 16px 16px;margin:16px 0}
 .rkAdHousePromo{padding:18px 10px 8px;text-align:center;color:var(--muted,#66666e)}
 .rkAdHousePromo b{display:block;font-size:1.25rem;color:var(--tone,#8b1431);margin-bottom:6px}
 .rkAdHousePromo p{margin:0 0 8px}
 .rkAdHousePromo a{font-weight:750;color:var(--tone,#8b1431)}
-.rkAdInline ins.adsbygoogle{position:absolute;inset:34px 8px 8px}
-.rkAdInline.rkAdFilled .rkAdHousePromo{display:none}
-.rkAdInline.rkAdFilled ins.adsbygoogle{position:static}
-.rkAdGoogle.rkAdInline:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:block!important}
+.rkSideAds{display:none}
+@media(min-width:921px){
+.articleSide{height:100%}
+.rkSideAds{display:flex;flex-direction:column;gap:20px;position:sticky;top:96px;z-index:2;background:var(--paper,#fff);padding-bottom:16px}
+.rkSideSponsor{border:2px solid var(--tone,#8b1431);outline:1px solid var(--tone,#8b1431);outline-offset:3px;border-radius:14px;padding:16px 18px;background:var(--wash,#fbf0f3);box-sizing:border-box}
+.rkSideSponsor h3{font-size:1.2rem;margin:6px 0}
+.rkSideSponsor p{margin:0 0 10px;color:var(--text,#49494f)}
+.rkAdGoogle.rkSideAdSense{position:relative;border:none;outline:none;background:transparent;box-shadow:none;padding:2px 0;margin:0;min-height:280px}
+.rkSideAdSense ins.adsbygoogle{position:absolute;inset:26px 0 0}
+.rkSideAdSense.rkAdFilled .rkAdHousePromo{display:none}
+.rkSideAdSense.rkAdFilled ins.adsbygoogle{position:static}
+.rkAdGoogle.rkSideAdSense:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:block!important}
+}
 
 @media(forced-colors:active){.rkAd{border:1px solid ButtonText}}
 
@@ -1556,7 +1565,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v155';
+window.RK_VERSION='rk-v156';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1632,7 +1641,7 @@ function rkGoogleCard(pub,slotId,demo,context){
    sponsor banner / side ad promo NAHI hai — sponsor-top + side ads
    sirf standalone article pages (/news/*.html) ke liye hai, jo
    make_seo_pages.mjs banata hai. Feed sponsor order waisa hi hai. */
-/* Dhiraj order 2026-12-24 (rk-v155): MAIN WEBSITE article view —
+/* Dhiraj order 2026-12-24 (rk-v156): MAIN WEBSITE article view —
    headline/photo/1-2 line description ke baad thoda bada sponsor,
    phir article, sections ke beech chhote Google ad (max 2).
    Sponsor na ho to house banner; AdSense approval tak inline ad ki
@@ -1662,22 +1671,53 @@ window.rkArticleSponsor=function(s){
   }
   return rkHouseSponsor();
 };
-window.rkArticleInlineAd=function(s,n){
-  if(!window.rkAdsOn())return '';
+window.rkArticleSideAds=function(s){
+  /* Dhiraj order 2026-12-24 (rk-v156): article ke beech mein ad NAHI.
+     Desktop side ke bade empty space mein sticky column: ekdum top par
+     chhota sponsor OUTLINE ke saath, uske neeche AdSense ad BINA outline.
+     AdSense approve hote hi asli ad direct yahi chalega (slot laga hai);
+     tab tak halka house promo, safed box nahi. Phone par CSS se hidden. */
+  if(!window.rkConsentAds())return '';
   if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
-  if(s&&!window.rkAdEligible(s))return '';
   const promo='<div class="rkAdHousePromo"><b>RozKhabarAI</b><p>Yahan aapka ad ya brand dikh sakta hai.</p>'
     +'<a href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Advertisement">contact@rozkhabarai.store</a></div>';
-  if(window.rkAdDemo())
-    return '<aside class="rkAd rkAdGoogle rkAdInline" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span><span class="rkAdDemo">DEMO \u2014 asli ad nahi</span>'+promo+'</aside>';
-  const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
-  const g=(cfg&&cfg.adsense&&typeof cfg.adsense==='object')?cfg.adsense:{};
-  const pub=g.publisherId,slotId=(g.slots&&typeof g.slots==='object')?g.slots.article:'';
-  if(g.enabled!==true||typeof pub!=='string'||pub.length<10||/X{4,}/.test(pub)
-     ||typeof slotId!=='string'||!/^\d{6,}$/.test(slotId))
-    return '<aside class="rkAd rkAdGoogle rkAdInline" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'+promo+'</aside>';
-  return '<aside class="rkAd rkAdGoogle rkAdInline" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'+promo
-    +'<ins class="adsbygoogle" style="display:block" data-ad-client="'+rkAdEsc(pub)+'" data-ad-slot="'+rkAdEsc(slotId)+'" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>';
+  let sponsor;
+  if(window.rkAdDemo()){
+    sponsor='<aside class="rkSideSponsor" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span><span class="rkAdDemo">DEMO \u2014 asli ad nahi</span><h3>Demo Sponsor</h3><p>Chhota sponsor yahan, outline ke saath.</p></aside>';
+  }else{
+    const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
+    const sp=(cfg&&cfg.sponsor&&typeof cfg.sponsor==='object')?cfg.sponsor:{};
+    let entries=[];
+    if(sp.enabled===true){
+      const valid=(typeof window.rkValidateAdsConfig==='function')?window.rkValidateAdsConfig(cfg):null;
+      entries=(valid&&Array.isArray(valid.sponsorEntries))?valid.sponsorEntries:(Array.isArray(sp.entries)?sp.entries:[]);
+      const now=Date.now();
+      entries=entries.filter(e=>e&&e.active===true&&typeof e.title==='string'&&e.title.trim()
+        &&/^https:\/\/[^\s]+$/.test(String(e.url||''))
+        &&isFinite(Date.parse(e.startsAt))&&isFinite(Date.parse(e.endsAt))
+        &&now>=Date.parse(e.startsAt)&&now<Date.parse(e.endsAt)+864e5);
+    }
+    sponsor=entries.length
+      ? rkSponsorCard(entries[0],false).replace('rkAd rkAdSponsor','rkSideSponsor')
+      : '<aside class="rkSideSponsor" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span><h3>Yahan aapka brand</h3><p>Sponsor ke liye jagah.</p><a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">contact@rozkhabarai.store \u2197</a></aside>';
+  }
+  let ad='';
+  if(window.rkAdsOn()&&(!s||window.rkAdEligible(s))){
+    if(window.rkAdDemo()){
+      ad='<aside class="rkAd rkAdGoogle rkSideAdSense" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span><span class="rkAdDemo">DEMO \u2014 asli ad nahi</span>'+promo+'</aside>';
+    }else{
+      const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
+      const g=(cfg&&cfg.adsense&&typeof cfg.adsense==='object')?cfg.adsense:{};
+      const pub=g.publisherId,slotId=(g.slots&&typeof g.slots==='object')?g.slots.article:'';
+      if(g.enabled===true&&typeof pub==='string'&&pub.length>=10&&!/X{4,}/.test(pub)
+         &&typeof slotId==='string'&&/^\d{6,}$/.test(slotId))
+        ad='<aside class="rkAd rkAdGoogle rkSideAdSense" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'+promo
+          +'<ins class="adsbygoogle" style="display:block" data-ad-client="'+rkAdEsc(pub)+'" data-ad-slot="'+rkAdEsc(slotId)+'" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>';
+      else
+        ad='<aside class="rkAd rkAdGoogle rkSideAdSense" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'+promo+'</aside>';
+    }
+  }
+  return '<div class="rkSideAds">'+sponsor+ad+'</div>';
 };
 function rkWatchAd(el){
   if(el.getAttribute('data-rk-watched'))return;
@@ -3317,9 +3357,7 @@ window.rkFullHtml=function(s,esc){
       h+='<p class="rkUnknown"><b>Not confirmed yet:</b> '+e(sec.unknown)+'</p>';
       if(sec.status)h+='<p class="rkStatus">Report status: '+e(sec.status)+' · Source: '+e(sec.src)+'</p>';
     }
-    h+='</section>';
-    if(si===0&&window.rkArticleInlineAd)h+=window.rkArticleInlineAd(s,1);
-    if(si===2&&window.rkArticleInlineAd)h+=window.rkArticleInlineAd(s,2);
+    h+='</section>'; /* rk-v156: article ke beech mein ad nahi (Dhiraj) */
   });
   return h;
 };
@@ -4006,7 +4044,7 @@ function article(s){
  '<div class="readBody '+(state.large?'large':'')+'">'+rkVoiceHtml(s,e)+rkFullHtml(s,e)+'<div class="facts"><section><h3>'+svg('circle-check',21)+t(19)+'</h3><ul>'+s.facts.map(f=>'<li>'+e(f)+'</li>').join('')+'</ul></section><section><h3>'+svg('circle-question-mark',21)+t(20)+'</h3><p>'+e(s.unknown)+'</p></section></div><h2>'+t(21)+'</h2><p>'+e(s.why)+'</p>'+
  '<details id="more" open><summary>'+svg('book-open-text')+t(22)+svg('chevron-down')+'</summary><h3>Reporting & sources</h3>'+sources(s)+'</details></div><section class="quickBox quickLast"><h2>'+rkUiLabel('quick')+'</h2><p>'+e(rkQuick(s))+'</p><small>'+rkUiLabel('note')+'</small></section>'+
  '<div class="actionRow">'+link(s.sources[0][1],t(23)+svg('external-link',17),'btn',t(23)+': '+s.sources[0][0])+likeButton(s,true)+saveButton(s,true)+btn('share/'+s.id,svg('share-2',18)+t(27),'btn light',t(27)+': '+s.title)+ib('report/'+s.id,'flag','Report a concern',18)+'</div>'+
- comments(s)+'</article><aside class="side articleSide"><div class="box verification"><h2>'+svg('shield-check',23)+' Check the story</h2>'+sources(s)+'</div>'+related(s)+'</aside>','grid reading')
+ comments(s)+'</article><aside class="side articleSide">'+(window.rkArticleSideAds?rkArticleSideAds(s):'')+'<div class="box verification"><h2>'+svg('shield-check',23)+' Check the story</h2>'+sources(s)+'</div>'+related(s)+'</aside>','grid reading')
 }
 function shareStory(s){
  activeShare=s
