@@ -1534,7 +1534,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v143';
+window.RK_VERSION='rk-v144';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -2646,7 +2646,7 @@ async function rkAfterLogin(session,opts){
       if(Array.isArray(list)){flist=list;fgate=rkFactorGate({factors:list},session.access_token)}
     }catch(e){}
   }
-  if(fgate!=='ok'){
+  if(fgate==='challenge'){ /* 2-step optional: unknown par login block nahi */
     if(state.logged){state.logged=false;state.two=false;persist()}
     
     const ids=(flist||[]).filter(x=>x&&x.factor_type==='totp'&&x.status==='verified')

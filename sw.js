@@ -1,5 +1,5 @@
-/* RozKhabarAI service worker rk-v143 — app shell cache, live news network-first */
-const CACHE='rk-v143';const PAGES='rk-pages-rk-v143';const PAGE_MAX=60;
+/* RozKhabarAI service worker rk-v144 — app shell cache, live news network-first */
+const CACHE='rk-v144';const PAGES='rk-pages-rk-v144';const PAGE_MAX=60;
 async function rkTrimPages(){const x=await caches.open(PAGES);const ks=await x.keys();for(const k of ks.slice(0,Math.max(0,ks.length-PAGE_MAX)))await x.delete(k)}
 const SHELL=['index.html','manifest.webmanifest','offline.html','icons/logo.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
