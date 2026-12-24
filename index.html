@@ -962,6 +962,7 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkStatus{font-size:.82rem;font-weight:650;opacity:.75}
 
 /* rk-article: AI Voiceover player card (phone-first, prominent) */
+.rkTopActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:4px 0 16px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.rkTopActions .btn{flex:1;min-width:100px}
 .rkVoice{background:linear-gradient(135deg,#a31635,#63091f 62%,#2b0a14);color:#fff;border:1px solid #ffffff33;border-radius:18px;padding:16px;margin:18px 0;box-shadow:0 10px 28px #8b143133}
 .rkVoiceHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .rkVoiceBadge{font-weight:850;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem}
@@ -1534,7 +1535,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v145';
+window.RK_VERSION='rk-v146';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -3870,7 +3871,7 @@ function comments(s){
 function article(s){
  if(!s||state.hide.includes(s.id))return wrap(empty('file-search','Story unavailable','This story is not in your current edition.','go/news','Return to news'))
  return wrap('<article lang="'+rkStoryLang(s)+'" class="article"><div class="between breadcrumbs">'+back(s.cat==='AI'?'ai/global':'news',s.cat==='AI'?'AI news':'Back')+'<div class="tools">'+ib('fontsize','a-large-small','Reading size')+saveButton(s)+ib('share/'+s.id,'share-2',t(27))+'</div></div>'+
- '<figure>'+photo(s,'articleImage',true)+'<figcaption>'+credit(s)+'</figcaption></figure><div class="meta">'+(s.india?flagBadge():'')+topic(s)+dot+'<time>'+dateOf(s,true)+'</time>'+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div><h1>'+e(s.title)+'</h1>'+sourceLine(s)+
+ '<figure>'+photo(s,'articleImage',true)+'<figcaption>'+credit(s)+'</figcaption></figure><div class="meta">'+(s.india?flagBadge():'')+topic(s)+dot+'<time>'+dateOf(s,true)+'</time>'+(s.status?'<span class="cardStatus">'+e(s.status)+'</span>':'')+'</div><h1>'+e(s.title)+'</h1><div class="rkTopActions">'+likeButton(s,true)+btn('gocomments/'+s.id,svg('message-circle',18)+'Comment','btn soft','Comment: '+s.title)+btn('share/'+s.id,svg('share-2',18)+t(27),'btn light',t(27)+': '+s.title)+'</div>'+sourceLine(s)+
  '<div class="readBody '+(state.large?'large':'')+'">'+rkVoiceHtml(s,e)+rkFullHtml(s,e)+'<div class="facts"><section><h3>'+svg('circle-check',21)+t(19)+'</h3><ul>'+s.facts.map(f=>'<li>'+e(f)+'</li>').join('')+'</ul></section><section><h3>'+svg('circle-question-mark',21)+t(20)+'</h3><p>'+e(s.unknown)+'</p></section></div><h2>'+t(21)+'</h2><p>'+e(s.why)+'</p>'+
  '<details id="more" open><summary>'+svg('book-open-text')+t(22)+svg('chevron-down')+'</summary><h3>Reporting & sources</h3>'+sources(s)+'</details></div><section class="quickBox quickLast"><h2>'+rkUiLabel('quick')+'</h2><p>'+e(rkQuick(s))+'</p><small>'+rkUiLabel('note')+'</small></section>'+
  '<div class="actionRow">'+link(s.sources[0][1],t(23)+svg('external-link',17),'btn',t(23)+': '+s.sources[0][0])+likeButton(s,true)+saveButton(s,true)+btn('share/'+s.id,svg('share-2',18)+t(27),'btn light',t(27)+': '+s.title)+ib('report/'+s.id,'flag','Report a concern',18)+'</div>'+
@@ -4452,6 +4453,7 @@ function act(action){
  if(a==='fontsize')return modal('Reading size','<p>Adjust article summaries, facts and details.</p>'+panels([['size/normal','type','Standard','',!state.large?svg('check'):''],['size/large','a-large-small','Large','',state.large?svg('check'):'']]),'smallDialog')
  if(a==='size'){state.large=v==='large';persist();closeSheet();return render(true)}
  if(a==='sources')return modal('Sources & credits',sources(byId(v)))
+ if(a==='gocomments'){const c=document.querySelector('#comments');if(c){c.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>c.querySelector('textarea')?.focus({preventScroll:true}),600)}return}
  if(a==='share')return shareStory(byId(v))
  if(a==='copy'){
   const href=activeShare.sources[0][1]
