@@ -940,9 +940,9 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkAdGoogle:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
 .rkAdGoogle .rkAdSlot{min-height:90px;display:flex;align-items:center;justify-content:center}
 .rkAdDemoBody{margin:8px 0 4px;color:var(--muted,#66666e);font-size:.9rem}
-/* rk-v158 Dhiraj: main website article — standfirst + thoda bada sponsor
-   top par; beech mein ad nahi. Desktop side column sticky: chhota sponsor
-   OUTLINE ke saath top par, AdSense BINA outline neeche. Phone par hidden. */
+/* rk-v159 Dhiraj correction: sponsor top par; beech mein ad nahi.
+   Desktop side ka POORA dabba sponsor, sticky/fixed NAHI: scroll karne
+   par sponsor baaki page ki tarah upar chala jayega. Phone par hidden. */
 .rkStandfirst{font-size:1.08rem;line-height:1.55;color:var(--text,#49494f);margin:14px 0 4px}
 .rkExplain p{font-size:1.08rem;line-height:1.7;margin:0 0 16px}
 .rkArtSponsor{padding:24px 26px;margin:18px 0 22px;border-left-width:8px}
@@ -954,7 +954,7 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkSideAds{display:none}
 @media(min-width:921px){
 .articleSide{height:100%;align-self:stretch}
-.rkSideAds{display:block;position:sticky;top:96px;z-index:2;align-self:flex-start}
+.rkSideAds{display:block;position:static;align-self:flex-start}
 .rkSideSponsorFull{border:2px solid var(--tone,#8b1431);outline:1px solid var(--tone,#8b1431);outline-offset:3px;border-radius:14px;padding:22px 20px;background:var(--wash,#fbf0f3);box-sizing:border-box;min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center;text-align:center}
 .rkSideSponsorFull h3{font-size:1.5rem;margin:8px 0}
 .rkSideSponsorFull p{margin:0 0 14px;color:var(--text,#49494f);line-height:1.6}
@@ -1561,7 +1561,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v158';
+window.RK_VERSION='rk-v159';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1637,7 +1637,7 @@ function rkGoogleCard(pub,slotId,demo,context){
    sponsor banner / side ad promo NAHI hai — sponsor-top + side ads
    sirf standalone article pages (/news/*.html) ke liye hai, jo
    make_seo_pages.mjs banata hai. Feed sponsor order waisa hi hai. */
-/* Dhiraj order 2026-12-24 (rk-v158): MAIN WEBSITE article view —
+/* Dhiraj order 2026-12-24 (rk-v159): MAIN WEBSITE article view —
    headline/photo/1-2 line description ke baad thoda bada sponsor,
    phir article, sections ke beech chhote Google ad (max 2).
    Sponsor na ho to house banner; AdSense approval tak inline ad ki
@@ -1668,11 +1668,12 @@ window.rkArticleSponsor=function(s){
   return rkHouseSponsor();
 };
 window.rkArticleSideAds=function(s){
-  /* Dhiraj order 2026-12-24 (rk-v158): right side ka POORA dabba sponsor
+  /* Dhiraj order 2026-12-24 (rk-v159): right side ka POORA dabba sponsor
      rahega, advertisement wala hissa bhi sponsor ke andar hi. AdSense ke
      liye abhi koi outline/jagah nahi — approval aaya nahi; Google ad
-     aayega to Dhiraj batayega kahan rakhna hai. Box fixed/sticky rahega,
-     scroll par neeche nahi bhagega (CSS .rkSideAds). Phone par hidden. */
+     aayega to Dhiraj batayega kahan rakhna hai. Box sticky/fixed NAHI:
+     scroll karne par sponsor upar chala jayega, lock/follow nahi karega.
+     Phone par hidden. */
   if(!window.rkConsentAds())return '';
   if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
   let inner;
@@ -3222,7 +3223,7 @@ function rkArtTarget(s,pool){
   const facts=(s.facts||[]).length;
   const sources=(s.sources||[]).length;
   const corr=Number(s.independentCorroboration||0);
-  /* Dhiraj order 2026-12-24 (rk-v158): article bada rakho, padhne wala
+  /* Dhiraj order 2026-12-24 (rk-v159): article bada rakho, padhne wala
      ruke. Chhoti khabar bhi poora bada paragraph, badi khabar kai
      paragraph. Length asli jaankari se, filler se nahi; copy-paste
      kabhi nahi, apne shabdon mein, credit + source link ke saath. */
@@ -4840,7 +4841,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     rkSetPending(false);
     if(rkUserApplied&&!rkReloaded){rkReloaded=true;location.reload()}
   });
-  navigator.serviceWorker.register('sw.js').then(reg=>{
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
     const rkOffer=worker=>{
       if(!worker||!navigator.serviceWorker.controller)return;
       rkWaiting=worker;
