@@ -1534,7 +1534,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v144';
+window.RK_VERSION='rk-v145';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -2234,6 +2234,23 @@ window.rkSaveProfile=async function(candidate){
     const m=JSON.stringify((r&&r.j)||'');
     const rpcMissing=r&&(r.status===404||/PGRST202|update_profile_transaction.*(not found|does not exist)/i.test(m));
     if(rpcMissing&&!handleChange)return window.rkSyncProfile({name,bio});
+    if(rpcMissing&&handleChange){
+      const c=await rkAuthFetch('/rest/v1/rpc/claim_username',
+        {method:'POST',body:JSON.stringify({p_username:handle})});
+      if(c&&c.ok&&String(c.j||'').toLowerCase()===handle.toLowerCase()){
+        if(await window.rkSyncProfile({name,bio}))return true;
+        window.rkProfileError='Username save ho gaya, naam save nahi hua — dobara Continue dabao.';
+        return false;
+      }
+      const cm=JSON.stringify((c&&c.j)||'');
+      window.rkProfileError=/username_taken|already|unique/i.test(cm)
+        ?'Ye username already used hai. Dusra choose karo — baaki edits yahin hain.'
+        :/cooldown/i.test(cm)?'Username 30 din mein ek baar badalta hai — baaki edits yahin hain.'
+        :/reserved/i.test(cm)?'Ye username reserved hai — baaki edits yahin hain.'
+        :/profile_missing/i.test(cm)?'Profile abhi ban raha hai — thodi der baad dobara Continue dabao.'
+        :'Profile save nahi hua — tumhare edits yahin hain, dobara try karo.';
+      return false;
+    }
     window.rkProfileError=/username_taken|already|unique/i.test(m)
       ?'Ye username already used hai. Dusra choose karo — baaki edits yahin hain.'
       :/cooldown/i.test(m)?'Username 30 din mein ek baar badalta hai — baaki edits yahin hain.'
