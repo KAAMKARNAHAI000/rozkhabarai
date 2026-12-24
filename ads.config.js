@@ -45,15 +45,11 @@ window.RK_ADS_CONFIG = {
        endsAt:'2027-01-31', active:true }
      Sirf https URL chalega. Galat entry apne aap ignore ho jayegi. */
   sponsor: {
-    enabled: true, /* sponsor top banner hamesha taiyaar; entry na ho to house banner sponsor ko bulata hai */
+    enabled: true, /* main app feed sponsor; entry na ho to kuch nahi dikhta. Standalone article page ka sponsor banner make_seo_pages.mjs mein hai */
     /* Creator/brand aaye to entry yahan daalo, code chhune ki zaroorat nahi:
        { id:'creator-naam', title:'Creator/Brand ka naam', body:'Ek line',
          image:'https://.../banner.jpg', url:'https://instagram.com/page',
          cta:'Page dekho', startsAt:'2026-12-24', endsAt:'2027-01-24', active:true } */
-    house: {
-      headline: 'Yahan aapka brand',
-      body: 'RozKhabarAI ke readers tak apna brand ya page pahunchao. Sponsor banner mein aapka naam, photo aur Instagram/website link rahega.'
-    },
     entries: []
   },
   contactEmail: 'contact@rozkhabarai.store'
