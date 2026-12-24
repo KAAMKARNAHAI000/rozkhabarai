@@ -1038,6 +1038,22 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkSideSponsorFull h3{font-size:1.5rem;margin:8px 0}
 .rkSideSponsorFull p{margin:0 0 14px;color:var(--text,#49494f);line-height:1.6}
 }
+/* Dhiraj 2026-12-24 (TOI example se seekha, copy nahi): text size
+   small/medium/big, photo badi saaf, caption/credit photo ke neeche.
+   Advertisement sirf right side, sticky nahi. Print option nahi. */
+.rkTextSize{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:.85rem;font-weight:700;color:var(--muted,#66666e)}
+.rkTextSize button{min-width:48px;min-height:44px;padding:6px 12px;border:1px solid var(--line,#e5e4e7);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#1d1b1e);font:inherit;font-weight:800;cursor:pointer}
+.rkTextSize button.sel{background:var(--tone,#8b1431);border-color:var(--tone,#8b1431);color:#fff}
+.rkTextSize button:focus-visible{outline:3px solid var(--focus,#ae3958);outline-offset:2px}
+html[data-rk-text-size="small"] .rkExplain p{font-size:.98rem;line-height:1.65}
+html[data-rk-text-size="small"] .rkSec p,html[data-rk-text-size="small"] .rkFacts li{font-size:.95rem}
+html[data-rk-text-size="medium"] .rkExplain p{font-size:1.08rem;line-height:1.7}
+html[data-rk-text-size="big"] .rkExplain p{font-size:1.24rem;line-height:1.78}
+html[data-rk-text-size="big"] .rkSec p,html[data-rk-text-size="big"] .rkFacts li{font-size:1.14rem;line-height:1.72}
+.article figure{margin:0 0 6px}
+.article .articleImage{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--wash,#fbf0f3)}
+.article figure figcaption{margin:8px 2px 0;font-size:.82rem;line-height:1.5;color:var(--muted,#66666e)}
+@media(max-width:650px){.article .articleImage{border-radius:12px}}
 </style>
 </head>
 <body>
@@ -1567,7 +1583,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v160';
+window.RK_VERSION='rk-v161';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -3352,9 +3368,33 @@ window.rkFullText=function(s){
   });
   return out.filter(Boolean).join('\n\n');
 };
+/* Dhiraj order 2026-12-24 (TOI example se seekha, copy nahi): article
+   text size small/medium/big, reader choice localStorage mein yaad. */
+let rkTextSize='medium';
+try{const v=localStorage.getItem('rk-text-size');if(['small','medium','big'].includes(v))rkTextSize=v}catch(e){}
+function rkApplyTextSize(){
+  document.documentElement.dataset.rkTextSize=rkTextSize;
+  document.querySelectorAll('[data-rk-text-size]').forEach(b=>{
+    const on=b.dataset.rkTextSize===rkTextSize;
+    b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on));
+  });
+}
+window.rkTextSizeHtml=function(){
+  const opts=[['small','A−','Small'],['medium','A','Medium'],['big','A+','Big']];
+  return '<div class="rkTextSize" role="group" aria-label="Text size"><span>Text size</span>'
+    +opts.map(o=>'<button type="button" data-rk-text-size="'+o[0]+'" aria-pressed="'+(o[0]===rkTextSize)+'" aria-label="Text size '+o[2]+'" class="'+(o[0]===rkTextSize?'sel':'')+'">'+o[1]+'</button>').join('')
+    +'</div>';
+};
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-rk-text-size]');if(!b)return;
+  rkTextSize=b.dataset.rkTextSize;
+  try{localStorage.setItem('rk-text-size',rkTextSize)}catch(e){}
+  rkApplyTextSize();
+});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rkApplyTextSize);else rkApplyTextSize();
 window.rkExplainHtml=function(s,esc){
   const e=rkArtEsc(esc),p=rkArtParts(s);
-  return '<div class="rkExplain">'+p.explain.map(x=>'<p lang="'+rkDetectLang(x)+'">'+e(x)+'</p>').join('')+'</div>';
+  return window.rkTextSizeHtml()+'<div class="rkExplain">'+p.explain.map(x=>'<p lang="'+rkDetectLang(x)+'">'+e(x)+'</p>').join('')+'</div>';
 };
 window.rkSectionsHtml=function(s,esc){
   const e=rkArtEsc(esc),p=rkArtParts(s);
@@ -3492,12 +3532,14 @@ let rkTrTimer=null;
 const rkTrObserver=new MutationObserver(()=>{clearTimeout(rkTrTimer);rkTrTimer=setTimeout(rkTranslatePage,180)});
 window.addEventListener('load',()=>{const rootEl=document.getElementById('root');if(rootEl)rkTrObserver.observe(rootEl,{childList:true,subtree:true});setTimeout(rkTranslatePage,600)});
 
+/* Dhiraj shikayat 2026-12-24: voiceover samajh nahi aata. Awaaz dheere
+   aur saaf rakho, pitch natural (zyada upar-neeche nahi). */
 const RK_TONE={
- serious:{rate:.88,pitch:.85,pause:520,label:'Serious / dukh bhari'},
- urgent:{rate:1.04,pitch:1.05,pause:260,label:'Breaking / tez'},
- happy:{rate:1.03,pitch:1.12,pause:320,label:'Khushi / jeet'},
- calm:{rate:.93,pitch:.97,pause:420,label:'Shaant'},
- normal:{rate:.97,pitch:1,pause:340,label:'Normal news'}
+ serious:{rate:.85,pitch:.95,pause:560,label:'Serious / dukh bhari'},
+ urgent:{rate:.98,pitch:1,pause:320,label:'Breaking / tez'},
+ happy:{rate:.97,pitch:1.03,pause:360,label:'Khushi / jeet'},
+ calm:{rate:.9,pitch:.98,pause:460,label:'Shaant'},
+ normal:{rate:.92,pitch:1,pause:400,label:'Normal news'}
 };
 function rkToneOf(s){
   const t=((s.cat||'')+' '+(s.title||'')+' '+(s.summary||'')).toLowerCase();
@@ -3555,18 +3597,48 @@ function rkPauseBtnLabel(){
   });
   rkVoiceUi();
 }
-function rkVoiceKey(){return 'rk-voice-'+rkLang()}
-function rkVoicesForLang(){
+function rkVoiceKey(lang){return 'rk-voice-'+(lang||rkLang())}
+function rkVoicesForLang(lang){
   if(!('speechSynthesis' in window))return [];
-  const want=(RK_TTS_LANG[rkLang()]||'en-IN').toLowerCase(),pre=want.slice(0,2);
+  lang=lang||rkLang();
+  const want=(RK_TTS_LANG[lang]||'en-IN').toLowerCase(),pre=want.slice(0,2);
   const all=speechSynthesis.getVoices();
-  const match=all.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(pre));
-  return match.length?match:all;
+  /* Galat language ki awaaz kabhi nahi: Hindi text English awaaz se
+     padhwane par samajh nahi aata tha. Match na mile to khaali —
+     browser u.lang se khud sahi awaaz chunege. */
+  const match=all.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(pre));
+  const score=v=>{
+    const n=(v.name||'').toLowerCase();let s=0;
+    if(v.lang&&v.lang.toLowerCase().replace('_','-')===want)s+=40;
+    if(/natural|neural/.test(n))s+=30;
+    if(/google/.test(n))s+=20;
+    if(/microsoft/.test(n))s+=15;
+    if(/india|indian/.test(n))s+=10;
+    if(v.default)s+=5;
+    if(/compact|novelty|whisper|zarvox|bells|organ|trinoids/.test(n))s-=50;
+    return s;
+  };
+  return match.sort((a,b)=>score(b)-score(a));
 }
-function rkChosenVoice(){
-  const vs=rkVoicesForLang();if(!vs.length)return null;
-  let saved='';try{saved=localStorage.getItem(rkVoiceKey())||''}catch(e){}
-  return vs.find(v=>(v.voiceURI||v.name)===saved)||vs.find(v=>v.lang&&v.lang.toLowerCase()===(RK_TTS_LANG[rkLang()]||'').toLowerCase())||vs[0];
+function rkChosenVoice(lang){
+  lang=lang||rkLang();
+  const vs=rkVoicesForLang(lang);if(!vs.length)return null;
+  let saved='';try{saved=localStorage.getItem(rkVoiceKey(lang))||''}catch(e){}
+  return vs.find(v=>(v.voiceURI||v.name)===saved)||vs[0];
+}
+/* Bolne ke liye text saaf karo: nishaan shabdon mein, heading par rukna. */
+function rkSpeakClean(text,lang){
+  let t=String(text||'');
+  t=t.replace(/https?:\/\/\S+/gi,' ').replace(/[#*_`>|]/g,' ');
+  t=t.replace(/₹\s*/g,lang==='hi'?'रुपये ':'rupees ')
+     .replace(/\bRs\.?\s*/gi,lang==='hi'?'रुपये ':'rupees ')
+     .replace(/%/g,lang==='hi'?' प्रतिशत':' percent')
+     .replace(/\s&\s/g,lang==='hi'?' और ':' and ')
+     .replace(/\bU\.S\.A\./g,'USA').replace(/\bU\.S\./g,'US').replace(/\bU\.K\./g,'UK')
+     .replace(/WHAT HAPPENED\?/g,'What happened.').replace(/WHY IT MATTERS\?/g,'Why it matters.')
+     .replace(/HOW IT AFFECTS YOU\?/g,'How it affects you.').replace(/WHAT'S CONFIRMED\?/g,'What is confirmed.')
+     .replace(/\s+/g,' ').replace(/\s+([,.!?।])/g,'$1').trim();
+  return t;
 }
 function rkFillVoicePickers(){
   const vs=rkVoicesForLang(),chosen=rkChosenVoice();
@@ -3601,7 +3673,7 @@ function rkSpeakChunk(){
   const tone=RK_TONE[rkNar.tone]||RK_TONE.normal;
   const u=new SpeechSynthesisUtterance(text);
   u.lang=RK_TTS_LANG[rkNar.lang]||'en-IN';
-  const voice=rkChosenVoice();if(voice)u.voice=voice;
+  const voice=rkChosenVoice(rkNar.lang);if(voice)u.voice=voice;
   u.rate=Math.min(2,Math.max(.4,tone.rate*rkVoiceSpeed));u.pitch=tone.pitch;
   u.onboundary=e=>{if(gen===rkNar.gen&&typeof e.charIndex==='number')rkNar.offset=(chunk.text.length-text.length)+e.charIndex};
   u.onend=()=>{if(gen!==rkNar.gen||rkNar.paused)return;
@@ -3630,10 +3702,14 @@ async function rkNarrate(id){
   rkNarratorStatus(rkUiLabel('translating'));
   const lang=rkLang();
   const raw=String(s.title||'')+'.\n'+rkFullText(s); /* title + khabar-size explain + 4 sections */
-  const text=await rkTranslateText(raw.slice(0,6000),lang);
+  /* Hinglish (Roman) text Hindi awaaz se padhwane par samajh nahi aata:
+     bolne ke liye Devanagari Hindi mein badlo, screen par Hinglish hi. */
+  const speechLang=lang==='hi-Latn'?'hi':lang;
+  const translated=await rkTranslateText(raw.slice(0,6000),speechLang);
   if(gen!==rkNar.gen)return;
   /* RK254: translation na ho to awaaz ki language asal text ki hogi */
-  const spokenLang=text===raw.slice(0,6000)?rkDetectLang(text,s.lang):lang;
+  const spokenLang=translated===raw.slice(0,6000)?rkDetectLang(translated,s.lang):speechLang;
+  const text=rkSpeakClean(translated,spokenLang);
   const chunks=rkChunks(text),chunkWords=chunks.map(c=>rkArtWords(c.text));
   rkNar={id,chunks,idx:0,offset:0,playing:true,paused:false,gen,timer:null,tone:rkToneOf(s),lang:spokenLang,
     speed:rkVoiceSpeed,totalWords:chunkWords.reduce((a,b)=>a+b,0),progressWords:0,chunkWords,progTimer:null,loading:false};
@@ -3680,9 +3756,10 @@ async function rkVoicePreview(){
   if(!('speechSynthesis' in window))return;
   rkNarStop(true);
   const lang=rkLang();
-  const sample=RK_PREVIEW[lang]||await rkTranslateText(RK_PREVIEW.en,lang);
+  const speechLang=lang==='hi-Latn'?'hi':lang;
+  const sample=RK_PREVIEW[speechLang]||RK_PREVIEW[lang]||await rkTranslateText(RK_PREVIEW.en,speechLang);
   const u=new SpeechSynthesisUtterance(sample);
-  u.lang=RK_TTS_LANG[lang]||'en-IN';const v=rkChosenVoice();if(v)u.voice=v;u.rate=.97*rkVoiceSpeed;u.pitch=1.02;
+  u.lang=RK_TTS_LANG[speechLang]||'en-IN';const v=rkChosenVoice(speechLang);if(v)u.voice=v;u.rate=.92*rkVoiceSpeed;u.pitch=1;
   speechSynthesis.speak(u);
 }
 document.addEventListener('click',ev=>{
