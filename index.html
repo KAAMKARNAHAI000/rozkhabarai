@@ -933,6 +933,8 @@ header{padding-top:env(safe-area-inset-top,0px)}
 .rkAdSponsor p{margin:0 0 12px;color:var(--text,#49494f);line-height:1.5}
 .rkAdCta{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--tone,#8b1431)}
 .rkAdGoogle{background:var(--surface,#f6f6f7);border:1px solid var(--line,#e5e4e7);padding:10px 14px;text-align:center}
+.rkAdPending{display:none!important}
+.rkAdGoogle:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
 .rkAdGoogle .rkAdSlot{min-height:90px;display:flex;align-items:center;justify-content:center}
 .rkAdDemoBody{margin:8px 0 4px;color:var(--muted,#66666e);font-size:.9rem}
 @media(forced-colors:active){.rkAd{border:1px solid ButtonText}}
@@ -1536,7 +1538,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v148';
+window.RK_VERSION='rk-v149';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1586,6 +1588,7 @@ function rkAdSessionOk(kind,context,after){
 }
 function rkSponsorCard(sp,demo){
   const head=rkAdEsc(sp.headline||sp.title||''),body=rkAdEsc(sp.body||sp.text||'');
+  if(!demo&&!head&&!body)return '';
   const url=/^https:\/\/[^\s]+$/.test(String(sp.url||''))?rkAdEsc(sp.url):'';
   return '<aside class="rkAd rkAdSponsor" aria-label="Sponsored content"><span class="rkAdLabel">Sponsored · Partner</span>'
     +(demo?'<span class="rkAdDemo">DEMO — asli ad nahi</span>':'')
@@ -1599,12 +1602,27 @@ function rkGoogleCard(pub,slotId,demo,context){
   const attrs=f.format==='fluid'
     ?' data-ad-format="fluid" data-ad-layout-key="'+rkAdEsc(f.layoutKey||'')+'"'
     :' data-ad-format="auto" data-full-width-responsive="true"';
-  return '<aside class="rkAd rkAdGoogle" aria-label="Advertisement"><span class="rkAdLabel">Ad</span>'
+  return '<aside class="rkAd rkAdGoogle'+(demo?'':' rkAdPending')+'" aria-label="Advertisement"><span class="rkAdLabel">Ad</span>'
     +(demo?'<span class="rkAdDemo">DEMO — asli ad nahi</span><p class="rkAdDemoBody">Google ad yahan aayega jab asli ID milegi.</p>'
       :'<ins class="adsbygoogle" style="display:block" data-ad-client="'+rkAdEsc(pub)+'" data-ad-slot="'+rkAdEsc(slotId)+'"'+attrs+'></ins>')
     +'</aside>';
 }
+function rkWatchAd(el){
+  if(el.getAttribute('data-rk-watched'))return;
+  el.setAttribute('data-rk-watched','1');
+  const box=el.closest?el.closest('.rkAdGoogle'):null;
+  if(!box)return;
+  let tries=0;
+  const timer=setInterval(()=>{
+    tries++;
+    const st=el.getAttribute('data-ad-status');
+    const filled=st==='filled'||(el.querySelector&&el.querySelector('iframe')&&el.offsetHeight>10);
+    if(filled){box.classList.remove('rkAdPending');clearInterval(timer);return}
+    if(st==='unfilled'||tries>=40){if(box.parentNode)box.parentNode.removeChild(box);clearInterval(timer)}
+  },500);
+}
 window.rkPushAds=function(){
+  document.querySelectorAll('ins.adsbygoogle').forEach(el=>rkWatchAd(el));
   if(typeof window.rkLoadAdsense==='function'&&!window.rkLoadAdsense())return;
   document.querySelectorAll('ins.adsbygoogle:not([data-rk-pushed])').forEach(el=>{
     el.setAttribute('data-rk-pushed','1');
