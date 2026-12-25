@@ -1718,7 +1718,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v179';
+window.RK_VERSION='rk-v180';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -4126,7 +4126,7 @@ function rkNarPauseToggle(){
   rkNarratorStatus('Pehle ▶ '+rkUiLabel('listen')+' dabao');
 }
 
-/* Muse ki awaaz (user approve 25 Dec 2026): article ki audio file
+/* AI voiceover audio file (user approve 25 Dec 2026):
    audio/<id>-hi.mp3 ya -en.mp3 ho to wahi chalegi; na ho to phone
    ki awaaz fallback. Sirf Hindi + English. */
 let rkAudio=null,rkAudioId=null,rkAudioLang=null;
@@ -4152,7 +4152,7 @@ function rkVoiceCardsSync(){
     const pick=card.querySelector('.rkVoicePick'),badge=card.querySelector('.rkVoiceBadge');
     const pd=(has===false||rkVoiceFiles===null)?'':'none';
     if(pick&&pick.style.display!==pd)pick.style.display=pd;
-    const bt=has===true?(lang==='hi'?'AI आवाज़ · Muse की आवाज़':'AI Voiceover · Muse ki awaaz'):(lang==='hi'?'AI आवाज़':'AI Voiceover');
+    const bt=lang==='hi'?'AI आवाज़':'AI Voiceover';
     if(badge&&badge.textContent!==bt)badge.textContent=bt;
     const mv=has===true?'1':'';
     if(card.dataset.rkMuseVoice!==mv)card.dataset.rkMuseVoice=mv;
@@ -4170,7 +4170,7 @@ function rkTryAudio(id,fallback){
   if(rkAudio&&String(rkAudioId)===String(id)&&rkAudioLang===lang){
     if(rkAudio.paused)rkAudio.play();else rkAudio.pause();rkAudioUi();return;}
   rkAudioStop();rkNarStop(true);
-  rkNarratorStatus(lang==='hi'?'Muse की आवाज़ लोड हो रही है…':'Muse ki awaaz load ho rahi hai…');
+  rkNarratorStatus(lang==='hi'?'आवाज़ लोड हो रही है…':'Voiceover load ho raha hai…');
   let started=false;
   const a=new Audio();a.playbackRate=rkVoiceSpeed;rkAudio=a;rkAudioId=id;rkAudioLang=lang;
   a.addEventListener('canplay',()=>{started=true;rkNarratorStatus(rkUiLabel('playing'));rkAudioUi()});
