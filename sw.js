@@ -1,5 +1,5 @@
-/* RozKhabarAI service worker rk-v174 — app shell cache, live news network-first */
-const CACHE='rk-v174';const PAGES='rk-pages-rk-v174';const PAGE_MAX=60;
+/* RozKhabarAI service worker rk-v176 — app shell cache, live news network-first */
+const CACHE='rk-v176';const PAGES='rk-pages-rk-v176';const PAGE_MAX=60;
 async function rkTrimPages(){const x=await caches.open(PAGES);const ks=await x.keys();for(const k of ks.slice(0,Math.max(0,ks.length-PAGE_MAX)))await x.delete(k)}
 const SHELL=['index.html','manifest.webmanifest','offline.html','icons/logo.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
@@ -10,10 +10,6 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
   if(u.pathname.endsWith('/live-seed.json')||u.pathname.endsWith('live-seed.json')||u.pathname.endsWith('/archive.json')||u.pathname.endsWith('archive.json')){
     e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(u.pathname.endsWith('archive.json')?'archive.json':'live-seed.json',c))}return r}).catch(()=>caches.match(u.pathname.endsWith('archive.json')?'archive.json':'live-seed.json').then(r=>r||new Response(JSON.stringify({stories:[]}),{status:503,headers:{'Content-Type':'application/json'}}))));
-    return;
-  }
-  if(u.pathname.endsWith('/RozKhabarAI.apk')){
-    e.respondWith((async()=>{try{const [a,b]=await Promise.all([fetch('apk-part1.txt',{cache:'no-store'}),fetch('apk-part2.txt',{cache:'no-store'})]);if(!a.ok||!b.ok)throw new Error('apk parts');const b64=((await a.text())+(await b.text())).replace(/\s/g,'');const bin=atob(b64);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Response(bytes,{headers:{'Content-Type':'application/vnd.android.package-archive','Content-Disposition':'attachment; filename="RozKhabarAI.apk"','Content-Length':String(bytes.length)}})}catch(err){return new Response('Download nahi hua, dobara try karo',{status:503})}})());
     return;
   }
   if(e.request.mode==='navigate'){
