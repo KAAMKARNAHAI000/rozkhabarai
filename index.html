@@ -1718,7 +1718,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v180';
+window.RK_VERSION='rk-v181';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -4162,7 +4162,7 @@ function rkVoiceIdxLoad(){
   if(rkVoiceFiles!==undefined)return Promise.resolve(rkVoiceFiles);
   const u=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/voice-index.json';
   return fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()})
-    .then(j=>{rkVoiceFiles=new Set((j&&j.files)||[]);rkVoiceCardsSync();return rkVoiceFiles})
+    .then(j=>{rkVoiceFiles=new Set(((j&&j.files)||[]).map(f=>f.endsWith('.mp3.txt')?f:f+'.txt'));rkVoiceCardsSync();return rkVoiceFiles})
     .catch(()=>{rkVoiceFiles=null;rkVoiceCardsSync();return null});
 }
 function rkTryAudio(id,fallback){
