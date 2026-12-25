@@ -1718,7 +1718,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v181';
+window.RK_VERSION='rk-v182';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -4150,7 +4150,7 @@ function rkVoiceCardsSync(){
     const id=card.dataset.rkVoice,lang=rkLang()==='hi'?'hi':'en';
     const has=rkVoiceFiles?rkVoiceFiles.has(id+'-'+lang+'.mp3.txt'):null;
     const pick=card.querySelector('.rkVoicePick'),badge=card.querySelector('.rkVoiceBadge');
-    const pd=(has===false||rkVoiceFiles===null)?'':'none';
+    const pd='none';
     if(pick&&pick.style.display!==pd)pick.style.display=pd;
     const bt=lang==='hi'?'AI आवाज़':'AI Voiceover';
     if(badge&&badge.textContent!==bt)badge.textContent=bt;
@@ -4179,14 +4179,12 @@ function rkTryAudio(id,fallback){
   const fail=()=>{
     if(started)return;
     /* Muse file index mein hai to phone awaaz KABHI nahi — retry bolo */
-    if(rkVoiceFiles&&rkVoiceFiles.has(id+'-'+lang+'.mp3.txt')){
-      rkAudioStop();rkNarratorStatus(lang==='hi'?'आवाज़ लोड नहीं हुई — ▶ फिर दबाओ':'Awaaz load nahi hui — ▶ phir dabao');rkVoiceUi();return;}
-    rkAudioStop();fallback();
+    rkAudioStop();rkNarratorStatus(lang==='hi'?'आवाज़ तैयार हो रही है, थोड़ी देर में आएगी':'Awaaz taiyaar ho rahi hai, thodi der mein aayegi');rkVoiceUi();return;
   };
   a.addEventListener('error',fail);
   rkVoiceIdxLoad().then(()=>{
     if(rkAudio!==a)return; /* beech mein band/dusra article */
-    if(rkVoiceFiles&&!rkVoiceFiles.has(id+'-'+lang+'.mp3.txt')){rkAudioStop();fallback();return;}
+    if(rkVoiceFiles&&!rkVoiceFiles.has(id+'-'+lang+'.mp3.txt')){rkAudioStop();rkNarratorStatus(lang==='hi'?'आवाज़ तैयार हो रही है, थोड़ी देर में आएगी':'Awaaz taiyaar ho rahi hai, thodi der mein aayegi');rkVoiceUi();return;}
     const rkAudUrl=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/'+encodeURIComponent(id)+'-'+lang+'.mp3.txt';
     fetch(rkAudUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})
       .then(t=>{if(rkAudio!==a)return;const bin=atob(t.replace(/\s/g,''));const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);a.src=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));a.play().then(()=>{started=true;rkNarratorStatus(rkUiLabel('playing'));rkAudioUi()}).catch(()=>{rkNarratorStatus(lang==='hi'?'आवाज़ तैयार है — ▶ फिर दबाओ':'Awaaz taiyaar hai — ▶ phir dabao');rkAudioUi()})})
@@ -4199,7 +4197,7 @@ try{new MutationObserver(()=>rkAudioPrefetch()).observe(document.documentElement
 function rkVoiceToggle(id){
   if(rkNar.loading&&String(rkNar.id)===String(id)){rkNarStop(false);return} /* loading me dobara dabao = cancel */
   if(String(rkNar.id)===String(id)&&(rkNar.playing||rkNar.paused)){rkNarPauseToggle();return}
-  rkTryAudio(id,()=>rkNarrate(id));
+  rkTryAudio(id,null);
 }
 function rkSetVoiceSpeed(v){
   v=parseFloat(v);if(![0.75,1,1.25,1.5].includes(v))return;
@@ -4234,8 +4232,8 @@ document.addEventListener('click',ev=>{
   const spd=ev.target.closest('[data-rk-voice-speed]');
   if(spd){rkSetVoiceSpeed(spd.dataset.rkVoiceSpeed);return}
   const play=ev.target.closest('[data-narrate]');
-  if(play){rkNarrate(play.dataset.narrate);return}
-  if(ev.target.closest('[data-narrate-preview]')){rkVoicePreview();return}
+  if(play){rkVoiceToggle(play.dataset.narrate);return}
+  if(ev.target.closest('[data-narrate-preview]')){return}
   const act=ev.target.closest('[data-narrate-action]');
   if(!act)return;
   if(act.dataset.narrateAction==='pause')rkNarPauseToggle();
