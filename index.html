@@ -1718,7 +1718,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v177';
+window.RK_VERSION='rk-v178';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -3723,7 +3723,7 @@ window.rkVoiceHtml=function(s,esc){
   const speeds=[0.75,1,1.25,1.5].map(v=>
     '<button type="button" class="rkVoiceSpeed'+(v===rkVoiceSpeed?' sel':'')+'" data-rk-voice-speed="'+v+'" data-rk-voice-for="'+e(s.id)+'" aria-pressed="'+(v===rkVoiceSpeed)+'">'+v+'x</button>').join('');
   return '<section class="rkVoice" data-rk-voice="'+e(s.id)+'" data-rk-words="'+words+'" aria-label="AI Voiceover">'
-    +'<div class="rkVoiceHead"><span class="rkVoiceBadge">'+(rkLang()==='hi'?'AI आवाज़':'AI Voiceover')+'</span><span class="rkVoiceLang">'+(rkLang()==='hi'?'हिंदी आवाज़':e(lang)+' voice')+'</span></div>'
+    +'<div class="rkVoiceHead"><span class="rkVoiceBadge">'+(rkLang()==='hi'?'AI आवाज़ · Muse की आवाज़':'AI Voiceover · Muse ki awaaz')+'</span><span class="rkVoiceLang">'+(rkLang()==='hi'?'हिंदी आवाज़':e(lang)+' voice')+'</span></div>'
     +'<div class="rkVoiceRow"><button type="button" class="rkVoicePlay" data-rk-voice-toggle="'+e(s.id)+'" aria-pressed="false" aria-label="'+e(rkUiLabel('listen'))+'"><span class="rkVoiceIcon" aria-hidden="true">▶</span><span class="rkVoicePlayLabel">'+e(rkUiLabel('listen'))+'</span></button>'
     +'<div class="rkVoiceMid"><div class="rkVoiceBar" role="progressbar" aria-label="Voiceover progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>'
     +'<div class="rkVoiceTimes"><span class="rkVoiceElapsed">0:00</span><span class="rkVoiceTotal">~'+rkFmtDur(total)+'</span></div></div></div>'
@@ -4149,7 +4149,9 @@ function rkTryAudio(id,fallback){
   if(rkAudio&&String(rkAudioId)===String(id)&&rkAudioLang===lang){
     if(rkAudio.paused)rkAudio.play();else rkAudio.pause();rkAudioUi();return;}
   rkAudioStop();rkNarStop(true);
-  const a=new Audio();fetch('audio/'+encodeURIComponent(id)+'-'+lang+'.mp3.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const bin=atob(t.trim());const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);a.src=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));a.play().catch(()=>{})}).catch(()=>{if(!started){rkAudioStop();fallback()}});
+  rkNarratorStatus(lang==='hi'?'Muse की आवाज़ लोड हो रही है…':'Muse ki awaaz load ho rahi hai…');
+  const a=new Audio();const rkAudUrl=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/'+encodeURIComponent(id)+'-'+lang+'.mp3.txt';
+  fetch(rkAudUrl,{cache:'force-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const bin=atob(t.trim());const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);a.src=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));a.play().then(()=>{started=true;rkNarratorStatus(rkUiLabel('playing'));rkAudioUi()}).catch(()=>{rkNarratorStatus(lang==='hi'?'आवाज़ तैयार है — ▶ फिर दबाओ':'Awaaz taiyaar hai — ▶ phir dabao');rkAudioUi()})}).catch(()=>{if(!started){rkAudioStop();fallback()}});
   a.playbackRate=rkVoiceSpeed;rkAudio=a;rkAudioId=id;rkAudioLang=lang;
   let started=false;
   a.addEventListener('canplay',()=>{started=true;rkNarratorStatus(rkUiLabel('playing'));rkAudioUi()});
@@ -4157,6 +4159,9 @@ function rkTryAudio(id,fallback){
   a.addEventListener('ended',()=>{rkNarratorStatus(rkUiLabel('done'));rkAudioStop();rkVoiceUi()});
   a.addEventListener('error',()=>{if(!started){rkAudioStop();fallback()}});
 }
+const rkAudPre=new Set();
+function rkAudioPrefetch(){document.querySelectorAll('.rkVoice[data-rk-voice]').forEach(c=>{const id=c.dataset.rkVoice,lang=rkLang()==='hi'?'hi':'en',k=id+'-'+lang;if(rkAudPre.has(k))return;rkAudPre.add(k);const u=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/'+encodeURIComponent(id)+'-'+lang+'.mp3.txt';fetch(u,{cache:'force-cache'}).then(r=>{if(r.ok)return r.text()}).catch(()=>{})})}
+try{new MutationObserver(()=>rkAudioPrefetch()).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 function rkVoiceToggle(id){
   if(rkNar.loading&&String(rkNar.id)===String(id)){rkNarStop(false);return} /* loading me dobara dabao = cancel */
   if(String(rkNar.id)===String(id)&&(rkNar.playing||rkNar.paused)){rkNarPauseToggle();return}
