@@ -20,7 +20,7 @@
 <meta name="google-adsense-account" content="ca-pub-2389005256908831">
 <link rel="alternate" hreflang="en-IN" href="https://rozkhabarai.store/"><link rel="alternate" hreflang="x-default" href="https://rozkhabarai.store/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://rozkhabarai.store/#org","name":"RozKhabarAI","alternateName":["Roz Khabar AI","RozKhabar AI","rozkhabarai.store"],"description":"RozKhabarAI is a news platform for global AI news and all, founded by Arcturia Studio. Founder: Prince. Co-founder: Dhiraj. Prince is founder and owner of Arcturia Studio.","email":"contact@rozkhabarai.store","url":"https://rozkhabarai.store/","logo":{"@type":"ImageObject","url":"https://rozkhabarai.store/icons/logo.svg"},"founder":[{"@type":"Person","@id":"https://rozkhabarai.store/about.html#prince","name":"Prince","jobTitle":"Founder","description":"Founder of RozKhabarAI. Prince is founder and owner of Arcturia Studio.","worksFor":{"@type":"Organization","name":"Arcturia Studio"}},{"@type":"Person","@id":"https://rozkhabarai.store/about.html#dhiraj","name":"Dhiraj","jobTitle":"Co-founder","description":"Co-founder of RozKhabarAI."}],"parentOrganization":{"@type":"Organization","name":"Arcturia Studio","description":"Arcturia Studio founded RozKhabarAI. Prince is founder and owner of Arcturia Studio.","founder":{"@type":"Person","@id":"https://rozkhabarai.store/about.html#prince","name":"Prince","jobTitle":"Founder and Owner","description":"Prince is founder and owner of Arcturia Studio."}},"publishingPrinciples":"https://rozkhabarai.store/about.html"},{"@type":"WebSite","@id":"https://rozkhabarai.store/#website","name":"RozKhabarAI","alternateName":["Roz Khabar AI","RozKhabar AI","rozkhabarai.store"],"url":"https://rozkhabarai.store/","inLanguage":"en-IN","publisher":{"@id":"https://rozkhabarai.store/#org"}},{"@type":"WebApplication","name":"RozKhabarAI","url":"https://rozkhabarai.store/","applicationCategory":"NewsApplication","operatingSystem":"Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}]}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; frame-src https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; connect-src 'self' https://leoxvejoigcncoonhwhh.supabase.co https://api.rss2json.com https://api.allorigins.win https://translate.googleapis.com https://api.mymemory.translated.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net; worker-src 'self'; manifest-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https://leoxvejoigcncoonhwhh.supabase.co; frame-src https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; connect-src 'self' https://leoxvejoigcncoonhwhh.supabase.co https://api.rss2json.com https://api.allorigins.win https://translate.googleapis.com https://api.mymemory.translated.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net; worker-src 'self'; manifest-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RozKhabarAI (Roz Khabar AI) — India &amp; World News, AI Tools</title>
 <link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
@@ -2241,7 +2241,8 @@ function rkToStory(it){
     sourceUpdatedAt:when.getTime(),eventAt:null,sourcePublishedAt:when.getTime(),sourceRevisedAt:when.getTime(),ingestedAt:Date.now(),rozPublishedAt:null,dateUncertainty:/^\d{4}-\d{2}-\d{2}$/.test(String(it.date||'').trim())?'date-only':'exact',illustrative:false,imgAlt:rkCleanImgAlt(it.imgAlt,title),alt:rkCleanImgAlt(it.imgAlt,title),lang:rkDetectLang(title+' '+summary,it.lang),photoBasis:it.img?'publisher-feed-unrecorded':'none',tags:(title+' '+cat+' '+(india?'india':'')+' '+entities.map(en=>en.name+' '+en.aliases.join(' ')).join(' ')).toLowerCase(),live:true,status:'published',ts:when.getTime()
   };
 }
-function rkVoiceReady(s){return !!(typeof rkVoiceFiles!=='undefined'&&rkVoiceFiles&&s&&rkVoiceFiles.has(s.id+'-en.mp3.txt')&&rkVoiceFiles.has(s.id+'-hi.mp3.txt'))} /* rk-voice-gate 26 Dec: bina awaaz file khabar live nahi jayegi */
+function rkVoiceFile(id,lang){if(typeof rkVoiceFiles==='undefined'||!rkVoiceFiles)return null;const w=id+'-'+lang+'.webm.txt',m=id+'-'+lang+'.mp3.txt';return rkVoiceFiles.has(m)?m:(rkVoiceFiles.has(w)?w:null)} /* GitHub fallback mp3 pehle, asal awaaz Supabase se */
+function rkVoiceReady(s){return !!(s&&rkVoiceFile(s.id,'en')&&rkVoiceFile(s.id,'hi'))} /* rk-voice-gate 26 Dec: bina awaaz file khabar live nahi jayegi */
 async function rkLoadLive(force){
   if(window.RK_LIVE.loading)return;
   await rkVoiceIdxLoad(); /* awaaz index pehle — bina file wali khabar feed mein ghusegi hi nahi */
@@ -4151,7 +4152,7 @@ let rkVoiceFiles; /* undefined=load nahi hua, null=index fail, Set=files */
 function rkVoiceCardsSync(){
   document.querySelectorAll('.rkVoice').forEach(card=>{
     const id=card.dataset.rkVoice,lang=rkLang()==='hi'?'hi':'en';
-    const has=rkVoiceFiles?rkVoiceFiles.has(id+'-'+lang+'.mp3.txt'):null;
+    const has=rkVoiceFiles?!!rkVoiceFile(id,lang):null;
     const pick=card.querySelector('.rkVoicePick'),badge=card.querySelector('.rkVoiceBadge');
     const pd='none';
     if(pick&&pick.style.display!==pd)pick.style.display=pd;
@@ -4165,7 +4166,7 @@ function rkVoiceIdxLoad(){
   if(rkVoiceFiles!==undefined)return Promise.resolve(rkVoiceFiles);
   const u=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/voice-index.json';
   return fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()})
-    .then(j=>{rkVoiceFiles=new Set(((j&&j.files)||[]).map(f=>f.endsWith('.mp3.txt')?f:f+'.txt'));rkVoiceCardsSync();return rkVoiceFiles})
+    .then(j=>{rkVoiceFiles=new Set(((j&&j.files)||[]).map(f=>f.endsWith('.txt')?f:f+'.txt'));rkVoiceCardsSync();return rkVoiceFiles})
     .catch(()=>{rkVoiceFiles=null;rkVoiceCardsSync();return null});
 }
 function rkTryAudio(id,fallback){
@@ -4184,18 +4185,27 @@ function rkTryAudio(id,fallback){
     /* Muse file index mein hai to phone awaaz KABHI nahi — retry bolo */
     rkAudioStop();rkNarratorStatus(lang==='hi'?'आवाज़ तैयार हो रही है, थोड़ी देर में आएगी':'Awaaz taiyaar ho rahi hai, thodi der mein aayegi');rkVoiceUi();return;
   };
-  a.addEventListener('error',fail);
-  rkVoiceIdxLoad().then(()=>{
-    if(rkAudio!==a)return; /* beech mein band/dusra article */
-    if(rkVoiceFiles&&!rkVoiceFiles.has(id+'-'+lang+'.mp3.txt')){rkAudioStop();rkNarratorStatus(lang==='hi'?'आवाज़ तैयार हो रही है, थोड़ी देर में आएगी':'Awaaz taiyaar ho rahi hai, thodi der mein aayegi');rkVoiceUi();return;}
-    const rkAudUrl=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/'+encodeURIComponent(id)+'-'+lang+'.mp3.txt';
-    fetch(rkAudUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})
-      .then(t=>{if(rkAudio!==a)return;const bin=atob(t.replace(/\s/g,''));const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);a.src=URL.createObjectURL(new Blob([buf],{type:'audio/mpeg'}));a.play().then(()=>{started=true;rkNarratorStatus(rkUiLabel('playing'));rkAudioUi()}).catch(()=>{rkNarratorStatus(lang==='hi'?'आवाज़ तैयार है — ▶ फिर दबाओ':'Awaaz taiyaar hai — ▶ phir dabao');rkAudioUi()})})
-      .catch(fail);
-  });
+  let rkFellBack=false;
+  const rkTxtFallback=()=>{
+    if(rkFellBack||started)return;rkFellBack=true;
+    rkVoiceIdxLoad().then(()=>{
+      if(rkAudio!==a)return;
+      const rkVf=rkVoiceFiles?rkVoiceFile(id,lang):(id+'-'+lang+'.mp3.txt');
+      if(rkVoiceFiles&&!rkVf){fail();return;}
+      const rkAudUrl=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/'+encodeURIComponent(rkVf);
+      fetch(rkAudUrl,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})
+        .then(t=>{if(rkAudio!==a)return;const bin=atob(t.replace(/\s/g,''));const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);a.src=URL.createObjectURL(new Blob([buf],{type:rkVf.endsWith('.webm.txt')?'audio/webm':'audio/mpeg'}));a.play().then(()=>{started=true;rkNarratorStatus(rkUiLabel('playing'));rkAudioUi()}).catch(()=>{rkNarratorStatus(lang==='hi'?'आवाज़ तैयार है — ▶ फिर दबाओ':'Awaaz taiyaar hai — ▶ phir dabao');rkAudioUi()})})
+        .catch(fail);
+    });
+  };
+  a.addEventListener('error',()=>{if(!started)rkTxtFallback()});
+  /* rk-supabase-voice 26 Dec: awaaz Supabase free storage (rk-voice bucket)
+     se seedha bajti hai, GitHub txt sirf fallback hai. */
+  a.src='https://leoxvejoigcncoonhwhh.supabase.co/storage/v1/object/public/rk-voice/'+encodeURIComponent(id)+'-'+lang+'.webm';
+  a.play().then(()=>{started=true;rkNarratorStatus(rkUiLabel('playing'));rkAudioUi()}).catch(()=>{if(!started)rkTxtFallback()});
 }
 const rkAudPre=new Set();
-function rkAudioPrefetch(){rkVoiceIdxLoad().then(()=>{rkVoiceCardsSync();if(!rkVoiceFiles)return;document.querySelectorAll('.rkVoice[data-rk-voice]').forEach(c=>{const id=c.dataset.rkVoice,lang=rkLang()==='hi'?'hi':'en',k=id+'-'+lang;if(rkAudPre.has(k)||!rkVoiceFiles.has(id+'-'+lang+'.mp3.txt'))return;rkAudPre.add(k);const u=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/'+encodeURIComponent(id)+'-'+lang+'.mp3.txt';fetch(u).then(r=>{if(r.ok)return r.text()}).catch(()=>{})})})}
+function rkAudioPrefetch(){rkVoiceIdxLoad().then(()=>{rkVoiceCardsSync();if(!rkVoiceFiles)return;document.querySelectorAll('.rkVoice[data-rk-voice]').forEach(c=>{const id=c.dataset.rkVoice,lang=rkLang()==='hi'?'hi':'en',k=id+'-'+lang;const vf=rkVoiceFile(id,lang);if(rkAudPre.has(k)||!vf)return;rkAudPre.add(k);const u=(location.protocol.indexOf('http')===0?location.origin+'/':'')+'audio/'+encodeURIComponent(vf);fetch(u).then(r=>{if(r.ok)return r.text()}).catch(()=>{})})})}
 try{new MutationObserver(()=>rkAudioPrefetch()).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 function rkVoiceToggle(id){
   if(rkNar.loading&&String(rkNar.id)===String(id)){rkNarStop(false);return} /* loading me dobara dabao = cancel */
