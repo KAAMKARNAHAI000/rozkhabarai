@@ -1718,7 +1718,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v182';
+window.RK_VERSION='rk-v188';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -3717,7 +3717,7 @@ window.rkFullHtml=function(s,esc){return window.rkExplainHtml(s,esc)+window.rkSe
    explain + 4 sections) user ki chuni language (rkLang) mein bolta hai. */
 let rkVoiceSpeed=1;
 try{const v=parseFloat(localStorage.getItem('rk-voice-speed'));if([0.75,1,1.25,1.5].includes(v))rkVoiceSpeed=v}catch(e){}
-function rkFmtDur(sec){sec=Math.max(0,Math.round(sec||0));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function rkFmtDur(sec){sec=isFinite(sec)?Math.max(0,Math.round(sec||0)):0;return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 const RK_VOICE_LANG_NAME={en:'English',hi:'Hindi'};
 window.rkVoiceHtml=function(s,esc){
   const e=rkArtEsc(esc);
@@ -3896,9 +3896,11 @@ function rkToneOf(s){
   return 'normal';
 }
 let rkNar={id:null,chunks:[],idx:0,offset:0,playing:false,paused:false,gen:0,timer:null,tone:'normal',lang:'en',speed:rkVoiceSpeed,totalWords:0,progressWords:0,chunkWords:[],progTimer:null,loading:false};
-function rkNarratorStatus(msg){document.querySelectorAll('.narratorStatus').forEach(el=>{if(!el.getAttribute('role')){el.setAttribute('role','status');el.setAttribute('aria-live','polite')}el.textContent=msg||''})}
+function rkNarratorStatus(msg){document.querySelectorAll('.narratorStatus').forEach(el=>{if(!el.getAttribute('role')){el.setAttribute('role','status');el.setAttribute('aria-live','polite')}if(el.textContent!==(msg||''))el.textContent=msg||''})}
 function rkVoiceUi(){
   document.querySelectorAll('.rkVoice').forEach(card=>{
+    let audioMine=false;try{audioMine=!!rkAudio&&card.dataset.rkVoice===String(rkAudioId)}catch(e){}
+    if(audioMine)return; /* audio file wala card rkAudioUi sambhalta hai */
     const mine=!!rkNar.id&&card.dataset.rkVoice===String(rkNar.id);
     const words=mine&&rkNar.totalWords?rkNar.totalWords:Number(card.dataset.rkWords||0);
     const total=words/150*60/rkVoiceSpeed; /* duration estimate: words/150wpm/speed */
@@ -3925,6 +3927,7 @@ function rkVoiceUi(){
       card.classList.toggle('playing',!!active&&!paused);
     }
   });
+  try{if(rkAudio)rkAudioUi()}catch(e){}
 }
 function rkProgStop(){if(rkNar.progTimer){clearInterval(rkNar.progTimer);rkNar.progTimer=null}}
 function rkProgStart(){
@@ -4136,16 +4139,27 @@ function rkNarPauseToggle(){
 let rkAudio=null,rkAudioId=null,rkAudioLang=null;
 function rkAudioStop(){if(rkAudio){try{rkAudio.pause()}catch(e){}rkAudio=null}rkAudioId=null;rkAudioLang=null}
 function rkAudioUi(){
+  if(!rkAudio)return;
+  const paused=rkAudio.paused;
+  rkNarratorStatus(paused?rkUiLabel('paused')+' — '+rkUiLabel('resume'):rkUiLabel('playing'));
   document.querySelectorAll('.rkVoice').forEach(card=>{
-    const mine=rkAudio&&card.dataset.rkVoice===String(rkAudioId);
+    const mine=card.dataset.rkVoice===String(rkAudioId);
+    if(!mine)return;
     const play=card.querySelector('[data-rk-voice-toggle]');
-    if(play&&mine){const paused=rkAudio.paused;
-      play.querySelector('.rkVoiceIcon').textContent=paused?'▶':'⏸';
-      play.querySelector('.rkVoicePlayLabel').textContent=paused?rkUiLabel('resume'):rkUiLabel('pause');}
-    if(mine&&rkAudio.duration){const f=rkAudio.currentTime/rkAudio.duration;
-      const fill=card.querySelector('.rkVoiceBar i');if(fill)fill.style.width=(f*100)+'%';
-      const el=card.querySelector('.rkVoiceElapsed'),tot=card.querySelector('.rkVoiceTotal');
-      if(el)el.textContent=rkFmtDur(rkAudio.currentTime);if(tot)tot.textContent=rkFmtDur(rkAudio.duration);}
+    if(play){const label=paused?rkUiLabel('resume'):rkUiLabel('pause');
+      play.setAttribute('aria-pressed',String(!paused));
+      play.setAttribute('aria-label',label);
+      const ic=play.querySelector('.rkVoiceIcon'),lb=play.querySelector('.rkVoicePlayLabel');
+      if(ic&&ic.textContent!==(paused?'▶':'⏸'))ic.textContent=paused?'▶':'⏸';
+      if(lb&&lb.textContent!==label)lb.textContent=label;
+      card.classList.toggle('playing',!paused);}
+    const dur=rkAudio.duration,cur=rkAudio.currentTime||0;
+    const el=card.querySelector('.rkVoiceElapsed'),tot=card.querySelector('.rkVoiceTotal');
+    if(el)el.textContent=rkFmtDur(cur);
+    if(isFinite(dur)&&dur>0){const f=Math.min(1,Math.max(0,cur/dur));
+      const fill=card.querySelector('.rkVoiceBar i');if(fill)fill.style.width=(f*100).toFixed(1)+'%';
+      const bar=card.querySelector('.rkVoiceBar');if(bar)bar.setAttribute('aria-valuenow',String(Math.round(f*100)));
+      if(tot)tot.textContent=rkFmtDur(dur);}
   });
 }
 let rkVoiceFiles; /* undefined=load nahi hua, null=index fail, Set=files */
@@ -4172,13 +4186,19 @@ function rkVoiceIdxLoad(){
 function rkTryAudio(id,fallback){
   const lang=rkLang()==='hi'?'hi':'en';
   if(rkAudio&&String(rkAudioId)===String(id)&&rkAudioLang===lang){
-    if(rkAudio.paused)rkAudio.play();else rkAudio.pause();rkAudioUi();return;}
+    if(rkAudio.paused){const p=rkAudio.play();if(p&&p.catch)p.catch(()=>rkAudioUi())}
+    else rkAudio.pause();
+    rkAudioUi();return;}
   rkAudioStop();rkNarStop(true);
   rkNarratorStatus(lang==='hi'?'आवाज़ लोड हो रही है…':'Voiceover load ho raha hai…');
   let started=false;
   const a=new Audio();a.playbackRate=rkVoiceSpeed;rkAudio=a;rkAudioId=id;rkAudioLang=lang;
-  a.addEventListener('canplay',()=>{started=true;rkNarratorStatus(rkUiLabel('playing'));rkAudioUi()});
-  a.addEventListener('timeupdate',rkAudioUi);
+  a.addEventListener('canplay',()=>{if(rkAudio!==a)return;started=true;rkAudioUi()});
+  a.addEventListener('play',()=>{if(rkAudio===a)rkAudioUi()});
+  a.addEventListener('pause',()=>{if(rkAudio===a&&!a.ended)rkAudioUi()});
+  a.addEventListener('loadedmetadata',()=>{if(rkAudio===a)rkAudioUi()});
+  a.addEventListener('durationchange',()=>{if(rkAudio===a)rkAudioUi()});
+  a.addEventListener('timeupdate',()=>{if(rkAudio===a)rkAudioUi()});
   a.addEventListener('ended',()=>{rkNarratorStatus(rkUiLabel('done'));rkAudioStop();rkVoiceUi()});
   const fail=()=>{
     if(started)return;
