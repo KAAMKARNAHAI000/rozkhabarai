@@ -1,10 +1,13 @@
-/* RozKhabarAI service worker rk-v191 — app shell cache, live news network-first */
-const CACHE='rk-v191';const PAGES='rk-pages-rk-v191';const PAGE_MAX=60;
+/* RozKhabarAI service worker rk-v192 — app shell cache, live news network-first */
+const CACHE='rk-v192';const PAGES='rk-pages-rk-v192';const PAGE_MAX=60;
 async function rkTrimPages(){const x=await caches.open(PAGES);const ks=await x.keys();for(const k of ks.slice(0,Math.max(0,ks.length-PAGE_MAX)))await x.delete(k)}
 const SHELL=['index.html','manifest.webmanifest','offline.html','icons/logo.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==PAGES).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==PAGES&&k!=='rk-notify-meta').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting();if(e.data&&e.data.type==='rk-purge-pages')e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('rk-pages-')).map(k=>caches.delete(k)))))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||'./';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){c.navigate(url).catch(()=>{});return c.focus()}}return clients.openWindow(url)}))});
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){}e.waitUntil(self.registration.showNotification(d.title||'📰 RozKhabarAI — taaza khabar',{body:d.body||'',icon:'icons/logo.svg',badge:'icons/logo.svg',tag:d.tag||'rk-news',data:{url:d.url||'./'}}))});
+self.addEventListener('periodicsync',e=>{if(e.tag!=='rk-news-check')return;e.waitUntil((async()=>{try{const meta=await caches.open('rk-notify-meta');const last=await meta.match('last');if(last&&(Date.now()-Number(await last.text()))<55*60*1000)return;const r=await fetch('live-seed.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();const st=(d.stories||[])[0];if(!st||!st.ts||Date.now()-st.ts>6*3600*1000)return;const shown=await self.registration.getNotifications({tag:'rk-'+st.id});if(shown.length)return;await self.registration.showNotification('📰 RozKhabarAI — taaza khabar',{body:st.title,icon:'icons/logo.svg',badge:'icons/logo.svg',tag:'rk-hourly',data:{url:'./#article/'+encodeURIComponent(st.id)}});await meta.put('last',new Response(String(Date.now())))}catch(x){}})())});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;

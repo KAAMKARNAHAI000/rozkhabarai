@@ -1196,7 +1196,7 @@ html.rk-in-app a[href="download.html"]{display:none!important}
  .navitem svg{width:20px;height:20px}
 }
 
-/* rk-v191 mobile alag design (user 26 Dec): phone ke liye proper fit,
+/* rk-v192 mobile alag design (user 26 Dec): phone ke liye proper fit,
    desktop alag waise hi. Sirf 760px se neeche — header bell kata tha,
    sponsor outline clip ho raha tha, AI/Saved tabs bahar ja rahe the,
    bottom nav label do line mein toot raha tha. */
@@ -1799,7 +1799,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v191';
+window.RK_VERSION='rk-v192';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -4583,6 +4583,108 @@ if(typeof MutationObserver!=='undefined'){
 (function(){try{const s=JSON.parse(localStorage.getItem('roz-reader-v94')||'{}');
  if(s.logged&&s.user&&s.user.uid)setTimeout(()=>{window.rkLoadReferral().catch(()=>{});},600);}catch(e){}})();
 
+/* rk-notify (26 Dec 2026, user order): notification system.
+   Bell tap par hi permission maangi jati hai, zabardasti kabhi nahi.
+   Free tareeka: koi server/push service nahi — browser khud har 5 minute
+   live-seed check karta hai, lekin notification HAR GHANTE zyada se zyada
+   EK jata hai (user order 26 Dec shaam): taaza khabar ka ek digest,
+   spam kabhi nahi. Nayi khabar na ho to us ghante notification nahi —
+   purani khabar dobara bhejkar jhoothi taazgi nahi dikhayenge.
+   hai. Sach seema: site/app band ho aur browser background mein na chale
+   to notification agle khulne par milega (installed PWA par Chrome ka
+   periodic background sync jahan mile, wahan band haal mein bhi check
+   hoga). Pehle on karne par purani khabar ka spam nahi — sirf welcome. */
+(function(){
+ const KEY='rk-notify-v1';
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+ const save=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+ const supported=()=>('Notification' in window)&&('serviceWorker' in navigator);
+ const say=t=>{if(typeof toast==='function')toast(t)};
+ window.rkNotifyState=()=>{
+  if(!supported())return 'unsupported';
+  if(Notification.permission==='denied')return 'denied';
+  if(Notification.permission==='granted'&&load().on)return 'on';
+  return 'off';
+ };
+ window.rkNotifyPanel=()=>{
+  const st=window.rkNotifyState();
+  const btn=(a,label,cls)=>'<button type="button" class="btn '+(cls||'full')+'" data-a="'+a+'">'+label+'</button>';
+  let body='';
+  if(st==='unsupported')body='<p>Is browser mein notification support nahi hai. Chrome mein site kholo ya app install karo, phir bell se on hoga.</p>';
+  else if(st==='denied')body='<p>Browser ne notification band rakha hai. On karna ho to browser ki site settings mein jaakar Notifications ko Allow karo, phir yahan bell dabao. Hum zabardasti permission nahi maangte.</p>';
+  else if(st==='on')body='<p><b>Notification ON hai.</b> Har ghante taaza khabar ka ek notification is device par milega. Spam nahi hoga.</p>'+btn('notifyTest','Test notification bhejo','soft')+' '+btn('notifyOff','Notification band karo','soft');
+  else body='<p>Har ghante taaza khabar ka notification chahiye? On karne par browser permission puchega — sirf tumhare tap par, zabardasti nahi. Har ghante sirf ek notification, spam nahi hoga.</p>'+btn('notifyOn','🔔 Notification on karo');
+  return '<div class="box explain"><h3>🔔 Khabar notification</h3>'+body+'</div>';
+ };
+ async function reg(){
+  try{return await navigator.serviceWorker.ready}catch(e){return null}
+ }
+ async function show(title,body,url,tag){
+  const r=await reg();if(!r||!r.showNotification)return false;
+  try{await r.showNotification(title,{body:body||'',icon:'icons/logo.svg',badge:'icons/logo.svg',tag:tag||'rk-news',data:{url:url||'./'}});return true}catch(e){return false}
+ }
+ async function fetchSeed(){
+  const r=await fetch('live-seed.json',{cache:'no-store'});
+  if(!r.ok)throw new Error('seed '+r.status);
+  const d=await r.json();return (d&&d.stories)||[];
+ }
+ window.rkNotifyCheck=async()=>{
+  if(window.rkNotifyState()!=='on')return 0;
+  const s=load();const seen=new Set(s.seen||[]);
+  const now=Date.now();
+  /* Har ghante zyada se zyada EK notification: pichhle notification ko
+     55 minute se kam hue hon to ruk jao — taaza khabar seen mark nahi
+     hogi, ghanta poora hote hi digest mein jayegi. */
+  if(s.lastNotify&&(now-s.lastNotify)<55*60*1000)return 0;
+  let stories;try{stories=await fetchSeed()}catch(e){return 0}
+  const fresh=stories.filter(st=>st&&st.id&&!seen.has(st.id)&&st.ts&&(now-st.ts)<6*3600*1000)
+    .sort((a,b)=>b.ts-a.ts);
+  if(!fresh.length){s.lastCheck=now;save(s);return 0}
+  const top=fresh[0];
+  const extra=fresh.length>1?' (+'+(fresh.length-1)+' aur taaza khabar)':'';
+  const ok=await show('📰 RozKhabarAI — taaza khabar',
+    top.title+extra,'./#article/'+encodeURIComponent(top.id),'rk-hourly');
+  s.seen=[...new Set([...(s.seen||[]),...stories.slice(0,60).map(st=>st.id)])].slice(-200);
+  s.lastCheck=now;if(ok)s.lastNotify=now;save(s);
+  return ok?1:0;
+ };
+ window.rkNotifyOn=async()=>{
+  if(!supported()){say('Is browser mein notification support nahi hai');return}
+  let perm=Notification.permission;
+  if(perm==='default'){try{perm=await Notification.requestPermission()}catch(e){perm='denied'}}
+  if(perm!=='granted'){say('Notification permission nahi mili — browser settings se Allow kar sakte ho');return}
+  const s=load();s.on=true;
+  try{const stories=await fetchSeed();
+   s.seen=[...new Set([...(s.seen||[]),...stories.slice(0,60).map(st=>st.id)])].slice(-200);
+  }catch(e){}
+  s.lastNotify=Date.now();save(s);
+  await show('🔔 RozKhabarAI notification on ho gaya',
+   'Ab har ghante taaza khabar ka ek notification yahin milega.','./','rk-welcome');
+  say('Notification on ho gaya 🔔');
+  /* Installed PWA par Chrome periodic sync de to band haal mein bhi check */
+  try{const r=await reg();
+   if(r&&r.periodicSync){const st=await navigator.permissions.query({name:'periodic-background-sync'});
+    if(st.state==='granted')await r.periodicSync.register('rk-news-check',{minInterval:60*60*1000});}
+  }catch(e){}
+  if(typeof act==='function')act('alerts');
+ };
+ window.rkNotifyOff=()=>{
+  const s=load();s.on=false;save(s);
+  say('Notification band ho gaya');
+  if(typeof act==='function')act('alerts');
+ };
+ window.rkNotifyTest=async()=>{
+  if(window.rkNotifyState()!=='on'){say('Pehle notification on karo');return}
+  const ok=await show('📰 RozKhabarAI test notification',
+   'Notification kaam kar raha hai. Nayi badi khabar aise hi aayegi.','./','rk-test');
+  say(ok?'Test notification bhej diya':'Notification nahi gaya — browser settings check karo');
+ };
+ /* Check har 5 minute + wapas aane par; notification har ghante ek */
+ setInterval(()=>{window.rkNotifyCheck().catch(()=>{})},5*60*1000);
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)window.rkNotifyCheck().catch(()=>{})});
+ setTimeout(()=>{window.rkNotifyCheck().catch(()=>{})},8000);
+})();
 </script>
 <script src="ads.config.js"></script>
 <script>'use strict'
@@ -5334,6 +5436,9 @@ function act(action){
  if(a==='loadMore'){feedLimit=Math.min(600,feedLimit+30);return render(true)}
  if(a==='loadMoreSearch'){searchLimit=Math.min(300,searchLimit+30);rkSyncSearchRoute();$('#results').innerHTML=results();return}
  if(a==='refresh'){rkRefresh();return}
+ if(a==='notifyOn'){if(window.rkNotifyOn)window.rkNotifyOn();return}
+ if(a==='notifyOff'){if(window.rkNotifyOff)window.rkNotifyOff();return}
+ if(a==='notifyTest'){if(window.rkNotifyTest)window.rkNotifyTest();return}
  if(a==='vmode'){state.videoMode=v;persist();videoIndex=0;return render()}
  if(a==='sound'){state.sound=!state.sound;persist();ytCmd(state.sound?'unMute':'mute');return toast(state.sound?'Sound on 🔊':'Sound off 🔇')}
  if(a==='vlike'||a==='vsave'){
@@ -5391,7 +5496,7 @@ function act(action){
  if(a==='edition')return modal('30 July 2025 · Archive','<p>RozKhabarAI is a news platform for global AI news and all, founded by Arcturia Studio. Founder: Prince. Co-founder: Dhiraj. Prince is founder and owner of Arcturia Studio. News mein saari khabar (India highlighted), AI ki khabar sirf AI News & Tools mein. Har story mein summary, Fact | Unknown aur original publisher ka link.</p><p>News auto-update hoti rehti hai — legal publisher sources se, headline + summary + link ke saath. Fake views ya copy kiya content kabhi nahi. Support/grievance/copyright: <a href="mailto:contact@rozkhabarai.store">contact@rozkhabarai.store</a>.</p><p class="small">RozKhabarAI · Owned and managed by Arcturia Studio</p>'+btn('go/preview','Explore design previews','btn full'))
  if(a==='alerts'){
   state.read=true;persist();$('.unread')?.classList.remove('unread')
-  return modal('Notifications',panels([['refresh','refresh-cw','Fresh news lao',rkLiveLabel()],['go/ai','sparkles','AI tools shortlist','Editorial order — usage survey nahi hai'],['go/videos','square-play','Videos','Creator videos — Coming Soon']]),'smallDialog')
+  return modal('Notifications',(window.rkNotifyPanel?window.rkNotifyPanel():'')+panels([['refresh','refresh-cw','Fresh news lao',rkLiveLabel()],['go/ai','sparkles','AI tools shortlist','Editorial order — usage survey nahi hai'],['go/videos','square-play','Videos','Creator videos — Coming Soon']]),'smallDialog')
  }
  if(a==='clearHistory'){state.hist=[];persist();$('#results').innerHTML=results();return}
  if(a==='query'||a==='clearQ'){query=a==='query'?decodeURIComponent(v):'';searchLimit=30;rkSyncSearchRoute();$('#q').value=query;$('#results').innerHTML=results();$('#q').focus();return}
@@ -5423,7 +5528,7 @@ function act(action){
  if(a==='install'||a==='later'){updateVisible=false;if(part==='update')go('news',true);state.update=a==='later'?Date.now()+604800000:-1;persist();render(true);return toast(a==='install'?'Update yahan se install nahi hota — naya version aane par app khud bataega.':'Reminder 7 din ke liye band')}
  if(a==='adOff')return go('news',true)
  if(a==='toggleAds'){state.ad=false;persist();return toast('Ads abhi OFF hain — web aur app dono')}
- if(a==='perms'){const tr=state.consentTranslate!==false;const notif=('Notification' in window)?Notification.permission:'browser support nahi';return modal('Privacy & permissions','<p class="small">Ye choices is device par save hoti hain aur app restart ke baad bhi bani rehti hain. Server/account data isse delete nahi hota.</p>'+'<div class="box explain"><h3>Auto-translation '+(tr?'ON':'OFF')+'</h3><p>Language badalne par headline/summary translation service ko bheja jata hai. Band karne par kuch bheja nahi jayega, khabar original language mein dikhegi, aur purana translation cache bhi saaf ho jayega.</p>'+btn(tr?'permTranslateOff':'permTranslateOn',tr?'Translation band karo (withdraw)':'Translation phir on karo','btn '+(tr?'soft':'full'))+'</div>'+'<div class="box explain"><h3>Notifications</h3><p>App ne browser notification permission kabhi maangi hi nahi (abhi status: '+e(notif)+'). Agar kabhi browser settings se di ho, to wapas lena bhi browser/app settings se hoga — koi website khud permission revoke nahi kar sakti.</p></div>'+'<div class="box explain"><h3>Location · Camera · Microphone</h3><p>App in teeno ka use nahi karta aur permission maangta bhi nahi. Profile photo file choose karke lagti hai, camera permission se nahi.</p></div>'+'<div class="box explain"><h3>Ads</h3><p>Web ads: <b>'+(window.RK_ADS&&RK_ADS.web?'ON':'OFF')+'</b> · App ads: <b>'+(window.RK_ADS&&RK_ADS.app?'ON':'OFF')+'</b>. OFF matlab koi ad script ya ad ID load nahi hota. Ads kabhi on hon to bhi aapki consent bina koi ad nahi dikhega — consent abhi <b>'+(state.consentAds?'di hui hai':'nahi di hai')+'</b>.</p>'+btn(state.consentAds?'permAdsOff':'permAdsOn',state.consentAds?'Ad consent wapas lo (withdraw)':'Ad consent do','btn '+(state.consentAds?'soft':'full'))+'</div>'+'<div class="box explain"><h3>Is device ka data</h3><p>Search history ('+state.hist.length+'), saved/liked aur settings is device par hain.</p>'+btn('permClearHist','Search history saaf karo','btn soft')+' '+btn('deleteAsk','Device ka saara local data delete karo','btn soft')+'</div>')}
+ if(a==='perms'){const tr=state.consentTranslate!==false;const notif=('Notification' in window)?Notification.permission:'browser support nahi';return modal('Privacy & permissions','<p class="small">Ye choices is device par save hoti hain aur app restart ke baad bhi bani rehti hain. Server/account data isse delete nahi hota.</p>'+'<div class="box explain"><h3>Auto-translation '+(tr?'ON':'OFF')+'</h3><p>Language badalne par headline/summary translation service ko bheja jata hai. Band karne par kuch bheja nahi jayega, khabar original language mein dikhegi, aur purana translation cache bhi saaf ho jayega.</p>'+btn(tr?'permTranslateOff':'permTranslateOn',tr?'Translation band karo (withdraw)':'Translation phir on karo','btn '+(tr?'soft':'full'))+'</div>'+'<div class="box explain"><h3>Notifications</h3><p>Notification sirf bell 🔔 dabakar on karne par maanga jata hai, zabardasti kabhi nahi (abhi status: '+e(notif)+'). Agar kabhi browser settings se di ho, to wapas lena bhi browser/app settings se hoga — koi website khud permission revoke nahi kar sakti.</p></div>'+'<div class="box explain"><h3>Location · Camera · Microphone</h3><p>App in teeno ka use nahi karta aur permission maangta bhi nahi. Profile photo file choose karke lagti hai, camera permission se nahi.</p></div>'+'<div class="box explain"><h3>Ads</h3><p>Web ads: <b>'+(window.RK_ADS&&RK_ADS.web?'ON':'OFF')+'</b> · App ads: <b>'+(window.RK_ADS&&RK_ADS.app?'ON':'OFF')+'</b>. OFF matlab koi ad script ya ad ID load nahi hota. Ads kabhi on hon to bhi aapki consent bina koi ad nahi dikhega — consent abhi <b>'+(state.consentAds?'di hui hai':'nahi di hai')+'</b>.</p>'+btn(state.consentAds?'permAdsOff':'permAdsOn',state.consentAds?'Ad consent wapas lo (withdraw)':'Ad consent do','btn '+(state.consentAds?'soft':'full'))+'</div>'+'<div class="box explain"><h3>Is device ka data</h3><p>Search history ('+state.hist.length+'), saved/liked aur settings is device par hain.</p>'+btn('permClearHist','Search history saaf karo','btn soft')+' '+btn('deleteAsk','Device ka saara local data delete karo','btn soft')+'</div>')}
  if(a==='permTranslateOff'){state.consentTranslate=false;persist();try{localStorage.removeItem('rk-tr-v104')}catch(e){}toast('Translation band — ab headline/summary bahar nahi jayega');return act('perms')}
  if(a==='permTranslateOn'){state.consentTranslate=true;persist();toast('Translation on ho gaya');return act('perms')}
  if(a==='permAdsOff'){state.consentAds=false;state.consentAdsOff=true;persist();toast('Ad consent wapas li gayi — ab koi ad nahi dikhega');return act('perms')}
