@@ -1,28 +1,28 @@
 {
  "entries": [
   {
-   "path": "2026-khabar.html",
    "bytes": 87120,
+   "path": "2026-khabar.html",
    "sha256": "3791f80ccdb485928e0d82b9200d262844b2c142680c0c273a98508384b62308"
   },
   {
-   "path": "2027-khabar.html",
    "bytes": 44317,
+   "path": "2027-khabar.html",
    "sha256": "b38b412a8c5bb10249ed02958262f0dc431152ae1fb647572e818ecda2fbd236"
   },
   {
-   "path": "404.html",
    "bytes": 939,
+   "path": "404.html",
    "sha256": "48312cc37e2de511454b845c8b19f601dbea47a97260770ee9bc1085926ab0ba"
   },
   {
-   "path": "aaj-ki-khabar.html",
    "bytes": 50280,
+   "path": "aaj-ki-khabar.html",
    "sha256": "caef0351ab5842097c29ed2f31193a9c50563bda94a134eaf87d9007937d8ffb"
   },
   {
-   "path": "aaj-raat-ki-khabar.html",
    "bytes": 87111,
+   "path": "aaj-raat-ki-khabar.html",
    "sha256": "86c38b0f9e82d160773189fe17de50f6e064c143e8e305b4043ecaa5a1be83c4"
   },
   {
@@ -31,8 +31,8 @@
    "sha256": "a3c63b241abada6f4556e442eaab2d669f47afa683737bee7f67b710c876896d"
   },
   {
-   "path": "accident-news.html",
    "bytes": 73885,
+   "path": "accident-news.html",
    "sha256": "e97b5c5dbe6ea16f6a9a2ea0be2db1dc5694a6847ff6409bad2788d5a877c7a9"
   },
   {
@@ -46,23 +46,23 @@
    "sha256": "b89d794d35cec91ed611ee49bd03124a91c6fab9a3e97954ee0698c57ae0df10"
   },
   {
-   "path": "ahmedabad-news.html",
    "bytes": 27744,
+   "path": "ahmedabad-news.html",
    "sha256": "3ac3fe224287f49658874edead6962c3e6c68defb33c7f76606f2d849acdca34"
   },
   {
-   "path": "ai-news.html",
    "bytes": 69953,
+   "path": "ai-news.html",
    "sha256": "57a6f49a98d140c172404fc01c9f51a592d9a4d1f3cfafd85f88d15112361e71"
   },
   {
-   "path": "andhra-pradesh-cyclone-news.html",
    "bytes": 26272,
+   "path": "andhra-pradesh-cyclone-news.html",
    "sha256": "c3ef2dcf4d598021d1610adea0d90433190fc617f3cafa2dbc8cf3616a1efbac"
   },
   {
-   "path": "andhra-pradesh-news.html",
    "bytes": 30157,
+   "path": "andhra-pradesh-news.html",
    "sha256": "bc281de554f027b9cd02085ba24eb9652bd7da16aeb4c406661f7340b9685290"
   },
   {
@@ -71,88 +71,88 @@
    "sha256": "99cec28cdaca20d07ef5bf083c2e7b55fedbf8a758b24ed1911ac4769087e91f"
   },
   {
-   "path": "assam-flood-news.html",
    "bytes": 27024,
+   "path": "assam-flood-news.html",
    "sha256": "7e857541a4b52d228da74d8287ed44d68bfeec269e5659199baa7be1f1d3d539"
   },
   {
-   "path": "assam-news.html",
    "bytes": 37403,
+   "path": "assam-news.html",
    "sha256": "ea610b8cfce5cbbc83ee18658a3018844bcaaa414a948b515c1b8a2a634ffe8b"
   },
   {
-   "path": "b04190c365cd1ed5b84e59f89b5ca723.txt",
    "bytes": 33,
+   "path": "b04190c365cd1ed5b84e59f89b5ca723.txt",
    "sha256": "124602ef305dcfcfff90d48e202dba575729a51412e3c7b45fdefc3c730042d0"
   },
   {
-   "path": "bengaluru-news.html",
    "bytes": 46801,
+   "path": "bengaluru-news.html",
    "sha256": "c828ae8a8d22ea9505d68740815f64593243180867b4e832c861170e042f8a36"
   },
   {
-   "path": "bigg-boss-news.html",
    "bytes": 40030,
+   "path": "bigg-boss-news.html",
    "sha256": "b7bbe9b03961388642811d9a6347270ad0c54cc31a7fab85833efb73d65d194c"
   },
   {
-   "path": "bihar-flood-news.html",
    "bytes": 26001,
+   "path": "bihar-flood-news.html",
    "sha256": "c1aedc171be9d746e6dadc8f7435d89fb19d9dfcf79125d45549445a80024bf1"
   },
   {
-   "path": "bihar-news.html",
    "bytes": 28428,
+   "path": "bihar-news.html",
    "sha256": "ba8f3fff7e9da556294554f91e37e4f208036e58be0820d57dc5de8fc6da4568"
   },
   {
-   "path": "bollywood-news.html",
    "bytes": 83037,
+   "path": "bollywood-news.html",
    "sha256": "fcc0a2123c4d3968258863535d6c363a79e0f5350f7c133e08db5e725ac448a5"
   },
   {
-   "path": "business.html",
    "bytes": 79798,
+   "path": "business.html",
    "sha256": "caa344f3c29bba7936a82239052848b22d76cfe455ae1e0717c188fa4433adf3"
   },
   {
-   "path": "chennai-news.html",
    "bytes": 29223,
+   "path": "chennai-news.html",
    "sha256": "c2412823b3434b4a39e3ce8416012c50e9e37e3ba1efd2e7e4bb374a33ad6cfa"
   },
   {
-   "path": "chhattisgarh-news.html",
    "bytes": 28631,
+   "path": "chhattisgarh-news.html",
    "sha256": "286c3c3a915a84cca370767041103a7a4eecba6841fef0dadae9dddd8a12a7d0"
   },
   {
-   "path": "cold-wave-news.html",
    "bytes": 25707,
+   "path": "cold-wave-news.html",
    "sha256": "022fbb6f5771c988bfb2b5ebc1889c66c4eec1db74aa05c5c3be8be1ccaafe5d"
   },
   {
-   "path": "cricket-news.html",
    "bytes": 77347,
+   "path": "cricket-news.html",
    "sha256": "f9c784ce06f03adea9f49ae00703493408efa9b11ebfe4463debc3ef9809d048"
   },
   {
-   "path": "cyclone-news.html",
    "bytes": 26919,
+   "path": "cyclone-news.html",
    "sha256": "253e49a8e1b12052f76d5673a56b2cffe2a7c85ac171e9eff92799f3f9e4e395"
   },
   {
-   "path": "daily-khabar.html",
    "bytes": 86972,
+   "path": "daily-khabar.html",
    "sha256": "677d1004fd0c6d983e3dff99bad8c141d3c3d1d4f35c10188376e03f226e2cf7"
   },
   {
-   "path": "delhi-news.html",
    "bytes": 77587,
+   "path": "delhi-news.html",
    "sha256": "b9b46e547ebd13e702e6bf174ccd30e20bf6847229f3f193afc8159b92d24a3c"
   },
   {
-   "path": "delhi-weather-news.html",
    "bytes": 27823,
+   "path": "delhi-weather-news.html",
    "sha256": "d90eca30246ef34b87b6f9429420114c9bbe3770778513ed1789842222f65637"
   },
   {
@@ -161,24 +161,29 @@
    "sha256": "25401330392d998df7b1de755d1832bfcef954a7512ee80e70b38b57828e94d8"
   },
   {
-   "path": "earthquake-news.html",
    "bytes": 28410,
+   "path": "earthquake-news.html",
    "sha256": "2c58aaa0519388027d70756360c198903b22fe895d19cb9b6e237a267642d080"
   },
   {
-   "path": "education-news.html",
    "bytes": 79778,
+   "path": "education-news.html",
    "sha256": "cf31d40f2108a628197c142883d98cccea0d88215b30a288406f7fc5deb2afea"
   },
   {
-   "path": "election-news.html",
    "bytes": 66743,
+   "path": "election-news.html",
    "sha256": "1edb3321080eae6ee057a295d91e9c4d15303dd4f1c1a88ef8b79d7b27085486"
   },
   {
-   "path": "entertainment.html",
    "bytes": 78667,
+   "path": "entertainment.html",
    "sha256": "a965073440d554d9be426c12e8bbb8fe8e12a08bf500cc0be66a4e244d2be0e0"
+  },
+  {
+   "bytes": 792,
+   "path": "favicon.svg",
+   "sha256": "c055bb9fd298c69a943b3f57f5aee8128f367ec319c85a0089e77eb483878a12"
   },
   {
    "bytes": 46357,
@@ -186,69 +191,69 @@
    "sha256": "483b37321544d5ec74748a034faba7007536bfa7bfdaea0f9325a6ab04033493"
   },
   {
-   "path": "fire-news.html",
    "bytes": 27423,
+   "path": "fire-news.html",
    "sha256": "b52e9b7233cc88235d62b8ae82985854bad08462957414c2b69eb6625668069a"
   },
   {
-   "path": "flood-news.html",
    "bytes": 38700,
+   "path": "flood-news.html",
    "sha256": "3fca1114da48ffbfa522eba6abd57079ddf8b41037f8ef5bd197ddc094e762a8"
   },
   {
-   "path": "goa-news.html",
    "bytes": 27669,
+   "path": "goa-news.html",
    "sha256": "e263502a66e21bc3735a9ea025fba4863975e9bc3a83be15c21964dedb878f9e"
   },
   {
-   "path": "gujarat-cyclone-news.html",
    "bytes": 26097,
+   "path": "gujarat-cyclone-news.html",
    "sha256": "837b831ce65adb5354b3431fbf78d4ff52edc86774457400f305d23199546766"
   },
   {
-   "path": "gujarat-news.html",
    "bytes": 47243,
+   "path": "gujarat-news.html",
    "sha256": "92387f520f2579d5178a6c80c93a35adc0f36b3de88a449fb36479afc390ed8b"
   },
   {
-   "path": "haryana-news.html",
    "bytes": 51507,
+   "path": "haryana-news.html",
    "sha256": "4e88dac2e07272f488dc5ed0a177e613bb6215416b5b728cfd59358129136443"
   },
   {
-   "path": "health-news.html",
    "bytes": 82390,
+   "path": "health-news.html",
    "sha256": "229a3aefcd5b615f2f3a114527f167e2139119fee0037a8849e7bfd672f257d5"
   },
   {
-   "path": "heatwave-news.html",
    "bytes": 26821,
+   "path": "heatwave-news.html",
    "sha256": "7f334a8108bd3292fba5a6bcefdb7ce5a433145f0e2742a0ef05090e4a618b0b"
   },
   {
-   "path": "himachal-landslide-news.html",
    "bytes": 26162,
+   "path": "himachal-landslide-news.html",
    "sha256": "3d91ebca496a43fa754a87aafa8ba1eda5928b6286e1383dbe22f99c3d596f5c"
   },
   {
-   "path": "himachal-pradesh-news.html",
    "bytes": 28266,
+   "path": "himachal-pradesh-news.html",
    "sha256": "7bafb54f5810a0f859aba97251be67d832558c803e01de4a22d7676dc606824e"
   },
   {
-   "path": "hyderabad-news.html",
    "bytes": 33804,
+   "path": "hyderabad-news.html",
    "sha256": "d893e31cdc136682e7ce91fda801bf3e40e4697ca315e5caba8c4f1a906c9e63"
   },
   {
-   "bytes": 1067,
+   "bytes": 792,
    "path": "icons/icon.svg",
-   "sha256": "8ec7c07c44c5defd7920693c03c976ce7234f8f7c21e6be7ba95cb464c5e4a01"
+   "sha256": "c055bb9fd298c69a943b3f57f5aee8128f367ec319c85a0089e77eb483878a12"
   },
   {
-   "bytes": 1067,
+   "bytes": 792,
    "path": "icons/logo.svg",
-   "sha256": "8ec7c07c44c5defd7920693c03c976ce7234f8f7c21e6be7ba95cb464c5e4a01"
+   "sha256": "c055bb9fd298c69a943b3f57f5aee8128f367ec319c85a0089e77eb483878a12"
   },
   {
    "bytes": 139897,
@@ -291,73 +296,73 @@
    "sha256": "2a97c02586cd18cb355a0cd7ee0cc739a46708f4f2a57c0ee48930d03c79cd36"
   },
   {
+   "bytes": 1860977,
    "path": "index.html",
-   "bytes": 1861641,
-   "sha256": "59b4e84918df8102a660a8b69d1f760bd1f0a8081629eba81df15bcfb70abdd2"
+   "sha256": "b7f3f28a7b76bab539e5c8809ec4c2a8b1602156a3bcffd7575519d0fe66dc38"
   },
   {
-   "path": "india.html",
    "bytes": 81379,
+   "path": "india.html",
    "sha256": "10e3a0802b1e433269fb1c4d513dd3d0b847494e6cb69f792e02a735e3b94478"
   },
   {
-   "path": "jaipur-news.html",
    "bytes": 27928,
+   "path": "jaipur-news.html",
    "sha256": "c6aa36e7aaf8b87fec3f263b11e43dacbfb9c6a047d3a5e59d4fe12b418c923f"
   },
   {
-   "path": "jammu-kashmir-earthquake-news.html",
    "bytes": 26324,
+   "path": "jammu-kashmir-earthquake-news.html",
    "sha256": "484db15aead8d04d9a013724051b44473f4be8a784ccd6541eb43fb3ff262708"
   },
   {
-   "path": "jammu-kashmir-news.html",
    "bytes": 34440,
+   "path": "jammu-kashmir-news.html",
    "sha256": "8e0f378fd87982779459ace9c9a2a72777a1b2c4e19ec3142f543e268aedbe15"
   },
   {
-   "path": "jharkhand-news.html",
    "bytes": 28527,
+   "path": "jharkhand-news.html",
    "sha256": "78f5171c4c0e5b71db8588c4f2485d7ea9f5cd4ae143bab8bf24ee35424a1b13"
   },
   {
-   "path": "jobs-news.html",
    "bytes": 40047,
+   "path": "jobs-news.html",
    "sha256": "10b3524acbf3b64623b85a3ccbe45b0391c0fd4eb51eb641413b705df3e87731"
   },
   {
-   "path": "karnataka-news.html",
    "bytes": 67407,
+   "path": "karnataka-news.html",
    "sha256": "0d40ea708ac216952270ddb36f5c5bf8a7e5b238429d44d8fe02ae7a01276126"
   },
   {
-   "path": "karnataka-rainfall-news.html",
    "bytes": 26170,
+   "path": "karnataka-rainfall-news.html",
    "sha256": "d97cf40ad888d90eb3b1ef48e48b30682f8e4a382485223b7e614bd09ee53ba3"
   },
   {
-   "path": "karnataka-weather-news.html",
    "bytes": 26147,
+   "path": "karnataka-weather-news.html",
    "sha256": "0e6f990542031aeb371422a903a67accb561822c1b880d45a00928e248594a52"
   },
   {
-   "path": "kerala-news.html",
    "bytes": 28417,
+   "path": "kerala-news.html",
    "sha256": "af7aef3bb5636b4b20dcb27e0cfad7d50936de4112fef02ff9af4d2c9e6cfe46"
   },
   {
-   "path": "kerala-rainfall-news.html",
    "bytes": 26819,
+   "path": "kerala-rainfall-news.html",
    "sha256": "3804da6bac497dd60796d42c2895022d5da87192f350736c1518d23913cb9485"
   },
   {
-   "path": "kolkata-news.html",
    "bytes": 34607,
+   "path": "kolkata-news.html",
    "sha256": "907acce04eb38393167e29f923dc817da47fb58f58daf332faa1d770b3e5595f"
   },
   {
-   "path": "landslide-news.html",
    "bytes": 27728,
+   "path": "landslide-news.html",
    "sha256": "2091c442e23cfd6e95fb5416d8339389d57d2eacdce4e7dd407ff531d1cce739"
   },
   {
@@ -366,28 +371,28 @@
    "sha256": "b6159bd7496bbdeb1c9d5d026cf73865558abce89c5632155b655b7cfcbc4f77"
   },
   {
-   "path": "lucknow-news.html",
    "bytes": 28236,
+   "path": "lucknow-news.html",
    "sha256": "e7f40c51cac1e0c9fc2182440895858fd087b86b3adb4b684f7bd8c51d3bfe45"
   },
   {
-   "path": "madhya-pradesh-news.html",
    "bytes": 29744,
+   "path": "madhya-pradesh-news.html",
    "sha256": "4dd9b091da6399e8dcdaf1a08bbfe3e927ad0df553e91890b22139e38aa8d431"
   },
   {
-   "path": "maharashtra-news.html",
    "bytes": 79813,
+   "path": "maharashtra-news.html",
    "sha256": "9921febb9c88365efcbeb34a6eb8573f234fa5a1284ae143cc5d33651fd2067a"
   },
   {
-   "path": "maharashtra-rainfall-news.html",
    "bytes": 26220,
+   "path": "maharashtra-rainfall-news.html",
    "sha256": "9a335f347f5c613d06ac15705f605832228b5eb36722bbccb902b30e18a85e0f"
   },
   {
-   "path": "maharashtra-weather-news.html",
    "bytes": 28365,
+   "path": "maharashtra-weather-news.html",
    "sha256": "ab89b480a1323ffb08f6e3201a9c2381dcb1dc13f4a6c2fa269531cf6ea5d4ef"
   },
   {
@@ -396,13 +401,13 @@
    "sha256": "6da9d447f283a302a7340be9f39efe3c9db9371c98424d3acb3074b36358f181"
   },
   {
-   "path": "mumbai-news.html",
    "bytes": 83330,
+   "path": "mumbai-news.html",
    "sha256": "0c12b7dac79ee4f75e9e7dd1a0c7cf15c4e2053801d5ecbadbc70524ca93926e"
   },
   {
-   "path": "mumbai-rainfall-news.html",
    "bytes": 26095,
+   "path": "mumbai-rainfall-news.html",
    "sha256": "0bebf73b74a3843dce0cba5a696b20c14aa2222f5b762e3a072ec11546804dbc"
   },
   {
@@ -6776,13 +6781,13 @@
    "sha256": "0fc048becc7a7ac32494776aed13572ced081c59868f3df8cc051282cde1ac98"
   },
   {
-   "path": "odisha-cyclone-news.html",
    "bytes": 26072,
+   "path": "odisha-cyclone-news.html",
    "sha256": "7612ab889294e99c8f9cb387e9b02e84c568826248945e246d53294eb4f6a25f"
   },
   {
-   "path": "odisha-news.html",
    "bytes": 30269,
+   "path": "odisha-news.html",
    "sha256": "bc73813ca2931fd1402301bcd2dec66763313fb5d246752da9b9fbc762b21819"
   },
   {
@@ -6791,18 +6796,18 @@
    "sha256": "2d878501236ad1fffc2dc8161579f63ea599c7a2be37db96638ce2ba1129a18f"
   },
   {
-   "path": "parliament-news.html",
    "bytes": 78569,
+   "path": "parliament-news.html",
    "sha256": "7c38ab977d502ce77c1b867427cb589e2e5be02532bb0f41d91fd7f4b0485b01"
   },
   {
-   "path": "patna-news.html",
    "bytes": 28545,
+   "path": "patna-news.html",
    "sha256": "c14214bcc28fc63fc41cbf49ab36a24fe374d61bacc6c2441b722e332bc2e355"
   },
   {
-   "path": "politics.html",
    "bytes": 70333,
+   "path": "politics.html",
    "sha256": "2784e5910c3d7f2f98cd7b8883dde633c376b8c564a817d36e75f29bb8c7b980"
   },
   {
@@ -6811,23 +6816,23 @@
    "sha256": "ef1b976accb57dac78ccd99afcc5b69f50a7567b9eb731d9f3264c10cea23052"
   },
   {
-   "path": "pune-news.html",
    "bytes": 35699,
+   "path": "pune-news.html",
    "sha256": "a1965b282b97482a264b066ddb3be9589aeac43cc72c8554e28ec04ff6bb6cc7"
   },
   {
-   "path": "punjab-news.html",
    "bytes": 45081,
+   "path": "punjab-news.html",
    "sha256": "c3023ec79ae250e5fdbd1f9fe45f7426a4171bb018ab1aa7f1329a1e7183215d"
   },
   {
-   "path": "rainfall-news.html",
    "bytes": 37090,
+   "path": "rainfall-news.html",
    "sha256": "6e8b043973dc35d1631533ab0f584b77d2d59120c32ef9383279b023e6a98b58"
   },
   {
-   "path": "rajasthan-news.html",
    "bytes": 32871,
+   "path": "rajasthan-news.html",
    "sha256": "af44f5da302102dd175785842221ec22c51cc8bda33c0b3231849db9ff20c22f"
   },
   {
@@ -6836,13 +6841,13 @@
    "sha256": "72ec0ee0f1d0e28aa3ba772f2dc6785054a20466e3ce2681a33580e40a8f8c0a"
   },
   {
-   "path": "roz-ki-khabar.html",
    "bytes": 87217,
+   "path": "roz-ki-khabar.html",
    "sha256": "50151846e733edc0a261614407ec0f36347680dbb53a2a67e88a3bd20340b8a7"
   },
   {
-   "path": "science.html",
    "bytes": 66702,
+   "path": "science.html",
    "sha256": "5a3f469284f89a11e5697c38d014685a7426dc1249347e530b9f18c9c001f0c8"
   },
   {
@@ -6852,43 +6857,43 @@
    "sha256": null
   },
   {
-   "path": "sitemap.xml",
    "bytes": 603008,
+   "path": "sitemap.xml",
    "sha256": "22d2f0d5261d1623b6ab4eb3ade097d7cca19cc590c5978fdead2cb7ddac139a"
   },
   {
-   "path": "space-news.html",
    "bytes": 74417,
+   "path": "space-news.html",
    "sha256": "844407b4dc580efd10ffc0a544a9a4d57e7aa5c72b577050b2eca1d946802bfe"
   },
   {
-   "path": "sports.html",
    "bytes": 78261,
+   "path": "sports.html",
    "sha256": "8aaae1377e760147d71505944466627e14f08e8b8655caf20d999bcfcf1b6727"
   },
   {
-   "path": "stock-market-news.html",
    "bytes": 54618,
+   "path": "stock-market-news.html",
    "sha256": "cf9d019b47188127083a581c27ac9212769ef28c28880f32540908c640ff833d"
   },
   {
    "bytes": 5152,
    "path": "sw.js",
-   "sha256": "8971e368cc95675fbee5afa8773cfbdf047be27edd001cb851c1e6379acf0e11"
+   "sha256": "eaef62d813f0e998d41b9b6e40f2a2debb43ee5c3a7b1530eeaf8cde4ded0493"
   },
   {
-   "path": "tamil-nadu-news.html",
    "bytes": 46431,
+   "path": "tamil-nadu-news.html",
    "sha256": "bbedb548f3d837f1d7aebbf6e36b232eb9518301f8c2a3445a64605bba649e1f"
   },
   {
-   "path": "tamil-nadu-rainfall-news.html",
    "bytes": 26880,
+   "path": "tamil-nadu-rainfall-news.html",
    "sha256": "59ed96251bd4f2971b7e98380aec782ea82a29cc2ea440a276d20dc10d89bb07"
   },
   {
-   "path": "telangana-news.html",
    "bytes": 50698,
+   "path": "telangana-news.html",
    "sha256": "caddf7240176b454e7a91c2f7f5079483ce4b0e8c101afd866e46f242c24ab0d"
   },
   {
@@ -6897,42 +6902,42 @@
    "sha256": "60000c143a51ee092e4e1651d9d099c806a5ec6f3c8c2c63b6c4214f792e3f9c"
   },
   {
-   "path": "tsunami-news.html",
    "bytes": 25919,
+   "path": "tsunami-news.html",
    "sha256": "d40fbf0df95010e9b122153bf14ee7bb65279b2905eecbf46bd799589ed75ff9"
   },
   {
-   "path": "uttar-pradesh-news.html",
    "bytes": 69547,
+   "path": "uttar-pradesh-news.html",
    "sha256": "3a92565520fed1dfdb18dd4a03ba61064c7f5546d7e96c923d49782a724c3d1a"
   },
   {
-   "path": "uttarakhand-landslide-news.html",
    "bytes": 26231,
+   "path": "uttarakhand-landslide-news.html",
    "sha256": "97705b23ef1a2e748f8df2188f1cc4fa9401bbabac98164e7da2848dcc0d8f0b"
   },
   {
-   "path": "uttarakhand-news.html",
    "bytes": 28914,
+   "path": "uttarakhand-news.html",
    "sha256": "84a47631ab9f47ce15dcf6336595b70e2978e0ac60ca73809c3cd78bf42bd05e"
   },
   {
-   "path": "weather-news.html",
    "bytes": 69950,
+   "path": "weather-news.html",
    "sha256": "ccab0f1e26b19e0c0c946e951a90c763f17f5fd5b18306b4d91735134c889316"
   },
   {
-   "path": "west-bengal-news.html",
    "bytes": 54200,
+   "path": "west-bengal-news.html",
    "sha256": "555058d4158fa0e74e622513cf99a697440007faf31a79ca855cae06ff9a0bcd"
   },
   {
-   "path": "world.html",
    "bytes": 86255,
+   "path": "world.html",
    "sha256": "aec8c8b17d79fdb7e1ae84a0bcdc0bfef754212e1d8ce6269d5867b8cb618b8e"
   }
  ],
- "fileCount": 1387,
+ "fileCount": 1388,
  "files": [
   "2026-khabar.html",
   "2027-khabar.html",
@@ -6971,6 +6976,7 @@
   "education-news.html",
   "election-news.html",
   "entertainment.html",
+  "favicon.svg",
   "feed.xml",
   "fire-news.html",
   "flood-news.html",
@@ -8324,5 +8330,5 @@
  ],
  "generatedAt": "2026-12-27T04:46:32.206Z",
  "seedAt": 1798346792206,
- "version": "rk-v195"
+ "version": "rk-v196"
 }
