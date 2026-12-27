@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>AI Clothing Fit — Interactive Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--ink:#141414;--paper:#f4f4f2;--card:#ffffff;--muted:#6f6f6a;--line:#e3e3de;
+--green:#0e9f5a;--green-bg:#e6f7ee;--indigo:#3d4fd8;--indigo-bg:#e9ebff;
+--amber:#b97a08;--amber-bg:#fdf1d7;--accent:#141414;--radius:20px;
+--bottom:0px;
+}
+html,body{margin:0;padding:0}
+body{font-family:"Manrope",system-ui,sans-serif;background:#1a1a18;color:var(--ink);
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px}
+h1,h2,h3{margin:0}
+p{margin:0}
+
+/* ---------- desktop stage ---------- */
+.stage{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:56px;padding:36px 40px;
+background:radial-gradient(900px 600px at 15% 10%,#2c2c28 0%,#1a1a18 60%)}
+.pitch{color:#f2f2ee;max-width:430px}
+.pitch .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a9a9a0;font-weight:700}
+.pitch h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:56px;line-height:1.02;margin:16px 0 18px}
+.pitch h1 em{color:#35d07f;font-style:italic}
+.pitch p.lead{color:#c9c9c0;font-size:16px;line-height:1.65}
+.pitch .usp{margin-top:26px;border-top:1px solid #34342f;padding-top:20px;display:grid;gap:14px}
+.pitch .usp div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#d8d8d0}
+.pitch .usp b{color:#fff}
+.dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#35d07f;color:#0c2417;
+display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.map{margin-top:28px}
+.map h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a9a9a0;margin-bottom:12px}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.map-grid button{background:transparent;border:1px solid #34342f;color:#d8d8d0;border-radius:10px;
+text-align:left;padding:8px 11px;font-size:12.5px;font-weight:600;min-height:36px;transition:.15s}
+.map-grid button:hover{border-color:#35d07f;color:#fff}
+.map-grid button.on{background:#35d07f;border-color:#35d07f;color:#0c2417}
+.map-grid button span{opacity:.55;font-weight:800;margin-right:6px}
+.honest{margin-top:22px;font-size:12.5px;line-height:1.6;color:#9a9a90;border:1px dashed #3d3d36;border-radius:12px;padding:12px 14px}
+
+/* ---------- phone ---------- */
+.phone{flex:0 0 auto;width:392px;height:min(844px,calc(100dvh - 48px));background:var(--paper);
+border-radius:44px;border:10px solid #0c0c0b;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 1px #333;
+display:flex;flex-direction:column;overflow:hidden;position:relative}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#0c0c0b;border-radius:14px;z-index:60}
+.statusbar{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 24px 4px;font-size:12.5px;font-weight:700}
+.statusbar .icons{letter-spacing:2px;font-size:11px}
+.appbar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 18px 10px}
+.appbar .brand{font-weight:800;letter-spacing:-.02em;font-size:17px}
+.appbar .brand i{font-style:normal;color:var(--green)}
+.demo-badge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;
+padding:4px 8px;border-radius:20px}
+.icon-btn{margin-left:auto;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);
+background:var(--card);display:grid;place-items:center;font-size:16px}
+.viewport{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.viewport::-webkit-scrollbar{display:none}
+.screen{padding:6px 20px 28px;animation:enter .32s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}*{transition:none!important}}
+
+/* bottom nav */
+.tabbar{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.96);
+border-top:1px solid var(--line);padding:8px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;
+font-size:11px;font-weight:700;color:var(--muted);border-radius:14px;padding:6px 2px;min-height:48px}
+.tabbar button .ti{font-size:19px;line-height:1}
+.tabbar button.on{color:var(--ink)}
+.tabbar button.on .ti{color:var(--green)}
+
+/* ---------- components ---------- */
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.display{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.h-display{font-size:42px}
+.h-title{font-size:31px}
+.sub{color:var(--muted);font-size:14.5px;line-height:1.6}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;
+background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:15px 18px;transition:.15s}
+.btn:active{transform:scale(.985)}
+.btn.green{background:var(--green)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{width:auto;padding:11px 16px;font-size:13.5px;border-radius:13px}
+.btn-row{display:flex;gap:10px}.btn-row .btn{flex:1}
+.back{background:none;border:0;font-weight:800;font-size:14px;padding:8px 0;min-height:40px;color:var(--ink)}
+.progress{display:flex;gap:6px;margin:4px 0 18px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.progress i.on{background:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stack{display:grid;gap:14px}
+.mt{margin-top:16px}.mt-lg{margin-top:24px}
+.note{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.note b{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+text-transform:uppercase;padding:4px 9px;border-radius:20px;background:#eee}
+.tag.sponsored{background:#efe7ff;color:#5b3ea8}
+.tag.mock{background:#fff3d6;color:#8a5f00}
+.field label{display:block;font-size:12.5px;font-weight:800;margin-bottom:7px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;
+padding:13px 14px;font-size:15px;font-weight:600;outline:none;min-height:48px}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;background:#e9e9e4;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:11px;font-weight:800;font-size:13.5px;padding:10px;min-height:42px;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);
+border:2px solid var(--line);border-radius:18px;padding:16px;transition:.15s}
+.choice .big{font-size:26px}
+.choice b{display:block;font-size:16px}
+.choice small{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.choice .tick{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);
+display:grid;place-items:center;font-size:13px;color:#fff;flex:0 0 auto}
+.choice.on{border-color:var(--green);background:var(--green-bg)}
+.choice.on .tick{background:var(--green);border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:24px;padding:10px 16px;font-weight:800;font-size:13.5px;min-height:42px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.divider{height:1px;background:var(--line);margin:16px 0}
+table.chart{width:100%;border-collapse:collapse;font-size:13px}
+table.chart th,table.chart td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+table.chart th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.chart tr.hl td{background:var(--green-bg);font-weight:800}
+.toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--ink);color:#fff;border-radius:14px;
+padding:13px 16px;font-size:13.5px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s;line-height:1.45}
+.toast.show{opacity:1;transform:none}
+.sheet{position:absolute;inset:0;background:rgba(12,12,11,.55);z-index:90;display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet-box{background:var(--paper);width:100%;max-height:86%;overflow-y:auto;border-radius:26px 26px 0 0;padding:22px 20px 30px;animation:enter .3s ease both}
+
+/* welcome hero */
+.hero-art{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(150deg,#23231f,#3a3a32);color:#fff;padding:24px;min-height:330px}
+.hero-art .garments{position:absolute;right:-14px;bottom:-8px;display:flex;align-items:flex-end}
+.hero-art .size-orbit{position:absolute;top:20px;right:20px;display:grid;gap:7px}
+.size-orbit span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);
+border-radius:12px;padding:6px 11px;font-size:12px;font-weight:800}
+.size-orbit span b{color:#35d07f}
+.profile-strip{display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:15px 16px;width:100%;text-align:left;border:0}
+.profile-strip .avatar{width:44px;height:44px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:800;font-size:17px;flex:0 0 auto}
+.profile-strip small{color:#bdbdb2;display:block;font-size:12.5px;margin-top:1px}
+.profile-strip .arrow{margin-left:auto;font-size:18px}
+
+/* product cards */
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;width:100%}
+.prod .art{height:128px;display:grid;place-items:center;position:relative}
+.prod .meta{padding:12px 13px 14px}
+.prod .meta b{font-size:13.5px;display:block;line-height:1.35}
+.prod .meta small{color:var(--muted);font-size:12px}
+.price{font-weight:800;font-size:14px;margin-top:5px}
+.price s{color:var(--muted);font-weight:600;font-size:12.5px;margin-left:5px}
+.fit-pill{position:absolute;top:9px;left:9px;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;
+padding:4px 9px;border-radius:20px;letter-spacing:.03em}
+
+/* simulated shop */
+.shop-head{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.shop-head .logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.shop-head .logo i{font-style:normal;color:#e0457b}
+.searchbar{margin-top:11px;background:var(--paper);border-radius:12px;padding:11px 13px;color:var(--muted);font-size:13.5px;font-weight:600}
+.product-hero{border-radius:24px;height:340px;display:grid;place-items:center;position:relative;overflow:hidden}
+.size-row{display:flex;gap:9px;flex-wrap:wrap}
+.size-btn{width:52px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:15px}
+.size-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.size-btn.rec{border-color:var(--green);box-shadow:0 0 0 2px var(--green-bg);color:var(--green)}
+.fab{position:absolute;right:18px;bottom:118px;z-index:70;display:flex;align-items:center;gap:9px;
+background:var(--ink);color:#fff;border:0;border-radius:30px;padding:13px 18px 13px 14px;font-weight:800;font-size:14px;
+box-shadow:0 14px 34px rgba(0,0,0,.35);animation:pulse 2.2s infinite}
+.fab .fab-dot{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:15px}
+@keyframes pulse{0%{box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 0 rgba(14,159,90,.45)}
+70%{box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 16px rgba(14,159,90,0)}100%{box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 0 rgba(14,159,90,0)}}
+@media (prefers-reduced-motion:reduce){.fab{animation:none}}
+
+/* analysis */
+.step{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .st-ic{width:34px;height:34px;border-radius:50%;background:#eee;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.step.done .st-ic{background:var(--green-bg);color:var(--green)}
+.step b{font-size:14.5px;display:block}
+.step small{color:var(--muted);font-size:12.5px;line-height:1.5}
+.scanbar{height:8px;border-radius:8px;background:#e7e7e0;overflow:hidden}
+.scanbar i{display:block;height:100%;width:0;background:var(--green);border-radius:8px;transition:width .5s ease}
+
+/* recommendation */
+.rec-card{border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.rec-card .rec-size{font-family:"Cormorant Garamond",serif;font-size:64px;font-weight:600;line-height:1}
+.rec-perfect{background:linear-gradient(145deg,#0b8a4d,#0e9f5a 55%,#14b96b);color:#fff;box-shadow:0 18px 36px rgba(14,159,90,.32)}
+.rec-fitted{background:var(--indigo-bg);border:1.5px solid #c6cbff;color:#232a6e}
+.rec-relaxed{background:var(--amber-bg);border:1.5px solid #f0d9a0;color:#6b4703}
+.rec-card small{line-height:1.55;display:block}
+.conf{height:7px;border-radius:7px;background:rgba(255,255,255,.35);overflow:hidden;margin-top:12px}
+.conf i{display:block;height:100%;background:#fff;border-radius:7px}
+.unavailable{background:#fff;border:2px dashed #cfcfc6;border-radius:22px;padding:24px;text-align:center}
+.unavailable .u-ic{font-size:34px}
+
+/* try-on */
+.stage-box{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#e8e6df,#d8d5cb);
+height:400px;display:grid;place-items:center}
+.stage-box img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.garment-overlay{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .2s}
+input[type=range]{width:100%;accent-color:var(--green);min-height:36px}
+.swatch{width:52px;height:52px;border-radius:16px;border:3px solid transparent;padding:0}
+.swatch.on{border-color:var(--ink);transform:scale(1.06)}
+.plan{border:2px solid var(--line);border-radius:22px;padding:20px;background:#fff;width:100%;text-align:left}
+.plan.on{border-color:var(--green);background:var(--green-bg)}
+.plan .amt{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:600;line-height:1}
+.list-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+border-radius:16px;padding:15px 16px;font-weight:700;font-size:14.5px}
+.list-row small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:1px}
+.list-row .arrow{margin-left:auto;color:var(--muted)}
+.danger{color:#b3261e}
+.kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted);font-weight:600}.kv b{font-weight:800}
+
+@media (max-width:980px){
+ .stage{padding:0;gap:0;background:var(--paper)}
+ .pitch{display:none}
+ .phone{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}
+ .notch{display:none}
+ .statusbar{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="pitch">
+    <p class="kicker">Interactive Prototype · Frontend Only</p>
+    <h1>One size profile.<br><em>Every brand.</em></h1>
+    <p class="lead">Brand ka S ek jagah perfect, dusri jagah loose. Ye prototype dikhata hai ki ek personal size profile se har shopping app mein sahi size kaise milega — bina guess, bina return.</p>
+    <div class="usp">
+      <div><span class="dot">1</span><p><b>Personal Size Profile</b> — measurements + perfect-fitting brand size, ek baar save.</p></div>
+      <div><span class="dot">2</span><p><b>Floating Button</b> — shopping app ke product page par overlay, ek tap mein analysis.</p></div>
+      <div><span class="dot">3</span><p><b>Perfect Fit, green mein</b> — Fitted aur Relaxed alternatives ke saath, simple language mein wajah.</p></div>
+    </div>
+    <div class="map">
+      <h3>All 20 Screens — tap to jump</h3>
+      <div class="map-grid" id="screenMap"></div>
+    </div>
+    <p class="honest"><b style="color:#e8e8e0">Honest note:</b> Ye frontend-only prototype hai. Saara data mock/demo hai — real AI, real shopping-app integration, AR ya payment abhi connected nahi hai. Sponsored placement AI size recommendation ko kabhi influence nahi karega.</p>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="notch"></div>
+    <div class="statusbar"><span id="clock">9:41</span><span class="icons">5G ▂▄▆ 🔋</span></div>
+    <div class="appbar">
+      <span class="brand">Fit<i>Bridge</i></span>
+      <span class="demo-badge">Prototype · Mock data</span>
+      <button class="icon-btn" id="mapBtn" aria-label="All 20 screens">☰</button>
+    </div>
+    <div class="viewport" id="viewport"></div>
+    <button class="fab" id="fab" style="display:none"><span class="fab-dot">✓</span>Find my size</button>
+    <div class="toast" id="toast"></div>
+    <div class="sheet" id="sheet"><div class="sheet-box" id="sheetBox"></div></div>
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="home"><span class="ti">⌂</span>Home</button>
+      <button data-tab="shop"><span class="ti">🛍</span>Shop Demo</button>
+      <button data-tab="tryon"><span class="ti">◎</span>Try-On</button>
+      <button data-tab="profile"><span class="ti">◉</span>Profile</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============ state (demo state persisted in localStorage) ============ */
+var S = {
+  screen:"welcome", name:"Prince", category:"Men", unit:"cm",
+  measure:{chest:94, waist:82, hip:96, shoulder:44, height:172, weight:68},
+  brandSizes:[{brand:"Zara (example)", cat:"T-shirt", size:"S"},{brand:"H&M (example)", cat:"T-shirt", size:"M"}],
+  fit:"Regular Fit", product:null, shopSize:null, shopView:"product",
+  feedback:null, feedbackText:"", plan:"Yearly", subscribed:false, photoURL:null,
+  tryColor:"#2f5d8a", tryScale:1, tryOpacity:.92, camStream:null
+};
+/* Size profile, measurements, brand sizes, fit preference aur feedback
+   localStorage mein save hote hain taaki page reload ke baad bhi bane rahein.
+   Photo aur camera kabhi save nahi hote. Storage unavailable ho to demo
+   in-memory state se hi chalta rehta hai. */
+var STORAGE_KEY="fitbridge-demo-state-v1";
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      name:S.name, category:S.category, unit:S.unit, measure:S.measure,
+      brandSizes:S.brandSizes, fit:S.fit,
+      feedback:S.feedback, feedbackText:S.feedbackText
+    }));
+  }catch(e){/* storage blocked/full — demo state memory mein hi rahega */}
+}
+function loadState(){
+  var raw;
+  try{raw=localStorage.getItem(STORAGE_KEY)}catch(e){return}
+  if(!raw)return;
+  var d;
+  try{d=JSON.parse(raw)}catch(e){return}
+  if(!d||typeof d!=="object")return;
+  if(typeof d.name==="string"&&d.name.trim())S.name=d.name;
+  if(["Men","Women","Kids"].indexOf(d.category)>=0)S.category=d.category;
+  if(d.unit==="cm"||d.unit==="in")S.unit=d.unit;
+  if(d.measure&&typeof d.measure==="object"){
+    ["chest","waist","hip","shoulder","height","weight"].forEach(function(k){
+      var v=d.measure[k];
+      if(typeof v==="number"&&isFinite(v))S.measure[k]=v;
+      else if(v==="")S.measure[k]="";
+    });
+  }
+  if(Array.isArray(d.brandSizes)){
+    S.brandSizes=d.brandSizes.filter(function(b){
+      return b&&typeof b.brand==="string"&&typeof b.cat==="string"&&typeof b.size==="string";
+    }).map(function(b){return{brand:b.brand,cat:b.cat,size:b.size}});
+  }
+  if(["Compression / Tight Fit","Regular Fit","Relaxed Fit","Oversized Fit"].indexOf(d.fit)>=0)S.fit=d.fit;
+  if(["Perfect fit","Slightly tight","Slightly loose"].indexOf(d.feedback)>=0)S.feedback=d.feedback;
+  else if(d.feedback===null)S.feedback=null;
+  if(typeof d.feedbackText==="string")S.feedbackText=d.feedbackText;
+}
+loadState();
+var SIZES=["XS","S","M","L","XL","XXL"];
+var CHART=[ /* mock chart, cm */
+ {size:"XS",chest:"82–87",waist:"68–73"},{size:"S",chest:"88–93",waist:"74–79"},
+ {size:"M",chest:"94–99",waist:"80–85"},{size:"L",chest:"100–105",waist:"86–91"},
+ {size:"XL",chest:"106–111",waist:"92–97"},{size:"XXL",chest:"112–118",waist:"98–104"}];
+var PRODUCTS=[
+ {id:1,name:"Slim-Fit Cotton T-Shirt",brand:"DemoBrand A",price:799,mrp:1299,color:"#2f5d8a",bg:"#dbe7f2",platform:"DemoShop",chart:true,cut:"Slim cut · cotton jersey"},
+ {id:2,name:"Relaxed Linen Shirt",brand:"DemoBrand B",price:1499,mrp:2199,color:"#c9a86a",bg:"#f2e8d5",platform:"DemoShop",chart:true,cut:"Relaxed cut · linen blend"},
+ {id:3,name:"Straight-Fit Chinos",brand:"DemoBrand C",price:1799,mrp:2599,color:"#5a6b52",bg:"#e2e8dc",platform:"DemoMart",chart:true,cut:"Straight cut · stretch twill"},
+ {id:4,name:"Festive Kurta — No Chart",brand:"DemoBrand D",price:1999,mrp:2999,color:"#7a3b5e",bg:"#f0dde8",platform:"DemoBazaar",chart:false,cut:"Size chart not provided by seller"}
+];
+S.product=PRODUCTS[0];
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function garment(color,w){
+ return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 200 200" aria-hidden="true">'
+ +'<path d="M70 30 L35 48 L22 92 L52 102 L52 172 Q100 182 148 172 L148 102 L178 92 L165 48 L130 30 Q100 52 70 30 Z" fill="'+color+'"/>'
+ +'<path d="M70 30 Q100 52 130 30 Q100 66 70 30Z" fill="rgba(0,0,0,.18)"/>'
+ +'<path d="M52 160 Q100 170 148 160" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/></svg>';
+}
+function personSVG(){
+ return '<svg width="150" height="330" viewBox="0 0 150 330" aria-hidden="true">'
+ +'<circle cx="75" cy="34" r="24" fill="#c9a189"/>'
+ +'<path d="M48 78 Q75 64 102 78 L108 170 L96 170 L94 300 L80 300 L75 205 L70 300 L56 300 L54 170 L42 170 Z" fill="#3c3c38"/>'
+ +'<path d="M42 84 L24 168 L38 172 L48 120 Z M108 84 L126 168 L112 172 L102 120 Z" fill="#c9a189"/></svg>';
+}
+/* recommendation logic from mock chart + fit preference */
+function recommend(){
+  var chest=S.measure.chest;
+  if(!chest) return null;
+  var idx = chest<88?0:chest<94?1:chest<100?2:chest<106?3:chest<112?4:5;
+  if(S.fit==="Compression / Tight Fit") idx=Math.max(0,idx-1);
+  if(S.fit==="Oversized Fit") idx=Math.min(5,idx+1);
+  return {perfect:SIZES[idx], fitted:idx>0?SIZES[idx-1]:null, relaxed:idx<5?SIZES[idx+1]:null, idx:idx};
+}
+function progress(step,total){
+  var h='<div class="progress">';for(var i=1;i<=total;i++)h+='<i class="'+(i<=step?"on":"")+'"></i>';return h+"</div>";
+}
+function backBtn(to,label){return '<button class="back" onclick="go(\''+to+'\')">← '+(label||"Back")+'</button>'}
+
+/* ============ screens ============ */
+var V={};
+
+V.welcome=function(){
+ return '<div class="screen">'
+ +'<div class="hero-art"><p class="eyebrow" style="color:#bdbdb2">Universal Size Profile</p>'
+ +'<h1 class="display" style="font-size:44px;margin-top:10px;max-width:240px">Your size,<br><em style="color:#35d07f">every brand.</em></h1>'
+ +'<div class="size-orbit"><span>Zara · <b>S</b></span><span>H&amp;M · <b>M</b></span><span>AJIO · <b>L</b></span></div>'
+ +'<div class="garments">'+garment("#2f5d8a",150)+garment("#0e9f5a",185)+'</div>'
+ +'<p style="position:absolute;left:24px;bottom:20px;max-width:200px;font-size:13px;line-height:1.55;color:#d8d8d0">Ek profile banao. Har brand ka sahi size pao.</p></div>'
+ +'<p class="sub mt">Har brand ka size alag hota hai — isliye online kapde return hote hain. FitBridge tumhare measurements se har product ka sahi size batata hai.</p>'
+ +'<div class="stack mt-lg"><button class="btn green" onclick="go(\'onboarding\')">Create my size profile →</button>'
+ +'<button class="btn ghost" onclick="go(\'home\')">Explore demo first</button></div>'
+ +'<p class="note mt" style="text-align:center">Frontend prototype · Mock data · Real AI / payment abhi connected nahi</p></div>';
+};
+
+V.onboarding=function(){
+ return '<div class="screen">'+backBtn("welcome")+progress(1,5)
+ +'<p class="eyebrow">Step 1 · Demo sign-up</p><h2 class="display h-title mt">Namaste, pehle<br>apna naam batao</h2>'
+ +'<div class="stack mt-lg">'
+ +'<div class="field"><label>Your name</label><input id="f-name" value="'+esc(S.name)+'" autocomplete="name"></div>'
+ +'<div class="field"><label>Mobile (demo only — nothing is sent)</label><input id="f-phone" inputmode="tel" placeholder="+91 98XXX XXXXX"></div>'
+ +'<button class="btn" onclick="saveName()">Continue →</button>'
+ +'<button class="btn ghost" onclick="toast(\'Demo: Google sign-in real app mein aayega. Abhi kuch connect nahi hai.\')">Continue with Google (demo)</button></div>'
+ +'<p class="note mt">Ye sirf prototype hai — koi account nahi banta aur data kahin send nahi hota. Demo profile sirf is device ke browser mein save hota hai, taaki reload ke baad bhi bana rahe.</p></div>';
+};
+function saveName(){var v=$("f-name").value.trim();if(v)S.name=v;go("category")}
+
+V.category=function(){
+ var cats=[["Men","👔","T-shirts, shirts, jeans, kurtas"],["Women","👗","Tops, dresses, kurtis, jeans"],["Kids","🧒","Age + height based sizing"]];
+ var h='<div class="screen">'+backBtn("onboarding")+progress(2,5)
+ +'<p class="eyebrow">Step 2 · Category</p><h2 class="display h-title mt">Kiske liye<br>shopping karoge?</h2><div class="stack mt-lg">';
+ cats.forEach(function(c){
+   h+='<button class="choice '+(S.category===c[0]?"on":"")+'" onclick="S.category=\''+c[0]+'\';render()">'
+     +'<span class="big">'+c[1]+'</span><span><b>'+c[0]+'</b><small>'+c[2]+'</small></span><span class="tick">✓</span></button>';
+ });
+ return h+'</div><button class="btn mt-lg" onclick="go(\'profile\')">Continue →</button></div>';
+};
+
+V.profile=function(){
+ var r=recommend();
+ return '<div class="screen">'+backBtn("category")+progress(3,5)
+ +'<p class="eyebrow">Step 3 · Personal Size Profile</p><h2 class="display h-title mt">'+esc(S.name)+' ka<br>size profile</h2>'
+ +'<div class="card mt-lg"><div class="row-between"><b>Profile strength</b><span class="tag" style="background:var(--green-bg);color:var(--green)">82% · Demo</span></div>'
+ +'<div class="scanbar mt"><i style="width:82%"></i></div>'
+ +'<div class="divider"></div>'
+ +'<div class="kv"><span>Category</span><b>'+S.category+'</b></div>'
+ +'<div class="kv"><span>Chest / Waist</span><b>'+S.measure.chest+' cm / '+S.measure.waist+' cm</b></div>'
+ +'<div class="kv"><span>Fit preference</span><b>'+S.fit+'</b></div>'
+ +'<div class="kv"><span>Usual size (mock chart)</span><b style="color:var(--green)">'+(r?r.perfect:"—")+'</b></div></div>'
+ +'<div class="stack mt">'
+ +'<button class="list-row" onclick="go(\'measurements\')">📐<span>Body measurements<small>Manual entry · cm ya inch</small></span><span class="arrow">›</span></button>'
+ +'<button class="list-row" onclick="go(\'brandsize\')">🏷️<span>Perfect-fitting brand sizes<small>'+S.brandSizes.length+' brand saved (example)</small></span><span class="arrow">›</span></button>'
+ +'<button class="list-row" onclick="go(\'fitpref\')">✂️<span>Fit preference<small>'+S.fit+'</small></span><span class="arrow">›</span></button></div>'
+ +'<p class="note mt">Ek baar profile banao — har shopping par dobara measurement nahi dena padega.</p>'
+ +'<button class="btn green mt-lg" onclick="go(\'home\')">Save profile &amp; go Home →</button></div>';
+};
+
+V.measurements=function(){
+ var fields=[["chest","Chest"],["waist","Waist"],["hip","Hip"],["shoulder","Shoulder"],["height","Height"],["weight","Weight (kg)"]];
+ var h='<div class="screen">'+backBtn("profile","Size Profile")
+ +'<p class="eyebrow">Manual Measurements</p><h2 class="display h-title mt">Apne measurements<br>daalo</h2>'
+ +'<div class="seg mt-lg"><button class="'+(S.unit==="cm"?"on":"")+'" onclick="setUnit(\'cm\')">Centimetre</button>'
+ +'<button class="'+(S.unit==="in"?"on":"")+'" onclick="setUnit(\'in\')">Inch</button></div>'
+ +'<div class="grid2 mt">';
+ fields.forEach(function(f){
+   var v=S.measure[f[0]];
+   if(S.unit==="in"&&f[0]!=="weight")v=(v/2.54).toFixed(1);
+   h+='<div class="field"><label>'+f[1]+(f[0]==="weight"?"":" ("+S.unit+")")+'</label>'
+     +'<input id="m-'+f[0]+'" type="number" step="0.1" value="'+v+'"></div>';
+ });
+ return h+'</div><p class="note mt">Camera measurement compulsory nahi hai — manual entry hi kaafi hai. Tape se chest ke sabse chaude hisse par naapo.</p>'
+ +'<div class="btn-row mt-lg"><button class="btn ghost" onclick="clearMeasure()">Delete</button>'
+ +'<button class="btn green" onclick="saveMeasure()">Save measurements</button></div></div>';
+};
+function setUnit(u){saveMeasure(true);S.unit=u;render()}
+function saveMeasure(silent){
+  ["chest","waist","hip","shoulder","height","weight"].forEach(function(k){
+    var el=$("m-"+k);if(!el)return;var v=parseFloat(el.value);if(isNaN(v))return;
+    if(S.unit==="in"&&k!=="weight")v=v*2.54;S.measure[k]=Math.round(v*10)/10;
+  });
+  if(!silent){saveState();toast("Measurements save ho gaye — page reload ke baad bhi bane rahenge.");go("profile")}
+}
+function clearMeasure(){S.measure={chest:"",waist:"",hip:"",shoulder:"",height:"",weight:""};toast("Measurements delete kar diye (demo).");render()}
+
+V.brandsize=function(){
+ var h='<div class="screen">'+backBtn("profile","Size Profile")
+ +'<p class="eyebrow">Existing Brand Size</p><h2 class="display h-title mt">Kaunsa brand<br>perfect fit hota hai?</h2>'
+ +'<p class="sub mt">Example: Zara ka <b>S</b> perfect hai, lekin H&amp;M ka S loose padta hai. Yahi jaankari dusre brands ka size nikaalne mein kaam aati hai.</p>'
+ +'<div class="stack mt-lg">';
+ S.brandSizes.forEach(function(b,i){
+   h+='<div class="card row-between"><div><b>'+esc(b.brand)+'</b><p class="note">'+esc(b.cat)+'</p></div>'
+     +'<div style="display:flex;align-items:center;gap:10px"><span class="tag" style="background:var(--green-bg);color:var(--green);font-size:14px;padding:7px 14px">'+esc(b.size)+'</span>'
+     +'<button class="icon-btn" style="margin:0" aria-label="Delete" onclick="S.brandSizes.splice('+i+',1);render();toast(\'Brand size delete ho gaya (demo).\')">✕</button></div></div>';
+ });
+ h+='</div><div class="card mt"><b>Add another brand</b><div class="stack mt">'
+ +'<div class="field"><label>Brand name</label><input id="b-name" placeholder="e.g. Roadster"></div>'
+ +'<div class="grid2"><div class="field"><label>Category</label><select id="b-cat"><option>T-shirt</option><option>Shirt</option><option>Jeans</option><option>Kurta</option><option>Dress</option></select></div>'
+ +'<div class="field"><label>Your size</label><select id="b-size">'+SIZES.map(function(s){return "<option"+(s==="M"?" selected":"")+">"+s+"</option>"}).join("")+'</select></div></div>'
+ +'<button class="btn ghost" onclick="addBrand()">+ Add brand size</button></div></div>'
+ +'<p class="note mt">Upar wale brand naam sirf example hain — koi real brand size chart verified kehkar nahi dikhaya gaya hai.</p>'
+ +'<button class="btn green mt-lg" onclick="go(\'fitpref\')">Continue →</button></div>';
+ return h;
+};
+function addBrand(){
+  var n=$("b-name").value.trim();if(!n){toast("Pehle brand ka naam likho.");return}
+  S.brandSizes.push({brand:n,cat:$("b-cat").value,size:$("b-size").value});render();toast(n+" ka size save ho gaya (demo).");
+}
+
+V.fitpref=function(){
+ var fits=[["Compression / Tight Fit","🤏","Body se chipka hua, athletic feel"],["Regular Fit","👕","Na tight, na loose — roz ka perfect"],["Relaxed Fit","🌿","Thoda khula, comfortable drape"],["Oversized Fit","🧥","Loose, street-style look"]];
+ var h='<div class="screen">'+backBtn("brandsize")+progress(5,5)
+ +'<p class="eyebrow">Step 5 · Fit Preference</p><h2 class="display h-title mt">Kaisa fit<br>pasand hai?</h2><div class="stack mt-lg">';
+ fits.forEach(function(f){
+   h+='<button class="choice '+(S.fit===f[0]?"on":"")+'" onclick="S.fit=\''+f[0]+'\';render()">'
+     +'<span class="big">'+f[1]+'</span><span><b>'+f[0]+'</b><small>'+f[2]+'</small></span><span class="tick">✓</span></button>';
+ });
+ return h+'</div><p class="note mt">Ye preference har recommendation ko influence karegi — tight pasand hai to size chhota suggest hoga.</p>'
+ +'<button class="btn green mt-lg" onclick="go(\'home\');toast(\'Profile taiyaar hai, '+esc(S.name)+'!\')">Finish &amp; go Home →</button></div>';
+};
+
+function prodCard(p,extra){
+  var r=recommend();
+  return '<button class="prod" onclick="openProduct('+p.id+')">'
+   +'<div class="art" style="background:'+p.bg+'">'+(p.chart&&r?'<span class="fit-pill">Your size: '+r.perfect+'</span>':'<span class="fit-pill" style="background:#8a8a82">No size chart</span>')+garment(p.color,104)+'</div>'
+   +'<div class="meta"><b>'+p.name+'</b><small>'+p.brand+' · '+p.platform+' (mock)</small>'
+   +'<div class="price">₹'+p.price.toLocaleString("en-IN")+'<s>₹'+p.mrp.toLocaleString("en-IN")+'</s></div>'+(extra||"")+'</div></button>';
+}
+function openProduct(id){S.product=PRODUCTS.filter(function(p){return p.id===id})[0];S.shopView="product";S.shopSize=null;go("shop")}
+
+V.home=function(){
+ var r=recommend();
+ return '<div class="screen">'
+ +'<p class="eyebrow">Good evening</p><h2 class="display h-title mt">'+esc(S.name)+', aaj ka<br>perfect fit dhundhein?</h2>'
+ +'<button class="profile-strip mt-lg" onclick="go(\'profile\')"><span class="avatar">'+esc(S.name.charAt(0).toUpperCase())+'</span>'
+ +'<span><b>My Size Profile · '+(r?r.perfect:"—")+'</b><small>Chest '+S.measure.chest+' cm · '+S.fit+' · '+S.brandSizes.length+' brands saved</small></span><span class="arrow">›</span></button>'
+ +'<div class="card mt" style="background:linear-gradient(145deg,#17301f,#0e9f5a);color:#fff;border:0">'
+ +'<p class="eyebrow" style="color:#b9e8cd">Try the main innovation</p>'
+ +'<h3 class="display" style="font-size:27px;margin:8px 0">Shopping app mein floating button</h3>'
+ +'<p style="font-size:13.5px;line-height:1.6;color:#dff3e7">Product page kholo, “Find my size” dabao — size recommendation wahi, bina app chhode.</p>'
+ +'<button class="btn mt" style="background:#fff;color:var(--ink)" onclick="openProduct(1)">Open simulated shopping app →</button></div>'
+ +'<div class="row-between mt-lg"><h3 style="font-size:17px">Recommended for you</h3><span class="tag mock">Mock products</span></div>'
+ +'<div class="prod-grid mt">'+PRODUCTS.slice(0,4).map(function(p){return prodCard(p)}).join("")+'</div>'
+ +'<div class="row-between mt-lg"><h3 style="font-size:17px">Sponsored Brands</h3><button class="back" style="color:var(--green)" onclick="go(\'sponsored\')">See all ›</button></div>'
+ +'<div class="chips mt">'+["DemoBrand A","DemoBrand B","DemoBrand C","DemoBrand D"].map(function(b){
+     return '<button class="chip" onclick="go(\'sponsored\')">'+b+'</button>'}).join("")+'</div>'
+ +'<div class="card mt-lg"><b>✨ AI styling tip (demo)</b><p class="sub mt">Tumhare profile ke hisaab se navy aur olive tones tum par sabse achhe lagenge. '
+ +'<button class="back" style="color:var(--green);display:inline;padding:0;min-height:36px" onclick="go(\'style\')">Colour &amp; style dekho ›</button></p></div>'
+ +'<div class="row-between mt-lg"><h3 style="font-size:17px">Recently analysed</h3><span class="tag mock">Demo history</span></div>'
+ +'<button class="list-row mt" onclick="openProduct(2)">'+garment("#c9a86a",38)+'<span>Relaxed Linen Shirt<small>Perfect Fit: '+(r?r.perfect:"M")+' · kal analyse kiya tha (mock)</small></span><span class="arrow">›</span></button>'
+ +'</div>';
+};
+
+V.sponsored=function(){
+ var brands=[["DemoBrand A","Everyday essentials","#2f5d8a"],["DemoBrand B","Linen &amp; summer fits","#c9a86a"],["DemoBrand C","Denim specialists","#5a6b52"],["DemoBrand D","Festive collection","#7a3b5e"]];
+ var h='<div class="screen">'+backBtn("home")
+ +'<p class="eyebrow">Sponsored Brands</p><h2 class="display h-title mt">Brands jo yahan<br>dikhte hain</h2>'
+ +'<div class="card mt-lg" style="background:#f3efff;border-color:#ddd0ff"><b>🤝 Ek saaf vaada</b>'
+ +'<p class="sub mt"><b>Sponsored placement AI size recommendation ko kabhi influence nahi karega.</b> Size hamesha tumhare measurements aur product ke size chart se niklega — paisa dekar koi brand apna size “perfect” nahi karwa sakta.</p></div>'
+ +'<div class="stack mt">';
+ brands.forEach(function(b,i){
+   h+='<div class="card row-between"><div style="display:flex;gap:13px;align-items:center">'+garment(b[2],46)
+     +'<div><b>'+b[0]+'</b><p class="note">'+b[1]+'</p></div></div>'
+     +'<div style="text-align:right"><span class="tag sponsored">Sponsored</span>'
+     +'<button class="btn small ghost mt" onclick="openProduct('+(i+1)+')">View</button></div></div>';
+ });
+ return h+'</div><p class="note mt">Ye sab mock brands hain. Real brands baad mein paid placement le sakenge — lekin recommendation hamesha neutral rahegi.</p></div>';
+};
+
+V.shop=function(){
+ var p=S.product;
+ var head='<div class="screen"><div class="shop-head"><div class="row-between">'
+  +'<span class="logo">Demo<i>Shop</i></span><span class="tag mock">Simulated app</span></div>'
+  +'<div class="searchbar">🔍 Search t-shirts, shirts, jeans…</div>'
+  +'<div class="seg mt"><button class="'+(S.shopView==="home"?"on":"")+'" onclick="S.shopView=\'home\';render()">Shop Home</button>'
+  +'<button class="'+(S.shopView==="listing"?"on":"")+'" onclick="S.shopView=\'listing\';render()">Listing</button>'
+  +'<button class="'+(S.shopView==="product"?"on":"")+'" onclick="S.shopView=\'product\';render()">Product Page</button></div></div>';
+ if(S.shopView!=="product"){
+   return head+'<div class="card mt-lg" style="text-align:center;padding:30px 20px"><p style="font-size:34px">🛍️</p>'
+    +'<b style="display:block;margin-top:10px">Ye shopping app ka '+(S.shopView==="home"?"home":"listing")+' page hai</b>'
+    +'<p class="sub mt">Dhyaan do — yahan <b>floating button nahi dikh raha</b>. Wo sirf individual product page par aata hai, taaki browsing mein disturbance na ho.</p>'
+    +'<button class="btn green mt-lg" onclick="S.shopView=\'product\';render()">Ek product kholo →</button></div>'
+    +'<div class="prod-grid mt">'+PRODUCTS.map(function(x){return prodCard(x)}).join("")+'</div></div>';
+ }
+ var sizes=SIZES.map(function(s){
+   return '<button class="size-btn '+(S.shopSize===s?"on":"")+'" onclick="S.shopSize=\''+s+'\';render()">'+s+'</button>'}).join("");
+ return head
+  +'<div class="product-hero mt" style="background:'+p.bg+'"><span class="tag mock" style="position:absolute;top:14px;left:14px">Mock product</span>'+garment(p.color,240)+'</div>'
+  +'<p class="eyebrow mt-lg">'+p.brand+' · '+p.platform+'</p>'
+  +'<h2 class="display" style="font-size:30px;margin-top:6px">'+p.name+'</h2>'
+  +'<div class="price" style="font-size:20px">₹'+p.price.toLocaleString("en-IN")+'<s>₹'+p.mrp.toLocaleString("en-IN")+'</s>'
+  +'<span style="color:var(--green);font-size:13px;font-weight:800"> '+Math.round((1-p.price/p.mrp)*100)+'% off</span></div>'
+  +'<p class="sub mt">'+p.cut+'</p>'
+  +'<div class="row-between mt-lg"><b>Select size</b><span class="note">Confused? Neeche wala button dabao ↓</span></div>'
+  +'<div class="size-row mt">'+sizes+'</div>'
+  +(S.shopSize?'<p class="note mt">Tumne <b>'+S.shopSize+'</b> chuna — lekin kya ye tumhare liye sahi hai? Floating button se check karo.</p>':"")
+  +'<div class="btn-row mt-lg"><button class="btn ghost" onclick="toast(\'Demo: cart real shopping app ka hoga.\')">Add to Bag</button>'
+  +'<button class="btn" onclick="toast(\'Demo: kharidari real app mein hogi. Pehle size confirm karo!\')">Buy Now</button></div>'
+  +'<p class="note mt-lg">👇 Right side mein <b>“Find my size” floating button</b> dekho — yahi is app ki main innovation hai. Real Android app mein ye dusre shopping apps ke upar overlay hoga (user permission ke saath).</p>'
+  +'<div style="height:70px"></div></div>';
+};
+
+V.analysis=function(){
+ var p=S.product;
+ var steps=[
+  ["🔗","Product pehchana","URL aur product image capture (simulated)"],
+  ["📏","Size chart padha",p.chart?"Is product ka mock size chart mila":"Is product ka size chart nahi mila"],
+  ["👤","Tumhara profile mila","Chest "+S.measure.chest+" cm · "+S.fit+" · "+S.brandSizes.length+" brand sizes"],
+  ["🧮","Fit calculate ho raha hai","Measurements × chart × cut × fit preference"]];
+ var h='<div class="screen"><p class="eyebrow">Full-Screen Analysis Panel</p>'
+  +'<h2 class="display h-title mt">Product analyse<br>ho raha hai…</h2>'
+  +'<div class="card mt-lg"><div style="display:flex;gap:14px;align-items:center">'
+  +'<div style="background:'+p.bg+';border-radius:14px;padding:8px">'+garment(p.color,56)+'</div>'
+  +'<div><b>'+p.name+'</b><p class="note">'+p.brand+' · ₹'+p.price.toLocaleString("en-IN")+' · mock data</p></div></div>'
+  +'<div class="scanbar mt-lg"><i id="scanfill"></i></div><div id="steps" class="mt">';
+ steps.forEach(function(s,i){
+   h+='<div class="step" id="step-'+i+'"><span class="st-ic">'+s[0]+'</span><div><b>'+s[1]+'</b><small>'+s[2]+'</small></div></div>';
+ });
+ h+='</div></div><p class="note mt">Ye analysis simulated hai — real AI abhi connected nahi hai. Real app mein ye Android overlay + user permission ke saath hoga, Play Store policies ke andar.</p></div>';
+ setTimeout(function(){
+   var i=0;var fill=$("scanfill");
+   var iv=setInterval(function(){
+     if(i<4){var el=$("step-"+i);if(el){el.classList.add("done");el.querySelector(".st-ic").textContent="✓"}
+       if(fill)fill.style.width=((i+1)*25)+"%";i++;}
+     else{clearInterval(iv);if(S.screen==="analysis")go("recommendation")}
+   },620);
+ },60);
+ return h;
+};
+
+V.recommendation=function(){
+ var p=S.product,r=recommend();
+ var head='<div class="screen">'+backBtn("shop","Product par wapas")
+  +'<p class="eyebrow">AI Size Recommendation · Demo</p><h2 class="display h-title mt">'+p.name+'</h2>';
+ if(!p.chart){
+   return head+'<div class="unavailable mt-lg"><p class="u-ic">📭</p>'
+    +'<h3 style="font-size:18px;margin-top:10px">Reliable size recommendation unavailable for this product.</h3>'
+    +'<p class="sub mt">Is product ka size chart seller ne nahi diya, isliye hum andaza lagakar galat size nahi batayenge. Chart milte hi sahi recommendation milegi.</p></div>'
+    +'<button class="btn green mt-lg" onclick="go(\'alternatives\')">Size chart wale alternatives dekho →</button>'
+    +'<button class="btn ghost mt" onclick="openProduct(1)">Dusra product try karo</button></div>';
+ }
+ if(!r){
+   return head+'<div class="unavailable mt-lg"><p class="u-ic">📐</p>'
+    +'<h3 style="font-size:18px;margin-top:10px">Pehle apne measurements daalo</h3>'
+    +'<p class="sub mt">Bina measurements ke reliable recommendation nahi de sakte.</p></div>'
+    +'<button class="btn green mt-lg" onclick="go(\'measurements\')">Measurements daalo →</button></div>';
+ }
+ var chartRows=CHART.map(function(c){
+   return '<tr class="'+(c.size===r.perfect?"hl":"")+'"><td>'+c.size+(c.size===r.perfect?" ✓":"")+'</td><td>'+c.chest+'</td><td>'+c.waist+'</td></tr>'}).join("");
+ return head
+  +'<div class="rec-card rec-perfect mt-lg"><div class="row-between"><span class="tag" style="background:rgba(255,255,255,.22);color:#fff">★ Perfect Fit</span><span style="font-size:12px;font-weight:800">Demo confidence 92%</span></div>'
+  +'<div style="display:flex;align-items:flex-end;gap:16px;margin-top:8px"><span class="rec-size">'+r.perfect+'</span>'
+  +'<small style="padding-bottom:12px"><b>Size '+r.perfect+' lo.</b><br>Tumhari chest '+S.measure.chest+' cm is size ke chart range mein bilkul beech mein aati hai, aur tumhara "'+S.fit+'" preference bhi match karta hai.</small></div>'
+  +'<div class="conf"><i style="width:92%"></i></div></div>'
+  +'<div class="grid2 mt">'
+  +'<div class="rec-card rec-fitted"><span class="tag" style="background:#fff;color:var(--indigo)">Fitted / Snug</span>'
+  +'<div class="rec-size" style="font-size:46px;margin-top:6px">'+(r.fitted||"—")+'</div>'
+  +'<small>'+(r.fitted?"Thoda chipka hua fit chahiye to ye size. Gym-look ke liye achha.":"Isse chhota size chart mein nahi hai.")+'</small></div>'
+  +'<div class="rec-card rec-relaxed"><span class="tag" style="background:#fff;color:var(--amber)">Relaxed Fit</span>'
+  +'<div class="rec-size" style="font-size:46px;margin-top:6px">'+(r.relaxed||"—")+'</div>'
+  +'<small>'+(r.relaxed?"Thoda loose, hawa-daar fit chahiye to ye size lo.":"Isse bada size chart mein nahi hai.")+'</small></div></div>'
+  +'<div class="card mt"><b>Kyun ye size? (simple shabdon mein)</b>'
+  +'<p class="sub mt">Tumhari chest <b>'+S.measure.chest+' cm</b> aur waist <b>'+S.measure.waist+' cm</b> hai. '
+  +'Tumne bataya tha ki '+(S.brandSizes[0]?esc(S.brandSizes[0].brand)+' ka <b>'+esc(S.brandSizes[0].size)+'</b> perfect fit hota hai':'apna perfect brand size')+'. '
+  +'Is product ka cut "'+p.cut.split("·")[0].trim()+'" hai, isliye is brand mein tumhara size <b>'+r.perfect+'</b> banta hai. '
+  +'Har brand ka size alag hota hai — isliye dusre brand mein ye size badal sakta hai.</p></div>'
+  +'<div class="card mt"><div class="row-between"><b>Product size chart</b><span class="tag mock">Mock chart · cm</span></div>'
+  +'<table class="chart mt"><tr><th>Size</th><th>Chest</th><th>Waist</th></tr>'+chartRows+'</table>'
+  +'<p class="note mt">Recommendation hamesha asal size chart se banti hai — ek size ka farak har brand mein ek jaisa nahi hota.</p></div>'
+  +'<div class="btn-row mt-lg"><button class="btn ghost" onclick="go(\'tryon\')">◎ Try-On dekho</button>'
+  +'<button class="btn green" onclick="S.shopSize=\''+r.perfect+'\';go(\'shop\');toast(\'Size '+r.perfect+' select ho gaya. Ab Buy kar sakte ho!\')">Size '+r.perfect+' select karo</button></div>'
+  +'<button class="btn ghost mt" onclick="go(\'alternatives\')">Similar alternatives dekho →</button>'
+  +'<button class="btn ghost mt" onclick="go(\'feedback\')">Kharidne ke baad feedback do</button></div>';
+};
+
+V.alternatives=function(){
+ var r=recommend();
+ var alts=[
+  {p:PRODUCTS[1],why:"Same colour family, relaxed cut",avail:"Size "+(r?r.perfect:"M")+" available (mock)"},
+  {p:PRODUCTS[2],why:"Similar budget, stretch fabric",avail:"Size "+(r?r.perfect:"M")+" available (mock)"},
+  {p:PRODUCTS[3],why:"Festive style, similar price",avail:"Size chart unavailable"}];
+ var h='<div class="screen">'+backBtn("recommendation","Recommendation")
+  +'<p class="eyebrow">Product Alternatives</p><h2 class="display h-title mt">Size na mile to<br>ye options hain</h2>'
+  +'<p class="sub mt">Agar tumhara size ek platform par khatam ho jaye, to dusre platforms par similar design, colour aur budget wale options — jahan tumhara size available ho.</p>'
+  +'<div class="stack mt-lg">';
+ alts.forEach(function(a){
+   h+='<button class="list-row" onclick="openProduct('+a.p.id+')"><span style="background:'+a.p.bg+';border-radius:12px;padding:5px">'+garment(a.p.color,44)+'</span>'
+     +'<span>'+a.p.name+'<small>'+a.p.platform+' · ₹'+a.p.price.toLocaleString("en-IN")+' · '+a.why+'</small>'
+     +'<small style="color:'+(a.p.chart?"var(--green)":"#8a5f00")+';font-weight:800">'+a.avail+'</small></span><span class="arrow">›</span></button>';
+ });
+ return h+'</div><p class="note mt">FitBridge apna khud ka shopping catalogue nahi rakhta — ye tumhe maujooda platforms par sahi size ke saath shopping karne mein madad karta hai. Saare products aur availability mock hain.</p></div>';
+};
+
+V.style=function(){
+ var cols=[["Navy","#2f5d8a","Tumhari skin tone par sabse safe, premium lagta hai"],["Olive","#5a6b52","Earthy tone, din ke look ke liye best"],["Maroon","#7a2e35","Festive aur shaam ke liye rich colour"],["Mustard","#c9a227","Bold choice, photo mein pop karta hai"],["Charcoal","#3c3c38","Har cheez ke saath match, slimming effect"]];
+ var h='<div class="screen">'+backBtn("home")
+  +'<p class="eyebrow">AI Colour &amp; Style · Demo</p><h2 class="display h-title mt">Tum par kaunsa<br>colour jachega?</h2>'
+  +'<div class="stack mt-lg">';
+ cols.forEach(function(c){
+   h+='<button class="choice '+(S.tryColor===c[1]?"on":"")+'" onclick="S.tryColor=\''+c[1]+'\';render()">'
+     +'<span class="swatch" style="background:'+c[1]+';width:44px;height:44px"></span>'
+     +'<span><b>'+c[0]+'</b><small>'+c[2]+'</small></span><span class="tick">✓</span></button>';
+ });
+ return h+'</div><div class="card mt"><b>Style suggestion (demo)</b>'
+  +'<p class="sub mt">Tumhara fit preference "'+S.fit+'" hai — slim trousers ke saath upar thoda relaxed top balance banayega. '
+  +'Ye suggestions demo hain; real AI styling baad mein aayegi.</p></div>'
+  +'<button class="btn green mt-lg" onclick="go(\'tryon\')">Is colour ko Try-On mein dekho →</button></div>';
+};
+
+V.tryon=function(){
+ return '<div class="screen">'+backBtn("home")
+  +'<p class="eyebrow">Photo Virtual Try-On · Demo</p><h2 class="display h-title mt">Apni photo par<br>kapda dekho</h2>'
+  +'<div class="stage-box mt-lg" id="tryStage">'
+  +(S.photoURL?'<img class="photo" src="'+S.photoURL+'" alt="Your uploaded photo (demo)">':personSVG())
+  +'<div class="garment-overlay" id="garmentOverlay" style="opacity:'+S.tryOpacity+'">'+garment(S.tryColor,Math.round(150*S.tryScale))+'</div>'
+  +'<span class="tag mock" style="position:absolute;top:14px;left:14px">Demo overlay — real AR nahi</span></div>'
+  +'<div class="chips mt">'+["#2f5d8a","#0e9f5a","#7a2e35","#c9a227","#3c3c38"].map(function(c){
+      return '<button class="swatch '+(S.tryColor===c?"on":"")+'" style="background:'+c+'" aria-label="Colour" onclick="S.tryColor=\''+c+'\';render()"></button>'}).join("")+'</div>'
+  +'<div class="card mt"><div class="field"><label>Garment size</label>'
+  +'<input type="range" min="0.7" max="1.5" step="0.05" value="'+S.tryScale+'" oninput="S.tryScale=parseFloat(this.value);render()"></div>'
+  +'<div class="field"><label>Opacity</label>'
+  +'<input type="range" min="0.4" max="1" step="0.05" value="'+S.tryOpacity+'" oninput="S.tryOpacity=parseFloat(this.value);document.getElementById(\'garmentOverlay\').style.opacity=this.value"></div></div>'
+  +'<label class="btn ghost mt-lg" style="cursor:pointer">📷 Apni full-body photo upload karo<input type="file" accept="image/*" style="display:none" onchange="loadPhoto(this)"></label>'
+  +'<p class="note mt">Photo sirf tumhare phone par rehti hai — kahin upload nahi hoti. Ye ek demo overlay hai, real AI try-on baad mein banega.</p>'
+  +'<button class="btn mt" onclick="go(\'camera\')">Live Camera Try-On try karo →</button></div>';
+};
+function loadPhoto(input){
+  var f=input.files&&input.files[0];if(!f)return;
+  var rd=new FileReader();rd.onload=function(){S.photoURL=rd.result;render();toast("Photo lag gayi — sirf is device par, kahin bheji nahi gayi.")};
+  rd.readAsDataURL(f);
+}
+
+V.camera=function(){
+ return '<div class="screen">'+backBtn("tryon","Photo Try-On")
+  +'<p class="eyebrow">Live Camera Try-On · Demo</p><h2 class="display h-title mt">Camera ke saamne<br>khade ho jao</h2>'
+  +'<div class="stage-box mt-lg" id="camStage">'+personSVG()
+  +'<div class="garment-overlay" style="opacity:.92">'+garment(S.tryColor,150)+'</div>'
+  +'<span class="tag mock" style="position:absolute;top:14px;left:14px">Simulated preview</span></div>'
+  +'<div class="btn-row mt-lg"><button class="btn green" id="camBtn" onclick="toggleCam()">📷 Camera on karo</button>'
+  +'<button class="btn ghost" onclick="toast(\'Demo: photo capture real app mein hoga.\')">Capture</button></div>'
+  +'<p class="note mt">Camera sirf tumhari permission se on hoga aur video kahin send nahi hoga. Ye demo overlay hai — real-time AR tracking abhi nahi hai. Permission na do to simulated preview hi dikhega.</p></div>';
+};
+function toggleCam(){
+  var btn=$("camBtn");
+  if(S.camStream){stopCam();render();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast("Is device/browser mein camera available nahi — simulated preview chal raha hai.");return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(stream){
+    S.camStream=stream;var st=$("camStage");if(!st){stopCam();return}
+    var v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream;
+    st.insertBefore(v,st.firstChild);
+    if(btn)btn.textContent="⏹ Camera band karo";
+    toast("Camera on hai — video sirf yahi dikh raha hai, kahin ja nahi raha.");
+  }).catch(function(){toast("Camera permission nahi mili — simulated preview hi chalega. Koi baat nahi!")});
+}
+function stopCam(){if(S.camStream){S.camStream.getTracks().forEach(function(t){t.stop()});S.camStream=null}}
+
+V.feedback=function(){
+ var opts=[["Perfect fit","😍","Bilkul sahi size mila"],["Slightly tight","🤏","Thoda tight laga"],["Slightly loose","🌿","Thoda loose laga"]];
+ var h='<div class="screen">'+backBtn("home")
+  +'<p class="eyebrow">Post-Purchase Feedback</p><h2 class="display h-title mt">Kapda kaisa<br>fit hua?</h2>'
+  +'<p class="sub mt">Tumhara feedback agli baar ki recommendation ko aur sahi banayega.</p><div class="stack mt-lg">';
+ opts.forEach(function(o){
+   h+='<button class="choice '+(S.feedback===o[0]?"on":"")+'" onclick="S.feedback=\''+o[0]+'\';render()">'
+     +'<span class="big">'+o[1]+'</span><span><b>'+o[0]+'</b><small>'+o[2]+'</small></span><span class="tick">✓</span></button>';
+ });
+ return h+'</div><div class="field mt-lg"><label>Kuch aur batana hai? (optional)</label>'
+  +'<input id="fb-text" placeholder="e.g. Sleeve thodi lambi thi" value="'+esc(S.feedbackText)+'" oninput="S.feedbackText=this.value;saveState()"></div>'
+  +'<button class="btn green mt-lg" onclick="submitFeedback()">Feedback bhejo</button>'
+  +'<p class="note mt">Demo hai — feedback is device par save ho jata hai taaki reload ke baad bhi bana rahe, kahin send nahi hota. Real app mein ye tumhare profile ko improve karega.</p></div>';
+};
+function submitFeedback(){
+  var t=$("fb-text");if(t)S.feedbackText=t.value;
+  if(!S.feedback){saveState();toast("Pehle ek option chuno — perfect, tight ya loose.");return}
+  saveState();
+  toast("Dhanyavaad! \""+S.feedback+"\" note kar liya (demo). Agli recommendation aur sahi hogi.");
+  go("home");
+}
+
+V.subscription=function(){
+ var plans=[["Monthly","₹149","/month","Har mahine renew, kabhi bhi cancel"],["Yearly","₹999","/year","₹83/month padta hai · 44% bachat"]];
+ var h='<div class="screen">'+backBtn("home")
+  +'<p class="eyebrow">Subscription · Paid Only</p><h2 class="display h-title mt">Galat size ka<br>return band karo</h2>'
+  +'<p class="sub mt">Free tier nahi hai — lekin ek return ki pareshaani se sasta hai. Demo pricing hai, real payment abhi connected nahi.</p>'
+  +'<div class="stack mt-lg">';
+ plans.forEach(function(pl){
+   h+='<button class="plan '+(S.plan===pl[0]?"on":"")+'" onclick="S.plan=\''+pl[0]+'\';render()">'
+     +'<div class="row-between"><b>'+pl[0]+' Plan</b>'+(pl[0]==="Yearly"?'<span class="tag" style="background:var(--green);color:#fff">Best value</span>':"")+'</div>'
+     +'<div class="amt mt">'+pl[1]+'<span style="font-size:16px;font-family:Manrope;color:var(--muted)">'+pl[2]+'</span></div>'
+     +'<p class="note mt">'+pl[3]+'</p></button>';
+ });
+ h+='</div><div class="card mt"><b>Plan mein kya milega</b>'
+  +'<p class="sub mt">✓ Har brand ke liye size recommendation<br>✓ Floating button shopping assistant<br>✓ Photo + Live Camera Try-On<br>✓ Colour &amp; style suggestions</p></div>';
+ if(S.subscribed){
+   h+='<div class="card mt" style="background:var(--green-bg);border-color:#b7e6cd;text-align:center"><b>🎉 Demo subscription active hai</b>'
+     +'<p class="note mt">'+S.plan+' plan · Koi real payment nahi hua hai.</p></div>';
+ }else{
+   h+='<button class="btn green mt-lg" onclick="confirmSub()">Subscribe — '+S.plan+' (demo)</button>';
+ }
+ return h+'<p class="note mt" style="text-align:center">Ye payment confirmation ka demo hai. Koi paisa nahi katega.</p></div>';
+};
+function confirmSub(){
+  openSheet('<p class="eyebrow">Payment Confirmation · Demo</p>'
+   +'<h3 class="display" style="font-size:30px;margin-top:8px">'+S.plan+' plan confirm karo</h3>'
+   +'<div class="card mt-lg"><div class="kv"><span>Plan</span><b>'+S.plan+'</b></div>'
+   +'<div class="kv"><span>Amount</span><b>'+(S.plan==="Yearly"?"₹999 / year":"₹149 / month")+'</b></div>'
+   +'<div class="kv"><span>Payment method</span><b>Demo — koi card nahi</b></div></div>'
+   +'<p class="note mt">Ye sirf demo screen hai. Real payment gateway abhi integrated nahi hai, isliye koi paisa nahi katega.</p>'
+   +'<button class="btn green mt-lg" onclick="S.subscribed=true;closeSheet();render();toast(\'Demo subscription active! Koi real payment nahi hua.\')">Confirm (demo payment)</button>'
+   +'<button class="btn ghost mt" onclick="closeSheet()">Cancel</button>');
+}
+
+V.settings=function(){
+ var r=recommend();
+ return '<div class="screen">'+backBtn("home")
+  +'<p class="eyebrow">Profile Settings</p><h2 class="display h-title mt">'+esc(S.name)+'</h2>'
+  +'<button class="profile-strip mt-lg" onclick="go(\'profile\')"><span class="avatar">'+esc(S.name.charAt(0).toUpperCase())+'</span>'
+  +'<span><b>Size Profile · '+(r?r.perfect:"—")+'</b><small>'+S.category+' · '+S.fit+'</small></span><span class="arrow">›</span></button>'
+  +'<div class="stack mt">'
+  +'<button class="list-row" onclick="go(\'measurements\')">📐<span>Edit measurements<small>Chest '+S.measure.chest+' cm · Waist '+S.measure.waist+' cm</small></span><span class="arrow">›</span></button>'
+  +'<button class="list-row" onclick="go(\'brandsize\')">🏷️<span>Edit brand sizes<small>'+S.brandSizes.length+' brand saved</small></span><span class="arrow">›</span></button>'
+  +'<button class="list-row" onclick="go(\'fitpref\')">✂️<span>Fit preference<small>'+S.fit+'</small></span><span class="arrow">›</span></button>'
+  +'<button class="list-row" onclick="go(\'category\')">👤<span>Category<small>'+S.category+'</small></span><span class="arrow">›</span></button>'
+  +'<button class="list-row" onclick="go(\'subscription\')">💳<span>Subscription<small>'+(S.subscribed?S.plan+" plan active (demo)":"Not subscribed (demo)")+'</small></span><span class="arrow">›</span></button>'
+  +'<button class="list-row" onclick="go(\'feedback\')">💬<span>Purchase feedback<small>Fit kaisa laga, batao</small></span><span class="arrow">›</span></button></div>'
+  +'<div class="card mt-lg"><b>Privacy</b><p class="sub mt">Tumhare measurements aur photo tumhare hi hain. Real app mein tum kabhi bhi apna data edit ya delete kar sakoge. Is prototype mein size profile, measurements, brand sizes, fit preference aur feedback is device ke browser (local storage) mein save rehte hain, taaki page reload ke baad bhi bane rahein — kahin send nahi hote. Photo save nahi hoti.</p></div>'
+  +'<div class="stack mt-lg">'
+  +'<button class="btn ghost danger" onclick="deleteAll()">🗑 Saara profile data delete karo</button>'
+  +'<button class="btn ghost" onclick="go(\'welcome\')">Log out (demo)</button></div></div>';
+};
+function deleteAll(){
+  S.measure={chest:"",waist:"",hip:"",shoulder:"",height:"",weight:""};
+  S.brandSizes=[];S.photoURL=null;S.feedback=null;S.feedbackText="";
+  try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+  saveState(); /* cleared state save karo taaki reload par purana data wapas na aaye */
+  toast("Saara demo data delete ho gaya.");go("welcome");
+}
+
+/* ============ navigation ============ */
+var SCREENS=[
+ ["welcome","Welcome"],["onboarding","Sign-Up / Onboarding"],["category","Category Selection"],
+ ["profile","Personal Size Profile"],["measurements","Manual Measurements"],["brandsize","Brand Size Selection"],
+ ["fitpref","Fit Preference"],["home","Home Page"],["sponsored","Sponsored Brands"],
+ ["shop","Simulated Shopping Product"],["shop","Floating Button"],["analysis","Analysis Panel"],
+ ["recommendation","AI Size Recommendation"],["alternatives","Product Alternatives"],
+ ["style","Colour & Style"],["tryon","Photo Try-On"],["camera","Live Camera Try-On"],
+ ["feedback","Purchase Feedback"],["subscription","Subscription Plans"],["settings","Profile Settings"]];
+var TAB_OF={home:"home",sponsored:"home",style:"home",shop:"shop",analysis:"shop",recommendation:"shop",
+ alternatives:"shop",tryon:"tryon",camera:"tryon",profile:"profile",measurements:"profile",
+ brandsize:"profile",fitpref:"profile",settings:"profile",subscription:"profile",feedback:"profile",
+ welcome:"home",onboarding:"home",category:"profile"};
+
+function go(screen){if(screen!=="camera")stopCam();S.screen=screen;render();$("viewport").scrollTop=0}
+function render(){
+  saveState();
+  $("viewport").innerHTML=V[S.screen]();
+  var tab=TAB_OF[S.screen];
+  document.querySelectorAll("#tabbar button").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-tab")===tab)});
+  /* floating button: only on simulated product page */
+  $("fab").style.display=(S.screen==="shop"&&S.shopView==="product")?"flex":"none";
+  document.querySelectorAll("#screenMap button").forEach(function(b,i){
+    b.classList.toggle("on",SCREENS[i][0]===S.screen)});
+}
+$("fab").addEventListener("click",function(){go("analysis")});
+document.querySelectorAll("#tabbar button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var t=b.getAttribute("data-tab");
+    if(t==="home")go("home");else if(t==="shop"){S.shopView="product";go("shop")}
+    else if(t==="tryon")go("tryon");else go("settings");
+  });
+});
+function openSheet(html){$("sheetBox").innerHTML=html;$("sheet").classList.add("open")}
+function closeSheet(){$("sheet").classList.remove("open")}
+$("sheet").addEventListener("click",function(e){if(e.target===$("sheet"))closeSheet()});
+function openMap(){
+  var h='<p class="eyebrow">Prototype Map</p><h3 class="display" style="font-size:28px;margin:6px 0 14px">All 20 screens</h3><div class="stack">';
+  SCREENS.forEach(function(s,i){
+    h+='<button class="list-row" onclick="closeSheet();jumpTo('+i+')"><span style="color:var(--green);font-weight:800">'+(i+1)+'</span><span>'+s[1]+'</span><span class="arrow">›</span></button>';
+  });
+  openSheet(h+'</div><p class="note mt">Saara data mock/demo hai. Real AI, shopping integration, AR aur payment abhi connected nahi hain.</p>');
+}
+function jumpTo(i){
+  if(i===10){S.shopView="product";go("shop");toast("Floating button product page par hai — right side mein dekho 👇");return}
+  if(i===9){S.shopView="product"}
+  go(SCREENS[i][0]);
+}
+$("mapBtn").addEventListener("click",openMap);
+$("screenMap").innerHTML=SCREENS.map(function(s,i){
+  return '<button onclick="jumpTo('+i+')"><span>'+(i+1)+'</span>'+s[1]+'</button>'}).join("");
+function tickClock(){var d=new Date();var h=d.getHours()%12||12;
+  $("clock").textContent=h+":"+(d.getMinutes()<10?"0":"")+d.getMinutes()}
+tickClock();setInterval(tickClock,30000);
+render();
+</script>
+</body>
+</html>
