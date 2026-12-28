@@ -1060,7 +1060,7 @@ html[data-rk-text-size="big"] .rkSec p,html[data-rk-text-size="big"] .rkFacts li
 
 /* rk-v163 Dhiraj main feed sponsor layout */
 .rkFeedSponsor{margin-block:14px}
-/* rk-v204 Adsterra har sponsor slot par: outlined designated dabba, banner center */
+/* rk-v205 Adsterra har sponsor slot par: outlined designated dabba, banner center */
 .rkAdAdsterra{background:var(--wash,#fbf0f3);border:2px solid var(--tone,#8b1431);outline:1px solid var(--tone,#8b1431);outline-offset:3px;padding:14px 8px;text-align:center;overflow:hidden}
 .rkAdAdsterra .rkAdLabel{display:block;margin-bottom:8px}
 .rkAdAdsterra iframe{max-width:100%}
@@ -1805,7 +1805,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v204';
+window.RK_VERSION='rk-v205';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1906,7 +1906,7 @@ function rkGoogleCard(pub,slotId,demo,context){
    Consent band / ad-free par kuch nahi. Phone app mein ye nahi
    (wahan Start.io hai), standalone /news pages alag hain. */
 function rkHouseSponsor(kind){
-  /* rk-v204 Prince 2026-12-28: jahan sponsor likha tha wahan Adsterra
+  /* rk-v205 Prince 2026-12-28: jahan sponsor likha tha wahan Adsterra
      banner (website par). Asli sponsor entry ho to sponsor card pehle
      (rkFeedSponsor/rkArticleSponsor entries check karte hain); app ke
      andar house sponsor waisa hi (wahan Start.io hai). */
@@ -1960,7 +1960,7 @@ window.rkFeedSponsor=function(kind){
    mein. Approval abhi nahi aaya, to house promo/ad box (fake brand
    nahi); approval aate hi Google ad isi jagah chalega (ins slot laga
    hai, fill hote hi house promo chhup jayega — rkWatchAd + CSS). */
-/* rk-v204 Adsterra (Prince 2026-12-28): banner/native only, popunder/
+/* rk-v205 Adsterra (Prince 2026-12-28): banner/native only, popunder/
    social bar nahi. Banner srcdoc iframe mein isolated hai taaki
    atOptions global doosre ad se takraye nahi. Sponsor box untouched. */
 function rkAdsterraCfg(){const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;const a=(cfg&&cfg.adsterra&&typeof cfg.adsterra==='object')?cfg.adsterra:{};return a.enabled===true?a:null}
@@ -1997,7 +1997,7 @@ function rkAdsterraNative(){
 window.rkFeedBottomAd=function(){
   if(!window.rkConsentAds())return '';
   const rkInApp=!!window.RK_IN_APP||Number(window.RK_ANDROID_APP_VERSION||0)>0; /* rk-v173 */
-  /* rk-v204: feed ke neeche wali designated ad jagah par Adsterra banner
+  /* rk-v205: feed ke neeche wali designated ad jagah par Adsterra banner
      (desktop 728x90, phone 320x50). App ke andar nahi (wahan Start.io).
      Sponsor box isse alag hai, bilkul untouched. */
   const rkAst=rkAdsterraCfg();
@@ -2132,7 +2132,7 @@ window.rkAdRender=function(slot){
   
   if(!window.rkConsentAds())return '';
   if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
-  /* rk-v204: article/tools ke existing ad slot par Adsterra native
+  /* rk-v205: article/tools ke existing ad slot par Adsterra native
      (AdSense disapproved, blank padta tha). Sirf pehla slot, doosra
      khaali — page par ad ki bheed nahi. Sponsor slot alag, untouched. */
   if((context==='article'&&(after===2||after===3))||(context==='tools'&&after===8)){
