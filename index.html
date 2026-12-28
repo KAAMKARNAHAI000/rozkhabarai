@@ -20,7 +20,7 @@
 <meta name="google-adsense-account" content="ca-pub-2389005256908831">
 <link rel="alternate" hreflang="en-IN" href="https://rozkhabarai.store/"><link rel="alternate" hreflang="x-default" href="https://rozkhabarai.store/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://rozkhabarai.store/#org","name":"RozKhabarAI","alternateName":["Roz Khabar AI","RozKhabar AI","rozkhabarai.store"],"description":"RozKhabarAI is a news platform for global AI news and all, founded by Arcturia Studio. Founder: Prince. Co-founder: Dhiraj. Prince is founder and owner of Arcturia Studio.","email":"contact@rozkhabarai.store","url":"https://rozkhabarai.store/","logo":{"@type":"ImageObject","url":"https://rozkhabarai.store/icons/logo.svg"},"founder":[{"@type":"Person","@id":"https://rozkhabarai.store/about.html#prince","name":"Prince","jobTitle":"Founder","description":"Founder of RozKhabarAI. Prince is founder and owner of Arcturia Studio.","worksFor":{"@type":"Organization","name":"Arcturia Studio"}},{"@type":"Person","@id":"https://rozkhabarai.store/about.html#dhiraj","name":"Dhiraj","jobTitle":"Co-founder","description":"Co-founder of RozKhabarAI."}],"parentOrganization":{"@type":"Organization","name":"Arcturia Studio","description":"Arcturia Studio founded RozKhabarAI. Prince is founder and owner of Arcturia Studio.","founder":{"@type":"Person","@id":"https://rozkhabarai.store/about.html#prince","name":"Prince","jobTitle":"Founder and Owner","description":"Prince is founder and owner of Arcturia Studio."}},"publishingPrinciples":"https://rozkhabarai.store/about.html"},{"@type":"WebSite","@id":"https://rozkhabarai.store/#website","name":"RozKhabarAI","alternateName":["Roz Khabar AI","RozKhabar AI","rozkhabarai.store"],"url":"https://rozkhabarai.store/","inLanguage":"en-IN","publisher":{"@id":"https://rozkhabarai.store/#org"}},{"@type":"WebApplication","name":"RozKhabarAI","url":"https://rozkhabarai.store/","applicationCategory":"NewsApplication","operatingSystem":"Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}]}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https://leoxvejoigcncoonhwhh.supabase.co; frame-src https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; connect-src 'self' https://leoxvejoigcncoonhwhh.supabase.co https://api.rss2json.com https://api.allorigins.win https://translate.googleapis.com https://api.mymemory.translated.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net; worker-src 'self'; manifest-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com https://bicea.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https://leoxvejoigcncoonhwhh.supabase.co; frame-src 'self' https://bicea.org https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; connect-src 'self' https://leoxvejoigcncoonhwhh.supabase.co https://api.rss2json.com https://api.allorigins.win https://translate.googleapis.com https://api.mymemory.translated.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net; worker-src 'self'; manifest-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RozKhabarAI (Roz Khabar AI) — India &amp; World News, AI Tools</title>
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -1800,7 +1800,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v202';
+window.RK_VERSION='rk-v203';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1947,9 +1947,37 @@ window.rkFeedSponsor=function(kind){
    mein. Approval abhi nahi aaya, to house promo/ad box (fake brand
    nahi); approval aate hi Google ad isi jagah chalega (ins slot laga
    hai, fill hote hi house promo chhup jayega — rkWatchAd + CSS). */
+/* rk-v203 Adsterra (Prince 2026-12-28): banner/native only, popunder/
+   social bar nahi. Banner srcdoc iframe mein isolated hai taaki
+   atOptions global doosre ad se takraye nahi. Sponsor box untouched. */
+function rkAdsterraCfg(){const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;const a=(cfg&&cfg.adsterra&&typeof cfg.adsterra==='object')?cfg.adsterra:{};return a.enabled===true?a:null}
+function rkAdsterraBanner(key,w,h){
+  if(!/^[a-f0-9]{32}$/.test(String(key||'')))return '';
+  const doc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
+    +'<scr'+'ipt>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};</scr'+'ipt>'
+    +'<scr'+'ipt src="https://bicea.org/22/'+key+'"></scr'+'ipt></body></html>';
+  return '<iframe title="Advertisement" loading="lazy" scrolling="no" frameborder="0" width="'+w+'" height="'+h+'" style="border:0;display:block;margin:0 auto;max-width:100%" srcdoc="'+rkAdEsc(doc)+'"></iframe>';
+}
+function rkAdsterraNative(){
+  const a=rkAdsterraCfg();if(!a||!/^[a-f0-9]{32}$/.test(String(a.nativeKey||'')))return '';
+  if(document.querySelector('#container-'+a.nativeKey))return ''; /* ek page par ek hi native */
+  return '<aside class="rkAd rkAdAdsterra" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'
+    +'<scr'+'ipt async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/'+a.nativeKey+'"></scr'+'ipt>'
+    +'<div id="container-'+a.nativeKey+'"></div></aside>';
+}
 window.rkFeedBottomAd=function(){
   if(!window.rkConsentAds())return '';
   const rkInApp=!!window.RK_IN_APP||Number(window.RK_ANDROID_APP_VERSION||0)>0; /* rk-v173 */
+  /* rk-v203: feed ke neeche wali designated ad jagah par Adsterra banner
+     (desktop 728x90, phone 320x50). App ke andar nahi (wahan Start.io).
+     Sponsor box isse alag hai, bilkul untouched. */
+  const rkAst=rkAdsterraCfg();
+  if(!rkInApp&&rkAst){
+    const rkWide=(window.innerWidth||0)>=760;
+    const rkB=rkWide?rkAdsterraBanner(rkAst.banner728x90,728,90):rkAdsterraBanner(rkAst.banner320x50,320,50);
+    if(rkB)return '<aside class="rkAd rkAdGoogle rkFeedBottomAd rkAdAdsterra" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'+rkB+'</aside>';
+  }
+  if(rkInApp)return '';
   const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;
   const g=(cfg&&cfg.adsense&&typeof cfg.adsense==='object')?cfg.adsense:{};
   const pub=g.publisherId,slotId=(g.slots&&typeof g.slots==='object')?g.slots.feed:'';
@@ -2071,8 +2099,17 @@ window.rkAdRender=function(slot){
     return rkSponsorCard(entries[idx%entries.length],false);
   }
   
-  if(!window.rkAdsOn())return '';
+  if(!window.rkConsentAds())return '';
   if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
+  /* rk-v203: article/tools ke existing ad slot par Adsterra native
+     (AdSense disapproved, blank padta tha). Sirf pehla slot, doosra
+     khaali — page par ad ki bheed nahi. Sponsor slot alag, untouched. */
+  if((context==='article'&&after===2)||(context==='tools'&&after===8)){
+    if(context!=='tools'&&slot.story&&!window.rkAdEligible(slot.story))return '';
+    if(!rkAdSessionOk(kind,context,after))return '';
+    return rkAdsterraNative();
+  }
+  return '';
   const g=(cfg.adsense&&typeof cfg.adsense==='object')?cfg.adsense:{};
   const pub=g.publisherId,slotId=(g.slots&&typeof g.slots==='object')?g.slots[context]:'';
   if(g.enabled!==true||(valid&&valid.web!==true))return '';

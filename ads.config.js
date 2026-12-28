@@ -52,6 +52,17 @@ window.RK_ADS_CONFIG = {
          cta:'Page dekho', startsAt:'2026-12-24', endsAt:'2027-01-24', active:true } */
     entries: []
   },
+  /* Adsterra (Prince order 2026-12-28): banner/native ONLY.
+     Popunder/Social Bar kabhi nahi — user bhagega. Sponsor box alag,
+     uski jagah ye kabhi nahi lega. AdSense disapproved hai, isliye
+     website ad ab Adsterra se chalega. */
+  adsterra: {
+    enabled: true,
+    nativeKey: '852fa0f26f015009d593788aa697e460',
+    banner300x250: '55c4b7b51a4ed3bd63c3e714e85be4e0',
+    banner728x90: 'b78188fc13b08a787ba01d512a7e17a6',
+    banner320x50: '9436cd08c553f7d38b2d4b5dade22ab8'
+  },
   contactEmail: 'contact@rozkhabarai.store'
 };
 
