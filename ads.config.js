@@ -52,12 +52,16 @@ window.RK_ADS_CONFIG = {
          cta:'Page dekho', startsAt:'2026-12-24', endsAt:'2027-01-24', active:true } */
     entries: []
   },
-  /* Adsterra (Prince order 2026-12-28): banner/native ONLY.
-     Popunder/Social Bar kabhi nahi — user bhagega. Prince order 2026-12-28 (rk-v204): har sponsor slot par
-     Adsterra banner; asli sponsor entry aaye to sponsor card pehle. AdSense disapproved hai, isliye
-     website ad ab Adsterra se chalega. */
+  /* Adsterra: banner/native har sponsor slot par (rk-v204).
+     Prince order 2026-12-29 09:50: SAARE format har jagah chalu karo —
+     Popunder + Social Bar bhi, woh baad mein khud customize karega.
+     popunderSrc/socialBarSrc mein dashboard (Popunder_1 / SocialBar_1)
+     ke code ka exact script src daalna hai; khaali = woh format OFF
+     (fail-closed, guess kiya hua URL kabhi nahi). */
   adsterra: {
     enabled: true,
+    popunderSrc: 'https://afders.org/1/a914e20c60be972f58074b17b40a42b3',
+    socialBarSrc: 'https://bicea.org/14/7d62eec3b50df44b3e7e747491f86a88',
     nativeKey: '852fa0f26f015009d593788aa697e460',
     banner300x250: '55c4b7b51a4ed3bd63c3e714e85be4e0',
     banner728x90: 'b78188fc13b08a787ba01d512a7e17a6',
