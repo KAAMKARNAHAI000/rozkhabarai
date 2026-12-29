@@ -72,7 +72,7 @@ window.RK_ADS_CONFIG = {
   },
   /* Adcash (Prince 2026-12-29): sirf Display banner 300x250.
      Popunder/interstitial bilkul nahi. Adult OFF rakha gaya hai;
-     betting band ka confirm Adcash se abhi nahi mila. */
+     betting/adult/dating band ka confirm Adcash support se 29 Dec 2026 ko mil gaya (is website ke liye). */
   adcash: {
     enabled: true,
     zone300x250: '12608818'
