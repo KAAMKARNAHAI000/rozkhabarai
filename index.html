@@ -1990,16 +1990,16 @@ window.rkFeedSponsor=function(kind){
 function rkAdsterraCfg(){const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CONFIG==='object')?window.RK_ADS_CONFIG:null;const a=(cfg&&cfg.adsterra&&typeof cfg.adsterra==='object')?cfg.adsterra:{};return a.enabled===true?a:null}
 function rkAdsterraBanner(key,w,h,eager){
   if(!/^[a-f0-9]{32}$/.test(String(key||'')))return '';
-  const doc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
-    +'<scr'+'ipt>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};</scr'+'ipt>'
-    +'<scr'+'ipt src="https://bicea.org/22/'+key+'"></scr'+'ipt></body></html>';
+  /* 29 Dec fix: srcdoc (about:srcdoc) mein ad company ko domain nahi
+     dikhta tha, khaali jawab aata tha. Ab apni site ka ad-frame.html. */
+  const doc='/ad-frame.html?net=adsterra&key='+key+'&w='+w+'&h='+h;
   /* rk-v207: fixed-size dabba (layout jump nahi) + peeche house sponsor.
      Ad bhare to ad upar dikhega; na bhare to khaali safed dabba nahi,
      'Yahan aapka brand' dikhega. Upar wala slot eager, baaki lazy. */
   return '<span class="rkAdBox" style="width:'+w+'px;height:'+h+'px">'
     +'<span class="rkAdHouse" aria-hidden="true"><b>Yahan aapka brand</b><small>Sponsor: contact@rozkhabarai.store</small></span>'
     +'<iframe title="Advertisement" loading="'+(eager?'eager':'lazy')+'"'+(eager?' fetchpriority="high"':'')
-    +' scrolling="no" frameborder="0" width="'+w+'" height="'+h+'" style="border:0;display:block;margin:0 auto;max-width:100%" srcdoc="'+rkAdEsc(doc)+'"></iframe></span>';
+    +' scrolling="no" frameborder="0" width="'+w+'" height="'+h+'" style="border:0;display:block;margin:0 auto;max-width:100%" src="'+doc+'"></iframe></span>';
 }
 function rkAdsterraSlot(kind,cls){
   const a=rkAdsterraCfg();if(!a)return '';
@@ -2034,13 +2034,11 @@ function rkAdcashCfg(){const cfg=(window.RK_ADS_CONFIG&&typeof window.RK_ADS_CON
 function rkAdcashSlot(cls){
   const a=rkAdcashCfg();if(!a||!/^\d{5,}$/.test(String(a.zone300x250||'')))return '';
   if(window.RK_IN_APP||Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
-  const doc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>'
-    +'<scr'+'ipt id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></scr'+'ipt></head><body>'
-    +'<div><scr'+'ipt type="text/javascript">aclib.runBanner({zoneId:\''+a.zone300x250+'\'});</scr'+'ipt></div></body></html>';
+  const doc='/ad-frame.html?net=adcash&zone='+a.zone300x250;
   return '<aside class="rkAd rkAdAdcash '+(cls||'')+'" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'
     +'<span class="rkAdBox" style="width:300px;height:250px;max-width:100%">'
     +'<span class="rkAdHouse" aria-hidden="true"><b>Yahan aapka brand</b><small>Sponsor: contact@rozkhabarai.store</small></span>'
-    +'<iframe title="Advertisement" loading="lazy" scrolling="no" frameborder="0" width="300" height="250" style="border:0;display:block;margin:0 auto;max-width:100%" srcdoc="'+rkAdEsc(doc)+'"></iframe></span></aside>';
+    +'<iframe title="Advertisement" loading="lazy" scrolling="no" frameborder="0" width="300" height="250" style="border:0;display:block;margin:0 auto;max-width:100%" src="'+doc+'"></iframe></span></aside>';
 }
 /* AdSense policy fix (Prince, 2026-12-29): Popunder + Social Bar
    band — code hata diya gaya hai, banner/native chalu rahenge. */

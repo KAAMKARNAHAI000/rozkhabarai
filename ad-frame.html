@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Advertisement</title>
+<!-- RozKhabarAI ad frame (29 Dec 2026): ad script apni site ke domain
+     wale document mein chalta hai. Pehle srcdoc (about:srcdoc) tha —
+     ad company ko site ka domain nahi dikhta tha, khaali jawab aata tha.
+     Sirf ads.config.js mein diye gaye apne key/zone hi chalenge. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https:; style-src 'unsafe-inline' https:; img-src https: data: blob:; font-src https: data:; media-src https: blob:; connect-src https:; frame-src https:; child-src https: blob:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>
+<script src="/ads.config.js"></script>
+</head><body>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var cfg=window.RK_ADS_CONFIG||{};
+  function load(src,onload){var s=document.createElement('script');s.src=src;s.onload=onload||null;document.body.appendChild(s);}
+  if(q.get('net')==='adsterra'){
+    var a=cfg.adsterra||{},key=q.get('key')||'';
+    var ok=[a.banner300x250,a.banner728x90,a.banner320x50,a.banner468x60,a.banner160x300,a.banner160x600].indexOf(key)>=0;
+    var w=parseInt(q.get('w'),10),h=parseInt(q.get('h'),10);
+    if(!ok||!(w>0)||!(h>0))return;
+    window.atOptions={'key':key,'format':'iframe','height':h,'width':w,'params':{}};
+    load('https://bicea.org/22/'+key);
+  }else if(q.get('net')==='adcash'){
+    var c=cfg.adcash||{},zone=q.get('zone')||'';
+    if(!c.zone300x250||zone!==String(c.zone300x250))return;
+    var tries=0;
+    load('https://acscdn.com/script/aclib.js',function run(){
+      if(window.aclib&&typeof window.aclib.runBanner==='function'){
+        window.aclib.runBanner({zoneId:zone});
+      }else if(++tries<10){setTimeout(run,500);}
+    });
+  }
+})();
+</script>
+</body></html>
