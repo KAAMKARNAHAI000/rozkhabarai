@@ -1065,7 +1065,7 @@ html[data-rk-text-size="big"] .rkSec p,html[data-rk-text-size="big"] .rkFacts li
 .rkAdAdsterra .rkAdLabel{display:block;margin-bottom:8px}
 .rkAdAdsterra iframe{max-width:100%}
 .rkSideSponsorFull.rkAdAdsterra{justify-content:center}
-/* rk-v208 ads fast: fixed dabba + house fallback peeche, ad upar */
+/* rk-v209 ads fast: fixed dabba + house fallback peeche, ad upar */
 .rkAdBox{position:relative;display:block;margin:0 auto;max-width:100%;overflow:hidden;border-radius:8px;background:#fff}
 .rkAdHouse{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;text-align:center;color:#8b1431;font-family:system-ui,sans-serif}
 .rkAdHouse b{font-size:15px;line-height:1.2}
@@ -1813,7 +1813,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v208';
+window.RK_VERSION='rk-v209';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -1834,7 +1834,7 @@ window.RK_ADS={web:false,app:false};
 /* RK292/RK293 consent gate: switch ON hona kaafi nahi — reader ki e */
 window.rkConsentAds=function(){try{const s=JSON.parse(localStorage.getItem('roz-reader-v94')||'{}');return s.consentAdsOff!==true}catch(e){return true}};/* ads default ON (opt-out): sirf Profile>Privacy se withdraw (consentAdsOff) rokta hai; purana default consentAds:false choice nahi tha */
 window.rkAdsOn=function(){if(!window.rkConsentAds())return false;const inApp=Number(window.RK_ANDROID_APP_VERSION||0)>0;return inApp?!!window.RK_ADS.app:!!window.RK_ADS.web};
-/* rk-v208 ads fast (Prince 28 Dec): ad server se pehle connection bana lo
+/* rk-v209 ads fast (Prince 28 Dec): ad server se pehle connection bana lo
    taaki pehla ad jaldi aaye. Consent-off / app ke andar bilkul nahi. */
 (function(){try{
   if(!window.rkConsentAds())return;
@@ -1991,7 +1991,7 @@ function rkAdsterraBanner(key,w,h,eager){
   const doc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
     +'<scr'+'ipt>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};</scr'+'ipt>'
     +'<scr'+'ipt src="https://bicea.org/22/'+key+'"></scr'+'ipt></body></html>';
-  /* rk-v208: fixed-size dabba (layout jump nahi) + peeche house sponsor.
+  /* rk-v209: fixed-size dabba (layout jump nahi) + peeche house sponsor.
      Ad bhare to ad upar dikhega; na bhare to khaali safed dabba nahi,
      'Yahan aapka brand' dikhega. Upar wala slot eager, baaki lazy. */
   return '<span class="rkAdBox" style="width:'+w+'px;height:'+h+'px">'
@@ -2090,7 +2090,7 @@ window.rkArticleSideAds=function(s){
         &&isFinite(Date.parse(e.startsAt))&&isFinite(Date.parse(e.endsAt))
         &&now>=Date.parse(e.startsAt)&&now<Date.parse(e.endsAt)+864e5);
     }
-    if(!entries.length){const rkSideAd=rkAdsterraSlot('side','rkSideSponsorFull');if(rkSideAd)return '<div class="rkSideAds">'+rkSideAd+'</div>';}
+    if(!entries.length){const rkSideStack=rkAdsterraSlot('rail','rkSideSponsorFull')+rkAdsterraSlot('side','rkSideSponsorFull');if(rkSideStack)return '<div class="rkSideAds">'+rkSideStack+'</div>';}
     inner=entries.length
       ? rkSponsorCard(entries[0],false).replace(/^<aside[^>]*>/,'').replace(/<\/aside>$/,'')
       : '<span class="rkAdLabel">Sponsor</span><h3>Yahan aapka brand</h3><p>Ye poori side jagah sponsor ki hai. RozKhabarAI ke readers tak apna brand ya page pahunchao \u2014 naam, photo aur link yahi dikhega.</p><a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">Sponsor ke liye: contact@rozkhabarai.store \u2197</a>';
