@@ -1,7 +1,7 @@
-/* RozKhabarAI service worker rk-v216 — app shell cache, live news network-first */
-const CACHE='rk-v216';const PAGES='rk-pages-rk-v216';const PAGE_MAX=60;
+/* RozKhabarAI service worker rk-v217 — app shell cache, live news network-first */
+const CACHE='rk-v217';const PAGES='rk-pages-rk-v217';const PAGE_MAX=60;
 async function rkTrimPages(){const x=await caches.open(PAGES);const ks=await x.keys();for(const k of ks.slice(0,Math.max(0,ks.length-PAGE_MAX)))await x.delete(k)}
-const SHELL=['index.html','manifest.webmanifest','offline.html','icons/logo.svg','icons/icon-192.png','icons/icon-512.png'];
+const SHELL=['index.html','manifest.webmanifest','offline.html','icons/logo.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==PAGES&&k!=='rk-notify-meta').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting();if(e.data&&e.data.type==='rk-purge-pages')e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('rk-pages-')).map(k=>caches.delete(k)))))});
