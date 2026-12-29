@@ -20,7 +20,7 @@
 <meta name="google-adsense-account" content="ca-pub-2389005256908831">
 <link rel="alternate" hreflang="en-IN" href="https://rozkhabarai.store/"><link rel="alternate" hreflang="x-default" href="https://rozkhabarai.store/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://rozkhabarai.store/#org","name":"RozKhabarAI","alternateName":["Roz Khabar AI","RozKhabar AI","rozkhabarai.store"],"description":"RozKhabarAI is a news platform for global AI news and all, founded by Arcturia Studio. Founder: Prince. Co-founder: Dhiraj. Prince is founder and owner of Arcturia Studio.","email":"contact@rozkhabarai.store","url":"https://rozkhabarai.store/","logo":{"@type":"ImageObject","url":"https://rozkhabarai.store/icons/logo-512.png","width":512,"height":512},"founder":[{"@type":"Person","@id":"https://rozkhabarai.store/about.html#prince","name":"Prince","jobTitle":"Founder","description":"Founder of RozKhabarAI. Prince is founder and owner of Arcturia Studio.","worksFor":{"@type":"Organization","name":"Arcturia Studio"}},{"@type":"Person","@id":"https://rozkhabarai.store/about.html#dhiraj","name":"Dhiraj","jobTitle":"Co-founder","description":"Co-founder of RozKhabarAI."}],"parentOrganization":{"@type":"Organization","name":"Arcturia Studio","description":"Arcturia Studio founded RozKhabarAI. Prince is founder and owner of Arcturia Studio.","founder":{"@type":"Person","@id":"https://rozkhabarai.store/about.html#prince","name":"Prince","jobTitle":"Founder and Owner","description":"Prince is founder and owner of Arcturia Studio."}},"publishingPrinciples":"https://rozkhabarai.store/about.html","sameAs":["https://www.instagram.com/rozkhabarai/"]},{"@type":"WebSite","@id":"https://rozkhabarai.store/#website","name":"RozKhabarAI","alternateName":["Roz Khabar AI","RozKhabar AI","rozkhabarai.store"],"url":"https://rozkhabarai.store/","inLanguage":"en-IN","publisher":{"@id":"https://rozkhabarai.store/#org"}},{"@type":"WebApplication","name":"RozKhabarAI","url":"https://rozkhabarai.store/","applicationCategory":"NewsApplication","operatingSystem":"Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}]}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com https://bicea.org https://afders.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https://leoxvejoigcncoonhwhh.supabase.co; frame-src 'self' https: https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; connect-src 'self' https://leoxvejoigcncoonhwhh.supabase.co https://api.rss2json.com https://api.allorigins.win https://translate.googleapis.com https://api.mymemory.translated.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://bicea.org https://afders.org; worker-src 'self'; manifest-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com https://bicea.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https://leoxvejoigcncoonhwhh.supabase.co; frame-src 'self' https: https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com; connect-src 'self' https://leoxvejoigcncoonhwhh.supabase.co https://api.rss2json.com https://api.allorigins.win https://translate.googleapis.com https://api.mymemory.translated.net https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://bicea.org; worker-src 'self'; manifest-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RozKhabarAI (Roz Khabar AI) — India &amp; World News, AI Tools</title>
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
@@ -1843,7 +1843,7 @@ window.rkAdsOn=function(){if(!window.rkConsentAds())return false;const inApp=Num
   if(!window.rkConsentAds())return;
   if(window.RK_IN_APP||Number(window.RK_ANDROID_APP_VERSION||0)>0)return;
   var h=document.head||document.documentElement;
-  ['https://bicea.org','https://afders.org','https://static.nresystems.com'].forEach(function(u){
+  ['https://bicea.org','https://static.nresystems.com'].forEach(function(u){
     ['preconnect','dns-prefetch'].forEach(function(r){
       var l=document.createElement('link');l.rel=r;l.href=u;
       if(r==='preconnect')l.crossOrigin='anonymous';h.appendChild(l);
@@ -2028,34 +2028,7 @@ function rkAdsterraNative(){
     +'<scr'+'ipt async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/'+a.nativeKey+'"></scr'+'ipt>'
     +'<span id="container-'+a.nativeKey+'" style="position:relative;z-index:1;display:block"></span></span></aside>';
 }
-/* Prince order 2026-12-29 09:50: Popunder + Social Bar bhi har jagah.
-   Script src dashboard code se ads.config.js mein aayega; khaali/galat
-   src = format OFF. Consent-off, ad-free, app ke andar, login/profile
-   view par bilkul nahi. Ek page-load mein ek hi baar. */
-window.rkLoadAdsterraExtra=function(){
-  const a=rkAdsterraCfg();if(!a)return false;
-  if(window.RK_IN_APP||Number(window.RK_ANDROID_APP_VERSION||0)>0)return false;
-  if(!window.rkConsentAds())return false;
-  if(typeof window.rkAdFreeActive==='function'&&window.rkAdFreeActive())return false;
-  const h=String(location.hash||'');
-  if(/(^|[#\/])(auth|profile|security|login)([\/?#]|$)/i.test(h))return false;
-  let loaded=false;
-  [['socialbar',a.socialBarSrc],['popunder',a.popunderSrc]].forEach(function(pair){
-    const src=String(pair[1]||'').trim();
-    if(!/^https:\/\/[^\s'"]+$/.test(src))return;
-    if(document.querySelector('script[data-rk-adsterra-'+pair[0]+']'))return;
-    const el=document.createElement('script');
-    el.async=true;el.fetchPriority='high';el.src=src;el.setAttribute('data-cfasync','false');
-    el.setAttribute('data-rk-adsterra-'+pair[0],'1');
-    document.body.appendChild(el);loaded=true;
-  });
-  return loaded;
-};
-if(typeof window!=='undefined'&&typeof document!=='undefined'){
-  const rkExtraTry=function(){try{window.rkLoadAdsterraExtra()}catch(e){}};
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(rkExtraTry,300)});
-  else setTimeout(rkExtraTry,300);
-}
+/* AdSense policy fix 2026-12-29: popunder/social bar band */
 window.rkFeedBottomAd=function(){
   if(!window.rkConsentAds())return '';
   const rkInApp=!!window.RK_IN_APP||Number(window.RK_ANDROID_APP_VERSION||0)>0; /* rk-v173 */
