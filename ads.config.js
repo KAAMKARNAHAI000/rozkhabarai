@@ -60,8 +60,8 @@ window.RK_ADS_CONFIG = {
      (fail-closed, guess kiya hua URL kabhi nahi). */
   adsterra: {
     enabled: true,
-    popunderSrc: 'https://afders.org/1/a914e20c60be972f58074b17b40a42b3',
-    socialBarSrc: 'https://bicea.org/14/7d62eec3b50df44b3e7e747491f86a88',
+    popunderSrc: '' /* AdSense policy fix 2026-12-29 Prince: popunder band */,
+    socialBarSrc: '' /* AdSense policy fix 2026-12-29 Prince: social bar band */,
     nativeKey: '852fa0f26f015009d593788aa697e460',
     banner300x250: '55c4b7b51a4ed3bd63c3e714e85be4e0',
     banner728x90: 'b78188fc13b08a787ba01d512a7e17a6',
