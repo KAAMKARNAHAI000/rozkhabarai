@@ -1815,7 +1815,7 @@ const toolList=[
 </script>
 <script>'use strict';
 
-window.RK_VERSION='rk-v223';
+window.RK_VERSION='rk-v224';
 window.RK_LIVE={updated:0,loading:false,ok:false,origin:''};
 const RK_SUPA='https://leoxvejoigcncoonhwhh.supabase.co';
 const RK_KEY='sb_publishable_iQc3kaSnez4Lul872qthVQ_4CXqUt19';
@@ -2521,7 +2521,7 @@ function rkApplyLive(list,at,origin){
   const rich=new Map();stories.forEach(s=>{if(s.live&&((s.more||[]).length||s.imgUrl))rich.set(s.id,s)});
   list.forEach(s=>{const old=rich.get(s.id);if(old){if(!s.imgUrl&&old.imgUrl){s.imgUrl=old.imgUrl;s.imgAlt=old.imgAlt||''}if(!s.imgAlt&&old.imgAlt&&s.imgUrl===old.imgUrl)s.imgAlt=old.imgAlt;s.more=[...new Set([...(s.more||[]),...old.more])].slice(0,9);if(!s.summary&&old.summary){s.summary=old.summary;s.detail=old.detail}}});
   stories.length=0;
-  list.forEach(s=>{if(s.live){s.india=!!s.india||RK_INDIA_RE.test(s.title); /* rk-ent-india-logo: india flag kabhi downgrade nahi */s.illustrative=false;s.lang=rkDetectLang((s.title||'')+' '+(s.summary||''),s.lang);s.imgAlt=s.imgUrl?rkCleanImgAlt(s.imgAlt||s.alt,s.title):'';s.alt=s.imgAlt;if(s.imgUrl&&/generic|default[-_]?image|placeholder|fallback|c\.ndtvimg\.com|theme\/images\/og-image/i.test(s.imgUrl)){s.imgUrl='';s.imgAlt='';s.alt=''}}});
+  list.forEach(s=>{if(s.live){s.india=!!s.india||RK_INDIA_RE.test(s.title); /* rk-ent-india-logo: india flag kabhi downgrade nahi */s.illustrative=false;s.lang=rkDetectLang((s.title||'')+' '+(s.summary||''),s.lang);s.imgAlt=s.imgUrl?rkCleanImgAlt(s.imgAlt||s.alt,s.title):'';s.alt=s.imgAlt;if(s.imgUrl&&(/generic|default[-_]?image|placeholder|fallback|c\.ndtvimg\.com|theme\/images\/og-image/i.test(s.imgUrl)||!/^https:\/\/(upload\.wikimedia\.org|thumb\.wikimedia\.org|static\.pib\.gov\.in|assets\.science\.nasa\.gov|www\.nasa\.gov|images\.pexels\.com|cdn\.pixabay\.com|rozkhabarai\.store)\//i.test(s.imgUrl)))/* AdSense policy Prince 2026-12-29: main app mein bhi sirf free licensed photo, publisher photo kabhi nahi */{s.imgUrl='';s.imgAlt='';s.alt=''}}});
   
   const seenImg=new Set();
   list.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(s=>{if(!s.imgUrl)return;const k=rkImgKey(s.imgUrl);if(seenImg.has(k)){s.imgUrl='';s.imgAlt='';s.alt=''}else seenImg.add(k)});
