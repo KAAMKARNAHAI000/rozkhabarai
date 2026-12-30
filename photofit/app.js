@@ -26,7 +26,8 @@ async function fitKB(canvas,minKB,maxKB){
     let lo=0.05,hi=1;best=null;
     for(let i=0;i<14;i++){
       const q=(lo+hi)/2,b=await toBlob(c,q);
-      if(b.size>max){hi=q;}else{best=b;lo=q;if(b.size>=min)break;}
+      // Range ke andar sabse achhi quality dhundho, pehle milte hi mat ruko
+      if(b.size>max){hi=q;}else{if(!best||b.size>best.size)best=b;lo=q;}
     }
     if(best)break;
     // Sabse kam quality par bhi bada hai (bahut noisy photo) — size thoda ghatao
@@ -49,8 +50,12 @@ async function padJPEG(blob,target){
   let need=target-buf.length;if(need<=0)return blob;
   const parts=[buf.slice(0,2)]; // SOI
   while(need>0){
-    const seg=Math.min(need,65533);
-    if(seg<4){parts.push(new Uint8Array(seg));break;}
+    let seg=Math.min(need,65533);
+    if(need-seg>0&&need-seg<4)seg-=4-(need-seg); // aakhri tukda 4 se chhota na bache, warna JPEG kharab hoga
+    if(seg<4){ // 1-3 byte hi chahiye — comment segment kam se kam 4 ka hota hai, thoda zyada pad karo
+      const head=new Uint8Array(4);head[0]=0xFF;head[1]=0xFE;head[2]=0;head[3]=2;
+      parts.push(head);break;
+    }
     const head=new Uint8Array(4);head[0]=0xFF;head[1]=0xFE;
     head[2]=((seg-2)>>8)&0xFF;head[3]=(seg-2)&0xFF;
     parts.push(head,new Uint8Array(seg-4).fill(0x20));need-=seg;
@@ -101,19 +106,24 @@ function setupSlot(el,spec,onDone){
   // Har file ka alag download — mobile par ZIP kholna nahi padega
   if(dlOne)dlOne.addEventListener('click',()=>{if(el._result)download(el._result.blob,el._result.name);});
   input.addEventListener('change',async()=>{
-    const file=input.files[0];if(!file)return;
+    const file=input.files[0];input.value=''; // wahi file dobara choose karne par bhi chalega
+    if(!file)return;
+    // Purana result saaf karo — galti ho to purani photo download na ho jaye
+    el._result=null;el.classList.remove('filled');
+    if(dlOne){dlOne.disabled=true;dlOne.textContent='⬇️ Ye File Download Karo';}
+    if(onDone)onDone();
     st.textContent='Ban raha hai…';st.className='st';
     try{
       const r=await process(file,spec);
       img.src=URL.createObjectURL(r.blob);img.style.display='block';
       el.classList.add('filled');
-      const inRange=r.kb>=spec.minKB-0.5&&r.kb<=spec.maxKB+0.5;
+      const inRange=r.kb>=spec.minKB&&r.kb<=spec.maxKB;
       st.textContent=(inRange?'✅ Ready — ':'⚠️ Size dekho — ')+r.kb.toFixed(1)+' KB ('+spec.w+'×'+spec.h+' px)';
       st.className='st '+(inRange?'ok':'bad');
-      el._result={name:spec.file,blob:r.blob};
+      el._result={name:spec.file,blob:r.blob,canvas:r.canvas};
       if(dlOne){dlOne.disabled=false;dlOne.textContent='⬇️ '+spec.file+' Download Karo';}
       if(onDone)onDone();
-    }catch(e){st.textContent='❌ Photo khul nahi payi, dusri try karo';st.className='st bad';}
+    }catch(e){st.textContent='❌ Photo khul nahi payi — JPG ya PNG photo try karo (iPhone ki HEIC photo pehle JPG banao)';st.className='st bad';}
   });
 }
 function slotHTML(icon,title,desc,accept='image/*'){
@@ -154,11 +164,10 @@ const SIG_SPECS={ssc:{w:709,h:236,minKB:10,maxKB:20,file:'ssc-signature.jpg',lab
   pan:{w:354,h:157,minKB:2,maxKB:10,file:'pan-signature.jpg',label:'PAN Signature max 10 KB'}};
 function initSignature(){
   const box=$('#sig-slot');if(!box)return;
-  const sel=$('#exam-sel'),dl=$('#sig-dl');
+  const sel=$('#exam-sel');
   const render=()=>{box.innerHTML=slotHTML('✍️',SIG_SPECS[sel.value].label,'Safed kagaz par kaale pen wala signature best rahega');
-    setupSlot(box.firstElementChild,SIG_SPECS[sel.value],()=>{dl.disabled=false;});dl.disabled=true;};
+    setupSlot(box.firstElementChild,SIG_SPECS[sel.value]);};
   sel.addEventListener('change',render);render();
-  dl.addEventListener('click',()=>{const r=box.firstElementChild._result;if(r)download(r.blob,r.name);});
 }
 
 // ================= PAGE: PAN =================
@@ -179,18 +188,14 @@ function initPAN(){
 function initPassport(){
   const box=$('#pass-slot');if(!box)return;
   box.innerHTML=slotHTML('🪪','Passport Photo','35×45 mm • 630×810 px');
-  const dl=$('#pass-dl'),sheetBtn=$('#sheet-dl'),sheet=$('#sheet');
-  let lastCanvas=null;
+  const sheetBtn=$('#sheet-dl'),sheet=$('#sheet');
   setupSlot(box.firstElementChild,{w:630,h:810,minKB:20,maxKB:200,file:'passport-photo.jpg'},()=>{
-    dl.disabled=false;sheetBtn.disabled=false;});
-  // canvas alag se rakho print sheet ke liye
-  box.addEventListener('change',async e=>{
-    const f=e.target.files[0];if(!f)return;
-    lastCanvas=drawSized(await loadImage(f),413,531); // 35x45mm @300dpi
-  });
-  dl.addEventListener('click',()=>{const r=box.firstElementChild._result;if(r)download(r.blob,r.name);});
+    sheetBtn.disabled=!box.firstElementChild._result;});
   sheetBtn.addEventListener('click',async()=>{
-    if(!lastCanvas)return;
+    const r=box.firstElementChild._result;if(!r||!r.canvas)return;
+    // Wahi photo jo ready hui hai — purani photo ki sheet kabhi nahi banegi
+    const lastCanvas=document.createElement('canvas');lastCanvas.width=413;lastCanvas.height=531; // 35x45mm @300dpi
+    lastCanvas.getContext('2d').drawImage(r.canvas,0,0,413,531);
     const W=2480,H=3508,c=document.createElement('canvas');c.width=W;c.height=H; // A4 @300dpi
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
     const pw=413,ph=531,gap=40,cols=4,rows=2;
@@ -210,6 +215,8 @@ function initAge(){
     const dob=new Date($('#dob').value),cut=new Date($('#cutoff').value||Date.now());
     const out=$('#age-out');
     if(isNaN(dob)){out.className='result show';out.innerHTML='⚠️ Pehle janm tareekh daalo.';return;}
+    if(isNaN(cut)){out.className='result show';out.innerHTML='⚠️ Cut-off date sahi daalo.';return;}
+    if(cut<dob){out.className='result show';out.innerHTML='⚠️ Cut-off date janm tareekh se pehle ki hai — dono date check karo.';return;}
     let y=cut.getFullYear()-dob.getFullYear(),m=cut.getMonth()-dob.getMonth(),d=cut.getDate()-dob.getDate();
     if(d<0){m--;d+=new Date(cut.getFullYear(),cut.getMonth(),0).getDate();}
     if(m<0){y--;m+=12;}
