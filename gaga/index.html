@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaga Games — Play Chess Free Online</title>
-<meta name="description" content="Gaga Games: play Chess against the computer, free in your browser. More party games coming soon.">
+<title>Gaga Games — Free Online Games, Play Chess & More</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Gaga Games: free online games platform. Play Chess against the computer now, more party games coming soon. No download.">
 <style>
   :root{
     --cream:#FFF7E6; --grape:#6C2BD9; --coral:#FF6B35; --teal:#00C2A8; --pink:#FF5DA2;
@@ -79,25 +79,71 @@
   .info ul{padding-left:18px}
   footer{margin-top:40px;background:var(--grape);color:#E7DBFF;text-align:center;padding:26px 18px;font-size:14px}
   footer b{color:#fff}
+
+  .searchbar{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px;min-width:min(320px,52vw)}
+  .searchbar input{border:none;outline:none;font-size:15px;font-weight:600;width:100%;color:var(--ink)}
+  .cats{max-width:1120px;margin:6px auto 0;padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .cat{padding:9px 18px;border-radius:999px;border:2px solid #F1E4FF;background:#fff;font-weight:900;cursor:pointer;font-size:14px;color:var(--ink)}
+  .cat.on{background:var(--pink);border-color:var(--pink);color:#fff}
+  .thumb{height:130px;border-radius:16px;display:grid;place-items:center;font-size:64px;margin-bottom:12px}
+  .game{cursor:pointer;transition:transform .15s}
+  .game:hover{transform:translateY(-4px)}
+  .featured{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;background:linear-gradient(120deg,var(--grape),var(--pink));color:#fff;border-radius:26px;padding:26px;box-shadow:0 16px 36px rgba(108,43,217,.35)}
+  @media(max-width:760px){.featured{grid-template-columns:1fr}.nav{flex-wrap:wrap}.searchbar{order:3;min-width:100%}}
+  .featured h2{font-size:clamp(28px,4.5vw,42px);font-weight:900}
+  .featured p{margin:8px 0 16px;opacity:.92;font-weight:600}
+  .playbtn{display:inline-block;background:#FFD23F;color:#2B1454;font-weight:900;padding:14px 30px;border-radius:999px;font-size:17px;box-shadow:0 6px 0 #D9A400;cursor:pointer;border:none}
+  .feat-thumb{font-size:110px;text-align:center;background:rgba(255,255,255,.16);border-radius:22px;padding:18px}
+  .backbtn{background:#fff;border:2px solid #F1E4FF;border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer;margin-bottom:14px;color:var(--ink)}
+  .hidden{display:none!important}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 24px;border-radius:999px;font-weight:800;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .empty{text-align:center;padding:34px;font-weight:800;color:#8A76B8;font-size:17px}
 </style>
 </head>
 <body>
 <header>
   <div class="nav">
     <div class="logo"><span class="g1">Gaga</span> <span class="g2">Games</span><small>PLAY • LAUGH • GO GAGA</small></div>
-    <nav>
-      <a href="#play">♟️ Chess</a><a href="#games">🎮 All Games</a><a href="#how">📖 How to Play</a>
-    </nav>
+    <div class="searchbar">🔍 <input id="search" type="search" placeholder="Search games… Chess, Ludo, Camo"></div>
+    <nav><a href="#" id="navHome">🏠 Home</a><a href="#" id="navChess">♟️ Chess</a></nav>
   </div>
 </header>
 
 <section class="hero">
   <h1>Play. Laugh. <span class="pop">Go</span> <span class="pop2">Gaga!</span></h1>
-  <p>Free games right in your browser — no download, no sign-up. Our first game is here: <b>Chess vs the computer</b>. Can you beat the bot?</p>
+  <p>India's fun game platform — free games right in your browser, no download, no sign-up. <b>Chess is live now</b>, more party games coming soon!</p>
   <div class="badges"><span class="badge">✅ 100% Free</span><span class="badge">📱 Phone + PC</span><span class="badge">🌍 Worldwide</span><span class="badge">🚫 No Download</span></div>
 </section>
 
-<main class="wrap" id="play">
+
+<section class="cats" id="cats">
+  <button class="cat on" data-cat="all">🎮 All Games</button>
+  <button class="cat" data-cat="board">♟️ Board</button>
+  <button class="cat" data-cat="party">🎉 Party</button>
+  <button class="cat" data-cat="puzzle">🧩 Puzzle</button>
+  <button class="cat" data-cat="racing">🏎️ Racing</button>
+  <button class="cat" data-cat="multiplayer">👥 Multiplayer</button>
+</section>
+<main class="wrap" id="homeView">
+  <div class="featured">
+    <div><span class="tag" style="background:#FFD23F;color:#2B1454">⭐ FEATURED • LIVE NOW</span>
+    <h2>Chess vs Computer</h2><p>Beat the Gaga Bot at Easy, Medium or Hard. The king of all board games — free, instant, no download.</p>
+    <button class="playbtn" onclick="openChess()">▶ PLAY CHESS</button></div>
+    <div class="feat-thumb">♟️</div>
+  </div>
+  <h2 class="section-title">🔥 All Games</h2>
+  <div class="grid" id="gameGrid">
+    <div class="game" data-cat="board" data-name="chess board strategy bot" onclick="openChess()"><div class="thumb" style="background:linear-gradient(135deg,#6C2BD9,#FF5DA2)">♟️</div><h3>Chess</h3><p>Beat the Gaga Bot at three levels. Board • Strategy</p><span class="tag">▶ PLAY NOW</span></div>
+    <div class="game" data-cat="party multiplayer" data-name="camo party chameleon hide seek girgit" onclick="soon('Camo Party')"><div class="thumb" style="background:linear-gradient(135deg,#00C2A8,#B2FF59)">🦎</div><h3>Camo Party</h3><p>Paint yourself, hide in the room, fool the hunter. Party • Multiplayer</p><span class="tag soon">COMING SOON</span></div>
+    <div class="game" data-cat="puzzle" data-name="block pop puzzle blocks" onclick="soon('Block Pop')"><div class="thumb" style="background:linear-gradient(135deg,#FF6B35,#FFD23F)">🧩</div><h3>Block Pop</h3><p>Fit the blocks, clear the lines, chase the score. Puzzle</p><span class="tag soon">COMING SOON</span></div>
+    <div class="game" data-cat="board multiplayer party" data-name="ludo party board dice" onclick="soon('Ludo Party')"><div class="thumb" style="background:linear-gradient(135deg,#FF5DA2,#FF6B35)">🎲</div><h3>Ludo Party</h3><p>Race your tokens home, knock friends back. Board • Multiplayer</p><span class="tag soon">COMING SOON</span></div>
+    <div class="game" data-cat="racing" data-name="turbo drive racing car" onclick="soon('Turbo Drive')"><div class="thumb" style="background:linear-gradient(135deg,#00C2A8,#6C2BD9)">🏎️</div><h3>Turbo Drive</h3><p>One button, crazy tracks — don't flip! Racing</p><span class="tag soon">COMING SOON</span></div>
+    <div class="game" data-cat="party multiplayer" data-name="impostor party mic dost" onclick="soon('Impostor Party')"><div class="thumb" style="background:linear-gradient(135deg,#6C2BD9,#00C2A8)">🕵️</div><h3>Impostor Party</h3><p>Ek chhupa impostor, mic par behes, vote karo! Party • Multiplayer</p><span class="tag soon">COMING SOON</span></div>
+  </div>
+  <div class="empty hidden" id="noResult">😅 Koi game nahi mila — dusra naam try karo!</div>
+</main>
+<main class="wrap hidden" id="play">
+  <button class="backbtn" onclick="goHome()">← All Games</button>
   <div class="play">
     <div class="board-card">
       <div class="player-row"><div class="avatar">🤖</div><span id="botName">Gaga Bot</span><span class="captured" id="capByBot"></span></div>
@@ -129,15 +175,6 @@
     </div>
   </div>
 
-  <h2 class="section-title" id="games">🎮 More Games Coming</h2>
-  <div class="grid">
-    <div class="game"><div class="icon">♟️</div><h3>Chess</h3><p>Beat the Gaga Bot at three levels. The king of all board games.</p><span class="tag">▶ PLAY NOW</span></div>
-    <div class="game"><div class="icon">🦎</div><h3>Camo Party</h3><p>Paint yourself, hide in the room, and fool the hunter with friends.</p><span class="tag soon">COMING SOON</span></div>
-    <div class="game"><div class="icon">🧩</div><h3>Block Pop</h3><p>Fit the blocks, clear the lines, chase the daily high score.</p><span class="tag soon">COMING SOON</span></div>
-    <div class="game"><div class="icon">🎲</div><h3>Ludo Party</h3><p>Race your tokens home and knock your friends back to start.</p><span class="tag soon">COMING SOON</span></div>
-    <div class="game"><div class="icon">🏎️</div><h3>Turbo Drive</h3><p>One button, crazy tracks — don't flip the car!</p><span class="tag soon">COMING SOON</span></div>
-  </div>
-
   <h2 class="section-title" id="how">📖 How to Play Chess</h2>
   <div class="info">
     <div class="card"><h3>🎯 Goal</h3><p>Checkmate the enemy king — attack it so it cannot escape. Tap one of your pieces, then tap a highlighted square to move. Pawns promote to a queen automatically.</p></div>
@@ -146,7 +183,7 @@
   </div>
 </main>
 
-<footer><b>Gaga Games</b> — Play. Laugh. Go Gaga! 🎮<br><span style="opacity:.75">Prototype build — not published yet.</span></footer>
+<footer><b>Gaga Games</b> — Play. Laugh. Go Gaga! 🎮<br><span style="opacity:.75">Free browser games • No download • Made in India 🇮🇳</span></footer>
 
 <script>
 "use strict";
@@ -382,6 +419,22 @@ document.querySelectorAll('#side button').forEach(b=>b.onclick=()=>{
   b.classList.add('on');human=b.dataset.s;newGame();
 });
 render();refreshStatus();render();
+
+// --- Gaga Games platform ---
+function openChess(){document.getElementById('homeView').classList.add('hidden');document.getElementById('cats').classList.add('hidden');document.querySelector('.hero').classList.add('hidden');document.getElementById('play').classList.remove('hidden');location.hash='chess';window.scrollTo(0,0);}
+function goHome(){document.getElementById('play').classList.add('hidden');document.getElementById('homeView').classList.remove('hidden');document.getElementById('cats').classList.remove('hidden');document.querySelector('.hero').classList.remove('hidden');location.hash='';window.scrollTo(0,0);}
+function soon(name){let t=document.createElement('div');t.className='toast';t.textContent='🚀 '+name+' jald aa raha hai! Abhi Chess khelo ♟️';document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+document.getElementById('navHome').onclick=e=>{e.preventDefault();goHome();};
+document.getElementById('navChess').onclick=e=>{e.preventDefault();openChess();};
+let activeCat='all';
+function filterGames(){const q=document.getElementById('search').value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('#gameGrid .game').forEach(c=>{const okCat=activeCat==='all'||c.dataset.cat.split(' ').includes(activeCat);
+ const okQ=!q||c.dataset.name.includes(q)||c.querySelector('h3').textContent.toLowerCase().includes(q);
+ c.classList.toggle('hidden',!(okCat&&okQ));if(okCat&&okQ)shown++;});
+ document.getElementById('noResult').classList.toggle('hidden',shown>0);}
+document.getElementById('search').addEventListener('input',()=>{goHome();filterGames();});
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');activeCat=b.dataset.cat;filterGames();});
+if(location.hash==='#chess')openChess();
 </script>
 </body>
 </html>
