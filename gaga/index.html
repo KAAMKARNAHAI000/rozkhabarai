@@ -5,143 +5,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gaga Games — Free Online Games, Play Chess & More</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Gaga Games: free online games platform. Play Chess against the computer now, more party games coming soon. No download.">
+<meta name="description" content="Gaga Games: free online games platform. Play Chess against the computer now, more party games coming soon. No download, phone + PC.">
 <style>
-  :root{
-    --cream:#FFF7E6; --grape:#6C2BD9; --coral:#FF6B35; --teal:#00C2A8; --pink:#FF5DA2;
-    --ink:#2B1454; --card:#FFFFFF;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink)}
-  a{color:inherit;text-decoration:none}
-  header{position:sticky;top:0;z-index:10;background:var(--grape);color:#fff;box-shadow:0 4px 18px rgba(108,43,217,.35)}
-  .nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 18px}
-  .logo{font-size:28px;font-weight:900;letter-spacing:.5px}
-  .logo .g1{color:var(--pink)} .logo .g2{color:#FFD23F}
-  .logo small{display:block;font-size:10px;font-weight:700;letter-spacing:3px;color:#E7DBFF}
-  .nav nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-  .nav nav a{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;background:rgba(255,255,255,.14)}
-  .nav nav a:hover{background:var(--pink)}
-  .hero{max-width:1120px;margin:0 auto;padding:34px 18px 8px;text-align:center}
-  .hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1.05}
-  .hero h1 .pop{color:var(--pink)} .hero h1 .pop2{color:var(--teal)}
-  .hero p{margin:12px auto 0;max-width:620px;font-size:17px;color:#5B4A86}
-  .badges{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-  .badge{background:#fff;border:2px solid #F1E4FF;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px}
-  .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 10px}
-  .play{display:grid;grid-template-columns:minmax(300px,560px) 1fr;gap:22px;align-items:start;justify-content:center}
-  @media(max-width:860px){.play{grid-template-columns:minmax(280px,520px)}}
-  .board-card{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(43,20,84,.14);border:3px solid #F1E4FF}
-  .player-row{display:flex;align-items:center;gap:10px;padding:4px 2px 10px;font-weight:800}
-  .avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;background:var(--grape)}
-  .avatar.you{background:var(--coral)}
-  .captured{margin-left:auto;font-size:20px;letter-spacing:1px;min-height:24px}
-  .board{display:grid;grid-template-columns:repeat(8,1fr);border-radius:14px;overflow:hidden;border:4px solid var(--grape);aspect-ratio:1}
-  .sq{position:relative;display:grid;place-items:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-  .sq.light{background:#FFE9C9}.sq.dark{background:#C99BFF}
-  .sq.sel{box-shadow:inset 0 0 0 4px var(--pink)}
-  .sq.last{box-shadow:inset 0 0 0 4px rgba(255,210,63,.95)}
-  .sq.check{box-shadow:inset 0 0 0 4px #E53935;background:#FFB3B3}
-  .sq .dot{position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(0,194,168,.75);pointer-events:none}
-  .sq .ring{position:absolute;inset:4%;border:5px solid rgba(255,93,162,.9);border-radius:50%;pointer-events:none}
-  .piece{font-size:clamp(30px,7.2vw,52px);line-height:1;pointer-events:none}
-  .piece.w{color:#FFFFFF;text-shadow:0 0 2px #2B1454,0 2px 2px rgba(43,20,84,.55),-1px 0 1px #2B1454,1px 0 1px #2B1454}
-  .piece.b{color:#2B1454;text-shadow:0 2px 2px rgba(255,255,255,.35)}
-  .coord{position:absolute;font-size:10px;font-weight:800;opacity:.65;pointer-events:none}
-  .coord.file{right:3px;bottom:2px}.coord.rank{left:3px;top:2px}
-  .panel{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 14px 34px rgba(43,20,84,.14);border:3px solid #F1E4FF}
-  .panel h2{font-size:24px;font-weight:900}
-  .status{margin:10px 0;padding:12px 14px;border-radius:14px;background:#F3EBFF;font-weight:800;color:var(--grape)}
-  .status.win{background:#D9FFF5;color:#00796B}.status.lose{background:#FFE3E3;color:#B71C1C}
-  .label{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#8A76B8;margin:14px 0 8px}
-  .seg{display:flex;gap:8px}
-  .seg button{flex:1;padding:10px;border-radius:12px;border:2px solid #E7DBFF;background:#fff;font-weight:800;cursor:pointer;font-size:14px;color:var(--ink)}
-  .seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}
-  .btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-  .btn{flex:1;min-width:110px;padding:13px;border:none;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer;color:#fff;background:var(--pink);box-shadow:0 6px 0 #D63D7E}
-  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #D63D7E}
-  .btn.alt{background:var(--grape);box-shadow:0 6px 0 #4A1B96}
-  .btn.alt2{background:var(--coral);box-shadow:0 6px 0 #D14E1F}
-  .moves{margin-top:6px;max-height:180px;overflow:auto;background:#FFF9EF;border:2px solid #F7E8C8;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.9;font-weight:600}
-  .moves .no{color:#B39DDB;font-weight:800;margin-right:4px}
-  .section-title{font-size:28px;font-weight:900;margin:34px 0 14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .game{background:#fff;border-radius:20px;padding:18px;border:3px solid #F1E4FF;box-shadow:0 10px 24px rgba(43,20,84,.10)}
-  .game .icon{font-size:44px}
-  .game h3{margin:8px 0 4px;font-size:19px}
-  .game p{font-size:14px;color:#5B4A86;line-height:1.45}
-  .tag{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:900;color:#fff;background:var(--teal)}
-  .tag.soon{background:#C9B8E8}
-  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
-  .info .card{background:#fff;border-radius:20px;padding:20px;border:3px solid #F1E4FF}
-  .info h3{margin-bottom:8px}
-  .info p,.info li{font-size:14.5px;line-height:1.6;color:#4A3A75}
-  .info ul{padding-left:18px}
-  footer{margin-top:40px;background:var(--grape);color:#E7DBFF;text-align:center;padding:26px 18px;font-size:14px}
-  footer b{color:#fff}
-
-  .searchbar{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px;min-width:min(320px,52vw)}
-  .searchbar input{border:none;outline:none;font-size:15px;font-weight:600;width:100%;color:var(--ink)}
-  .cats{max-width:1120px;margin:6px auto 0;padding:10px 18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-  .cat{padding:9px 18px;border-radius:999px;border:2px solid #F1E4FF;background:#fff;font-weight:900;cursor:pointer;font-size:14px;color:var(--ink)}
-  .cat.on{background:var(--pink);border-color:var(--pink);color:#fff}
-  .thumb{height:130px;border-radius:16px;display:grid;place-items:center;font-size:64px;margin-bottom:12px}
-  .game{cursor:pointer;transition:transform .15s}
-  .game:hover{transform:translateY(-4px)}
-  .featured{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;background:linear-gradient(120deg,var(--grape),var(--pink));color:#fff;border-radius:26px;padding:26px;box-shadow:0 16px 36px rgba(108,43,217,.35)}
-  @media(max-width:760px){.featured{grid-template-columns:1fr}.nav{flex-wrap:wrap}.searchbar{order:3;min-width:100%}}
-  .featured h2{font-size:clamp(28px,4.5vw,42px);font-weight:900}
-  .featured p{margin:8px 0 16px;opacity:.92;font-weight:600}
-  .playbtn{display:inline-block;background:#FFD23F;color:#2B1454;font-weight:900;padding:14px 30px;border-radius:999px;font-size:17px;box-shadow:0 6px 0 #D9A400;cursor:pointer;border:none}
-  .feat-thumb{font-size:110px;text-align:center;background:rgba(255,255,255,.16);border-radius:22px;padding:18px}
-  .backbtn{background:#fff;border:2px solid #F1E4FF;border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer;margin-bottom:14px;color:var(--ink)}
-  .hidden{display:none!important}
-  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 24px;border-radius:999px;font-weight:800;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-  .empty{text-align:center;padding:34px;font-weight:800;color:#8A76B8;font-size:17px}
+:root{--cream:#FFF7E6;--grape:#6C2BD9;--coral:#FF6B35;--teal:#00C2A8;--pink:#FF5DA2;--yellow:#FFD23F;--ink:#2B1454;--deep:#180A38;--deep2:#24104F;--card:#2E1660;--muted:#C9B8F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#4A1B96 0,transparent 60%),radial-gradient(700px 420px at -10% 30%,#3B1478 0,transparent 55%),var(--deep);color:#fff;min-height:100vh}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:30;background:rgba(24,10,56,.92);backdrop-filter:blur(10px);border-bottom:2px solid #3B1B7A}
+.nav{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 16px}
+.logo{font-size:27px;font-weight:900;letter-spacing:.3px;white-space:nowrap;cursor:pointer}
+.logo .g1{color:var(--pink)}.logo .g2{color:var(--yellow)}
+.logo small{display:block;font-size:9px;font-weight:800;letter-spacing:3px;color:var(--muted)}
+.searchbar{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:10px 16px}
+.searchbar input{border:none;outline:none;font-size:15px;font-weight:600;width:100%;color:var(--ink);background:none}
+.nav nav{display:flex;gap:8px}
+.nav nav a{padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;background:#3B1B7A;white-space:nowrap}
+.nav nav a:hover{background:var(--pink)}
+.trust{max-width:1320px;margin:0 auto;padding:14px 16px 2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.trust .t{background:rgba(255,255,255,.08);border:1.5px solid #4A2A8F;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px}
+.trust .t b{color:var(--yellow)}
+.layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:196px 1fr;gap:20px;padding:16px}
+aside{position:sticky;top:78px;align-self:start;background:rgba(36,16,79,.75);border:2px solid #3B1B7A;border-radius:20px;padding:14px 10px}
+aside h4{font-size:11px;letter-spacing:2px;color:var(--muted);padding:2px 10px 10px}
+.cat{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:13px;border:none;background:none;font-weight:800;cursor:pointer;font-size:15px;color:#EDE6FF;font-family:inherit}
+.cat:hover{background:#3B1B7A}.cat.on{background:linear-gradient(90deg,var(--grape),var(--pink));color:#fff}
+.cat .n{margin-left:auto;font-size:11px;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 8px}
+.hero{background:linear-gradient(115deg,var(--grape) 0%,#9333EA 45%,var(--pink) 100%);border-radius:26px;padding:26px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:center;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(108,43,217,.4)}
+.hero:after{content:"🎮 🍬 ♟️ 🎲 🦎";position:absolute;right:-6px;bottom:-14px;font-size:52px;opacity:.22;letter-spacing:8px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);font-weight:900;line-height:1.04}
+.hero h1 .y{color:var(--yellow)}
+.hero p{margin:10px 0 16px;font-weight:600;opacity:.95;max-width:520px;line-height:1.5}
+.playbtn{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;padding:14px 30px;border-radius:999px;font-size:16px;box-shadow:0 6px 0 #D9A400;cursor:pointer;border:none;font-family:inherit}
+.playbtn:active{transform:translateY(3px);box-shadow:0 3px 0 #D9A400}
+.hero-art{font-size:118px;text-align:center;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.25);border-radius:24px;padding:20px 6px;position:relative;z-index:1}
+.rowhead{display:flex;align-items:center;gap:10px;margin:30px 2px 14px}
+.rowhead h2{font-size:24px;font-weight:900;white-space:nowrap}
+.rowhead .sub{color:var(--muted);font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:158px;gap:14px}
+.game{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;border:3px solid rgba(255,255,255,.14);transition:transform .15s,border-color .15s;background:var(--card)}
+.game:hover{transform:translateY(-4px) scale(1.015);border-color:var(--yellow)}
+.game.big{grid-column:span 2;grid-row:span 2}
+.game.wide{grid-column:span 2}
+.art{position:absolute;inset:0;display:grid;place-items:center}
+.art .emo{font-size:66px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));transition:transform .2s}
+.game.big .emo{font-size:128px}.game.wide .emo{font-size:78px}
+.game:hover .emo{transform:scale(1.12) rotate(-3deg)}
+.art .deco{position:absolute;font-size:26px;opacity:.5}
+.shade{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(16,5,40,.92) 62%)}
+.shade h3{font-size:19px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.game.big .shade h3{font-size:30px}
+.shade p{font-size:12.5px;color:#E4DAFF;font-weight:600;margin-top:2px}
+.badges2{position:absolute;top:10px;left:10px;right:52px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
+.bdg{font-size:10.5px;font-weight:900;letter-spacing:.6px;padding:4px 10px;border-radius:999px;color:var(--ink)}
+.bdg.live{background:#3DFF8F}.bdg.new{background:var(--yellow)}.bdg.pop{background:var(--pink);color:#fff}.bdg.multi{background:var(--teal);color:#fff}.bdg.soon{background:rgba(20,8,50,.75);color:#E4DAFF;border:1.5px solid rgba(255,255,255,.4)}
+.fav{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;border-radius:50%;border:none;background:rgba(20,8,50,.65);font-size:17px;cursor:pointer}
+.fav.on{background:var(--pink)}
+.playchip{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--yellow);color:var(--ink);font-weight:900;font-size:13px;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #D9A400}
+.empty{text-align:center;padding:44px 16px;font-weight:800;color:var(--muted);font-size:17px;background:rgba(36,16,79,.6);border-radius:20px;border:2px dashed #4A2A8F}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:6px}
+.info .card{background:rgba(36,16,79,.8);border:2px solid #3B1B7A;border-radius:20px;padding:20px}
+.info h3{margin-bottom:8px}.info p,.info li{font-size:14.5px;line-height:1.6;color:#E4DAFF}
+.info ul{padding-left:18px}
+footer{margin-top:44px;background:#12062E;border-top:2px solid #3B1B7A;color:var(--muted);text-align:center;padding:28px 18px;font-size:14px;line-height:1.7}
+footer b{color:#fff}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:13px 24px;border-radius:999px;font-weight:800;z-index:60;box-shadow:0 12px 30px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+/* chess play view (Candy Arcade light) */
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 10px}
+.backbtn{background:#fff;border:none;border-radius:999px;padding:10px 20px;font-weight:900;cursor:pointer;margin-bottom:16px;color:var(--ink);font-family:inherit;font-size:15px}
+.play{display:grid;grid-template-columns:minmax(300px,560px) 1fr;gap:22px;align-items:start;justify-content:center}
+@media(max-width:860px){.play{grid-template-columns:minmax(280px,520px)}}
+.board-card{background:#fff;color:var(--ink);border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.35);border:3px solid #F1E4FF}
+.player-row{display:flex;align-items:center;gap:10px;padding:4px 2px 10px;font-weight:800}
+.avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;background:var(--grape)}
+.avatar.you{background:var(--coral)}
+.captured{margin-left:auto;font-size:20px;letter-spacing:1px;min-height:24px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);border-radius:14px;overflow:hidden;border:4px solid var(--grape);aspect-ratio:1}
+.sq{position:relative;display:grid;place-items:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.sq.light{background:#FFE9C9}.sq.dark{background:#C99BFF}
+.sq.sel{box-shadow:inset 0 0 0 4px var(--pink)}
+.sq.last{box-shadow:inset 0 0 0 4px rgba(255,210,63,.95)}
+.sq.check{box-shadow:inset 0 0 0 4px #E53935;background:#FFB3B3}
+.sq .dot{position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(0,194,168,.75);pointer-events:none}
+.sq .ring{position:absolute;inset:4%;border:5px solid rgba(255,93,162,.9);border-radius:50%;pointer-events:none}
+.piece{font-size:clamp(30px,7.2vw,52px);line-height:1;pointer-events:none}
+.piece.w{color:#fff;text-shadow:0 0 2px #2B1454,0 2px 2px rgba(43,20,84,.55),-1px 0 1px #2B1454,1px 0 1px #2B1454}
+.piece.b{color:#2B1454;text-shadow:0 2px 2px rgba(255,255,255,.35)}
+.coord{position:absolute;font-size:10px;font-weight:800;opacity:.65;pointer-events:none}
+.coord.file{right:3px;bottom:2px}.coord.rank{left:3px;top:2px}
+.panel{background:#fff;color:var(--ink);border-radius:24px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.35);border:3px solid #F1E4FF}
+.panel h2{font-size:24px;font-weight:900}
+.status{margin:10px 0;padding:12px 14px;border-radius:14px;background:#F3EBFF;font-weight:800;color:var(--grape)}
+.status.win{background:#D9FFF5;color:#00796B}.status.lose{background:#FFE3E3;color:#B71C1C}
+.label{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#8A76B8;margin:14px 0 8px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:10px;border-radius:12px;border:2px solid #E7DBFF;background:#fff;font-weight:800;cursor:pointer;font-size:14px;color:var(--ink);font-family:inherit}
+.seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1;min-width:110px;padding:13px;border:none;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer;color:#fff;background:var(--pink);box-shadow:0 6px 0 #D63D7E;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #D63D7E}
+.btn.alt{background:var(--grape);box-shadow:0 6px 0 #4A1B96}
+.btn.alt2{background:var(--coral);box-shadow:0 6px 0 #D14E1F}
+.moves{margin-top:6px;max-height:180px;overflow:auto;background:#FFF9EF;border:2px solid #F7E8C8;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.9;font-weight:600}
+.moves .no{color:#B39DDB;font-weight:800;margin-right:4px}
+.section-title{font-size:26px;font-weight:900;margin:32px 0 14px}
+@media(max-width:900px){.rowhead h2{font-size:21px}.rowhead .sub{font-size:12px}
+ .layout{grid-template-columns:1fr;padding:12px}
+ aside{position:static;display:flex;overflow-x:auto;gap:6px;padding:10px}
+ aside h4{display:none}
+ .cat{width:auto;white-space:nowrap;padding:9px 14px;background:#3B1B7A}
+ .cat .n{display:none}
+ .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+ .hero{grid-template-columns:1fr;padding:22px}
+ .hero-art{font-size:84px;padding:12px}
+ .nav{flex-wrap:wrap}.searchbar{order:3;max-width:none;flex-basis:100%}
+ .nav nav{margin-left:auto}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="nav">
-    <div class="logo"><span class="g1">Gaga</span> <span class="g2">Games</span><small>PLAY • LAUGH • GO GAGA</small></div>
+    <div class="logo" onclick="goHome()"><span class="g1">Gaga</span> <span class="g2">Games</span><small>PLAY • LAUGH • GO GAGA</small></div>
     <div class="searchbar">🔍 <input id="search" type="search" placeholder="Search games… Chess, Ludo, Camo"></div>
     <nav><a href="#" id="navHome">🏠 Home</a><a href="#" id="navChess">♟️ Chess</a></nav>
   </div>
 </header>
-
-<section class="hero">
-  <h1>Play. Laugh. <span class="pop">Go</span> <span class="pop2">Gaga!</span></h1>
-  <p>India's fun game platform — free games right in your browser, no download, no sign-up. <b>Chess is live now</b>, more party games coming soon!</p>
-  <div class="badges"><span class="badge">✅ 100% Free</span><span class="badge">📱 Phone + PC</span><span class="badge">🌍 Worldwide</span><span class="badge">🚫 No Download</span></div>
-</section>
-
-
-<section class="cats" id="cats">
-  <button class="cat on" data-cat="all">🎮 All Games</button>
-  <button class="cat" data-cat="board">♟️ Board</button>
-  <button class="cat" data-cat="party">🎉 Party</button>
-  <button class="cat" data-cat="puzzle">🧩 Puzzle</button>
-  <button class="cat" data-cat="racing">🏎️ Racing</button>
-  <button class="cat" data-cat="multiplayer">👥 Multiplayer</button>
-</section>
-<main class="wrap" id="homeView">
-  <div class="featured">
-    <div><span class="tag" style="background:#FFD23F;color:#2B1454">⭐ FEATURED • LIVE NOW</span>
-    <h2>Chess vs Computer</h2><p>Beat the Gaga Bot at Easy, Medium or Hard. The king of all board games — free, instant, no download.</p>
-    <button class="playbtn" onclick="openChess()">▶ PLAY CHESS</button></div>
-    <div class="feat-thumb">♟️</div>
+<div class="trust" id="trust">
+  <span class="t">🎮 <b>Free</b> Games</span><span class="t">🚫 No Download</span><span class="t">📱 Phone + PC</span><span class="t">👥 Play With Friends</span><span class="t">🌍 Worldwide</span><span class="t">✅ No Sign-up</span>
+</div>
+<div class="layout" id="homeView">
+  <aside id="cats">
+    <h4>CATEGORIES</h4>
+    <button class="cat on" data-cat="all">🎮 All Games <span class="n" data-count="all"></span></button>
+    <button class="cat" data-cat="trending">🔥 Trending</button>
+    <button class="cat" data-cat="new">✨ New</button>
+    <button class="cat" data-cat="board">♟️ Board <span class="n" data-count="board"></span></button>
+    <button class="cat" data-cat="party">🎉 Party <span class="n" data-count="party"></span></button>
+    <button class="cat" data-cat="puzzle">🧩 Puzzle <span class="n" data-count="puzzle"></span></button>
+    <button class="cat" data-cat="racing">🏎️ Racing <span class="n" data-count="racing"></span></button>
+    <button class="cat" data-cat="multiplayer">👥 Multiplayer <span class="n" data-count="multiplayer"></span></button>
+    <button class="cat" data-cat="fav">❤️ Favourites</button>
+  </aside>
+  <div id="homeMain">
+    <section class="hero">
+      <div><span class="bdg live">⭐ FEATURED • LIVE NOW</span>
+      <h1 style="margin-top:12px">Play. Laugh.<br><span class="y">Go Gaga!</span></h1>
+      <p>Free games right in your browser — no download, no sign-up. <b>Chess vs Computer is live now</b>, party games with friends coming soon!</p>
+      <button class="playbtn" onclick="openChess()">▶ PLAY CHESS FREE</button></div>
+      <div class="hero-art">♟️</div>
+    </section>
+    <div id="rows"></div>
+    <div class="empty hidden" id="noResult">😅 Koi game nahi mila — dusra naam try karo!</div>
+    <div class="rowhead"><h2>📖 Gaga Games ke baare mein</h2></div>
+    <div class="info">
+      <div class="card"><h3>🎯 Kaise khelein?</h3><p>Kisi bhi game card par tap karo aur turant browser mein khelo. Chess mein apni goti tap karo, phir green dot wale khane par tap karke move karo.</p></div>
+      <div class="card"><h3>💡 Chess Tips</h3><ul><li>Centre par kabza karo — pawn aur knight aage badhao.</li><li>King ko safe rakhne ke liye jaldi castle karo.</li><li>Queen ko bahut jaldi bahar mat nikalo.</li></ul></div>
+      <div class="card"><h3>❓ FAQ</h3><p><b>Free hai?</b> Haan, bilkul free.<br><b>Download?</b> Nahi, browser mein chalega.<br><b>Phone par?</b> Haan, tap karke khelo.<br><b>Doston ke saath?</b> Multiplayer games jald aa rahe hain.</p></div>
+    </div>
   </div>
-  <h2 class="section-title">🔥 All Games</h2>
-  <div class="grid" id="gameGrid">
-    <div class="game" data-cat="board" data-name="chess board strategy bot" onclick="openChess()"><div class="thumb" style="background:linear-gradient(135deg,#6C2BD9,#FF5DA2)">♟️</div><h3>Chess</h3><p>Beat the Gaga Bot at three levels. Board • Strategy</p><span class="tag">▶ PLAY NOW</span></div>
-    <div class="game" data-cat="party multiplayer" data-name="camo party chameleon hide seek girgit" onclick="soon('Camo Party')"><div class="thumb" style="background:linear-gradient(135deg,#00C2A8,#B2FF59)">🦎</div><h3>Camo Party</h3><p>Paint yourself, hide in the room, fool the hunter. Party • Multiplayer</p><span class="tag soon">COMING SOON</span></div>
-    <div class="game" data-cat="puzzle" data-name="block pop puzzle blocks" onclick="soon('Block Pop')"><div class="thumb" style="background:linear-gradient(135deg,#FF6B35,#FFD23F)">🧩</div><h3>Block Pop</h3><p>Fit the blocks, clear the lines, chase the score. Puzzle</p><span class="tag soon">COMING SOON</span></div>
-    <div class="game" data-cat="board multiplayer party" data-name="ludo party board dice" onclick="soon('Ludo Party')"><div class="thumb" style="background:linear-gradient(135deg,#FF5DA2,#FF6B35)">🎲</div><h3>Ludo Party</h3><p>Race your tokens home, knock friends back. Board • Multiplayer</p><span class="tag soon">COMING SOON</span></div>
-    <div class="game" data-cat="racing" data-name="turbo drive racing car" onclick="soon('Turbo Drive')"><div class="thumb" style="background:linear-gradient(135deg,#00C2A8,#6C2BD9)">🏎️</div><h3>Turbo Drive</h3><p>One button, crazy tracks — don't flip! Racing</p><span class="tag soon">COMING SOON</span></div>
-    <div class="game" data-cat="party multiplayer" data-name="impostor party mic dost" onclick="soon('Impostor Party')"><div class="thumb" style="background:linear-gradient(135deg,#6C2BD9,#00C2A8)">🕵️</div><h3>Impostor Party</h3><p>Ek chhupa impostor, mic par behes, vote karo! Party • Multiplayer</p><span class="tag soon">COMING SOON</span></div>
-  </div>
-  <div class="empty hidden" id="noResult">😅 Koi game nahi mila — dusra naam try karo!</div>
-</main>
+</div>
 <main class="wrap hidden" id="play">
   <button class="backbtn" onclick="goHome()">← All Games</button>
   <div class="play">
@@ -182,9 +205,7 @@
     <div class="card"><h3>❓ FAQ</h3><p><b>Is it free?</b> Yes, fully free in the browser.<br><b>Phone par chalega?</b> Yes — tap to move.<br><b>Bot levels?</b> Easy for beginners, Hard thinks 3 moves deep.</p></div>
   </div>
 </main>
-
-<footer><b>Gaga Games</b> — Play. Laugh. Go Gaga! 🎮<br><span style="opacity:.75">Free browser games • No download • Made in India 🇮🇳</span></footer>
-
+<footer><b>Gaga Games</b> — Play. Laugh. Go Gaga! 🎮<br><span style="opacity:.8">Free browser games • No download • Phone + PC • Made in India 🇮🇳</span></footer>
 <script>
 "use strict";
 const GLYPH={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
@@ -420,20 +441,96 @@ document.querySelectorAll('#side button').forEach(b=>b.onclick=()=>{
 });
 render();refreshStatus();render();
 
-// --- Gaga Games platform ---
-function openChess(){document.getElementById('homeView').classList.add('hidden');document.getElementById('cats').classList.add('hidden');document.querySelector('.hero').classList.add('hidden');document.getElementById('play').classList.remove('hidden');location.hash='chess';window.scrollTo(0,0);}
-function goHome(){document.getElementById('play').classList.add('hidden');document.getElementById('homeView').classList.remove('hidden');document.getElementById('cats').classList.remove('hidden');document.querySelector('.hero').classList.remove('hidden');location.hash='';window.scrollTo(0,0);}
+
+// --- Gaga Games platform v2 ---
+const GAMES=[
+ {id:'chess',name:'Chess',emo:'♟️',deco:'♞ ♜',desc:'Beat the Gaga Bot — Easy, Medium, Hard',cats:['board','trending'],badges:['live','pop'],size:'big',grad:'linear-gradient(140deg,#6C2BD9,#FF5DA2)',keys:'chess board strategy bot shatranj',live:true},
+ {id:'camo',name:'Camo Party',emo:'🦎',deco:'🎨 🌿',desc:'Paint yourself, hide, fool the hunter!',cats:['party','multiplayer','trending','new'],badges:['multi','new'],size:'wide',grad:'linear-gradient(140deg,#00C2A8,#57CC5E)',keys:'camo chameleon hide seek girgit paint'},
+ {id:'ludo',name:'Ludo Party',emo:'🎲',deco:'🔴 🔵',desc:'Race tokens home, knock friends back',cats:['board','multiplayer','party','trending'],badges:['multi','pop'],size:'',grad:'linear-gradient(140deg,#FF5DA2,#FF6B35)',keys:'ludo board dice dost'},
+ {id:'impostor',name:'Impostor Party',emo:'🕵️',deco:'🎤 ❓',desc:'Ek chhupa impostor, mic par behes!',cats:['party','multiplayer','trending','new'],badges:['multi','new'],size:'',grad:'linear-gradient(140deg,#6C2BD9,#00C2A8)',keys:'impostor party mic dost among'},
+ {id:'block',name:'Block Pop',emo:'🧩',deco:'🟦 🟨',desc:'Fit blocks, clear lines, chase score',cats:['puzzle','trending'],badges:['pop'],size:'wide',grad:'linear-gradient(140deg,#FF6B35,#FFD23F)',keys:'block puzzle blast pop'},
+ {id:'turbo',name:'Turbo Drive',emo:'🏎️',deco:'💨 🏁',desc:'One button, crazy tracks — don\'t flip!',cats:['racing','new'],badges:['new'],size:'',grad:'linear-gradient(140deg,#00C2A8,#6C2BD9)',keys:'turbo drive racing car gaadi'},
+ {id:'snake',name:'Snake Arena',emo:'🐍',deco:'🍎 ⭐',desc:'Grow big, trap rivals, rule the arena',cats:['multiplayer','party'],badges:['multi'],size:'',grad:'linear-gradient(140deg,#0E9F6E,#FFD23F)',keys:'snake arena io saanp'},
+ {id:'jewel',name:'Jewel Match',emo:'💎',deco:'✨ 🔷',desc:'Match 3 jewels, clear every level',cats:['puzzle'],badges:[],size:'',grad:'linear-gradient(140deg,#9333EA,#FF5DA2)',keys:'jewel match candy gems'},
+ {id:'bubble',name:'Bubble Pop',emo:'🫧',deco:'🎯 🌈',desc:'Aim, shoot, pop same-colour bubbles',cats:['puzzle','new'],badges:['new'],size:'',grad:'linear-gradient(140deg,#38BDF8,#00C2A8)',keys:'bubble shooter pop'},
+ {id:'stack',name:'Sky Stack',emo:'🏙️',deco:'☁️ ⭐',desc:'One tap, stack the tallest tower',cats:['puzzle','party'],badges:[],size:'',grad:'linear-gradient(140deg,#FF6B35,#9333EA)',keys:'stack tower sky tap'},
+ {id:'draw',name:'Draw & Guess',emo:'🎨',deco:'✏️ 😂',desc:'Draw it, friends guess on mic!',cats:['party','multiplayer','new'],badges:['multi','new'],size:'wide',grad:'linear-gradient(140deg,#FFD23F,#FF5DA2)',keys:'draw guess drawing party'},
+ {id:'pool',name:'Pool Party',emo:'🎱',deco:'🏆 🎯',desc:'8-ball pool with friends online',cats:['board','multiplayer'],badges:['multi'],size:'',grad:'linear-gradient(140deg,#065F46,#00C2A8)',keys:'pool 8 ball billiards'},
+];
+const ROWS=[
+ {id:'recent',title:'🕐 Recently Played',sub:'Wapas wahi se shuru karo',filter:g=>recent.includes(g.id)},
+ {id:'trending',title:'🔥 Trending Now',sub:'Sabse zyada khele jaane wale',filter:g=>g.cats.includes('trending')},
+ {id:'new',title:'✨ New & Coming Soon',sub:'Jald aa rahe hain',filter:g=>g.cats.includes('new')},
+ {id:'friends',title:'👥 Play With Friends',sub:'Multiplayer masti',filter:g=>g.cats.includes('multiplayer')},
+ {id:'quick',title:'⏱️ 5-Minute Fun',sub:'Chhota break, bada maza',filter:g=>['block','turbo','stack','bubble','jewel'].includes(g.id)},
+ {id:'all',title:'🎮 All Games',sub:'Poori Gaga library',filter:()=>true},
+];
+let favs=[];try{favs=JSON.parse(localStorage.getItem('gagaFavs')||'[]')}catch(e){}
+let recent=[];try{recent=JSON.parse(localStorage.getItem('gagaRecent')||'[]')}catch(e){}
+let activeCat='all';
+const BDG={live:['live','● LIVE'],new:['new','NEW'],pop:['pop','★ POPULAR'],multi:['multi','👥 MULTIPLAYER']};
+function cardHTML(g){
+ const badges=g.badges.map(b=>'<span class="bdg '+BDG[b][0]+'">'+BDG[b][1]+'</span>').join('')+(g.live?'':'<span class="bdg soon">COMING SOON</span>');
+ return '<div class="game '+g.size+'" data-id="'+g.id+'" onclick="openGame(\''+g.id+'\')">'
+ +'<div class="art" style="background:'+g.grad+'"><span class="deco" style="top:44px;right:12px">'+g.deco+'</span><span class="emo">'+g.emo+'</span></div>'
+ +'<div class="badges2">'+badges+'</div>'
+ +'<button class="fav '+(favs.includes(g.id)?'on':'')+'" onclick="toggleFav(event,\''+g.id+'\')" aria-label="favourite">'+(favs.includes(g.id)?'❤️':'🤍')+'</button>'
+ +'<div class="shade"><h3>'+g.name+'</h3><p>'+g.desc+'</p></div>'
+ +(g.live?'<span class="playchip">▶ PLAY</span>':'')
+ +'</div>';
+}
+function renderRows(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const searching=q||activeCat!=='all';
+ let html='',shown=0;
+ if(searching){
+   const list=GAMES.filter(g=>{
+     const okCat=activeCat==='all'||(activeCat==='fav'?favs.includes(g.id):g.cats.includes(activeCat));
+     const okQ=!q||g.name.toLowerCase().includes(q)||g.keys.includes(q);
+     return okCat&&okQ;});
+   shown=list.length;
+   const title=activeCat==='fav'?'❤️ Favourites':q?'🔍 Search results':'🎮 Games';
+   html='<div class="rowhead"><h2>'+title+'</h2><span class="sub">'+list.length+' game</span></div><div class="grid">'+list.map(cardHTML).join('')+'</div>';
+ }else{
+   for(const r of ROWS){
+     const list=GAMES.filter(r.filter);
+     if(!list.length)continue;
+     shown+=list.length;
+     html+='<div class="rowhead"><h2>'+r.title+'</h2><span class="sub">'+r.sub+'</span></div><div class="grid">'+list.map(cardHTML).join('')+'</div>';
+   }
+ }
+ document.getElementById('rows').innerHTML=html;
+ document.getElementById('noResult').classList.toggle('hidden',shown>0);
+ document.querySelectorAll('[data-count]').forEach(el=>{
+   const c=el.dataset.count;
+   el.textContent=c==='all'?GAMES.length:GAMES.filter(g=>g.cats.includes(c)).length;});
+}
+function toggleFav(e,id){e.stopPropagation();
+ favs=favs.includes(id)?favs.filter(f=>f!==id):favs.concat(id);
+ try{localStorage.setItem('gagaFavs',JSON.stringify(favs))}catch(err){}
+ renderRows();}
+function openGame(id){const g=GAMES.find(x=>x.id===id);
+ if(g&&g.live){openChess();return;}
+ soon(g?g.name:'Game');}
+function openChess(){
+ recent=['chess'].concat(recent.filter(r=>r!=='chess')).slice(0,4);
+ try{localStorage.setItem('gagaRecent',JSON.stringify(recent))}catch(e){}
+ document.getElementById('homeView').classList.add('hidden');
+ document.getElementById('trust').classList.add('hidden');
+ document.getElementById('play').classList.remove('hidden');
+ location.hash='chess';window.scrollTo(0,0);}
+function goHome(){
+ document.getElementById('play').classList.add('hidden');
+ document.getElementById('homeView').classList.remove('hidden');
+ document.getElementById('trust').classList.remove('hidden');
+ if(location.hash)history.replaceState(null,'',' ');
+ renderRows();window.scrollTo(0,0);}
 function soon(name){let t=document.createElement('div');t.className='toast';t.textContent='🚀 '+name+' jald aa raha hai! Abhi Chess khelo ♟️';document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
 document.getElementById('navHome').onclick=e=>{e.preventDefault();goHome();};
 document.getElementById('navChess').onclick=e=>{e.preventDefault();openChess();};
-let activeCat='all';
-function filterGames(){const q=document.getElementById('search').value.trim().toLowerCase();let shown=0;
- document.querySelectorAll('#gameGrid .game').forEach(c=>{const okCat=activeCat==='all'||c.dataset.cat.split(' ').includes(activeCat);
- const okQ=!q||c.dataset.name.includes(q)||c.querySelector('h3').textContent.toLowerCase().includes(q);
- c.classList.toggle('hidden',!(okCat&&okQ));if(okCat&&okQ)shown++;});
- document.getElementById('noResult').classList.toggle('hidden',shown>0);}
-document.getElementById('search').addEventListener('input',()=>{goHome();filterGames();});
-document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');activeCat=b.dataset.cat;filterGames();});
+document.getElementById('search').addEventListener('input',()=>{if(!document.getElementById('play').classList.contains('hidden'))goHome();renderRows();});
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');activeCat=b.dataset.cat;renderRows();document.getElementById('rows').scrollIntoView({behavior:'smooth',block:'start'});});
+renderRows();
 if(location.hash==='#chess')openChess();
 </script>
 </body>
