@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaga Games — Play Chess Free Online</title>
+<meta name="description" content="Gaga Games: play Chess against the computer, free in your browser. More party games coming soon.">
+<style>
+  :root{
+    --cream:#FFF7E6; --grape:#6C2BD9; --coral:#FF6B35; --teal:#00C2A8; --pink:#FF5DA2;
+    --ink:#2B1454; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;z-index:10;background:var(--grape);color:#fff;box-shadow:0 4px 18px rgba(108,43,217,.35)}
+  .nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 18px}
+  .logo{font-size:28px;font-weight:900;letter-spacing:.5px}
+  .logo .g1{color:var(--pink)} .logo .g2{color:#FFD23F}
+  .logo small{display:block;font-size:10px;font-weight:700;letter-spacing:3px;color:#E7DBFF}
+  .nav nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .nav nav a{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;background:rgba(255,255,255,.14)}
+  .nav nav a:hover{background:var(--pink)}
+  .hero{max-width:1120px;margin:0 auto;padding:34px 18px 8px;text-align:center}
+  .hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1.05}
+  .hero h1 .pop{color:var(--pink)} .hero h1 .pop2{color:var(--teal)}
+  .hero p{margin:12px auto 0;max-width:620px;font-size:17px;color:#5B4A86}
+  .badges{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .badge{background:#fff;border:2px solid #F1E4FF;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 10px}
+  .play{display:grid;grid-template-columns:minmax(300px,560px) 1fr;gap:22px;align-items:start;justify-content:center}
+  @media(max-width:860px){.play{grid-template-columns:minmax(280px,520px)}}
+  .board-card{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(43,20,84,.14);border:3px solid #F1E4FF}
+  .player-row{display:flex;align-items:center;gap:10px;padding:4px 2px 10px;font-weight:800}
+  .avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;background:var(--grape)}
+  .avatar.you{background:var(--coral)}
+  .captured{margin-left:auto;font-size:20px;letter-spacing:1px;min-height:24px}
+  .board{display:grid;grid-template-columns:repeat(8,1fr);border-radius:14px;overflow:hidden;border:4px solid var(--grape);aspect-ratio:1}
+  .sq{position:relative;display:grid;place-items:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  .sq.light{background:#FFE9C9}.sq.dark{background:#C99BFF}
+  .sq.sel{box-shadow:inset 0 0 0 4px var(--pink)}
+  .sq.last{box-shadow:inset 0 0 0 4px rgba(255,210,63,.95)}
+  .sq.check{box-shadow:inset 0 0 0 4px #E53935;background:#FFB3B3}
+  .sq .dot{position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(0,194,168,.75);pointer-events:none}
+  .sq .ring{position:absolute;inset:4%;border:5px solid rgba(255,93,162,.9);border-radius:50%;pointer-events:none}
+  .piece{font-size:clamp(30px,7.2vw,52px);line-height:1;pointer-events:none}
+  .piece.w{color:#FFFFFF;text-shadow:0 0 2px #2B1454,0 2px 2px rgba(43,20,84,.55),-1px 0 1px #2B1454,1px 0 1px #2B1454}
+  .piece.b{color:#2B1454;text-shadow:0 2px 2px rgba(255,255,255,.35)}
+  .coord{position:absolute;font-size:10px;font-weight:800;opacity:.65;pointer-events:none}
+  .coord.file{right:3px;bottom:2px}.coord.rank{left:3px;top:2px}
+  .panel{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 14px 34px rgba(43,20,84,.14);border:3px solid #F1E4FF}
+  .panel h2{font-size:24px;font-weight:900}
+  .status{margin:10px 0;padding:12px 14px;border-radius:14px;background:#F3EBFF;font-weight:800;color:var(--grape)}
+  .status.win{background:#D9FFF5;color:#00796B}.status.lose{background:#FFE3E3;color:#B71C1C}
+  .label{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#8A76B8;margin:14px 0 8px}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;padding:10px;border-radius:12px;border:2px solid #E7DBFF;background:#fff;font-weight:800;cursor:pointer;font-size:14px;color:var(--ink)}
+  .seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .btn{flex:1;min-width:110px;padding:13px;border:none;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer;color:#fff;background:var(--pink);box-shadow:0 6px 0 #D63D7E}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #D63D7E}
+  .btn.alt{background:var(--grape);box-shadow:0 6px 0 #4A1B96}
+  .btn.alt2{background:var(--coral);box-shadow:0 6px 0 #D14E1F}
+  .moves{margin-top:6px;max-height:180px;overflow:auto;background:#FFF9EF;border:2px solid #F7E8C8;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.9;font-weight:600}
+  .moves .no{color:#B39DDB;font-weight:800;margin-right:4px}
+  .section-title{font-size:28px;font-weight:900;margin:34px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .game{background:#fff;border-radius:20px;padding:18px;border:3px solid #F1E4FF;box-shadow:0 10px 24px rgba(43,20,84,.10)}
+  .game .icon{font-size:44px}
+  .game h3{margin:8px 0 4px;font-size:19px}
+  .game p{font-size:14px;color:#5B4A86;line-height:1.45}
+  .tag{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:900;color:#fff;background:var(--teal)}
+  .tag.soon{background:#C9B8E8}
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+  .info .card{background:#fff;border-radius:20px;padding:20px;border:3px solid #F1E4FF}
+  .info h3{margin-bottom:8px}
+  .info p,.info li{font-size:14.5px;line-height:1.6;color:#4A3A75}
+  .info ul{padding-left:18px}
+  footer{margin-top:40px;background:var(--grape);color:#E7DBFF;text-align:center;padding:26px 18px;font-size:14px}
+  footer b{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo"><span class="g1">Gaga</span> <span class="g2">Games</span><small>PLAY • LAUGH • GO GAGA</small></div>
+    <nav>
+      <a href="#play">♟️ Chess</a><a href="#games">🎮 All Games</a><a href="#how">📖 How to Play</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Play. Laugh. <span class="pop">Go</span> <span class="pop2">Gaga!</span></h1>
+  <p>Free games right in your browser — no download, no sign-up. Our first game is here: <b>Chess vs the computer</b>. Can you beat the bot?</p>
+  <div class="badges"><span class="badge">✅ 100% Free</span><span class="badge">📱 Phone + PC</span><span class="badge">🌍 Worldwide</span><span class="badge">🚫 No Download</span></div>
+</section>
+
+<main class="wrap" id="play">
+  <div class="play">
+    <div class="board-card">
+      <div class="player-row"><div class="avatar">🤖</div><span id="botName">Gaga Bot</span><span class="captured" id="capByBot"></span></div>
+      <div class="board" id="board"></div>
+      <div class="player-row" style="padding:10px 2px 2px"><div class="avatar you">😎</div><span>You</span><span class="captured" id="capByYou"></span></div>
+    </div>
+
+    <div class="panel">
+      <h2>♟️ Chess vs Computer</h2>
+      <div class="status" id="status">Your move — tap a piece!</div>
+      <div class="label">BOT LEVEL</div>
+      <div class="seg" id="diff">
+        <button data-d="1">😊 Easy</button>
+        <button data-d="2" class="on">🔥 Medium</button>
+        <button data-d="3">💀 Hard</button>
+      </div>
+      <div class="label">PLAY AS</div>
+      <div class="seg" id="side">
+        <button data-s="w" class="on">♔ White</button>
+        <button data-s="b">♚ Black</button>
+      </div>
+      <div class="btns">
+        <button class="btn" id="newGame">▶ New Game</button>
+        <button class="btn alt" id="undo">↩ Undo</button>
+        <button class="btn alt2" id="flip">⇅ Flip</button>
+      </div>
+      <div class="label">MOVES</div>
+      <div class="moves" id="moves">No moves yet. White to play.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="games">🎮 More Games Coming</h2>
+  <div class="grid">
+    <div class="game"><div class="icon">♟️</div><h3>Chess</h3><p>Beat the Gaga Bot at three levels. The king of all board games.</p><span class="tag">▶ PLAY NOW</span></div>
+    <div class="game"><div class="icon">🦎</div><h3>Camo Party</h3><p>Paint yourself, hide in the room, and fool the hunter with friends.</p><span class="tag soon">COMING SOON</span></div>
+    <div class="game"><div class="icon">🧩</div><h3>Block Pop</h3><p>Fit the blocks, clear the lines, chase the daily high score.</p><span class="tag soon">COMING SOON</span></div>
+    <div class="game"><div class="icon">🎲</div><h3>Ludo Party</h3><p>Race your tokens home and knock your friends back to start.</p><span class="tag soon">COMING SOON</span></div>
+    <div class="game"><div class="icon">🏎️</div><h3>Turbo Drive</h3><p>One button, crazy tracks — don't flip the car!</p><span class="tag soon">COMING SOON</span></div>
+  </div>
+
+  <h2 class="section-title" id="how">📖 How to Play Chess</h2>
+  <div class="info">
+    <div class="card"><h3>🎯 Goal</h3><p>Checkmate the enemy king — attack it so it cannot escape. Tap one of your pieces, then tap a highlighted square to move. Pawns promote to a queen automatically.</p></div>
+    <div class="card"><h3>💡 Quick Tips</h3><ul><li>Control the centre with pawns and knights.</li><li>Castle early to keep your king safe.</li><li>Don't bring the queen out too soon.</li><li>Every move, ask: is anything hanging?</li></ul></div>
+    <div class="card"><h3>❓ FAQ</h3><p><b>Is it free?</b> Yes, fully free in the browser.<br><b>Phone par chalega?</b> Yes — tap to move.<br><b>Bot levels?</b> Easy for beginners, Hard thinks 3 moves deep.</p></div>
+  </div>
+</main>
+
+<footer><b>Gaga Games</b> — Play. Laugh. Go Gaga! 🎮<br><span style="opacity:.75">Prototype build — not published yet.</span></footer>
+
+<script>
+"use strict";
+const GLYPH={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+const VAL={P:100,N:320,B:330,R:500,Q:900,K:20000};
+const PST_P=[0,0,0,0,0,0,0,0, 5,10,10,-20,-20,10,10,5, 5,-5,-10,0,0,-10,-5,5, 0,0,0,20,20,0,0,0, 5,5,10,25,25,10,5,5, 10,10,20,30,30,20,10,10, 50,50,50,50,50,50,50,50, 0,0,0,0,0,0,0,0];
+const PST_N=[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,5,5,0,-20,-40,-30,5,10,15,15,10,5,-30,-30,0,15,20,20,15,0,-30,-30,5,15,20,20,15,5,-30,-30,0,10,15,15,10,0,-30,-40,-20,0,0,0,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50];
+const PST_C=[-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20];
+const PST={P:PST_P,N:PST_N,B:PST_C,R:PST_C,Q:PST_C,K:PST_C};
+const isW=p=>p&&p===p.toUpperCase();
+const colorOf=p=>isW(p)?'w':'b';
+const opp=c=>c==='w'?'b':'w';
+const file=i=>i%8, rank=i=>Math.floor(i/8);
+
+function startState(){
+  const back=['R','N','B','Q','K','B','N','R'];
+  const b=new Array(64).fill(null);
+  back.forEach((p,f)=>{b[f]=p.toLowerCase();b[56+f]=p;});
+  for(let f=0;f<8;f++){b[8+f]='p';b[48+f]='P';}
+  return {board:b,turn:'w',castle:'KQkq',ep:-1,half:0};
+}
+function attacked(b,sq,by){
+  const f=file(sq),r=rank(sq);
+  const pr=by==='w'?r+1:r-1;
+  for(const df of[-1,1]){const ff=f+df;if(ff>=0&&ff<8&&pr>=0&&pr<8){const p=b[pr*8+ff];if(p&&p.toUpperCase()==='P'&&colorOf(p)===by)return true;}}
+  for(const[df,dr]of[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){
+    const ff=f+df,rr=r+dr;if(ff>=0&&ff<8&&rr>=0&&rr<8){const p=b[rr*8+ff];if(p&&p.toUpperCase()==='N'&&colorOf(p)===by)return true;}}
+  for(let df=-1;df<=1;df++)for(let dr=-1;dr<=1;dr++){if(!df&&!dr)continue;
+    const ff=f+df,rr=r+dr;if(ff>=0&&ff<8&&rr>=0&&rr<8){const p=b[rr*8+ff];if(p&&p.toUpperCase()==='K'&&colorOf(p)===by)return true;}}
+  const rays=[[[1,0],[-1,0],[0,1],[0,-1],'RQ'],[[1,1],[1,-1],[-1,1],[-1,-1],'BQ']];
+  for(const dirs of rays){const types=dirs.pop();
+    for(const[df,dr]of dirs){let ff=f+df,rr=r+dr;
+      while(ff>=0&&ff<8&&rr>=0&&rr<8){const p=b[rr*8+ff];
+        if(p){if(colorOf(p)===by&&types.includes(p.toUpperCase()))return true;break;}
+        ff+=df;rr+=dr;}}}
+  return false;
+}
+function pseudoMoves(s){
+  const b=s.board,turn=s.turn,moves=[];
+  const add=(from,to,extra)=>moves.push(Object.assign({from,to},extra||{}));
+  for(let i=0;i<64;i++){const p=b[i];if(!p||colorOf(p)!==turn)continue;
+    const t=p.toUpperCase(),f=file(i),r=rank(i);
+    if(t==='P'){
+      const dir=turn==='w'?-1:1,startR=turn==='w'?6:1,promoR=turn==='w'?0:7;
+      const one=i+dir*8;
+      if(one>=0&&one<64&&!b[one]){add(i,one,{promo:rank(one)===promoR});
+        const two=i+dir*16;if(r===startR&&!b[two])add(i,two,{dbl:true});}
+      for(const df of[-1,1]){const ff=f+df,rr=r+dir;if(ff<0||ff>7||rr<0||rr>7)continue;
+        const to=rr*8+ff;
+        if(b[to]&&colorOf(b[to])!==turn)add(i,to,{promo:rr===promoR});
+        else if(to===s.ep)add(i,to,{ep:true});}
+    }else if(t==='N'||t==='K'){
+      const ds=t==='N'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]
+                      :[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+      for(const[df,dr]of ds){const ff=f+df,rr=r+dr;if(ff<0||ff>7||rr<0||rr>7)continue;
+        const to=rr*8+ff;if(!b[to]||colorOf(b[to])!==turn)add(i,to);}
+      if(t==='K'){
+        const home=turn==='w'?60:4;
+        if(i===home&&!attacked(b,i,opp(turn))){
+          const rights=turn==='w'?['K','Q']:['k','q'];
+          if(s.castle.includes(rights[0])&&!b[home+1]&&!b[home+2]&&b[home+3]&&b[home+3].toUpperCase()==='R'
+             &&!attacked(b,home+1,opp(turn))&&!attacked(b,home+2,opp(turn)))add(i,home+2,{castle:'K'});
+          if(s.castle.includes(rights[1])&&!b[home-1]&&!b[home-2]&&!b[home-3]&&b[home-4]&&b[home-4].toUpperCase()==='R'
+             &&!attacked(b,home-1,opp(turn))&&!attacked(b,home-2,opp(turn)))add(i,home-2,{castle:'Q'});
+        }
+      }
+    }else{
+      const ds=t==='R'?[[1,0],[-1,0],[0,1],[0,-1]]:t==='B'?[[1,1],[1,-1],[-1,1],[-1,-1]]
+                      :[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+      for(const[df,dr]of ds){let ff=f+df,rr=r+dr;
+        while(ff>=0&&ff<8&&rr>=0&&rr<8){const to=rr*8+ff;
+          if(!b[to])add(i,to);else{if(colorOf(b[to])!==turn)add(i,to);break;}
+          ff+=df;rr+=dr;}}
+    }
+  }
+  return moves;
+}
+function applyMove(s,m){
+  const b=s.board.slice();const p=b[m.from];const turn=s.turn;
+  let castle=s.castle;
+  if(m.ep)b[m.to+(turn==='w'?8:-8)]=null;
+  b[m.to]=m.promo?(turn==='w'?'Q':'q'):p;b[m.from]=null;
+  if(m.castle==='K'){const h=turn==='w'?60:4;b[h+1]=b[h+3];b[h+3]=null;}
+  if(m.castle==='Q'){const h=turn==='w'?60:4;b[h-1]=b[h-4];b[h-4]=null;}
+  const strip=(sq,rights)=>{if(m.from===sq||m.to===sq)rights.split('').forEach(c=>castle=castle.replace(c,''));};
+  strip(60,'KQ');strip(63,'K');strip(56,'Q');strip(4,'kq');strip(7,'k');strip(0,'q');
+  return {board:b,turn:opp(turn),castle,ep:m.dbl?(m.from+m.to)/2:-1,
+          half:(p.toUpperCase()==='P'||s.board[m.to])?0:s.half+1};
+}
+function legalMoves(s){
+  return pseudoMoves(s).filter(m=>{
+    const ns=applyMove(s,m);
+    const k=ns.board.findIndex(p=>p&&p.toUpperCase()==='K'&&colorOf(p)===s.turn);
+    return !attacked(ns.board,k,opp(s.turn));
+  });
+}
+function inCheck(s,c){
+  const k=s.board.findIndex(p=>p&&p.toUpperCase()==='K'&&colorOf(p)===c);
+  return attacked(s.board,k,opp(c));
+}
+function evaluate(s){
+  let score=0;
+  for(let i=0;i<64;i++){const p=s.board[i];if(!p)continue;
+    const t=p.toUpperCase();const pst=PST[t][isW(p)?i:(7-rank(i))*8+file(i)];
+    score+=(isW(p)?1:-1)*(VAL[t]+pst);}
+  return score;
+}
+function search(s,depth,alpha,beta){
+  const moves=legalMoves(s);
+  if(moves.length===0)return inCheck(s,s.turn)?(s.turn==='w'?-100000-depth:100000+depth):0;
+  if(s.half>=100)return 0;
+  if(depth===0)return evaluate(s);
+  moves.sort((a,b2)=>((s.board[b2.to]?VAL[s.board[b2.to].toUpperCase()]:0)-(s.board[a.to]?VAL[s.board[a.to].toUpperCase()]:0)));
+  if(s.turn==='w'){let best=-Infinity;
+    for(const m of moves){best=Math.max(best,search(applyMove(s,m),depth-1,alpha,beta));alpha=Math.max(alpha,best);if(beta<=alpha)break;}
+    return best;
+  }else{let best=Infinity;
+    for(const m of moves){best=Math.min(best,search(applyMove(s,m),depth-1,alpha,beta));beta=Math.min(beta,best);if(beta<=alpha)break;}
+    return best;}
+}
+function botMove(s,depth){
+  const moves=legalMoves(s);if(!moves.length)return null;
+  let scored=moves.map(m=>({m,v:search(applyMove(s,m),depth-1,-Infinity,Infinity)+Math.random()*8}));
+  scored.sort((a,b)=>s.turn==='w'?b.v-a.v:a.v-b.v);
+  if(depth===1&&Math.random()<0.45){
+    return scored[Math.floor(Math.random()*Math.min(6,scored.length))].m;
+  }
+  return scored[0].m;
+}
+function notation(s,m){
+  if(m.castle)return m.castle==='K'?'O-O':'O-O-O';
+  const p=s.board[m.from].toUpperCase();
+  const dest='abcdefgh'[file(m.to)]+(8-rank(m.to));
+  const cap=s.board[m.to]||m.ep;
+  if(p==='P')return (cap?'abcdefgh'[file(m.from)]+'x':'')+dest+(m.promo?'=Q':'');
+  return p+(cap?'x':'')+dest;
+}
+
+let state=startState(),history=[],notations=[],selected=-1,legalCache=legalMoves(state);
+let human='w',depth=2,flipped=false,gameOver=false,lastMove=null;
+const boardEl=document.getElementById('board'),statusEl=document.getElementById('status'),movesEl=document.getElementById('moves');
+
+function render(){
+  boardEl.innerHTML='';
+  const order=[...Array(64).keys()];
+  const view=flipped?order.slice().reverse():order;
+  const targets=selected>=0?legalCache.filter(m=>m.from===selected):[];
+  const checkSq=inCheck(state,state.turn)?state.board.findIndex(p=>p&&p.toUpperCase()==='K'&&colorOf(p)===state.turn):-1;
+  for(const i of view){
+    const sq=document.createElement('div');
+    sq.className='sq '+(((file(i)+rank(i))%2===0)?'light':'dark');
+    if(i===selected)sq.classList.add('sel');
+    if(lastMove&&(i===lastMove.from||i===lastMove.to))sq.classList.add('last');
+    if(i===checkSq)sq.classList.add('check');
+    const p=state.board[i];
+    if(p){const sp=document.createElement('span');sp.className='piece '+(isW(p)?'w':'b');sp.textContent=GLYPH[p.toUpperCase()];sq.appendChild(sp);}
+    const t=targets.find(m=>m.to===i);
+    if(t){const d=document.createElement('div');d.className=(state.board[i]||t.ep)?'ring':'dot';sq.appendChild(d);}
+    if(file(i)===(flipped?7:0)){const c=document.createElement('span');c.className='coord rank';c.textContent=8-rank(i);sq.appendChild(c);}
+    if(rank(i)===(flipped?0:7)){const c=document.createElement('span');c.className='coord file';c.textContent='abcdefgh'[file(i)];sq.appendChild(c);}
+    sq.onclick=()=>onSquare(i);
+    boardEl.appendChild(sq);
+  }
+  const startCount={P:8,N:2,B:2,R:2,Q:1};
+  const now={w:{},b:{}};
+  state.board.forEach(p=>{if(p){const c=colorOf(p),t=p.toUpperCase();now[c][t]=(now[c][t]||0)+1;}});
+  const capStr=c=>['Q','R','B','N','P'].map(t=>GLYPH[t].repeat(Math.max(0,(startCount[t]||0)-(now[c][t]||0)))).join('');
+  document.getElementById('capByYou').textContent=capStr(opp(human));
+  document.getElementById('capByBot').textContent=capStr(human);
+  document.getElementById('capByYou').style.color=human==='w'?'#2B1454':'#B39DDB';
+  document.getElementById('capByBot').style.color=human==='w'?'#B39DDB':'#2B1454';
+  if(!notations.length)movesEl.textContent='No moves yet. White to play.';
+  else{let html='';for(let i=0;i<notations.length;i+=2)
+    html+='<span class="no">'+(i/2+1)+'.</span>'+notations[i]+' '+(notations[i+1]||'')+'&nbsp;&nbsp;';
+    movesEl.innerHTML=html;movesEl.scrollTop=movesEl.scrollHeight;}
+}
+function setStatus(txt,cls){statusEl.textContent=txt;statusEl.className='status '+(cls||'');}
+function refreshStatus(){
+  legalCache=legalMoves(state);
+  if(legalCache.length===0){
+    gameOver=true;
+    if(inCheck(state,state.turn)){
+      const winner=opp(state.turn);
+      setStatus(winner===human?'🏆 Checkmate — YOU WIN! Go Gaga! 🎉':'💀 Checkmate — Gaga Bot wins. Rematch?',winner===human?'win':'lose');
+    }else setStatus('🤝 Stalemate — it\'s a draw!');
+    return;
+  }
+  if(state.half>=100){gameOver=true;setStatus('🤝 Draw — 50-move rule.');return;}
+  const chk=inCheck(state,state.turn)?' Check! ⚠️':'';
+  setStatus(state.turn===human?'Your move — tap a piece!'+chk:'🤖 Gaga Bot is thinking…'+chk);
+}
+function doMove(m){
+  notations.push(notation(state,m));
+  history.push(state);
+  state=applyMove(state,m);
+  lastMove=m;selected=-1;
+  render();refreshStatus();render();
+  if(!gameOver&&state.turn!==human){
+    setTimeout(()=>{const bm=botMove(state,depth);if(bm)doMove(bm);},350);
+  }
+}
+function onSquare(i){
+  if(gameOver||state.turn!==human)return;
+  if(selected>=0){
+    const m=legalCache.find(m=>m.from===selected&&m.to===i);
+    if(m){doMove(m);return;}
+  }
+  const p=state.board[i];
+  selected=(p&&colorOf(p)===human)?i:-1;
+  render();
+}
+function newGame(){
+  state=startState();history=[];notations=[];selected=-1;gameOver=false;lastMove=null;
+  flipped=(human==='b');
+  render();refreshStatus();render();
+  if(state.turn!==human)setTimeout(()=>{const bm=botMove(state,depth);if(bm)doMove(bm);},400);
+}
+document.getElementById('newGame').onclick=newGame;
+document.getElementById('flip').onclick=()=>{flipped=!flipped;render();};
+document.getElementById('undo').onclick=()=>{
+  if(!history.length)return;
+  const steps=history.length>=2?2:1;
+  for(let k=0;k<steps;k++){state=history.pop();notations.pop();}
+  gameOver=false;selected=-1;lastMove=null;
+  render();refreshStatus();render();
+};
+document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#diff button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');depth=+b.dataset.d;
+});
+document.querySelectorAll('#side button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#side button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');human=b.dataset.s;newGame();
+});
+render();refreshStatus();render();
+</script>
+</body>
+</html>
