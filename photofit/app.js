@@ -65,7 +65,8 @@ async function process(file,spec){
   return{blob,canvas,kb:blob.size/1024};
 }
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);}
 
 // ---- Chhota ZIP banane wala (store method, bina library) ----
 const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}
@@ -95,8 +96,10 @@ async function makeZip(files){ // [{name,blob}]
 // ---- Slot UI: file choose -> turant process -> status ----
 function setupSlot(el,spec,onDone){
   const input=el.querySelector('input[type=file]'),img=el.querySelector('img'),
-        st=el.querySelector('.st'),btn=el.querySelector('.pick');
+        st=el.querySelector('.st'),btn=el.querySelector('.pick'),dlOne=el.querySelector('.dl-one');
   btn.addEventListener('click',()=>input.click());
+  // Har file ka alag download — mobile par ZIP kholna nahi padega
+  if(dlOne)dlOne.addEventListener('click',()=>{if(el._result)download(el._result.blob,el._result.name);});
   input.addEventListener('change',async()=>{
     const file=input.files[0];if(!file)return;
     st.textContent='Ban raha hai…';st.className='st';
@@ -108,6 +111,7 @@ function setupSlot(el,spec,onDone){
       st.textContent=(inRange?'✅ Ready — ':'⚠️ Size dekho — ')+r.kb.toFixed(1)+' KB ('+spec.w+'×'+spec.h+' px)';
       st.className='st '+(inRange?'ok':'bad');
       el._result={name:spec.file,blob:r.blob};
+      if(dlOne){dlOne.disabled=false;dlOne.textContent='⬇️ '+spec.file+' Download Karo';}
       if(onDone)onDone();
     }catch(e){st.textContent='❌ Photo khul nahi payi, dusri try karo';st.className='st bad';}
   });
@@ -115,7 +119,9 @@ function setupSlot(el,spec,onDone){
 function slotHTML(icon,title,desc,accept='image/*'){
   return `<div class="slot"><div class="ic">${icon}</div><h4>${title}</h4><small>${desc}</small>
   <img alt=""><input type="file" accept="${accept}" hidden>
-  <button class="btn small ghost pick" type="button">Photo Choose Karo</button><div class="st"></div></div>`;
+  <button class="btn small ghost pick" type="button">Photo Choose Karo</button><div class="st"></div>
+  <button class="btn small dl-one" type="button" disabled>⬇️ Ye File Download Karo</button>
+  <div class="dl-hint">📱 Mobile par yehi button dabao — ZIP kholne ki zaroorat nahi</div></div>`;
 }
 
 // ================= PAGE: Form Pack (home) =================
@@ -132,7 +138,7 @@ function initPack(){
   const specs=[IBPS.photo,IBPS.signature,IBPS.thumb,IBPS.declaration];
   const slots=$$('#pack-slots .slot'),zipBtn=$('#zip-btn');
   const refresh=()=>{const done=slots.filter(s=>s._result).length;
-    zipBtn.disabled=done===0;zipBtn.textContent=done?`⬇️ Form Pack ZIP Download (${done} file)`:'⬇️ Form Pack ZIP Download';};
+    zipBtn.disabled=done===0;zipBtn.textContent=done?`📦 Sab Ek Saath ZIP — PC ke liye (${done} file)`:'📦 Sab Ek Saath ZIP — PC ke liye';};
   slots.forEach((el,i)=>setupSlot(el,specs[i],refresh));
   zipBtn.addEventListener('click',async()=>{
     const files=slots.filter(s=>s._result).map(s=>s._result);
