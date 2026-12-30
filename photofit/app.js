@@ -229,3 +229,25 @@ function initAge(){
   });
 }
 document.addEventListener('DOMContentLoaded',()=>{initPack();initSignature();initPAN();initPassport();initAge();});
+
+// ================= HOME: Tool search + category filter =================
+function initToolSearch(){
+  const input=$('#tool-search'),grid=$('#tool-grid');if(!input||!grid)return;
+  const cards=$$('#tool-grid .tcard'),chips=$$('#cat-chips .chip'),none=$('#no-result');
+  let cat='all';
+  const apply=()=>{
+    const q=input.value.trim().toLowerCase();let shown=0;
+    cards.forEach(c=>{
+      const okCat=cat==='all'||(c.dataset.cat||'').split(' ').includes(cat);
+      const okQ=!q||((c.dataset.search||'')+' '+c.textContent.toLowerCase()).includes(q);
+      const show=okCat&&okQ;c.style.display=show?'':'none';if(show)shown++;
+    });
+    if(none)none.hidden=shown>0;
+  };
+  input.addEventListener('input',apply);
+  chips.forEach(ch=>ch.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('on'));ch.classList.add('on');cat=ch.dataset.cat;apply();
+    document.getElementById('tools').scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+}
+document.addEventListener('DOMContentLoaded',initToolSearch);

@@ -3,9 +3,9 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PhotoFit — Ek Upload, Poora Sarkari Form Ready | Photo Signature Resize Free</title>
-<meta name="description" content="SSC, IBPS, NEET, Railway, PAN form ke liye photo aur signature exact KB size mein free banao. Ek upload, har file alag download — mobile par ZIP nahi kholna padega. No upload, no signup, no watermark — photo browser mein hi rehti hai.">
-<link rel="stylesheet" href="styles.css?v=3">
+<title>PhotoFit — Free Form Photo & Signature Tools | Ek Upload, Poora Form Ready</title>
+<meta name="description" content="SSC, IBPS, NEET, Railway, PAN form ke liye photo aur signature exact KB size mein free banao. Search karo, tool chuno, har file alag download — mobile par ZIP nahi kholna padega. No upload, no signup, no watermark.">
+<link rel="stylesheet" href="styles.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PhotoFit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Sarkari form ke liye photo signature exact KB size mein banane wala free tool"}</script>
 </head>
 <body>
@@ -20,11 +20,42 @@
   </nav>
 </div></header>
 <div class="wrap">
-  <section class="hero">
-    <span class="pill">🇮🇳 Sarkari form walo ke liye bilkul free</span>
-    <h1>Ek Upload,<br><em>Poora Form Ready</em></h1>
-    <p>Photo, signature, angootha, declaration — sab exact KB size mein banao aur har file alag-alag download karo — mobile par ZIP kholne ki zaroorat nahi. Form reject wala tension khatm.</p>
-    <div class="trust"><span>🔒 No Upload</span><span>🚫 No Signup</span><span>💧 No Watermark</span><span>📱 Phone + PC</span></div>
+  <section class="hero hero-premium">
+    <span class="pill">🇮🇳 Free · Private · No Sign-up</span>
+    <h1>Form ki photo,<br><em>exact size mein ready.</em></h1>
+    <p>Photo, signature, angootha, declaration — sab exact KB size mein banao aur har file alag-alag download karo. Mobile par ZIP kholne ki zaroorat nahi, form reject wala tension khatm.</p>
+    <div class="searchbar">
+      <span class="s-ic">🔎</span>
+      <input id="tool-search" type="search" placeholder="Tool search karo — jaise SSC signature, PAN photo, passport…" autocomplete="off">
+    </div>
+    <div class="chips" id="cat-chips">
+      <button class="chip on" data-cat="all">Sab Tool</button>
+      <button class="chip" data-cat="pack">📦 Form Pack</button>
+      <button class="chip" data-cat="photo">📸 Photo</button>
+      <button class="chip" data-cat="signature">✍️ Signature</button>
+      <button class="chip" data-cat="calc">🎂 Calculator</button>
+    </div>
+    <div class="trust"><span>🔒 Photo server par nahi jati</span><span>🚫 No Signup</span><span>💧 No Watermark</span><span>📱 Phone + PC</span></div>
+    <div class="stats">
+      <div><b>5</b><small>Free tool live</small></div>
+      <div><b>13+</b><small>Exam size ready</small></div>
+      <div><b>100%</b><small>Browser mein private</small></div>
+      <div><b>₹0</b><small>Kharcha, hamesha</small></div>
+    </div>
+  </section>
+
+  <section class="tools-sec" id="tools">
+    <div class="sec-head"><span class="kicker">Sab Tool</span><h2>Jo chahiye, wahi chuno</h2>
+    <p>Har tool asli kaam karta hai — naam ke liye kuch nahi rakha. Card par tap karo aur seedha banao.</p></div>
+    <div class="grid grid-big" id="tool-grid">
+      <a class="tcard c-lav big" data-cat="pack photo signature" data-search="form pack ibps bank photo signature angootha declaration zip ek upload" href="#pack"><span class="badge hot">POPULAR</span><div class="ic">📦</div><h3>Ek Upload, Poora Form Pack</h3><p>IBPS photo + signature + angootha + declaration — chaaro exact KB mein, har file alag download.</p><span class="meta">Photo 20–50KB · Signature 10–20KB</span><span class="go">Abhi Banao →</span></a>
+      <a class="tcard c-pink big" data-cat="signature" data-search="signature resize ssc ibps railway neet pan 10kb 20kb sign chhota" href="signature-resize.html"><span class="badge">EXAM-WISE</span><div class="ic">✍️</div><h3>Signature Resize</h3><p>SSC 10–20KB, Railway 30–49KB — exam chuno, size khud exact range mein aa jayega.</p><span class="meta">Minimum se kam bhi nahi hoga</span><span class="go">Banao →</span></a>
+      <a class="tcard c-mint big" data-cat="photo signature" data-search="pan card photo signature 20kb 10kb protean uti" href="pan-photo-signature.html"><span class="badge">SAAL BHAR</span><div class="ic">🪪</div><h3>PAN Photo + Signature</h3><p>Photo max 20KB, signature max 10KB. Dono ek saath ready, alag-alag download.</p><span class="meta">197×276 px · 354×157 px</span><span class="go">Banao →</span></a>
+      <a class="tcard c-sky big" data-cat="photo" data-search="passport photo maker 35x45 print sheet 8 photo" href="passport-photo-maker.html"><span class="badge">PRINT READY</span><div class="ic">📸</div><h3>Passport Photo Maker</h3><p>35×45mm passport photo + 8 wali A4 print sheet, bina watermark ke.</p><span class="meta">630×810 px · A4 sheet</span><span class="go">Banao →</span></a>
+      <a class="tcard c-peach big" data-cat="calc" data-search="age calculator umar eligibility cutoff date janm" href="age-calculator.html"><span class="badge">ELIGIBILITY</span><div class="ic">🎂</div><h3>Age Calculator</h3><p>Form ki cut-off date par umar kitni? Eligible ho ya nahi, turant jaano.</p><span class="meta">Saal · Mahine · Din exact</span><span class="go">Check Karo →</span></a>
+      <div class="tcard c-yellow big soon" data-cat="photo signature pack" data-search="photo compress 20kb 50kb neet railway photo resize"><span class="badge soft">JALDI AA RAHA</span><div class="ic">🗜️</div><h3>Photo Compress 20KB / 50KB</h3><p>NEET, Railway aur har form ke liye photo exact KB mein — ban raha hai.</p><span class="meta">Tab tak Form Pack use karo</span><span class="go muted">Coming Soon</span></div>
+    </div>
+    <p class="no-result" id="no-result" hidden>😕 Is naam ka tool nahi mila — “signature”, “PAN” ya “passport” likhkar dekho.</p>
   </section>
 
   <section class="panel" id="pack">
@@ -35,15 +66,23 @@
     <div class="note">💡 <b>Reject Checker:</b> har file ke neeche green ✅ matlab size bilkul sahi hai. Size ke niyam har saal ke notice mein badal sakte hain — apne form ka notice ek baar pakka check kar lena.</div>
   </section>
 
-  <div class="grid">
-    <a class="tcard c-pink" href="signature-resize.html"><div class="ic">✍️</div><h3>Signature Resize</h3><p>SSC 10–20KB, Railway 30–49KB — exam ke hisaab se exact size.</p><span class="go">Banao →</span></a>
-    <a class="tcard c-mint" href="pan-photo-signature.html"><div class="ic">🪪</div><h3>PAN Photo + Signature</h3><p>Photo max 20KB, signature max 10KB. Poora saal kaam aayega.</p><span class="go">Banao →</span></a>
-    <a class="tcard c-lav" href="passport-photo-maker.html"><div class="ic">📸</div><h3>Passport Photo Maker</h3><p>35×45mm photo + 8 wali print sheet, bina watermark.</p><span class="go">Banao →</span></a>
-    <a class="tcard c-peach" href="age-calculator.html"><div class="ic">🎂</div><h3>Age Calculator</h3><p>Form ki cut-off date par umar kitni? Eligible ho ya nahi, turant jaano.</p><span class="go">Check Karo →</span></a>
-  </div>
+  <section class="how">
+    <div class="sec-head"><span class="kicker">Kaise Kaam Karta Hai</span><h2>3 step, bas</h2></div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Tool chuno</h3><p>Upar search karo ya card par tap karo — exam ke hisaab se size pehle se set hai.</p></div>
+      <div class="step"><span class="num">2</span><h3>Photo choose karo</h3><p>Phone se photo lo ya gallery se chuno. Photo tumhare browser ke andar hi rehti hai.</p></div>
+      <div class="step"><span class="num">3</span><h3>Download karo</h3><p>Exact KB wali file alag button se download karo aur seedha form mein lagao.</p></div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <div class="sec-head"><span class="kicker">Privacy</span><h2>Photo tumhari, tumhare paas hi</h2></div>
+    <p>Bahut si website tumhari photo apne server par bhejti hain. PhotoFit ulta karta hai — <b>photo server par jati hi nahi</b>. Saara kaam tumhare phone/computer ke browser ke andar hota hai, isliye signature jaisi cheez kisi ke paas jaati hi nahi. No upload, no signup, no watermark — ye sirf bolna nahi hai, website bani hi aise hai.</p>
+    <div class="trust left"><span>🔒 No Upload</span><span>🚫 No Signup</span><span>💧 No Watermark</span><span>🗑️ Page band = sab saaf</span></div>
+  </section>
 
   <section class="guide">
-    <h2>Sarkari form mein photo size kyun itna tang karta hai?</h2>
+    <div class="sec-head"><span class="kicker">Guide</span><h2>Sarkari form mein photo size kyun tang karta hai?</h2></div>
     <p>Phone se li photo 2–5 MB ki hoti hai, lekin form bolta hai photo <b>20–50 KB</b> ke andar ho, signature <b>10–20 KB</b> ke andar — aur dhyaan do, <b>minimum se kam bhi reject</b> hota hai. Yahi woh jagah hai jahan lakhon student atakte hain. PhotoFit har file ko exact range ke beech mein laata hai, sahi pixel size ke saath, safed background par.</p>
     <h3>Kaun se exam ke size yahan milte hain?</h3>
     <table>
@@ -54,18 +93,35 @@
       <tr><td>NEET</td><td>10–200 KB</td><td>10–100 KB</td></tr>
       <tr><td>PAN Card</td><td>Max 20 KB</td><td>Max 10 KB</td></tr>
     </table>
-    <h3>Photo private rahegi?</h3>
-    <p>Haan, 100%. Ye website tumhari photo <b>server par bhejti hi nahi</b> — sab kaam tumhare phone/computer ke browser ke andar hota hai. Signature jaisi cheez kisi random site ko dena waise bhi sahi nahi, isliye humne upload wala system banaya hi nahi.</p>
+    <h3>Reject se bachne ki 3 baat</h3>
+    <ul>
+      <li>Signature safed kagaz par kaale pen se karo, achhi roshni mein seedhi photo lo.</li>
+      <li>Photo mein chehra bada aur saaf rakho, background halka/safed rakho.</li>
+      <li>Size range ke beech mein rakho — sirf chhota karna kaafi nahi, minimum se kam bhi reject hota hai.</li>
+    </ul>
   </section>
 
   <section class="faq">
-    <h2 style="margin:30px 0 6px">Aksar poochhe jaane wale sawaal</h2>
+    <div class="sec-head"><span class="kicker">FAQ</span><h2>Aksar poochhe jaane wale sawaal</h2></div>
     <details><summary>Kya ye bilkul free hai?</summary><p>Haan. No signup, no watermark, kitni bhi baar use karo.</p></details>
+    <details><summary>Meri photo kahan jati hai?</summary><p>Kahin nahi. Sab kaam browser ke andar hota hai — photo server par upload hi nahi hoti.</p></details>
     <details><summary>Photo 20KB se kam ho gayi to form lega?</summary><p>IBPS mein photo 20KB se kam bhi reject ho sakta hai. Isliye PhotoFit size ko range ke andar rakhta hai, sirf chhota nahi karta.</p></details>
+    <details><summary>Mobile par ZIP kholna padega?</summary><p>Nahi. Har file ka apna alag download button hai — mobile par wahi dabao. ZIP sirf PC walo ke liye extra option hai.</p></details>
     <details><summary>Signature kaise lu taaki reject na ho?</summary><p>Safed kagaz par kaale pen se saaf signature karo, achhi roshni mein seedhi photo lo. CAPITAL aksharon mein signature mat karo jahan mana hai.</p></details>
+    <details><summary>Size ke niyam badal jaye to?</summary><p>Har saal ke notice mein size thoda badal sakta hai. Download se pehle apne form ka official notice ek baar pakka check kar lena.</p></details>
+  </section>
+
+  <section class="related">
+    <div class="sec-head"><span class="kicker">Related Tool</span><h2>Ye bhi kaam aayega</h2></div>
+    <div class="grid">
+      <a class="tcard c-pink" href="signature-resize.html"><div class="ic">✍️</div><h3>Signature Resize</h3><p>SSC, IBPS, Railway exact KB.</p><span class="go">Banao →</span></a>
+      <a class="tcard c-mint" href="pan-photo-signature.html"><div class="ic">🪪</div><h3>PAN Photo + Signature</h3><p>20KB photo, 10KB signature.</p><span class="go">Banao →</span></a>
+      <a class="tcard c-sky" href="passport-photo-maker.html"><div class="ic">📸</div><h3>Passport Photo</h3><p>35×45mm + print sheet.</p><span class="go">Banao →</span></a>
+      <a class="tcard c-peach" href="age-calculator.html"><div class="ic">🎂</div><h3>Age Calculator</h3><p>Cut-off date par eligibility.</p><span class="go">Check Karo →</span></a>
+    </div>
   </section>
 </div>
-<footer>PhotoFit — Ek Upload, Poora Form Ready 🇮🇳<br>Size ke niyam badal sakte hain, apne form ka official notice hamesha check karo.</footer>
-<script src="app.js?v=3"></script>
+<footer>PhotoFit — Ek Upload, Poora Form Ready 🇮🇳<br>Free · Private · No Sign-up · Photo browser mein hi rehti hai<br>Size ke niyam badal sakte hain, apne form ka official notice hamesha check karo.</footer>
+<script src="app.js?v=4"></script>
 </body>
 </html>
