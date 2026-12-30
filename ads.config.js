@@ -70,13 +70,6 @@ window.RK_ADS_CONFIG = {
     banner160x300: '0cf12d9c35bd548265111122d3c651cf',
     banner160x600: 'aed933caca345aaf3c373291e62dbacf'
   },
-  /* Adcash (Prince 2026-12-29): sirf Display banner 300x250.
-     Popunder/interstitial bilkul nahi. Adult OFF rakha gaya hai;
-     betting/adult/dating band ka confirm Adcash support se 29 Dec 2026 ko mil gaya (is website ke liye). */
-  adcash: {
-    enabled: true,
-    zone300x250: '12608818'
-  },
   contactEmail: 'contact@rozkhabarai.store'
 };
 
