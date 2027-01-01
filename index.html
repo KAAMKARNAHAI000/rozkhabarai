@@ -1916,12 +1916,15 @@ function rkGoogleCard(pub,slotId,demo,context){
    sticky/fixed NAHI — normal scroll, sponsor upar chala jayega.
    Consent band / ad-free par kuch nahi. Phone app mein ye nahi
    (wahan Start.io hai), standalone /news pages alag hain. */
+/* Prince order 2027-01-01: HilltopAds banner HAR sponsor jagah —
+   home line/rail/blank, feed beech, article andar, side, neeche.
+   Design same, sirf dabbe ke andar ad-frame iframe. */
+function rkHilltopBox(cls){return '<aside class="'+(cls||'rkAd rkAdSponsor rkArtSponsor')+'" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span>'
+  +'<iframe src="ad-frame.html" title="Sponsor" width="300" height="250" loading="lazy" scrolling="no" style="display:block;width:300px;max-width:100%;height:250px;border:0;margin:8px auto 0;background:transparent"></iframe></aside>';}
 function rkHouseSponsor(kind){
   /* Prince 2026-12-30: third-party ad network hata diya — sponsor
      jagah par house sponsor hi dikhega jab tak asli sponsor/AdSense na aaye. */
-  return '<aside class="rkAd rkAdSponsor rkArtSponsor" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span>'
-    +'<h3>Yahan aapka brand</h3><p>RozKhabarAI ke readers tak apna brand ya page pahunchao. Sponsor banner mein aapka naam, photo aur link rahega.</p>'
-    +'<a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">Sponsor ke liye: contact@rozkhabarai.store \u2197</a></aside>';
+  return rkHilltopBox();
 }
 /* Dhiraj order 2026-12-24 (rk-v163, rk-v164/rk-v165 mein badla) MAIN FEED
    sponsor layout: Top Story aur Latest news ke beech wali line par
@@ -1955,7 +1958,7 @@ window.rkFeedSponsor=function(kind){
   /* Prince order 2027-01-01: HilltopAds banner sirf line sponsor slot mein
      (Top Story ke baad wali jagah), ad-frame.html iframe ke andar. Baaki
      sponsor jagahen house sponsor hi rahengi, design same. */
-  if(kind==='line')return '<aside class="'+cls+'" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span>'
+  return '<aside class="'+cls+'" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span>'
     +'<iframe src="ad-frame.html" title="Sponsor" width="300" height="250" loading="lazy" scrolling="no" style="display:block;width:300px;max-width:100%;height:250px;border:0;margin:8px auto 0;background:transparent"></iframe></aside>';
   const copy={
     line:['Yahan aapka brand','Top Story ke baad, Latest news se pehle — ye sponsor ki jagah hai. Video sponsor bhi chalega.'],
@@ -1980,7 +1983,7 @@ window.rkFeedBottomAd=function(){
   const ins=(!rkInApp&&g.enabled===true&&typeof pub==='string'&&pub.length>=10&&!/X{4,}/.test(pub)&&typeof slotId==='string'&&/^\d{6,}$/.test(slotId))
     ?'<ins class="adsbygoogle" style="display:block" data-ad-client="'+rkAdEsc(pub)+'" data-ad-slot="'+rkAdEsc(slotId)+'" data-ad-format="auto" data-full-width-responsive="true"></ins>':'';
   return '<aside class="rkAd rkAdGoogle rkFeedBottomAd" aria-label="Advertisement"><span class="rkAdLabel">Advertisement</span>'
-    +'<div class="rkAdHousePromo"><h3>Yahan advertisement aayega</h3><p>Ye jagah Google ad ke liye hai. Apna brand dikhana hai to likho — contact@rozkhabarai.store</p></div>'
+    +'<iframe src="ad-frame.html" title="Sponsor" width="300" height="250" loading="lazy" scrolling="no" style="display:block;width:300px;max-width:100%;height:250px;border:0;margin:8px auto 0;background:transparent"></iframe>'
     +ins+'</aside>';
 };
 window.rkArticleSponsor=function(s){
@@ -2028,7 +2031,7 @@ window.rkArticleSideAds=function(s){
     }
     inner=entries.length
       ? rkSponsorCard(entries[0],false).replace(/^<aside[^>]*>/,'').replace(/<\/aside>$/,'')
-      : '<span class="rkAdLabel">Sponsor</span><h3>Yahan aapka brand</h3><p>Ye poori side jagah sponsor ki hai. RozKhabarAI ke readers tak apna brand ya page pahunchao \u2014 naam, photo aur link yahi dikhega.</p><a class="rkAdCta" href="mailto:contact@rozkhabarai.store?subject=RozKhabarAI%20Sponsor">Sponsor ke liye: contact@rozkhabarai.store \u2197</a>';
+      : '<span class="rkAdLabel">Sponsor</span><iframe src="ad-frame.html" title="Sponsor" width="300" height="250" loading="lazy" scrolling="no" style="display:block;width:300px;max-width:100%;height:250px;border:0;margin:8px auto 0;background:transparent"></iframe><iframe src="ad-frame.html" title="Sponsor" width="300" height="250" loading="lazy" scrolling="no" style="display:block;width:300px;max-width:100%;height:250px;border:0;margin:8px auto 0;background:transparent"></iframe>';
   }
   return '<div class="rkSideAds"><aside class="rkSideSponsor rkSideSponsorFull" aria-label="Sponsor">'+inner+'</aside></div>';
 };
@@ -2087,9 +2090,7 @@ window.rkAdRender=function(slot){
     if(!entries.length){
       /* rk-v163 Dhiraj: feed ke beech-beech mein sponsor dikhta rahe.
          Real sponsor na ho to house sponsor box (fake brand nahi). */
-      if(context==='feed')return rkHouseSponsor('feed');
-      if(context==='tools')return rkHouseSponsor('tools');
-      return ''; /* sponsor na ho to khaali jagah nahi (rk-v149) */
+      return rkHouseSponsor(context);
     }
     if(!rkAdSessionOk(kind,context,after))return '';
     const idx=window.rkAdPlan(context,after).filter(p=>p.kind==='sponsor').length-1;
@@ -2098,11 +2099,12 @@ window.rkAdRender=function(slot){
   
   if(!window.rkConsentAds())return '';
   if(Number(window.RK_ANDROID_APP_VERSION||0)>0)return '';
+  return rkHilltopBox(); /* Prince 2027-01-01: AdSense approval tak article ke beech bhi Hilltop; approval par Google slot wapas */
   const g=(cfg.adsense&&typeof cfg.adsense==='object')?cfg.adsense:{};
   const pub=g.publisherId,slotId=(g.slots&&typeof g.slots==='object')?g.slots[context]:'';
-  if(g.enabled!==true||(valid&&valid.web!==true))return '';
-  if(typeof pub!=='string'||pub.length<10||/X{4,}/.test(pub))return '';
-  if(typeof slotId!=='string'||!/^\d{6,}$/.test(slotId))return '';
+  if(g.enabled!==true||(valid&&valid.web!==true))return rkHilltopBox();
+  if(typeof pub!=='string'||pub.length<10||/X{4,}/.test(pub))return rkHilltopBox();
+  if(typeof slotId!=='string'||!/^\d{6,}$/.test(slotId))return rkHilltopBox();
   if(context!=='tools'&&slot.story&&!window.rkAdEligible(slot.story))return '';
   if(!rkAdSessionOk(kind,context,after))return '';
   return rkGoogleCard(pub,slotId,false,context);
