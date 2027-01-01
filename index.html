@@ -1952,6 +1952,11 @@ window.rkFeedSponsor=function(kind){
       return rkSponsorCard(entries[pick%entries.length],false).replace('rkAd rkAdSponsor',cls);
     }
   }
+  /* Prince order 2027-01-01: HilltopAds banner sirf line sponsor slot mein
+     (Top Story ke baad wali jagah), ad-frame.html iframe ke andar. Baaki
+     sponsor jagahen house sponsor hi rahengi, design same. */
+  if(kind==='line')return '<aside class="'+cls+'" aria-label="Sponsor"><span class="rkAdLabel">Sponsor</span>'
+    +'<iframe src="ad-frame.html" title="Sponsor" width="300" height="250" loading="lazy" scrolling="no" style="display:block;width:300px;max-width:100%;height:250px;border:0;margin:8px auto 0;background:transparent"></iframe></aside>';
   const copy={
     line:['Yahan aapka brand','Top Story ke baad, Latest news se pehle — ye sponsor ki jagah hai. Video sponsor bhi chalega.'],
     rail:['Yahan aapka brand','Ye jagah sirf sponsor ke liye hai.'],
