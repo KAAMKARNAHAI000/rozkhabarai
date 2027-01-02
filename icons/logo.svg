@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="RozKhabarAI logo">
-  <rect x="34" y="34" width="956" height="956" rx="205" fill="#fff8eb"/>
-  <rect x="52" y="52" width="920" height="920" rx="190" fill="none" stroke="#8b1431" stroke-width="16"/>
-  <path fill="#7a0e2c" fill-rule="evenodd" d="M235 855 V262 H585 C668 262 725 322 725 438 C725 538 662 602 570 620 L765 855 H585 L452 632 H405 V855 Z M405 402 H562 C612 402 642 428 642 466 C642 504 612 530 562 530 H405 Z"/>
-  <circle cx="712" cy="300" r="36" fill="#c9920e"/>
-  <g fill="none" stroke="#c9920e" stroke-width="44" stroke-linecap="round">
-    <path d="M767 235 A85 85 0 0 1 767 365"/>
-    <path d="M808 184 A150 150 0 0 1 808 416"/>
-    <path d="M850 132 A215 215 0 0 1 850 468"/>
+  <rect width="1024" height="1024" fill="#fff8eb"/>
+  <path fill="#7a0e2c" fill-rule="evenodd" transform="translate(-161 -180) scale(1.26)" d="M235 855 V262 H585 C668 262 725 322 725 438 C725 538 662 602 570 620 L765 855 H585 L452 632 H405 V855 Z M405 402 H562 C612 402 642 428 642 466 C642 504 612 530 562 530 H405 Z"/>
+  <circle cx="862" cy="212" r="34" fill="#c9920e"/>
+  <g fill="none" stroke="#c9920e" stroke-width="40" stroke-linecap="round">
+    <path d="M912 162 A71 71 0 0 1 912 262"/>
+    <path d="M945 128 A119 119 0 0 1 945 296"/>
   </g>
 </svg>
